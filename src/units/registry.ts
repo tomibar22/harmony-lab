@@ -255,6 +255,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "אקורד הציר, האות הכרומטי והקדנצה המאשרת: המסע אל סולם הדומיננטה - והשיבה בפה♮ אחד.",
     ready: true,
     component: lazy(() => import("./unit21/Unit21").then((m) => ({ default: m.Unit21 }))),
+    workbook: lazy(() => import("./unit21/Workbook21").then((m) => ({ default: m.Workbook21 }))),
   },
   {
     id: "22",

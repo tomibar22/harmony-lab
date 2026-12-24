@@ -2,6 +2,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick } from "../../components/Drill";
 import { Callout, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 
 /* ---------------- the pivot map: chords that live in both keys ---------------- */
@@ -286,6 +287,11 @@ export function Unit21() {
         <Drill title="מי יכול להיות ציר?" generate={pivotQuestion} />
         <Drill title="מודולציה במינור" generate={minorQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="21"
+        blurb="שומעים מתי הבית התחלף, מוצאים את אקורד הציר, וכותבים מעבר מלא."
+      />
 
       <NextUnit current={21}>
         <b>הבא בתור - יחידה 22: מיקסטורה.</b> הכיוון השלישי של הכרומטיקה: לא לצאת לסולם אחר אלא

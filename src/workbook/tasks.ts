@@ -4,7 +4,7 @@
  *  harmony and four model lines. The same functions grade the student in the
  *  browser and prove the data sound in `tasks.test.ts`. */
 
-import { ChordSpec, chroma, figuresFor, parseChord } from "../engine/chords";
+import { ChordSpec, chroma, figuresFor, keyPath, parseChord, parseProgression, pivotOf } from "../engine/chords";
 import type { FigureKind } from "../engine/figuration";
 import { checkSyntax } from "../engine/syntax";
 import { WritingOptions, checkWriting, rulesFor } from "../engine/tonal";
@@ -20,8 +20,10 @@ export type Music = {
   meter?: Meter;
   /** one value per chord, bars split by "|": "h h | w" */
   rhythm: string;
-  /** chord labels, one per note: "I V65 I" */
+  /** chord labels, one per note: "I V65 I"; a pivot has two names, "vi=ii" */
   rn: string;
+  /** where the pivots lead, one key each */
+  to?: KeyRef[];
   lines: Lines;
 };
 
@@ -249,6 +251,8 @@ export type WorkbookData = {
 
 export type Passage4 = {
   key: Key;
+  /** the home key, and every key the pivots lead to */
+  keys: Key[];
   meter?: Meter;
   rhythm: Rhythm;
   labels: string[];
@@ -259,6 +263,7 @@ export type Passage4 = {
 
 export function readMusic(m: Music): Passage4 {
   const key = findKey(...m.key);
+  const keys = [key, ...(m.to ?? []).map((k) => findKey(...k))];
   const r = rhythm(m.rhythm);
   const labels = words(m.rn);
   const chords = chordsOf(m.lines);
@@ -269,7 +274,8 @@ export function readMusic(m: Music): Passage4 {
     meter: m.meter ?? [4, 4],
     rhythm: r,
     labels,
-    specs: labels.map((l) => parseChord(l, key)),
+    specs: parseProgression(labels, keys) as ChordSpec[],
+    keys,
     chords,
     weights: weightsOf(r, m.meter ?? [4, 4]),
   };
@@ -315,8 +321,17 @@ export function checkWrite(
 ): Violation[] {
   const m = readMusic(item);
   const opts = optionsFor(unit, item);
-  const specs = labels.map((l) => (l ? parseChord(l, m.key) : null));
+  const specs = parseProgression(labels, m.keys);
   const out: Violation[] = [];
+  const pivots = labels.filter(pivotOf).length;
+  if (pivots !== m.keys.length - 1 && labels.every(Boolean))
+    out.push({
+      rule: "task",
+      severity: "error",
+      chordIndex: -1,
+      voices: [],
+      message: pivots < m.keys.length - 1 ? `חסר אקורד ציר, הדלת אל ${m.keys[pivots + 1].nameHe}` : "יותר מדי אקורדי ציר: עוברים בכל דלת פעם אחת",
+    });
 
   labels.forEach((l, i) => {
     if (!l)
@@ -366,9 +381,17 @@ export function huntAnswer(item: HuntItem, unit: number): Violation | null {
 
 export const fixedMusic = (item: HuntItem): Music => ({ ...item, lines: { ...item.lines, ...item.fix } });
 
+/** The key in which chord i is named. */
+export const keyAt = (m: Passage4, i: number): Key => m.keys[Math.min(keyPath(m.labels)[i], m.keys.length - 1)];
+
+/** What to call the keys beside the numerals; nothing to say while there is one. */
+export const keyNames = (m: Passage4): string[] | undefined =>
+  m.keys.length > 1 ? m.keys.map((k) => k.nameHe.replace(/ מז'ור$/, "")) : undefined;
+
 /** Is a chosen label as good as the expected one? Compared by sound and bass. */
 export function sameLabel(key: Key, x: string, y: string): boolean {
   if (x === y) return true;
+  if (pivotOf(x) || pivotOf(y)) return false;
   const [a, b] = [parseChord(x, key), parseChord(y, key)];
   const set = (s: ChordSpec) => [...new Set(s.tones.map(chroma))].sort((p, q) => p - q).join();
   return a.kind === b.kind && a.secondaryOf === b.secondaryOf && set(a) === set(b) && a.bassIdx === b.bassIdx;

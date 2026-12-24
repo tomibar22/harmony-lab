@@ -2,7 +2,7 @@
  *  The harmonizer uses the bare degree table as a search space; the workbooks
  *  use `checkSyntax` to comment on progressions a student chose. */
 
-import { bassTone, ChordSpec, chroma, mod12, sameChord } from "./chords";
+import { bassTone, ChordSpec, chroma, leaving, mod12, sameChord } from "./chords";
 import { Violation } from "./voiceLeading";
 
 /** Functional successions between diatonic degrees; repeats are allowed. */
@@ -89,9 +89,10 @@ function looseSixFour(a: ChordSpec, b: ChordSpec, c: ChordSpec): boolean {
 export function checkSyntax(specs: (ChordSpec | null)[], weights?: number[]): Violation[] {
   const out: Violation[] = [];
   for (let i = 1; i < specs.length; i++) {
-    const a = specs[i - 1];
+    const before = specs[i - 1];
     const b = specs[i];
-    if (!a || !b) continue;
+    if (!before || !b) continue;
+    const a = leaving(before);
     const verdict = successionVerdict(a, b, specs[i + 1] ?? undefined);
     if (verdict) out.push({ rule: "syntax", chordIndex: i, voices: [], ...verdict });
     const c = specs[i + 1];

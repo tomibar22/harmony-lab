@@ -1,10 +1,17 @@
 import { ReactNode } from "react";
 import { Deg, Fig, FigText } from "../components/ui";
-import { displayLabel, parseLabel } from "../engine/chords";
+import { displayLabel, parseLabel, pivotOf } from "../engine/chords";
 
 /** A chord label in running text or on a button: numeral, stacked figures,
  *  alteration and applied target, always left to right. */
 export function NumeralText({ n }: { n: string }): ReactNode {
+  const pivot = pivotOf(n);
+  if (pivot)
+    return (
+      <span className="rn" dir="ltr">
+        <NumeralText n={pivot[0]} /> = <NumeralText n={pivot[1]} />
+      </span>
+    );
   const l = parseLabel(displayLabel(n));
   if (!l) return <span dir="ltr">{n}</span>;
   return (

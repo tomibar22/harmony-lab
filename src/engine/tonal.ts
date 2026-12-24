@@ -9,7 +9,7 @@
  *  unit 7 never gets a remark about something that only appears in unit 13. */
 
 import { SpelledPitch, midiOf, nameHeOf, pitchFromDia, diaOf } from "../workbook/pitch";
-import { ChordSpec, bassTone, chroma, mod12, sameChord } from "./chords";
+import { ChordSpec, bassTone, chroma, leaving, mod12, sameChord } from "./chords";
 import {
   RuleId,
   SatbChord,
@@ -464,9 +464,10 @@ export function checkWriting(
       );
     }
     out.push(...checkHidden(a, b, i), ...checkOverlap(a, b, i), ...checkMelodic({ a, b, i }));
-    const sa = specs[i - 1];
+    const before = specs[i - 1];
     const sb = specs[i];
-    if (!sa || !sb) continue;
+    if (!before || !sb) continue;
+    const sa = leaving(before);
     const step: Step = { a, b, sa, sb, i };
     out.push(
       ...checkLeadingTone(step),

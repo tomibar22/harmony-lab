@@ -25,6 +25,8 @@ import {
   lockedCells,
   printedFigures,
   readMusic,
+  keyAt,
+  keyNames,
   sameLabel,
 } from "./tasks";
 
@@ -131,6 +133,7 @@ export function PassageView({
         meter={m.meter}
         bars={m.rhythm.bars}
         numerals={showRn ? m.labels : undefined}
+        numeralKeys={keyNames(m)}
         numeralTones={numeralTones}
         figures={figures}
         brackets={brackets}
@@ -293,6 +296,7 @@ export function WriteTask({
         bars={m.rhythm.bars}
         tones={ok ? notes.map((l, v) => l.map((_, i) => (locked[v][i] ? null : "ok"))) : paint(live, n)}
         numerals={showNumerals ? labels.map((l) => l ?? "?") : undefined}
+        numeralKeys={keyNames(m)}
         numeralTones={labels.map((l, i) => {
           if (!l) return "soft";
           return chosen && live.some((v) => v.rule === "syntax" && v.chordIndex === i)
@@ -395,7 +399,7 @@ export function LabelTask({ item, saveKey, solved, markSolved }: ItemProps & { i
 
   const right = (i: number) =>
     !!labels[i] &&
-    (sameLabel(m.key, labels[i]!, m.labels[i]) || (item.also?.[i] ?? []).some((x) => sameLabel(m.key, labels[i]!, x)));
+    (sameLabel(keyAt(m, i), labels[i]!, m.labels[i]) || (item.also?.[i] ?? []).some((x) => sameLabel(keyAt(m, i), labels[i]!, x)));
   const ok = marks !== null && marks.every((x) => x === "ok");
 
   const check = () => {
@@ -432,6 +436,7 @@ export function LabelTask({ item, saveKey, solved, markSolved }: ItemProps & { i
         meter={m.meter}
         bars={m.rhythm.bars}
         numerals={labels.map((l) => l ?? "?")}
+        numeralKeys={keyNames(m)}
         numeralTones={labels.map((l, i) => (l ? (marks?.[i] ?? null) : "soft"))}
         palette={words(item.palette)}
         onNumeral={(col, l) => {

@@ -7,7 +7,7 @@
  *    npx esbuild my-draft.ts --bundle --platform=node --outfile=/tmp/d.cjs && node /tmp/d.cjs
  */
 
-import { ChordSpec, chroma, parseChord } from "../src/engine/chords";
+import { ChordSpec, chroma, parseProgression } from "../src/engine/chords";
 import { checkWriting, rulesFor } from "../src/engine/tonal";
 import { RANGES, RuleId, SatbChord, VOICES, VoiceName } from "../src/engine/voiceLeading";
 import { note, noteText, words } from "../src/workbook/notes";
@@ -15,6 +15,7 @@ import { Mode, SpelledPitch, findKey, midiOf } from "../src/workbook/pitch";
 
 export type Draft = {
   key: [string, Mode];
+  to?: [string, Mode][];
   rn: string;
   s?: string;
   a?: string;
@@ -43,7 +44,7 @@ const inRange = (t: SpelledPitch, v: VoiceName) => {
 export function solve(d: Draft, keep = 40): Realization[] {
   const key = findKey(...d.key);
   const labels = words(d.rn);
-  const specs = labels.map((l) => parseChord(l, key));
+  const specs = parseProgression(labels, [key, ...(d.to ?? []).map((k) => findKey(...k))]) as ChordSpec[];
   const given = VOICES.map((v) => (d[v] ? words(d[v]!) : labels.map(() => ".")));
   given.forEach((g, i) => {
     if (g.length !== labels.length) throw new Error(`voice ${VOICES[i]}: ${g.length} notes for ${labels.length} chords`);
@@ -167,7 +168,7 @@ export type Planted = { cost: number; at: number; message: string; lines: { s: s
  *  of one voice on one or two neighbouring chords, least conspicuous first. */
 export function plantAll(d: Draft, rule: RuleId, voices: VoiceName[] = VOICES, depth = 14): Planted[] {
   const key = findKey(...d.key);
-  const specs = words(d.rn).map((l) => parseChord(l, key));
+  const specs = parseProgression(words(d.rn), [key, ...(d.to ?? []).map((k) => findKey(...k))]) as ChordSpec[];
   const rules = rulesFor(d.unit, { off: d.off, on: d.on });
   const opts = { rules, sequence: d.sequence, closes: !d.open };
   const seen = new Set<string>();

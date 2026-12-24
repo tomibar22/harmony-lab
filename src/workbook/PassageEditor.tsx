@@ -44,6 +44,7 @@ export function PassageEditor({
   tones,
   numerals,
   numeralTones,
+  numeralKeys,
   figures,
   brackets,
   marks,
@@ -71,6 +72,7 @@ export function PassageEditor({
   tones?: (CellTone | null)[][];
   numerals?: (string | null)[];
   numeralTones?: (CellTone | null)[];
+  numeralKeys?: string[];
   figures?: (string[] | null)[];
   brackets?: Bracket[];
   marks?: (string | null)[];
@@ -319,6 +321,7 @@ export function PassageEditor({
           bars={bars}
           numerals={numerals}
           numeralTones={numeralTones}
+          numeralKeys={numeralKeys}
           figures={figures}
           brackets={brackets}
           marks={marks}

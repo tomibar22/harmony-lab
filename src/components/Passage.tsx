@@ -15,6 +15,7 @@ import {
   Voice,
 } from "vexflow";
 import { playNote } from "../engine/audio";
+import { keyPath, pivotOf } from "../engine/chords";
 import { SpelledPitch, diaOf, midiOf, vexKeyOf } from "../workbook/pitch";
 import { drawBracket, drawDegree, drawFigures, drawNumeral, drawWord, svgEl } from "./engraveText";
 
@@ -50,6 +51,9 @@ type Props = {
   /** roman numerals per column */
   numerals?: (string | null)[];
   numeralTones?: (CellTone | null)[];
+  /** names of the home key and of the keys the pivots lead to: each key
+   *  change moves the numerals to the other of two rows */
+  numeralKeys?: string[];
   /** figured bass per column */
   figures?: (string[] | null)[];
   /** scale degrees of the soprano per column */
@@ -195,7 +199,7 @@ export function Passage(props: Props) {
   }, []);
 
   const sig = JSON.stringify([
-    voices, keySig, meter, bars, props.numerals, props.numeralTones, props.figures, props.degrees,
+    voices, keySig, meter, bars, props.numerals, props.numeralTones, props.numeralKeys, props.figures, props.degrees,
     props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady,
   ]);
 
@@ -477,13 +481,24 @@ export function Passage(props: Props) {
       }
       if (props.numerals) {
         textY += 12;
+        const names = props.numeralKeys;
+        const last = (names?.length ?? 1) - 1;
+        const path = keyPath(props.numerals).map((k) => Math.min(k, last));
         for (let c = c0; c <= c1; c++) {
           const n = props.numerals[c];
           if (!n) continue;
           const tone = props.numeralTones?.[c];
-          drawNumeral(svg, n, colX.get(c)! + 6, textY, tone ? color[tone] : color.ink);
+          const ink = tone ? color[tone] : color.ink;
+          const at = colX.get(c)! + 6;
+          const put = (label: string, k: number, named: boolean) => {
+            const g = drawNumeral(svg, label, at, textY + (k % 2) * 19, ink);
+            if (named && names) drawWord(svg, `${names[k]}:`, at - g.getBBox().width / 2 - names[k].length * 3 - 9, textY + (k % 2) * 19 - 0.5, color.soft);
+          };
+          const pivot = pivotOf(n);
+          put(pivot ? pivot[0] : n, path[c], c === c0);
+          if (pivot && path[c] < last) put(pivot[1], path[c] + 1, true);
         }
-        textY += 7;
+        textY += names ? 26 : 7;
       }
       const capY = upperTop - upTop + captions;
       props.degrees?.forEach((d, c) => {

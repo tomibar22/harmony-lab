@@ -42,7 +42,7 @@ export function fill(path: string, book: WorkbookData) {
     if (!VOICES.some((v) => open(L[v])) && !(hunt?.fix && Object.values(hunt.fix).some((x) => open(x)))) return;
     const extra = m as { sequence?: [number, number]; open?: boolean; rules?: { off?: never[]; on?: never[] } };
     const d: Draft = {
-      key: m.key, rn: m.rn, unit: book.unit, sequence: extra.sequence, open: extra.open, off: extra.rules?.off, on: extra.rules?.on,
+      key: m.key, to: m.to, rn: m.rn, unit: book.unit, sequence: extra.sequence, open: extra.open, off: extra.rules?.off, on: extra.rules?.on,
     };
     for (const v of VOICES) if (L[v] && !L[v].includes("?")) d[v] = L[v];
     try {

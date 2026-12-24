@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { findKey, nameHeOf } from "../workbook/pitch";
-import { bassTone, displayLabel, figuresFor, parseChord, parseLabel } from "./chords";
+import { ChordSpec, bassTone, displayLabel, figuresFor, leaving, parseChord, parseLabel, parseProgression } from "./chords";
 
 const C = findKey("דו", "major");
 const Cm = findKey("דו", "minor");
@@ -102,5 +102,23 @@ describe("figuresFor", () => {
     expect(figs("vii°6", Am)).toBe("♯6");
     expect(figs("It6", Cm)).toBe("♯6");
     expect(figs("Ger65", Cm)).toBe("♯6,5");
+  });
+});
+
+describe("pivots", () => {
+  const G = findKey("סול", "major");
+  it("reads what follows a pivot in the new key", () => {
+    const [, pivot, v7, i] = parseProgression(["I", "vi=ii", "V7", "I"], [C, G]) as ChordSpec[];
+    expect(pivot.degree).toBe(6);
+    expect(leaving(pivot).degree).toBe(2);
+    expect(v7.rootPc).toBe(2);
+    expect(i.rootPc).toBe(7);
+  });
+  it("comes home through a second pivot", () => {
+    const all = parseProgression(["I", "V=I", "V7", "I=V", "V7", "I"], [C, G, C]) as ChordSpec[];
+    expect(all.map((s) => s.rootPc)).toEqual([0, 7, 2, 7, 7, 0]);
+  });
+  it("refuses two names that are not one chord", () => {
+    expect(() => parseProgression(["ii=ii"], [C, G])).toThrow();
   });
 });

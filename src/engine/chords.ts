@@ -52,6 +52,8 @@ export type ChordSpec = {
   upPcs: number[];
   /** indexes of `tones` that may be left out in four voices */
   optional: number[];
+  /** a pivot chord: what the same chord is called in the key it leads to */
+  as?: ChordSpec;
 };
 
 export const chroma = (p: SpelledPitch) => ((midiOf(p) % 12) + 12) % 12;
@@ -277,6 +279,41 @@ export function parseChord(label: string, key: Pick<Key, "tonic" | "mode">): Cho
   return build(key.tonic, key.mode, label);
 }
 
+type KeyLike = Pick<Key, "tonic" | "mode">;
+
+/** "vi=ii": a pivot, leaving the old key by one name and entering the new by another. */
+export const pivotOf = (label: string | null | undefined): [string, string] | null => {
+  const at = label ? label.indexOf("=") : -1;
+  return at < 0 ? null : [label!.slice(0, at), label!.slice(at + 1)];
+};
+
+/** The key (by index) every label starts out in: one step further after each pivot. */
+export function keyPath(labels: (string | null)[]): number[] {
+  let k = 0;
+  return labels.map((l) => (pivotOf(l) ? k++ : k));
+}
+
+/** Read a whole progression. Each pivot hands over to the next key of the list;
+ *  a pivot with nowhere to go keeps its old name only. */
+export function parseProgression(labels: (string | null)[], keys: KeyLike[]): (ChordSpec | null)[] {
+  const path = keyPath(labels);
+  const at = (k: number) => keys[Math.min(k, keys.length - 1)];
+  return labels.map((l, i) => {
+    if (!l) return null;
+    const pivot = pivotOf(l);
+    if (!pivot) return parseChord(l, at(path[i]));
+    const old = parseChord(pivot[0], at(path[i]));
+    if (path[i] + 1 >= keys.length) return old;
+    const fresh = parseChord(pivot[1], keys[path[i] + 1]);
+    const sound = (s: ChordSpec) => [chroma(bassTone(s)), ...new Set(s.tones.map(chroma))].join();
+    if (sound(old) !== sound(fresh)) throw new Error(`${l} is not one chord`);
+    return { ...old, as: fresh };
+  });
+}
+
+/** How a chord behaves on the way out: a pivot already speaks the new key. */
+export const leaving = (s: ChordSpec): ChordSpec => s.as ?? s;
+
 /** Same chord (root + type): inversion shifts may carry LT/7th along. */
 export function sameChord(a: ChordSpec, b: ChordSpec): boolean {
   return a.rootPc === b.rootPc && a.isSeventh === b.isSeventh && a.kind === b.kind;
@@ -285,7 +322,7 @@ export function sameChord(a: ChordSpec, b: ChordSpec): boolean {
 /** What to print for a label: the internal names of the cadential six-four and
  *  the common-tone chord are not what musicians write on the page. */
 export function displayLabel(id: string): string {
-  return id === "Cad64" ? "V64" : id;
+  return id.replace("Cad64", "V64");
 }
 
 export const bassTone = (spec: ChordSpec) => spec.tones[spec.bassIdx];
