@@ -214,6 +214,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "‏6/4 עובר, שכן ומפורק - ארבעה הקשרים לאקורד אחד, והמפגש עם הקדנציאלי.",
     ready: true,
     component: lazy(() => import("./unit17/Unit17").then((m) => ({ default: m.Unit17 }))),
+    workbook: lazy(() => import("./unit17/Workbook17").then((m) => ({ default: m.Workbook17 }))),
   },
   {
     id: "18",

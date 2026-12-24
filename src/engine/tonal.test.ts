@@ -139,6 +139,13 @@ describe("rule profile", () => {
 });
 
 describe("syntax", () => {
+  it("asks a 6/4 for a pattern: passing, neighbour or arpeggiated", () => {
+    const loose = (rn: string) => checkSyntax(words(rn).map((l) => parseChord(l, C))).filter((v) => v.rule === "six-four");
+    for (const rn of ["I V64 I6", "I IV64 I", "I I6 I64 V I", "IV I64 IV6 V", "V IV64 I"]) expect(loose(rn), rn).toEqual([]);
+    expect(loose("I vi64 V I").map((v) => v.chordIndex)).toEqual([1]);
+    expect(loose("ii I64 vi V").map((v) => v.chordIndex)).toEqual([1]);
+    expect(loose("I ii64 V I").map((v) => v.chordIndex)).toEqual([1]);
+  });
   const verdicts = (rn: string, weights?: number[]) =>
     checkSyntax(words(rn).map((l) => parseChord(l, C)), weights).map((v) => `${v.chordIndex}:${v.severity}`);
   it("accepts the ordinary sentence", () => {

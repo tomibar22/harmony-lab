@@ -2,7 +2,7 @@
  *  The harmonizer uses the bare degree table as a search space; the workbooks
  *  use `checkSyntax` to comment on progressions a student chose. */
 
-import { ChordSpec, chroma, mod12, sameChord } from "./chords";
+import { bassTone, ChordSpec, chroma, mod12, sameChord } from "./chords";
 import { Violation } from "./voiceLeading";
 
 /** Functional successions between diatonic degrees; repeats are allowed. */
@@ -73,6 +73,17 @@ export function successionVerdict(a: ChordSpec, b: ChordSpec, next?: ChordSpec):
   return null;
 }
 
+/** A 6/4 other than the cadential one lives only inside a pattern: its bass
+ *  passes or leans by step, stays put, or walks through a chord already there. */
+function looseSixFour(a: ChordSpec, b: ChordSpec, c: ChordSpec): boolean {
+  if (b.kind !== "triad" || b.bassIdx !== 2) return false;
+  if (sameChord(a, b) || sameChord(b, c)) return false;
+  const [x, y, z] = [a, b, c].map(bassTone);
+  if (chroma(y) === chroma(z)) return false; // 6/4 melting into 5/3
+  const near = (p: { letter: number }, q: { letter: number }) => [0, 1, 6].includes((q.letter - p.letter + 7) % 7);
+  return !near(x, y) || !near(y, z);
+}
+
 /** Comments on the harmony alone: successions, and how it sits in the bar.
  *  `weights` - metric weight of each chord's beat, higher is stronger. */
 export function checkSyntax(specs: (ChordSpec | null)[], weights?: number[]): Violation[] {
@@ -83,6 +94,15 @@ export function checkSyntax(specs: (ChordSpec | null)[], weights?: number[]): Vi
     if (!a || !b) continue;
     const verdict = successionVerdict(a, b, specs[i + 1] ?? undefined);
     if (verdict) out.push({ rule: "syntax", chordIndex: i, voices: [], ...verdict });
+    const c = specs[i + 1];
+    if (c && looseSixFour(a, b, c))
+      out.push({
+        rule: "six-four",
+        severity: "error",
+        chordIndex: i,
+        voices: [],
+        message: "‏6/4 זקוק לתבנית: בס שעובר בצעד, נשאר במקום או מפרק את האקורד",
+      });
     if (!weights) continue;
     // the opening tonic may repeat from an upbeat
     if (i > 1 && weights[i] >= 3 && weights[i - 1] < 3 && sameChord(a, b) && a.bassIdx === b.bassIdx)

@@ -1,6 +1,7 @@
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Fig, FigText, PlayButton, Section, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 
 /* ---------------- the reusable four-voice chords ----------------
@@ -265,6 +266,11 @@ export function Unit17() {
         <Drill title="חוקי המשפחה" generate={ruleQuestion} />
         <Drill title="‏6/4 במינור" generate={minorQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="17"
+        blurb="‏ארבעה סוגי קוורט־סקסט: עובר, שכן, מפורק וקדנציאלי. לזהות אותם לפי הבס ולכתוב כל אחד במקום שלו."
+      />
 
       <NextUnit current={17}>
         <b>סוף החלק השלישי.</b> שלושה חלקים, שבע־עשרה יחידות: מסולמות ומרווחים, דרך התחביר של
