@@ -2,6 +2,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick } from "../../components/Drill";
 import { Callout, Fig, FigText, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 
 /* ---------------- fauxbourdon: three voices in pure parallel ---------------- */
@@ -247,6 +248,11 @@ export function Unit16() {
         <Drill title="הנדסת השרשרת" generate={chainQuestion} />
         <Drill title="השרשרת במינור" generate={minorQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="16"
+        blurb="‏שרשראות סקסט־אקורדים: לשמוע אותן, לכתוב קול רביעי שמזגזג, ולדעת איפה לצאת."
+      />
 
       <NextUnit current={16}>
         <b><FigText text="הבא בתור - יחידה 17: טכניקות ‏6/4." /></b> פגשנו את הקוורט־סקסט הקדנציאלי; עכשיו שאר בני

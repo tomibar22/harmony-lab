@@ -204,6 +204,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "המקבילות המותרות: פובורדון, שרשרת סקסט־אקורדים בארבעה קולות, והזיגזג של הקול הרביעי.",
     ready: true,
     component: lazy(() => import("./unit16/Unit16").then((m) => ({ default: m.Unit16 }))),
+    workbook: lazy(() => import("./unit16/Workbook16").then((m) => ({ default: m.Workbook16 }))),
   },
   {
     id: "17",

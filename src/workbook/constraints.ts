@@ -75,6 +75,30 @@ export const parallelTenths =
     return null;
   };
 
+/** The upper voice runs in parallel sixths with the bass from chord i to chord j. */
+export const parallelSixths =
+  (i: number, j: number, upper: VoiceName = "s"): Constraint =>
+  ({ chords }) => {
+    for (let k = i; k <= j; k++) {
+      const steps = (((chords[k][upper].letter - chords[k].b.letter) % 7) + 7) % 7;
+      if (steps !== 5)
+        return { at: k, voices: [upper, "b"], message: `כאן ה${VOICE_HE[upper]} והבס צועדים בסקסטות מקבילות` };
+    }
+    return null;
+  };
+
+/** At least `n` 6/3 chords in a row. */
+export const sixthChain =
+  (n: number): Constraint =>
+  ({ labels }) => {
+    let run = 0;
+    for (const l of labels) {
+      run = /[ivIV°]6$/.test(l) ? run + 1 : 0;
+      if (run >= n) return null;
+    }
+    return { message: `נסו שרשרת של לפחות ${n === 3 ? "שלושה" : n === 2 ? "שני" : "ארבעה"} סקסט־אקורדים רצופים` };
+  };
+
 /** The soprano holds or moves by step only, from chord i to chord j. */
 export const smoothSoprano =
   (i = 0, j = Infinity): Constraint =>
