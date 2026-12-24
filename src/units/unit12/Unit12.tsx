@@ -3,6 +3,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 
 /* ---------------- two chords over the sixth degree ---------------- */
@@ -342,6 +343,11 @@ export function Unit12() {
         <Drill title="הסובמדיאנטה" generate={viQuestion} />
         <Drill title="הצבעים של המינור" generate={minorQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="12"
+        blurb="‏קדנצה נמנעת, טרצות יורדות, IV6 אל V והקדנצה הפריגית: בשמיעה, בתווים ובכתיבה."
+      />
 
       <NextUnit current={12}>
         <b>הבא בתור - יחידה 13: ספטאקורדים של II ו־IV.</b> הצלע האחרונה של החלק: מוסיפים ספטימה גם

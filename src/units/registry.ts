@@ -164,6 +164,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "הקדנצה הנמנעת, טרצות יורדות בבס, והחצי־קדנצה הפריגית של המינור.",
     ready: true,
     component: lazy(() => import("./unit12/Unit12").then((m) => ({ default: m.Unit12 }))),
+    workbook: lazy(() => import("./unit12/Workbook12").then((m) => ({ default: m.Workbook12 }))),
   },
   {
     id: "13",
