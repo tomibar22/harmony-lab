@@ -69,6 +69,7 @@ export const RULE_UNIT: Record<RuleId, number> = {
   resolution: 19,
   "doubled-resolution": 19,
   "cross-relation": 20,
+  borrowed: 22,
   "chromatic-tone": 24,
   task: 1,
 };
@@ -394,6 +395,23 @@ function checkSeventhIntoBass({ a, b, sa, sb, i }: Step): Violation[] {
   return out;
 }
 
+/** ♭6̂ borrowed from minor leans on 5̂: when 5̂ arrives, the voice that held it goes there. */
+function checkBorrowed({ a, b, sa, sb, i }: Step): Violation[] {
+  if (sa.flat6 == null || has(sb, sa.flat6)) return [];
+  const goal = mod12(sa.flat6 - 1);
+  const from = holders(a, sa.flat6);
+  if (!from.length || !has(sb, goal) || from.some((v) => stepsDown(a[v], b[v]))) return [];
+  return [
+    {
+      rule: "borrowed",
+      severity: "error",
+      chordIndex: i,
+      voices: from,
+      message: `${nameOfPc(sa, sa.flat6)} השאול ${inHe(from[0])} צריך לרדת בחצי טון אל ${nameOfPc(sb, goal)}, באותו קול`,
+    },
+  ];
+}
+
 function checkCrossRelation({ a, b, sa, i }: Step): Violation[] {
   const out: Violation[] = [];
   const seen = new Set<string>();
@@ -476,7 +494,8 @@ export function checkWriting(
       ...checkCadential(step),
       ...checkUnequalFifths(step),
       ...checkSeventhIntoBass(step),
-      ...checkCrossRelation(step)
+      ...checkCrossRelation(step),
+      ...checkBorrowed(step)
     );
   }
 

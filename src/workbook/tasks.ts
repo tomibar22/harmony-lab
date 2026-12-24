@@ -303,7 +303,7 @@ export function printedFigures(item: WriteItem, m: Passage4): string[][] {
 const CONTENT: RuleId[] = ["wrong-tone", "wrong-bass", "incomplete", "crossing", "range"];
 export const PAIRWISE: RuleId[] = [
   "parallel-fifths", "parallel-octaves", "hidden-fifths", "hidden-octaves", "overlap", "leading-tone",
-  "seventh-resolution", "seventh-preparation", "melodic", "melodic-leap", "unequal-fifths", "cross-relation",
+  "seventh-resolution", "seventh-preparation", "melodic", "melodic-leap", "unequal-fifths", "cross-relation", "borrowed",
   "six-four", "direct", "interval-run",
 ];
 
@@ -422,6 +422,7 @@ export const RULE_HE: Record<RuleId, string> = {
   "melodic-leap": "קפיצה בקול פנימי",
   "unequal-fifths": "קווינטה מוקטנת אל זכה",
   "cross-relation": "יחס צולב",
+  borrowed: "הצליל השאול לא נפתר",
   "six-four": "6/4 שלא נפתר נכון",
   "chromatic-tone": "צליל כרומטי לא מטופל",
   syntax: "סדר אקורדים שגוי",

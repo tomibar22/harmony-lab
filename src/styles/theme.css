@@ -398,7 +398,7 @@ footer.site { text-align: center; color: var(--ink-soft); font-size: 0.8rem; pad
 .wb-prompt { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.9rem; }
 .wb-prompt-text { flex: 1 1 260px; font-size: 0.98rem; }
 .wb-prompt-score { flex: 0 0 auto; direction: ltr; }
-.wb-solvedmark { color: var(--stable); font-weight: 700; font-size: 0.85rem; margin-inline-start: 0.4rem; }
+.wb-solvedmark { color: var(--stable); font-weight: 700; font-size: 0.85rem; margin-inline-start: 0.4rem; white-space: nowrap; }
 .wb-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin-top: 0.9rem; }
 .wb-nav { display: flex; justify-content: space-between; margin-top: 1.2rem; padding-top: 0.9rem; border-top: 1px dashed var(--line); }
 .wb-feedback { min-height: 1.7em; margin-top: 0.7rem; font-size: 0.95rem; }

@@ -265,6 +265,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "‏iv, ‏♭VI ו־II° המושאלים, לה♭ שנמסה אל סול, הנמנעת שנפתחת לעולם אחר - וטרצת פיקרדי.",
     ready: true,
     component: lazy(() => import("./unit22/Unit22").then((m) => ({ default: m.Unit22 }))),
+    workbook: lazy(() => import("./unit22/Workbook22").then((m) => ({ default: m.Workbook22 }))),
   },
   {
     id: "23",

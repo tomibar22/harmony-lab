@@ -40,6 +40,7 @@ export type RuleId =
   | "melodic-leap"
   | "unequal-fifths"
   | "cross-relation"
+  | "borrowed"
   | "six-four"
   | "chromatic-tone"
   | "syntax"

@@ -3,6 +3,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 
 /* ---------------- the borrowed palette: three pairs ---------------- */
@@ -327,6 +328,11 @@ export function Unit22() {
         <Drill title="שלושת הכיוונים" generate={conceptQuestion} />
         <Drill title="טרצת פיקרדי" generate={picardyQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="22"
+        blurb="שומעים מתי האור מתחלף, ומושיבים את הצלילים השאולים מן המינור במקומם."
+      />
 
       <NextUnit current={22}>
         <b>סוף החלק החמישי - ותחנה גדולה במסע.</b> עשרים ושתיים יחידות: מסולם ראשון ועד כרומטיקה על

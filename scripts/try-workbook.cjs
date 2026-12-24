@@ -1,10 +1,11 @@
 /** Goes through a workbook in a real browser the way a student would, and
  *  reports what the page answered. Needs Playwright and a running dev server.
  *
- *    node scripts/try-workbook.cjs 07 [--phone] [--dark] [--out DIR] [--url http://localhost:5176] [--only EX]
+ *    node scripts/try-workbook.cjs 07 [--phone] [--dark] [--out DIR] [--url http://localhost:5176] [--only EX] [--part 1/2]
  *
  *  Writing items are entered note by note with the model solution, first with
  *  one spoiled note (the page must object), then corrected (it must accept).
+ *  --part 1/2 takes every other exercise, so that two runs can share the work.
  *  With --out it saves a picture of every item, before and after. */
 const { execFileSync } = require("child_process");
 const fs = require("fs");
@@ -19,6 +20,7 @@ const value = (n, d) => (flag(n) ? argv[argv.indexOf(`--${n}`) + 1] : d);
 const phone = flag("phone");
 const out = value("out", null);
 const only = value("only", null);
+const [part, parts] = value("part", "1/1").split("/").map(Number);
 const base = value("url", "http://localhost:5176");
 const root = path.join(__dirname, "..");
 
@@ -251,7 +253,7 @@ const parse = (t) => {
     }
     await p.close();
   };
-  const queue = [...book.exercises.entries()].filter(([, ex]) => !only || ex.id === only);
+  const queue = [...book.exercises.entries()].filter(([i, ex]) => (!only || ex.id === only) && i % parts === part - 1);
   await Promise.all(
     Array.from({ length: Math.min(5, os.cpus().length + 1) }, async () => {
       while (queue.length) {

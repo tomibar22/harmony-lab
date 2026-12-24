@@ -52,6 +52,8 @@ export type ChordSpec = {
   upPcs: number[];
   /** indexes of `tones` that may be left out in four voices */
   optional: number[];
+  /** pc of ♭6̂ in a chord that borrows it from the parallel minor */
+  flat6?: number;
   /** a pivot chord: what the same chord is called in the key it leads to */
   as?: ChordSpec;
 };
@@ -155,7 +157,7 @@ function build(tonic: Tonic, mode: Mode, label: string): ChordSpec {
     const targetMode: Mode = t.roman === t.roman.toUpperCase() ? "major" : "minor";
     const inner = build(targetRoot, targetMode, label.slice(0, label.indexOf("/")));
     const degree = romanDegree(t.roman);
-    return { ...inner, id: label, degree, secondaryOf: degree };
+    return { ...inner, id: label, degree, secondaryOf: degree, flat6: undefined };
   }
 
   const tonicP: SpelledPitch = { ...tonic, octave: 4 };
@@ -271,6 +273,7 @@ function build(tonic: Tonic, mode: Mode, label: string): ChordSpec {
     downPcs: down,
     upPcs: up,
     optional,
+    flat6: mode === "major" && !dominant && tones.some((t) => chroma(t) === mod12(tonicPc + 8)) ? mod12(tonicPc + 8) : undefined,
   };
 }
 

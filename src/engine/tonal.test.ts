@@ -168,3 +168,21 @@ describe("syntax", () => {
     expect(verdicts("I Cad64 V I", [3, 1, 3, 1])).toEqual(["1:error"]);
   });
 });
+
+describe("borrowed chords", () => {
+  it("lead ♭6̂ down to 5̂ in the voice that has it", () => {
+    const good = run(C, "iv V", { s: "Ab4 G4", a: "F4 D4", t: "C4 B3", b: "F3 G3" });
+    expect(rules(good)).not.toContain("borrowed");
+    const bad = run(C, "iv I", { s: "Ab4 C5", a: "F4 G4", t: "C4 E4", b: "F3 C3" });
+    expect(rules(errorsOf(bad))).toContain("borrowed");
+  });
+  it("may hold ♭6̂ from one borrowed chord to the next", () => {
+    const held = run(C, "♭VI iv V", { s: "C5 C5 B4", a: "Ab4 Ab4 G4", t: "Eb4 F4 D4", b: "Ab3 F3 G3" });
+    expect(rules(held)).not.toContain("borrowed");
+  });
+  it("say nothing before unit 22, nor in minor", () => {
+    const bad: Lines = { s: "Ab4 C5", a: "F4 G4", t: "C4 E4", b: "F3 C3" };
+    expect(rules(run(C, "iv I", bad, 21))).not.toContain("borrowed");
+    expect(rules(run(Cm, "iv i", { ...bad, t: "C4 Eb4" }))).not.toContain("borrowed");
+  });
+});
