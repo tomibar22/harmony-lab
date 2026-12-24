@@ -245,6 +245,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "לשאול צליל מוביל: חצי טון אחד הופך כל אקורד לדומיננטה של שכנו - V/V, ‏V/IV ומשפחתם.",
     ready: true,
     component: lazy(() => import("./unit20/Unit20").then((m) => ({ default: m.Unit20 }))),
+    workbook: lazy(() => import("./unit20/Workbook20").then((m) => ({ default: m.Workbook20 }))),
   },
   {
     id: "21",

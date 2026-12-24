@@ -165,14 +165,14 @@ export type Planted = { cost: number; at: number; message: string; lines: { s: s
 
 /** Spoil a clean passage so that exactly one rule is broken: tries every change
  *  of one voice on one or two neighbouring chords, least conspicuous first. */
-export function plantAll(d: Draft, rule: RuleId, voices: VoiceName[] = VOICES): Planted[] {
+export function plantAll(d: Draft, rule: RuleId, voices: VoiceName[] = VOICES, depth = 14): Planted[] {
   const key = findKey(...d.key);
   const specs = words(d.rn).map((l) => parseChord(l, key));
   const rules = rulesFor(d.unit, { off: d.off, on: d.on });
   const opts = { rules, sequence: d.sequence, closes: !d.open };
   const seen = new Set<string>();
   const hits: Planted[] = [];
-  for (const r of solve(d).filter((x) => !x.notes.length).slice(0, 14)) {
+  for (const r of solve(d).filter((x) => !x.notes.length).slice(0, depth)) {
     const base = VOICES.map((v) => words(r[v]).map(note));
     const tones = (i: number, v: VoiceName) =>
       v === "b" ? inRange(specs[i].tones[specs[i].bassIdx], v) : specs[i].tones.flatMap((t) => inRange(t, v));
@@ -203,6 +203,12 @@ export function plantAll(d: Draft, rule: RuleId, voices: VoiceName[] = VOICES): 
       const vi = VOICES.indexOf(v);
       for (let i = 0; i < specs.length; i++)
         for (const p of tones(i, v)) {
+          // a forgotten accidental: the right line on the staff, the wrong colour
+          if (rule === "wrong-tone" || rule === "wrong-bass") {
+            for (const alter of [-1, 1])
+              if (midiOf(p) === midiOf(base[vi][i])) test(vi, [[i, { ...p, alter: p.alter + alter }]]);
+            continue;
+          }
           if (midiOf(p) === midiOf(base[vi][i])) continue;
           test(vi, [[i, p]]);
           if (i + 1 < specs.length)

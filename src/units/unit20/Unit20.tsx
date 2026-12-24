@@ -2,6 +2,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 
 /* ---------------- one accidental turns a chord into an ambassador ---------------- */
@@ -299,6 +300,11 @@ export function Unit20() {
         <Drill title="חוקי הטוניקיזציה" generate={ruleQuestion} />
         <Drill title="שגרירים במינור" generate={minorQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="20"
+        blurb="מזהים ושומעים שגרירים, מתקנים, ומהרמנים מנגינות עם דומיננטות משניות."
+      />
 
       <NextUnit current={20}>
         <b>הבא בתור - יחידה 21: מודולציה.</b> מה קורה כשהטוניקיזציה מסרבת להסתיים? כשה־V המוארח
