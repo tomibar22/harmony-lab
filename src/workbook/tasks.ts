@@ -5,6 +5,7 @@
  *  browser and prove the data sound in `tasks.test.ts`. */
 
 import { ChordSpec, chroma, figuresFor, parseChord } from "../engine/chords";
+import type { FigureKind } from "../engine/figuration";
 import { checkSyntax } from "../engine/syntax";
 import { WritingOptions, checkWriting, rulesFor } from "../engine/tonal";
 import { RuleId, SatbChord, VOICES, Violation, VoiceName } from "../engine/voiceLeading";
@@ -172,6 +173,57 @@ export type DuoHuntItem = Duo & {
 
 export type DuoItem = DuoEarItem | DuoQuizItem | DuoLabelItem | DuoWriteItem | DuoHuntItem;
 
+/** Four voices, one of which is decorated. `rn` + `rhythm` + `lines` are the skeleton. */
+export type Fig = Music & {
+  voice: VoiceName;
+  /** rhythm of the decorated voice, "~" ties a note to the next: "h h~ | q q h" */
+  values: string;
+  /** the decorated voice itself */
+  line: string;
+  rules?: RuleTweaks;
+  open?: boolean;
+  sequence?: [number, number];
+};
+
+type Ask = { prompt: string; options: string[]; answer: number; why: string };
+
+export type FigEarItem = Fig & Ask & { kind: "fig-ear"; bpm?: number };
+
+export type FigQuizItem = Fig & Ask & { kind: "fig-quiz"; marks?: number[]; showRn?: boolean };
+
+/** Name the marked notes, or - with `chords` - the harmony under the line. */
+export type FigLabelItem = Fig & {
+  kind: "fig-label";
+  prompt: string;
+  /** notes to name; every decorating note when omitted */
+  ask?: number[];
+  /** chord labels to choose from: then the question is the harmony */
+  chords?: string;
+  fixed?: number[];
+  why?: string;
+};
+
+export type FigWriteItem = Fig & {
+  kind: "fig-write";
+  prompt: string;
+  /** notes of the line printed in advance; the first note of every chord when omitted */
+  hints?: number[];
+  /** figured bass, one entry per note of the line, "-" for none: "- 4 3 -" */
+  figs?: string;
+  /** how many of a kind the task wants, at least */
+  need?: Partial<Record<FigureKind, number>>;
+  /** what a certain note has to be */
+  exact?: Record<number, FigureKind>;
+  /** how many decorating notes, and of how many kinds */
+  busy?: number;
+  variety?: number;
+  remark?: string;
+};
+
+export type FigHuntItem = Fig & { kind: "fig-hunt"; prompt?: string; plant: RuleId | null; fix?: string; why: string };
+
+export type FigItem = FigEarItem | FigQuizItem | FigLabelItem | FigWriteItem | FigHuntItem;
+
 export type OpenItem = {
   kind: "open";
   prompt: string;
@@ -180,7 +232,7 @@ export type OpenItem = {
   music?: Music & { showRn?: boolean };
 };
 
-export type Item = WriteItem | HuntItem | LabelItem | EarItem | QuizItem | OpenItem | DuoItem;
+export type Item = WriteItem | HuntItem | LabelItem | EarItem | QuizItem | OpenItem | DuoItem | FigItem;
 
 export type Exercise = { id: string; title: string; instructions: string; items: Item[] };
 
@@ -355,5 +407,10 @@ export const RULE_HE: Record<RuleId, string> = {
   "interval-run": "יותר מדי מרווחים מקבילים",
   unison: "פרימה באמצע הדרך",
   line: "קו לא מאוזן",
+  figure: "צליל זר לא מוסבר",
+  skeleton: "השלד נעלם",
+  inflection: "סימן היתק שגוי",
+  resolution: "השהיה שלא נפתרה",
+  "doubled-resolution": "הפתרון כבר נשמע",
   task: "דרישת התרגיל",
 };

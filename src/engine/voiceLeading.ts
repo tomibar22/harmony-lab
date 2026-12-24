@@ -51,6 +51,12 @@ export type RuleId =
   | "interval-run"
   | "unison"
   | "line"
+  // figuration (see figuration.ts)
+  | "figure"
+  | "skeleton"
+  | "inflection"
+  | "resolution"
+  | "doubled-resolution"
   // exercise constraints, phrased by the task itself
   | "task";
 

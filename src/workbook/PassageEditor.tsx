@@ -12,6 +12,8 @@ export type EditorVoice = {
   stem?: 1 | -1;
   durs: number[];
   rests?: boolean[];
+  /** ties[i]: note i is held into the next, once both are the same */
+  ties?: boolean[];
   /** staff positions the line may reach, as diatonic numbers */
   span: [number, number];
   /** where an opening note is suggested when there is nothing to follow */
@@ -19,6 +21,8 @@ export type EditorVoice = {
 };
 
 export type Notes = (SpelledPitch | null)[][];
+
+const sameNote = (p: SpelledPitch | null, q: SpelledPitch | null | undefined) => !!p && !!q && midiOf(p) === midiOf(q);
 
 const LETTER_KEYS: Record<string, number> = { c: 0, d: 1, e: 2, f: 3, g: 4, a: 5, b: 6 };
 
@@ -42,8 +46,13 @@ export function PassageEditor({
   numeralTones,
   figures,
   brackets,
+  marks,
+  markTones,
   doubles,
+  lead,
   palette,
+  paletteText,
+  chosen,
   onNumeral,
   numeralLocked,
   highlight,
@@ -64,10 +73,18 @@ export function PassageEditor({
   numeralTones?: (CellTone | null)[];
   figures?: (string[] | null)[];
   brackets?: Bracket[];
+  marks?: (string | null)[];
+  markTones?: (CellTone | null)[];
+  /** the voice whose notes the arrows follow when nothing is to be written */
+  lead?: number;
   /** offer double sharps and flats (only keys that need them) */
   doubles?: boolean;
   /** chord labels to choose from for the active column */
   palette?: string[];
+  /** wording of the palette when the labels are not chords */
+  paletteText?: (label: string) => string;
+  /** what has been chosen per column; the numerals when omitted */
+  chosen?: (string | null)[];
   onNumeral?: (col: number, label: string | null) => void;
   numeralLocked?: boolean[];
   highlight: number | null;
@@ -82,7 +99,7 @@ export function PassageEditor({
       voices.map((v, vi) => ({
         staff: v.staff,
         stem: v.stem,
-        notes: v.durs.map((dur, i) => ({ p: notes[vi][i], dur, rest: v.rests?.[i] })),
+        notes: v.durs.map((dur, i) => ({ p: notes[vi][i], dur, rest: v.rests?.[i], tie: v.ties?.[i] && sameNote(notes[vi][i], notes[vi][i + 1]) })),
       })),
     [voices, notes]
   );
@@ -100,10 +117,11 @@ export function PassageEditor({
   const openVoices = voices.map((_, vi) => vi).filter((vi) => locked[vi].some((l) => !l));
   // writing starts from the lowest voice that is not printed
   const [focus, setFocus] = useState<Focus>(() => {
-    const voice = openVoices[openVoices.length - 1] ?? 0;
+    const voice = openVoices[openVoices.length - 1] ?? lead ?? 0;
     const empty = notes[voice].findIndex((p, i) => !p && isOpen({ voice, note: i }));
     const first = notes[voice].findIndex((_, i) => isOpen({ voice, note: i }));
-    return { voice, note: Math.max(0, empty >= 0 ? empty : first) };
+    const asked = openVoices.length ? -1 : grid.cols[voice].findIndex((c) => !numeralLocked?.[c]);
+    return { voice, note: Math.max(0, empty >= 0 ? empty : first, asked) };
   });
   const hostRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
@@ -186,10 +204,12 @@ export function PassageEditor({
   const setAlter = (alter: number) => {
     if (cur && editable) write(focus, { ...cur, alter });
   };
+  const stops = (k: number) =>
+    isOpen({ voice: focus.voice, note: k }) || (!!palette && (!chosen || !numeralLocked?.[grid.cols[focus.voice][k]]));
   /** previous / next note of the same voice that can be written */
   const travel = (dir: 1 | -1) => {
     for (let k = focus.note + dir; k >= 0 && k < notes[focus.voice].length; k += dir)
-      if (isOpen({ voice: focus.voice, note: k }) || palette) {
+      if (stops(k)) {
         setFocus({ voice: focus.voice, note: k });
         setReveal((x) => x + 1);
         return;
@@ -197,7 +217,7 @@ export function PassageEditor({
   };
   const canTravel = (dir: 1 | -1) => {
     for (let k = focus.note + dir; k >= 0 && k < notes[focus.voice].length; k += dir)
-      if (isOpen({ voice: focus.voice, note: k }) || palette) return true;
+      if (stops(k)) return true;
     return false;
   };
 
@@ -301,6 +321,8 @@ export function PassageEditor({
           numeralTones={numeralTones}
           figures={figures}
           brackets={brackets}
+          marks={marks}
+          markTones={markTones}
           tones={toneGrid}
           highlight={highlight}
           activeCol={disabled ? null : col}
@@ -313,17 +335,17 @@ export function PassageEditor({
       {!disabled && (
         <div className="pe-bar" dir="rtl" ref={barRef}>
           {palette && (
-            <div className="pe-palette" dir="ltr" role="radiogroup" aria-label="דרגת האקורד">
+            <div className="pe-palette" dir={paletteText ? "rtl" : "ltr"} role="radiogroup" aria-label={paletteText ? "סוג הצליל" : "דרגת האקורד"}>
               {palette.map((p) => (
                 <button
                   key={p}
                   role="radio"
-                  aria-checked={numerals?.[col] === p}
-                  className={"pe-rn" + (numerals?.[col] === p ? " on" : "")}
+                  aria-checked={(chosen ?? numerals)?.[col] === p}
+                  className={"pe-rn" + (paletteText ? " word" : "") + ((chosen ?? numerals)?.[col] === p ? " on" : "")}
                   disabled={numeralLocked?.[col]}
-                  onClick={() => onNumeral?.(col, numerals?.[col] === p ? null : p)}
+                  onClick={() => onNumeral?.(col, (chosen ?? numerals)?.[col] === p ? null : p)}
                 >
-                  <NumeralText n={p} />
+                  {paletteText ? paletteText(p) : <NumeralText n={p} />}
                 </button>
               ))}
             </div>

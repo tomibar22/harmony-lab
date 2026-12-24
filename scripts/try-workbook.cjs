@@ -33,7 +33,7 @@ const file = fs.readdirSync(dir).find((f) => /^wb.*data\.ts$/.test(f));
 const entry = path.join(tmp, "e.ts");
 fs.writeFileSync(
   entry,
-  `export * from ${JSON.stringify(path.join(dir, file))};\nexport { lockedCells, huntAnswer } from ${JSON.stringify(path.join(root, "src/workbook/tasks.ts"))};\nexport { duoAnswer, duoIntervals } from ${JSON.stringify(path.join(root, "src/workbook/duoLogic.ts"))};`
+  `export * from ${JSON.stringify(path.join(dir, file))};\nexport { lockedCells, huntAnswer } from ${JSON.stringify(path.join(root, "src/workbook/tasks.ts"))};\nexport { duoAnswer, duoIntervals } from ${JSON.stringify(path.join(root, "src/workbook/duoLogic.ts"))};\nexport { figAnswer, figAnswers, figPalette, printedNotes, readFig } from ${JSON.stringify(path.join(root, "src/workbook/figLogic.ts"))};`
 );
 execFileSync(esbuild, [entry, "--bundle", "--platform=node", "--format=cjs", `--outfile=${tmp}/d.cjs`, "--log-level=error"]);
 const mod = require(`${tmp}/d.cjs`);
@@ -90,7 +90,8 @@ const parse = (t) => {
       const press = (t) => card.getByRole("button", { name: t, exact: true }).first().click();
       await snap("0");
       const duo = it.kind.startsWith("duo-");
-      const kind = it.kind.replace("duo-", "");
+      const fig = it.kind.startsWith("fig-");
+      const kind = it.kind.replace(/^(duo|fig)-/, "");
       if (kind === "open") {
         await press("עשיתי");
         report(true, name, "open");
@@ -105,7 +106,7 @@ const parse = (t) => {
         report(!a.includes("נכון!") && b.includes("נכון!"), name, `${a} // ${b}`);
       } else if (kind === "hunt") {
         const plants = [...new Set(ex.items.map((x) => x.plant).filter(Boolean)), "none"];
-        const ans = duo ? mod.duoAnswer(it) : mod.huntAnswer(it, book.unit);
+        const ans = duo ? mod.duoAnswer(it) : fig ? mod.figAnswer(it, book.unit) : mod.huntAnswer(it, book.unit);
         const chip = (r) => card.locator(".wb-chip").nth(plants.indexOf(r)).click();
         const tapCol = async (c) => {
           const band = card.locator(`[data-col="${c}"]`).first();
@@ -126,14 +127,18 @@ const parse = (t) => {
         await snap("1");
         report(!a.includes("נכון!") && b.includes("נכון!"), name, `${a} // ${b}`);
       } else if (kind === "label") {
-        const labels = duo ? mod.duoIntervals(it) : it.rn.trim().split(/\s+/);
-        const pal = it.palette.trim().split(/\s+/);
+        // in figuration only some of the columns are asked, and the arrows skip the rest
+        const answers = fig ? mod.figAnswers(it) : null;
+        const spans = fig && it.chords ? mod.readFig(it).span : null;
+        const labels = duo ? mod.duoIntervals(it) : fig ? answers.filter((x, j) => x && !(spans && it.fixed?.includes(spans[j]))) : it.rn.trim().split(/\s+/);
+        const fixed = fig ? [] : (it.fixed ?? []);
+        const pal = fig && !it.chords ? mod.figPalette(answers) : (it.chords ?? it.palette).trim().split(/\s+/);
         const next = () => card.locator('.pe-key[aria-label="לתו הבא"]').click();
         const prev = card.locator('.pe-key[aria-label="לתו הקודם"]');
         const fill = async (spoil) => {
           while (await prev.isEnabled()) await prev.click();
           for (let j = 0; j < labels.length; j++) {
-            if (!it.fixed?.includes(j)) {
+            if (!fixed.includes(j)) {
               const want = spoil === j ? pal.find((x) => x !== labels[j]) : labels[j];
               const b = card.locator(".pe-rn").nth(pal.indexOf(want));
               if ((await b.getAttribute("aria-checked")) !== "true") await b.click();
@@ -142,7 +147,7 @@ const parse = (t) => {
           }
           await press("בדיקה");
         };
-        const at = labels.findIndex((_, j) => !it.fixed?.includes(j));
+        const at = labels.findIndex((_, j) => !fixed.includes(j));
         await fill(at);
         const a = await said();
         await fill(-1);
@@ -177,9 +182,14 @@ const parse = (t) => {
         };
         // spoil the last note entered, check, repair, check
         const verify = async (vi, j, t) => {
-          await p.keyboard.press("ArrowUp");
-          await press("בדיקה");
-          const a = await said();
+          let a = "נכון";
+          // in figuration the next note up may be just as good: go on until it is not
+          for (let g = 0; g < (fig ? 9 : 1) && a.includes("נכון"); g++) {
+            await staff.focus();
+            await p.keyboard.press("ArrowUp");
+            await press("בדיקה");
+            a = await said();
+          }
           await snap("1");
           await staff.focus();
           await enter(vi, j, t);
@@ -191,10 +201,11 @@ const parse = (t) => {
           await snap("2");
           report(!a.includes("נכון") && b.includes("נכון, כל הכבוד"), name, `${a} // ${b}`);
         };
-        if (duo) {
-          const vi = it.above ? 0 : 1;
+        if (duo || fig) {
+          const vi = fig ? V.indexOf(it.voice) : it.above ? 0 : 1;
           const line = it.line.trim().split(/\s+/);
-          const cells = line.map((_, j) => j).filter((j) => line[j] !== "r" && !it.hints?.includes(j));
+          const printed = fig ? mod.printedNotes(it, mod.readFig(it)) : (it.hints ?? []);
+          const cells = line.map((_, j) => j).filter((j) => line[j] !== "r" && !printed.includes(j));
           await staff.focus();
           while (await prev.isEnabled()) await prev.click();
           await staff.focus();

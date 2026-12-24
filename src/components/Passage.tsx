@@ -16,7 +16,7 @@ import {
 } from "vexflow";
 import { playNote } from "../engine/audio";
 import { SpelledPitch, diaOf, midiOf, vexKeyOf } from "../workbook/pitch";
-import { drawBracket, drawDegree, drawFigures, drawNumeral, svgEl } from "./engraveText";
+import { drawBracket, drawDegree, drawFigures, drawNumeral, drawWord, svgEl } from "./engraveText";
 
 /* A multi-measure, multi-voice passage on a grand staff.
  *
@@ -56,6 +56,9 @@ type Props = {
   degrees?: (string | null)[];
   /** short captions above the system, spanning columns */
   brackets?: Bracket[];
+  /** a word above single columns, e.g. what a decorating note does */
+  marks?: (string | null)[];
+  markTones?: (CellTone | null)[];
   /** colour of one cell: tones[voice][note] */
   tones?: (CellTone | null)[][];
   highlight?: number | null;
@@ -193,7 +196,7 @@ export function Passage(props: Props) {
 
   const sig = JSON.stringify([
     voices, keySig, meter, bars, props.numerals, props.numeralTones, props.figures, props.degrees,
-    props.brackets, props.tones, props.activeCol, props.placeholders, props.steady,
+    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady,
   ]);
 
   useEffect(() => {
@@ -300,7 +303,7 @@ export function Passage(props: Props) {
       const c1 = sys[sys.length - 1].last;
       const r = { 0: reach(0, c0, c1), 1: reach(1, c0, c1) };
       const hasBracket = props.brackets?.some((b) => b.from <= c1 && b.to >= c0);
-      const captions = (props.degrees ? 20 : 0) + (hasBracket ? 24 : 0);
+      const captions = (props.degrees ? 20 : 0) + (props.marks ? 17 : 0) + (hasBracket ? 24 : 0);
       const floor = props.steady ? 30 : 12;
       const upTop = Math.max(floor, r[staves[0]].up) + captions;
       const upperTop = y + upTop; // y of the top line of the first staff
@@ -486,11 +489,16 @@ export function Passage(props: Props) {
       props.degrees?.forEach((d, c) => {
         if (d && c >= c0 && c <= c1) drawDegree(svg, d, colX.get(c)! + 6, capY - 4, color.soft);
       });
+      props.marks?.forEach((w, c) => {
+        if (!w || c < c0 || c > c1) return;
+        const tone = props.markTones?.[c];
+        drawWord(svg, w, colX.get(c)! + 6, capY - (props.degrees ? 20 : 0) - 4, tone ? color[tone] : color.soft);
+      });
       props.brackets?.forEach((b) => {
         const from = Math.max(b.from, c0);
         const to = Math.min(b.to, c1);
         if (from > to) return;
-        const by = capY - (props.degrees ? 20 : 0) - 6;
+        const by = capY - (props.degrees ? 20 : 0) - (props.marks ? 17 : 0) - 6;
         drawBracket(svg, colX.get(from)! - 6, colX.get(to)! + 18, by, b.text, color.soft);
       });
 

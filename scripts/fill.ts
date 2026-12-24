@@ -10,7 +10,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { VOICES, VoiceName } from "../src/engine/voiceLeading";
 import { chordsOf, words } from "../src/workbook/notes";
-import { HuntItem, Item, Music, WorkbookData, WriteItem, checkPassage, checkWrite } from "../src/workbook/tasks";
+import { checkFig, checkFigWrite, fixedFig } from "../src/workbook/figLogic";
+import { FigHuntItem, FigItem, HuntItem, Item, Music, WorkbookData, WriteItem, checkPassage, checkWrite } from "../src/workbook/tasks";
 import { Draft, plantAll, solve } from "./solver";
 
 const open = (s: string | undefined) => !s || /\?|(^|\s)\.(\s|$)/.test(s);
@@ -62,6 +63,14 @@ export function fill(path: string, book: WorkbookData) {
       const all = solve(d, 3000);
       const problems = (r: (typeof all)[number]) => {
         const lines = { s: r.s, a: r.a, t: r.t, b: r.b };
+        if ("line" in item && "values" in item) {
+          const it = { ...(item as FigItem), lines };
+          if (it.kind === "fig-write") return checkFigWrite(it, book.unit);
+          if (it.kind !== "fig-hunt") return checkFig(it, book.unit);
+          const found = checkFig(it, book.unit);
+          const asked = found.length === (it.plant ? 1 : 0) && (found[0]?.rule ?? null) === it.plant;
+          return [...(asked ? [] : [...found, { chordIndex: -1, rule: "task", message: `not just ${it.plant}` }]), ...(it.plant ? checkFig(fixedFig(it as FigHuntItem), book.unit) : [])];
+        }
         return item.kind === "write"
           ? checkWrite({ ...(item as WriteItem), lines }, book.unit, chordsOf(lines), words(m.rn))
           : checkPassage({ ...m, lines }, book.unit);

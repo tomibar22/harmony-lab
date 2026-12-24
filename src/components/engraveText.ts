@@ -107,6 +107,11 @@ export function drawDegree(parent: SVGElement, n: string, x: number, y: number, 
   });
 }
 
+/** One short Hebrew word, centred. */
+export function drawWord(parent: SVGElement, word: string, x: number, y: number, color: string, size = 10.5) {
+  text(parent, word, x, y, size, color, { "text-anchor": "middle" }).setAttribute("direction", "rtl");
+}
+
 /** Horizontal bracket with a centred Hebrew caption. */
 export function drawBracket(parent: SVGElement, x1: number, x2: number, y: number, caption: string, color: string) {
   svgEl(parent, "path", {

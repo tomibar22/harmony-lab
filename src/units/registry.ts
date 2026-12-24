@@ -225,6 +225,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "צלילי הקישוט: מעבר, שכן, דילוג, אפוג'טורה וצליל בורח - משלד חשוף למלודיה חיה.",
     ready: true,
     component: lazy(() => import("./unit18/Unit18").then((m) => ({ default: m.Unit18 }))),
+    workbook: lazy(() => import("./unit18/Workbook18").then((m) => ({ default: m.Workbook18 }))),
   },
   {
     id: "19",

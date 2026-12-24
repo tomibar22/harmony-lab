@@ -9,27 +9,29 @@ export type Meter = [number, number];
 
 const UNIT: Record<string, number> = { w: 4, h: 2, q: 1, e: 0.5, s: 0.25 };
 
-export type Rhythm = { durs: number[]; bars: number[] };
+export type Rhythm = { durs: number[]; bars: number[]; ties: boolean[] };
 
 /** "h h | q q h | w" → durations in quarters and bar lengths. A trailing dot
- *  lengthens a value by half: "h." is a dotted half. */
+ *  lengthens a value by half: "h." is a dotted half. "h~" is tied to the next. */
 export function rhythm(text: string): Rhythm {
+  const ties: boolean[] = [];
   const bars = text.split("|").map((bar) =>
     bar
       .split(/\s+/)
       .filter(Boolean)
       .map((t) => {
-        const m = /^([whqes])(\.?)$/.exec(t);
+        const m = /^([whqes])(\.?)(~?)$/.exec(t);
         if (!m) throw new Error(`unreadable rhythm: "${t}"`);
+        ties.push(!!m[3]);
         return UNIT[m[1]] * (m[2] ? 1.5 : 1);
       })
   );
-  return { durs: bars.flat(), bars: bars.map((b) => b.reduce((s, d) => s + d, 0)) };
+  return { durs: bars.flat(), bars: bars.map((b) => b.reduce((s, d) => s + d, 0)), ties };
 }
 
 /** Metric weight of each onset: 3 downbeat, 2 middle of a quadruple bar, 1 other
  *  beats, 0 between beats. An upbeat bar counts from the end of a full one. */
-export function weightsOf({ durs, bars }: Rhythm, meter: Meter = [4, 4]): number[] {
+export function weightsOf({ durs, bars }: Pick<Rhythm, "durs" | "bars">, meter: Meter = [4, 4]): number[] {
   const full = (meter[0] * 4) / meter[1];
   const out: number[] = [];
   let bar = 0;

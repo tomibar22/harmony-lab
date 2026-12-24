@@ -1,0 +1,315 @@
+import { WorkbookData } from "../../workbook/tasks";
+
+/** Unit 18 - melodic figuration. `lines` is the skeleton, `line` what grows on it.
+ *  All music here is original. */
+
+export const WB18: WorkbookData = {
+  unit: 18,
+  title: "פיגורציה מלודית — תרגול",
+  lede: "השלד כבר כתוב. עכשיו מלבישים עליו מלודיה: מעבר, שכן, דילוג, ומדי פעם משהו נועז יותר.",
+  exercises: [
+    {
+      id: "ear",
+      title: "מה התווסף לשלד?",
+      instructions: "האזינו קודם רק לשלד ואז לגרסה המקושטת. איך נכנסים אל הצליל הזר, ואיך יוצאים ממנו?",
+      items: [
+        {
+          kind: "fig-ear", key: ["רה", "major"], rhythm: "h h | h h", rn: "I I6 V I", voice: "s",
+          values: "q q q q | h h", line: "F#4 G4 A4 B4 C#5 D5",
+          lines: { s: "F#4 A4 C#5 D5", a: "D4 D4 E4 F#4", t: "A3 A3 A3 A3", b: "D3 F#3 A3 D3" },
+          prompt: "במה התמלאו הקפיצות של הסופרן?", options: ["בצלילים עוברים", "בצלילי שכן", "בדילוגים אקורדיים"], answer: 0,
+          why: "סול ואז סי. נכנסים בצעד, ממשיכים בצעד, ובאותו כיוון. הקפיצות נעלמו והפכו לסולם.",
+        },
+        {
+          kind: "fig-ear", key: ["סי♭", "major"], rhythm: "h h | w", rn: "I V I", voice: "s",
+          values: "e e q e e q | w", line: "D5 Eb5 D5 C5 D5 C5 Bb4",
+          lines: { s: "D5 C5 Bb4", a: "Bb4 A4 F4", t: "F4 F4 D4", b: "Bb2 F3 Bb2" },
+          prompt: "ועכשיו?", options: ["צלילים עוברים", "צלילים בורחים", "צלילי שכן"], answer: 2,
+          why: "כל צליל יוצא צעד למעלה וחוזר מיד. המלודיה זזה, אבל לא התקדמה לשום מקום.",
+        },
+        {
+          kind: "fig-ear", key: ["סול", "major"], rhythm: "h h | h h", rn: "I IV V I", voice: "s",
+          values: "q q q q | q q h", line: "D5 B4 C5 E5 A4 D5 B4",
+          lines: { s: "D5 C5 A4 B4", a: "D4 E4 D4 D4", t: "B3 G3 F#3 G3", b: "G3 C3 D3 G2" },
+          prompt: "יש כאן בכלל צליל זר?", options: ["לא, הסופרן מטייל בתוך האקורדים", "כן, צלילים עוברים", "כן, צלילי שכן"], answer: 0,
+          why: "כל הצלילים שייכים לאקורד שמתחתם. דילוג אקורדי מוסיף תנועה בלי להוסיף מתח.",
+        },
+        {
+          kind: "fig-ear", key: ["לה", "major"], rhythm: "h h | w", rn: "I V7 I", voice: "s",
+          values: "h q q | w", line: "A4 C#5 B4 A4",
+          lines: { s: "A4 B4 A4", a: "E4 G#4 E4", t: "C#4 D4 C#4", b: "A2 E3 A2" },
+          prompt: "מה קורה כשהדומיננטה נכנסת?", options: ["אפוג'טורה", "צליל עובר", "צליל בורח"], answer: 0,
+          why: "קופצים אל דו♯, שזר לאקורד, בדיוק על הפעמה, ורק אז נשענים למטה אל סי. זו האנחה.",
+        },
+        {
+          kind: "fig-ear", key: ["פה", "major"], rhythm: "h h | w", rn: "I V I", voice: "s",
+          values: "q q q q | w", line: "A4 Bb4 G4 A4 F4",
+          lines: { s: "A4 G4 F4", a: "F4 E4 C4", t: "C4 C4 A3", b: "F3 C3 F2" },
+          prompt: "הסופרן יורד בצעדים, אבל לא ישר. מה הצלילים הנוספים?", options: ["אפוג'טורות", "צלילים בורחים", "צלילים עוברים"], answer: 1,
+          why: "צעד למעלה, ואז קפיצה למטה במקום לחזור. הצליל בורח על הפעמה החלשה, לפני שהספקנו להתלונן.",
+        },
+        {
+          kind: "fig-ear", key: ["דו", "major"], rhythm: "h h | h h", rn: "I vi IV V", voice: "b", open: true,
+          values: "q q q q | h h", line: "C3 B2 A2 G2 F2 G2",
+          lines: { s: "G4 A4 A4 G4", a: "E4 E4 F4 D4", t: "C4 C4 C4 B3", b: "C3 A2 F2 G2" },
+          prompt: "הפעם הקישוט בבס. איך הוא יורד בין האקורדים?", options: ["בשכנים", "בצלילים עוברים", "בצלילים בורחים"], answer: 1,
+          why: "דו, סי, לה, סול, פה. הבס ירד בטרצות, והצלילים העוברים הפכו אותו לסולם אחד ארוך.",
+        },
+      ],
+    },
+    {
+      id: "read",
+      title: "קוראים מלודיה",
+      instructions: "כל צליל זר נקרא לפי הדרך פנימה והדרך החוצה.",
+      items: [
+        {
+          kind: "fig-label", key: ["סול", "major"], rhythm: "h h | h h | h h | w", rn: "I I6 IV V I V7 I", voice: "s",
+          values: "q q q q | q q q q | e e q q q | w", line: "B4 C5 D5 E5 C5 B4 A4 C5 B4 C5 B4 A4 F#4 G4",
+          lines: {
+            s: "B4 D5 C5 A4 B4 A4 G4",
+            a: "D4 D4 E4 F#4 G4 F#4 D4",
+            t: "G3 G3 G3 D4 D4 C4 B3",
+            b: "G2 B2 C3 D3 G2 D3 G2",
+          },
+          prompt: "תנו שם לכל צליל קישוט.",
+          why: "רק השלד נושא את ההרמוניה: סי, רה, דו, לה, סי, לה, סול. נסו לנגן אותו לבד, ותשמעו שהמשפט עדיין שלם.",
+        },
+        {
+          kind: "fig-label", key: ["מי", "minor"], rhythm: "h h | h h | h h | w", rn: "i iv V i VI iv6 V", voice: "s", open: true,
+          values: "q q q q | e e q q q | q q q q | w", line: "E5 D5 C5 E5 B4 C5 B4 B4 D5 C5 B4 A4 G4 B4",
+          lines: {
+            s: "E5 C5 B4 B4 C5 A4 B4",
+            a: "B4 A4 F#4 G4 G4 E4 F#4",
+            t: "G4 E4 D#4 E4 E4 E4 D#4",
+            b: "E3 A3 B3 E3 C3 C3 B2",
+          },
+          prompt: "ובמינור. שימו לב לרה, פעמיים טבעי.",
+          why: "בשתי הפעמים הקו יורד מרה אל דו, ולכן אין סיבה להגביה. רה♯ שמור לדרך אל מי.",
+        },
+        {
+          kind: "fig-quiz", key: ["פה", "major"], rhythm: "h h | h h", rn: "I IV V I", voice: "s",
+          values: "q q q q | q q h", line: "A4 C5 Bb4 C5 A4 G4 F4",
+          lines: { s: "A4 Bb4 G4 F4", a: "F4 F4 E4 C4", t: "C4 D4 C4 A3", b: "F3 Bb2 C3 F3" },
+          prompt: "מה השלד של הסופרן?",
+          options: ["לה, סי♭, לה, פה", "דו, דו, סול, פה", "לה, סי♭, סול, פה"], answer: 2,
+          why: "הלה שעל הדומיננטה הוא אפוג'טורה. הוא תופס את הפעמה, אבל הצליל האמיתי הוא הסול שבא אחריו.",
+        },
+        {
+          kind: "quiz",
+          prompt: "לה מינור, אקורד i. איזה צליל שכן יקשט את לה מלמטה?",
+          options: ["סול", "סול♯", "פה♯"], answer: 1,
+          why: "שכן תחתון של הטוניקה נמשך חזרה למעלה, ולכן הוא צריך את הצליל המוביל.",
+        },
+        {
+          kind: "quiz",
+          prompt: "הסופרן יורד מדו לסול. כמה צלילים עוברים ממלאים את הדרך?",
+          options: ["אחד", "שניים", "שלושה"], answer: 1,
+          why: "סי ולה. צליל עובר יכול להוביל אל צליל עובר נוסף, כל עוד ממשיכים באותו כיוון.",
+        },
+      ],
+    },
+    {
+      id: "warmup",
+      title: "חימום: קישוט אחד בכל פעם",
+      instructions: "צלילי השלד כבר במקום, והמקצב נתון. השלימו רק את מה שביניהם.",
+      items: [
+        {
+          kind: "fig-write", key: ["רה", "major"], rhythm: "h h | h h", rn: "I vi IV V", voice: "s", open: true,
+          values: "q q q q | h h", line: "F#5 E5 D5 C#5 B4 A4",
+          lines: { s: "F#5 D5 B4 A4", a: "F#4 F#4 G4 E4", t: "A3 B3 D4 C#4", b: "D3 B2 G2 A2" },
+          need: { passing: 2 },
+          prompt: "מלאו כל טרצה בצליל עובר.",
+        },
+        {
+          kind: "fig-write", key: ["פה", "major"], rhythm: "h h | w", rn: "I V I", voice: "s",
+          values: "e e q e e q | w", line: "A4 Bb4 A4 G4 F4 G4 A4",
+          lines: { s: "A4 G4 A4", a: "F4 E4 F4", t: "C4 C4 C4", b: "F3 C3 F2" },
+          need: { neighbor: 2 },
+          prompt: "קשטו את שני הצלילים הראשונים בשכנים. מלמעלה או מלמטה, לבחירתכם.",
+        },
+        {
+          kind: "fig-write", key: ["מי♭", "major"], rhythm: "h h | h h", rn: "I IV V7 I", voice: "s",
+          values: "q q q q | q q h", line: "G4 Bb4 C5 Eb5 D5 F5 Eb5",
+          lines: { s: "G4 C5 D5 Eb5", a: "Eb4 Eb4 Ab4 G4", t: "Eb3 Eb3 Bb3 Bb3", b: "Eb3 Ab2 Bb2 Eb3" },
+          need: { skip: 3 },
+          prompt: "בלי אף צליל זר: דלגו בתוך כל אקורד.",
+        },
+        {
+          kind: "fig-write", key: ["לה", "minor"], rhythm: "h h | h h", rn: "i iv V i", voice: "s",
+          values: "e e q e e q | h h", line: "A4 G#4 A4 A4 B4 A4 G#4 A4",
+          lines: { s: "A4 A4 G#4 A4", a: "E4 F4 E4 E4", t: "C4 D4 B3 C4", b: "A3 D3 E3 A2" },
+          need: { neighbor: 2 },
+          prompt: "פעמיים לה. קשטו אחת בשכן תחתון ואחת בשכן עליון.",
+        },
+        {
+          kind: "fig-write", key: ["סי♭", "major"], rhythm: "h h | h h | w", rn: "I V7 I V7 I", voice: "s",
+          values: "h q q | h q q | w", line: "Bb4 D5 C5 D5 Bb4 C5 Bb4",
+          lines: { s: "Bb4 C5 D5 C5 Bb4", a: "F4 A4 Bb4 A4 F4", t: "D4 Eb4 D4 Eb4 D4", b: "Bb2 F3 Bb2 F3 Bb2" },
+          hints: [0, 2, 3, 5, 6], exact: { 1: "appoggiatura", 4: "appoggiatura" },
+          prompt: "על כל דומיננטה הקדימו לדו אפוג'טורה: קפיצה אל הדיסוננס, וצעד אל הפתרון.",
+        },
+        {
+          kind: "fig-write", key: ["דו", "minor"], rhythm: "h h | h h", rn: "i VI iv V", voice: "b", open: true,
+          values: "q q q q | h h", line: "C4 Bb3 Ab3 G3 F3 G3",
+          lines: { s: "Eb5 C5 C5 B4", a: "G4 Ab4 Ab4 G4", t: "Eb4 Eb4 F4 D4", b: "C4 Ab3 F3 G3" },
+          need: { passing: 2 },
+          prompt: "צלילים עוברים בבס. הוא יורד, אז איזה סי תכתבו?",
+        },
+      ],
+    },
+    {
+      id: "hunt",
+      title: "ציד שגיאות",
+      instructions: "קישוט טוב מוסבר בצעד אחד לפחות, ולא מקלקל את הקולות האחרים. בכל קטע לכל היותר שגיאה אחת.",
+      items: [
+        {
+          kind: "fig-hunt", key: ["סול", "major"], rhythm: "h h | h h | w", rn: "I vi ii6 V I", voice: "s", plant: "figure",
+          values: "q q q q | q q q q | w", line: "B4 A4 G4 B4 A4 D5 F#4 A4 G4", fix: "B4 A4 G4 B4 A4 C5 F#4 A4 G4",
+          lines: { s: "B4 G4 A4 F#4 G4", a: "D4 E4 E4 D4 D4", t: "B3 B3 C4 A3 B3", b: "G3 E3 C3 D3 G2" },
+          why: "רה זר ל־[ii6]: באים אליו בקפיצה ועוזבים אותו בקפיצה, כך שהאוזן לא מבינה מה הוא עושה שם. דו הוא דילוג אקורדי פשוט.",
+        },
+        {
+          kind: "fig-hunt", key: ["סי♭", "major"], rhythm: "h h | h h | w", rn: "I IV I6 V I", voice: "s", plant: "parallel-fifths",
+          values: "q q q q | q q q q | w", line: "F5 D5 Eb5 D5 F5 D5 C5 A4 Bb4", fix: "F5 D5 Eb5 G5 F5 D5 C5 A4 Bb4",
+          lines: { s: "F5 Eb5 F5 C5 Bb4", a: "F4 G4 Bb4 A4 F4", t: "D4 Bb3 Bb3 C4 D4", b: "Bb2 Eb3 D3 F3 Bb2" },
+          why: "השלד נקי. הקישוט יצר את הבעיה: רה מעל סול, ומיד פה מעל סי♭. תמיד בודקים גם את הצליל האחרון לפני החלפת האקורד.",
+        },
+        {
+          kind: "fig-hunt", key: ["לה", "minor"], rhythm: "h h | h h", rn: "i iv V i", voice: "s", plant: "melodic",
+          values: "q q q q | q q h", line: "A4 C5 A4 F4 G#4 B4 A4", fix: "A4 C5 A4 B4 G#4 B4 A4",
+          lines: { s: "A4 A4 G#4 A4", a: "E4 F4 E4 E4", t: "C4 D4 B3 C4", b: "A3 D3 E3 A2" },
+          why: "פה–סול♯ הוא סקונדה מוגדלת. פה שייך לאקורד, ובכל זאת אי אפשר להמשיך ממנו ישר אל הצליל המוביל.",
+        },
+        {
+          kind: "fig-hunt", key: ["רה", "minor"], rhythm: "h h | h h | w", rn: "i iv i6 V i", voice: "s", plant: "inflection",
+          values: "e e q q q | q q q q | w", line: "D5 C5 D5 D5 Bb4 A4 D5 C#5 E5 D5", fix: "D5 C#5 D5 D5 Bb4 A4 D5 C#5 E5 D5",
+          lines: { s: "D5 D5 A4 C#5 D5", a: "F4 G4 A4 A4 A4", t: "A3 Bb3 D4 E4 F4", b: "D3 G3 F3 A3 D3" },
+          why: "שכן תחתון של הטוניקה צריך את דו♯. דו טבעי שמור לירידה מרה אל סי♭.",
+        },
+        {
+          kind: "fig-hunt", key: ["לה", "major"], rhythm: "h h | h h | w", rn: "I IV V7 vi I6", voice: "a", plant: "crossing", open: true,
+          values: "e e q q q | e e q q q | w", line: "E4 F#4 E4 F#4 A4 G#4 D5 G#4 A4 F#4 E4", fix: "E4 F#4 E4 F#4 A4 G#4 A4 G#4 A4 F#4 E4",
+          lines: { s: "C#5 D5 B4 A4 A4", a: "E4 F#4 G#4 A4 E4", t: "A3 A3 D4 C#4 C#4", b: "A2 D3 E3 F#3 C#3" },
+          why: "הפעם האלט הוא שזז. רה שייך לדומיננטה, אבל הוא גבוה מהסי של הסופרן, ולרגע לא ברור מי המלודיה.",
+        },
+        {
+          kind: "fig-hunt", key: ["לה♭", "major"], rhythm: "h h | h h | w", rn: "I vi ii6 V I", voice: "s", plant: null,
+          values: "q q q q | h q q | w", line: "Eb5 C5 Ab4 C5 Bb4 Ab4 G4 Ab4",
+          lines: { s: "Eb5 Ab4 Bb4 G4 Ab4", a: "Eb4 F4 F4 Eb4 Eb4", t: "C4 C4 Db4 Bb3 C4", b: "Ab3 F3 Db3 Eb3 Ab2" },
+          why: "לה♭ צורם מעל הדומיננטה, ודווקא על הפעמה. אבל הוא בא בצעד והולך בצעד: צליל עובר מודגש, חוקי ויפה.",
+        },
+        {
+          kind: "fig-hunt", key: ["דו", "major"], rhythm: "h h | h h | w", rn: "I vi ii6 V7 I", voice: "s", plant: "parallel-octaves",
+          values: "q q q q | q q q q | w", line: "G4 E4 C5 E5 D5 A4 B4 G4 C5", fix: "G4 E4 C5 E5 D5 A4 B4 D5 C5",
+          lines: { s: "G4 C5 D5 B4 C5", a: "E4 E4 F4 F4 E4", t: "C4 C4 A3 G3 G3", b: "C4 A3 F3 G3 C3" },
+          why: "הדילוג אל סול מכפיל את הבס, ואז שניהם קופצים אל דו. כשהבס עומד לקפוץ, עדיף לא לפגוש אותו רגע קודם.",
+        },
+      ],
+    },
+    {
+      id: "harmony",
+      title: "מה מסתתר מתחת?",
+      instructions: "מצאו קודם את צלילי השלד, ורק אז בחרו אקורד.",
+      items: [
+        {
+          kind: "fig-label", key: ["פה", "major"], rhythm: "h h | h h | h h | w", rn: "I V6 I ii6 V V7 I", voice: "s",
+          values: "q q q q | q q q q | q q q q | w", line: "C5 D5 C5 Bb4 A4 C5 Bb4 A4 G4 A4 G4 E4 F4",
+          lines: {
+            s: "C5 C5 A4 Bb4 G4 G4 F4",
+            a: "C4 C4 C4 D4 E4 E4 C4",
+            t: "A3 G3 A3 G3 G3 Bb3 A3",
+            b: "F3 E3 F3 Bb2 C3 C3 F2",
+          },
+          chords: "I V6 ii6 V V7 IV", fixed: [0, 6],
+          prompt: "בחרו את האקורדים שמתחת למלודיה.",
+          why: "הרה, הסי♭ והלה שבין הפעמות לא משנים כלום. ההרמוניה זזה רק פעמיים בתיבה.",
+        },
+        {
+          kind: "fig-label", key: ["רה", "major"], rhythm: "h h | h h | h h | w", rn: "I IV V65 I ii6 V I", voice: "b",
+          values: "q q q q | q q q q | q q q q | w", line: "D3 A3 G3 D3 C#3 A2 D3 F#3 G3 E3 A3 A2 D3",
+          lines: {
+            s: "A4 B4 A4 A4 B4 C#5 D5",
+            a: "F#4 G4 G4 F#4 E4 E4 F#4",
+            t: "D4 D4 E4 D4 B3 A3 A3",
+            b: "D3 G3 C#3 D3 G3 A3 D3",
+          },
+          chords: "I IV ii6 V V65 vi", fixed: [0],
+          prompt: "עכשיו הבס מתפרק. איזה מהצלילים שלו הוא הבס האמיתי?",
+          why: "הצליל שעל הפעמה קובע את ההיפוך, והשני רק מדלג בתוך האקורד. סול מופיע פעמיים: פעם יסוד של [IV], ופעם טרצה של [ii6].",
+        },
+        {
+          kind: "fig-label", key: ["סול", "minor"], rhythm: "h h | h h | h h | h h", rn: "i vii°6 i6 iv V VI iv6 V", voice: "s", open: true,
+          values: "q q q q | q q q q | e e q q q | q q h", line: "Bb4 D5 C5 Bb4 D5 Eb5 C5 Bb4 A4 Bb4 A4 G4 Bb4 C5 G4 D5",
+          lines: {
+            s: "Bb4 C5 D5 C5 A4 G4 C5 D5",
+            a: "G4 F#4 G4 G4 F#4 G4 G4 A4",
+            t: "D4 A3 D4 Eb4 A3 Eb4 G4 F#4",
+            b: "G2 A2 Bb2 C3 D3 Eb3 Eb3 D3",
+          },
+          chords: "i vii°6 i6 iv V VI iv6", fixed: [0],
+          prompt: "במינור, עד חצי קדנצה. הבס עולה בצעדים, והסופרן מסתלסל סביבו.",
+          why: "המי♭ בבס נשאר במקום כש־[VI] הופך ל־[iv6]. ההחלפה קורית רק למעלה, ודווקא שם הקישוט מסתיר אותה.",
+        },
+      ],
+    },
+    {
+      id: "decorate",
+      title: "קשט את השלד",
+      instructions: "משפט שלם, מקצב נתון, והבחירות שלכם. שירו את הקו לפני הבדיקה.",
+      items: [
+        {
+          kind: "fig-write", key: ["סול", "major"], rhythm: "h h | h h | h h | h h", rn: "I vi ii6 V I IV V7 I", voice: "s",
+          values: "q q q e e | q q q q | q q q q | q q h", line: "D5 B4 E5 D5 E5 E5 A4 D5 C5 B4 D5 C5 B4 A4 F#4 G4",
+          lines: {
+            s: "D5 E5 E5 D5 B4 C5 A4 G4",
+            a: "B4 B4 A4 A4 G4 G4 F#4 D4",
+            t: "G4 G4 E4 F#4 D4 E4 C4 B3",
+            b: "G3 E3 C3 D3 G2 C3 D3 G2",
+          },
+          need: { passing: 1, neighbor: 1 }, busy: 6,
+          prompt: "קשטו את הסופרן. השתמשו לפחות בצליל עובר אחד ובצליל שכן אחד.",
+        },
+        {
+          kind: "fig-write", key: ["רה", "minor"], rhythm: "h h | h h | h h | w", rn: "i V6 i iv Cad64 V7 i", voice: "s",
+          values: "q e e q q | q q q q | q e e q q | w", line: "D5 C#5 D5 E5 D5 F5 E5 D5 Bb4 D5 E5 D5 C#5 E5 D5",
+          lines: {
+            s: "D5 E5 F5 D5 D5 C#5 D5",
+            a: "A4 A4 A4 Bb4 A4 G4 F4",
+            t: "F4 E4 D4 D4 F4 E4 F4",
+            b: "D3 C#3 D3 G3 A3 A2 D3",
+          },
+          need: { neighbor: 1 }, busy: 6, variety: 3,
+          prompt: "במינור, עם שלושה סוגי קישוט לפחות. בדקו כל דו: טבעי או ♯?",
+        },
+        {
+          kind: "fig-write", key: ["פה", "major"], rhythm: "h h | h h | h h | h h", rn: "I vi ii V7 I IV V7 I", voice: "b",
+          values: "q q q q | q q q q | q q q q | q q h", line: "F3 E3 D3 A2 G2 Bb2 C3 G2 F2 C3 Bb2 D3 C3 E3 F3",
+          lines: {
+            s: "A4 A4 Bb4 G4 A4 Bb4 G4 F4",
+            a: "F4 F4 G4 E4 F4 F4 E4 C4",
+            t: "C4 D4 D4 Bb3 A3 D4 Bb3 A3",
+            b: "F3 D3 G2 C3 F2 Bb2 C3 F3",
+          },
+          busy: 6,
+          prompt: "בס הולך: רבע אחרי רבע. ערבבו דילוגים וצלילים עוברים, וכוונו כל תיבה אל הבאה.",
+        },
+      ],
+    },
+    {
+      id: "notebook",
+      title: "למחברת",
+      instructions: "משימה פתוחה, בלי בדיקה.",
+      items: [
+        {
+          kind: "open",
+          prompt: "שלד אחד, שלוש מלודיות.",
+          steps: [
+            "כתבו מהלך של שמונה אקורדים עם סופרן פשוט, חצאים בלבד.",
+            "קשטו אותו שלוש פעמים: פעם רק בצלילים עוברים ושכנים, פעם רק בדילוגים, ופעם עם אפוג'טורה על כל פעמה חזקה שאפשר.",
+            "נגנו את שלושתן לחבר ושאלו אם הן שייכות לאותו שיר.",
+          ],
+        },
+      ],
+    },
+  ],
+};

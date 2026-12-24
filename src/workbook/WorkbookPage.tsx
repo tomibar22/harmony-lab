@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { DuoEar, DuoHunt, DuoLabel, DuoQuiz, DuoWrite } from "./duoTasks";
+import { FigEar, FigHunt, FigLabel, FigQuiz, FigWrite } from "./figTasks";
 import { ExerciseCard, useWbProgress } from "./exercise";
 import { WorkbookHero } from "./items";
 import { Rich } from "./Rich";
@@ -11,7 +12,7 @@ const LETTERS = ["א", "ב", "ג", "ד", "ה", "ו", "ז", "ח"];
 /** The kinds of error an exercise hunts for, plus "all is well". */
 const huntOptions = (ex: Exercise): string[] => {
   const kinds = new Set<string>();
-  ex.items.forEach((it) => (it.kind === "hunt" || it.kind === "duo-hunt") && it.plant && kinds.add(it.plant));
+  ex.items.forEach((it) => (it.kind === "hunt" || it.kind === "duo-hunt" || it.kind === "fig-hunt") && it.plant && kinds.add(it.plant));
   return [...kinds, "none"];
 };
 
@@ -73,6 +74,16 @@ export function WorkbookPage({ data }: { data: WorkbookData }) {
                 return <DuoEar item={item} {...common} />;
               case "duo-quiz":
                 return <DuoQuiz item={item} {...common} />;
+              case "fig-write":
+                return <FigWrite item={item} unit={data.unit} saveKey={saveKey} {...common} />;
+              case "fig-label":
+                return <FigLabel item={item} saveKey={saveKey} {...common} />;
+              case "fig-hunt":
+                return <FigHunt item={item} unit={data.unit} options={options.get(ex.id)!} {...common} />;
+              case "fig-ear":
+                return <FigEar item={item} {...common} />;
+              case "fig-quiz":
+                return <FigQuiz item={item} {...common} />;
               case "open":
                 return <OpenTask item={item} {...common} />;
             }

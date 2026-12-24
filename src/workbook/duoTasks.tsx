@@ -8,7 +8,7 @@ import { EditorVoice, Notes, PassageEditor } from "./PassageEditor";
 import { passageSeq } from "./passage";
 import { Rich } from "./Rich";
 import { Duo, DuoEarItem, DuoHuntItem, DuoLabelItem, DuoQuizItem, DuoWriteItem, PAIRWISE } from "./tasks";
-import { HuntShell, ItemProps, Options, Remarks, Saved, useSaved } from "./writing";
+import { HuntShell, ItemProps, Options, Remarks, Saved, Task, useChoice, useSaved } from "./writing";
 
 /** Whole notes move twice as fast as in the chorale passages. */
 const BPM = 112;
@@ -97,13 +97,6 @@ const editorVoices = (m: Duo2): EditorVoice[] => {
   };
   return m.mine === 0 ? [own, cantus] : [cantus, own];
 };
-
-const Task = ({ keyName, prompt, solved }: { keyName: string; prompt: string; solved: boolean }) => (
-  <p className="wb-task">
-    <span className="wb-key">{keyName}</span> <Rich text={prompt} />
-    {solved && <span className="wb-solvedmark"> ✓ נפתר</span>}
-  </p>
-);
 
 /* =========================================================================
  * Writing a line against the cantus
@@ -342,16 +335,6 @@ export function DuoHunt({ item, options, ...rest }: ItemProps & { item: DuoHuntI
 /* =========================================================================
  * Ear and quiz
  * ========================================================================= */
-
-function useChoice(answer: number, markSolved: () => void) {
-  const [picked, setPicked] = useState<number | null>(null);
-  const state = picked === null ? null : picked === answer ? ("ok" as const) : ("bad" as const);
-  const onPick = (i: number) => {
-    setPicked(i);
-    if (i === answer) markSolved();
-  };
-  return { picked, state, onPick };
-}
 
 export function DuoEar({ item, solved, markSolved }: ItemProps & { item: DuoEarItem }) {
   const m = useMemo(() => readDuo(item), [item]);

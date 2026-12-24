@@ -37,8 +37,28 @@ export const BPM = 76;
 const SPAN: Record<VoiceName, [number, number]> = { s: [26, 41], a: [23, 38], t: [19, 34], b: [14, 31] };
 const HOME: Record<VoiceName, SpelledPitch> = { s: N("G4"), a: N("D4"), t: N("G3"), b: N("C3") };
 
-const editorVoices = (durs: number[]): EditorVoice[] =>
+export const editorVoices = (durs: number[]): EditorVoice[] =>
   VOICES.map((v) => ({ name: VOICE_HE[v], ...VOICE_STAFF[v], durs, span: SPAN[v], home: HOME[v] }));
+
+/* ---------------- small shared pieces ---------------- */
+
+export const Task = ({ keyName, prompt, solved }: { keyName: string; prompt: string; solved: boolean }) => (
+  <p className="wb-task">
+    <span className="wb-key">{keyName}</span> <Rich text={prompt} />
+    {solved && <span className="wb-solvedmark"> ✓ נפתר</span>}
+  </p>
+);
+
+/** One question, a few answers, and what was last tried. */
+export function useChoice(answer: number, markSolved: () => void) {
+  const [picked, setPicked] = useState<number | null>(null);
+  const state = picked === null ? null : picked === answer ? ("ok" as const) : ("bad" as const);
+  const onPick = (i: number) => {
+    setPicked(i);
+    if (i === answer) markSolved();
+  };
+  return { picked, state, onPick };
+}
 
 /* ---------------- work in progress survives a reload ---------------- */
 

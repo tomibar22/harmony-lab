@@ -3,6 +3,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { SeqEvent } from "../../engine/audio";
 
 /* ---------------- rhythm-aware playback: melody over a chord track ---------------- */
@@ -353,6 +354,11 @@ export function Unit18() {
         <Drill title="שלד מול קישוט" generate={ruleQuestion} />
         <Drill title="קישוט במינור" generate={minorQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="18"
+        blurb="‏שלד נתון ומקצב נתון, והמלודיה שלכם: צלילים עוברים, שכנים, דילוגים ואפוג'טורות."
+      />
 
       <NextUnit current={18}>
         <b>הבא בתור - יחידה 19: פיגורציה ריתמית.</b> אם ביחידה הזו הזזנו צלילים במרחב, בבאה נזיז
