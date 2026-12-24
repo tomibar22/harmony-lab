@@ -144,6 +144,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "אקורדי ההכנה של הדומיננטה - והמשפט הטונאלי המלא: טוניקה, הכנה, דומיננטה, טוניקה.",
     ready: true,
     component: lazy(() => import("./unit10/Unit10").then((m) => ({ default: m.Unit10 }))),
+    workbook: lazy(() => import("./unit10/Workbook10").then((m) => ({ default: m.Workbook10 }))),
   },
   {
     id: "11",

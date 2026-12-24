@@ -2,7 +2,7 @@
  *  exchange here", "end on 1̂". Each returns null when met. */
 
 import { bassTone, chroma, displayLabel } from "../engine/chords";
-import { VOICE_HE, VoiceName } from "../engine/voiceLeading";
+import { VOICES, VOICE_HE, VoiceName } from "../engine/voiceLeading";
 import { Constraint } from "./tasks";
 import { degreePitch, midiOf, nameHeOf } from "./pitch";
 
@@ -121,6 +121,17 @@ export const doubles =
     return n >= 2
       ? null
       : { at, message: `כאן מכפילים את ${["היסוד", "הטרצה", "הקווינטה"][tone]}, ${nameHeOf(specs[at].tones[tone])}` };
+  };
+
+/** The seventh of chord `at` is already there, in the same voice, a chord before. */
+export const heldSeventh =
+  (at: number): Constraint =>
+  ({ chords, specs }) => {
+    const pc = specs[at].seventhPc;
+    const voice = VOICES.find((v) => chroma(chords[at][v]) === pc);
+    return voice && midiOf(chords[at][voice]) === midiOf(chords[at - 1][voice])
+      ? null
+      : { at, voices: voice ? [voice] : [], message: "הספטימה צריכה להישאר באותו קול מן האקורד הקודם" };
   };
 
 /** All chord tones present in chord `at`. */

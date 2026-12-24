@@ -2,6 +2,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 
 /* ---------------- the intermediate chords, side by side ---------------- */
@@ -328,6 +329,11 @@ export function Unit10() {
         <Drill title="מלאכת החיבור" generate={craftQuestion} />
         <Drill title="הסופרטוניקה במינור" generate={minorQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="10"
+        blurb="‏IV מול ii6 בשמיעה, חיבורים אל V בלי מקבילות, ציד שגיאות, בס ממוספר והרמוניזציה של סופרן."
+      />
 
       <NextUnit current={10}>
         <b>הבא בתור - יחידה 11: הקוורט־סקסט הקדנציאלי.</b> אקורד 6/4 מפורסם שנשמע כמו טוניקה אבל
