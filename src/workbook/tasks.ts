@@ -180,6 +180,8 @@ export type Fig = Music & {
   values: string;
   /** the decorated voice itself */
   line: string;
+  /** the line is a pedal point: it stands still, and the harmony ignores it */
+  pedal?: boolean;
   rules?: RuleTweaks;
   open?: boolean;
   sequence?: [number, number];

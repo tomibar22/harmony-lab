@@ -138,6 +138,8 @@ export function checkFiguration(s: Surface, opts: WritingOptions): Violation[] {
     }
     if (kind === null) {
       const held = prev && same(prev, p) && enters(s, k);
+      // the same stranded note, struck once more: said already
+      if (prev && same(prev, p) && !enters(s, k) && kinds[k - 1] === null) return;
       if (held && isTone(specs[span[k - 1]], prev)) add("resolution", k, `${name} נשאר תלוי: השהיה נפתרת בצעד למטה, אל ${nameHeOf(below(p, key, spec))}`);
       else if (next && isStep(p, next)) add("figure", k, `${name} זר לאקורד`);
       else add("figure", k, prev && isStep(prev, p) ? `${name} זר לאקורד, ויוצאים ממנו בקפיצה` : `${name} זר לאקורד, ולא נכנס או יוצא בצעד`);
@@ -145,7 +147,8 @@ export function checkFiguration(s: Surface, opts: WritingOptions): Violation[] {
     if (kind === "suspension" && (k === 0 || kinds[k - 1] !== "suspension")) {
       const goal = line.slice(k).find((q) => diaOf(q) === diaOf(p) - 1);
       const holder = goal && others.find((v) => chroma(chord[v]) === chroma(goal) && (v !== "b" || voice === "b"));
-      if (goal && holder)
+      // over 9–8 the tone of resolution sounds in the bass anyway
+      if (goal && holder && (voice === "b" || chroma(chord.b) !== chroma(goal)))
         add("doubled-resolution", k, `${nameHeOf(goal)} כבר נשמע ב${VOICE_HE[holder]}, אז אין למה לחכות`, "error", [voice, holder]);
     }
 
@@ -171,13 +174,21 @@ export function checkFiguration(s: Surface, opts: WritingOptions): Violation[] {
   /* the skeleton underneath, by the ordinary rules */
   const main = reduce(s);
   const first = specs.map((_, i) => span.indexOf(i));
+  // a dissonance gone astray, or a wrong accidental, unsettles its whole chord: mend the note first
+  const astray = new Set(
+    out
+      .filter((v) => v.rule === "resolution" || (v.rule === "inflection" && v.severity === "error"))
+      .filter((v) => opts.rules.has(v.rule))
+      .map((v) => span[v.chordIndex])
+  );
   main.forEach((p, i) => {
-    if (!p) add("skeleton", first[i], "אף צליל של האקורד לא נשמע כאן");
+    if (!p && !astray.has(i)) add("skeleton", first[i], "אף צליל של האקורד לא נשמע כאן");
   });
   const bare = chords.map((c, i) => ({ ...c, [voice]: main[i] ?? c[voice] }));
   const heard = new Set(out.map((v) => `${v.rule}:${v.chordIndex}`));
   for (const v of checkWriting(bare, specs, opts)) {
     if (v.rule === "melodic" || v.rule === "melodic-leap") continue;
+    if (astray.has(v.chordIndex) || (astray.has(v.chordIndex - 1) && v.voices.includes(voice))) continue;
     const k = v.voices.includes(voice)
       ? line.findIndex((p, j) => span[j] === v.chordIndex && main[v.chordIndex] && same(p, main[v.chordIndex]!))
       : first[v.chordIndex];

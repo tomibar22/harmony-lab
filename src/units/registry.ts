@@ -235,6 +235,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "השהיה על שלושת שלביה, ‏4–3/7–6/9–8, אנטיציפציה ונקודת פדל - קישוט בזמן.",
     ready: true,
     component: lazy(() => import("./unit19/Unit19").then((m) => ({ default: m.Unit19 }))),
+    workbook: lazy(() => import("./unit19/Workbook19").then((m) => ({ default: m.Workbook19 }))),
   },
   {
     id: "20",

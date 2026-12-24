@@ -2,6 +2,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Fig, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 import { SeqEvent } from "../../engine/audio";
 
@@ -321,6 +322,11 @@ export function Unit19() {
         <Drill title="קריאת הספרות" generate={figureQuestion} />
         <Drill title="זמן ופדל" generate={timeQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="19"
+        blurb="השהיות, אנטיציפציה ונקודת פדל: שמיעה, קריאה, ציד שגיאות ושרשרת 7–6."
+      />
 
       <NextUnit current={19}>
         <b>סוף החלק הרביעי.</b> תשע־עשרה יחידות: מסולם ועד מרקם חי - שלד הרמוני, תחביר, טכניקות

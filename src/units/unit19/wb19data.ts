@@ -1,0 +1,301 @@
+import { WorkbookData } from "../../workbook/tasks";
+
+/** Unit 19 - rhythmic figuration: tones that leave late, arrive early, or never move.
+ *  `lines` is the skeleton, `line` the voice displaced in time. All music here is original. */
+
+export const WB19: WorkbookData = {
+  unit: 19,
+  title: "פיגורציה ריתמית — תרגול",
+  lede: "אותם צלילים, זמן אחר: צליל שמאחר לעזוב, צליל שמקדים להגיע, ובס שמסרב לזוז.",
+  exercises: [
+    {
+      id: "ear",
+      title: "מי לא בזמן?",
+      instructions: "האזינו לשלד ואז לגרסה המקושטת. מישהו מאחר, מקדים, או לא זז בכלל.",
+      items: [
+        {
+          kind: "fig-ear", key: ["רה", "major"], rhythm: "h h | h h", rn: "I IV V I", voice: "s",
+          values: "h h~ | q q h", line: "F#5 D5 D5 C#5 D5",
+          lines: { s: "F#5 D5 C#5 D5", a: "A4 B4 A4 A4", t: "F#4 G4 E4 F#4", b: "D3 G3 A3 D3" },
+          prompt: "איזו השהיה נשמעת מעל הדומיננטה?", options: ["4–3", "7–6", "9–8"], answer: 0,
+          why: "רה נשאר במקום כשהבס כבר הגיע ללה, קוורטה מעליו, ואז יורד אל דו♯, הטרצה.",
+        },
+        {
+          kind: "fig-ear", key: ["פה", "major"], rhythm: "h h | h h | w", rn: "I I6 ii6 V I", voice: "s",
+          values: "h h~ | q q h | w", line: "C5 A4 A4 G4 E4 F4",
+          lines: { s: "C5 A4 G4 E4 F4", a: "F4 F4 D4 C4 C4", t: "A3 C4 Bb3 G3 A3", b: "F2 A2 Bb2 C3 F2" },
+          prompt: "ומעל הסקסט־אקורד של הסופרטוניקה?", options: ["9–8", "4–3", "7–6"], answer: 2,
+          why: "לה מעל סי♭ הוא ספטימה, וסול הוא הסקסטה. 7–6 היא ההשהיה הטבעית של סקסט־אקורד.",
+        },
+        {
+          kind: "fig-ear", key: ["סול", "major"], rhythm: "h h | h h | w", rn: "I I6 IV V I", voice: "s",
+          values: "h h~ | q q h | w", line: "B4 D5 D5 C5 A4 B4",
+          lines: { s: "B4 D5 C5 A4 B4", a: "D4 D4 E4 D4 D4", t: "G3 G3 G3 F#3 G3", b: "G2 B2 C3 D3 G2" },
+          prompt: "והפעם, בכניסה לסובדומיננטה?", options: ["7–6", "9–8", "4–3"], answer: 1,
+          why: "רה נמס אל דו, אותו צליל כמו הבס. לכן הפתרון של 9–8 רך במיוחד: אין בו צבע חדש.",
+        },
+        {
+          kind: "fig-ear", key: ["סי♭", "major"], rhythm: "h h | h h", rn: "I IV V7 I", voice: "s",
+          values: "h h | q. e h", line: "D5 Eb5 C5 Bb4 Bb4",
+          lines: { s: "D5 Eb5 C5 Bb4", a: "Bb4 Bb4 A4 F4", t: "F4 G4 Eb4 D4", b: "Bb2 Eb3 F3 Bb2" },
+          prompt: "בקדנצה: הסופרן מאחר או מקדים?", options: ["מאחר, זו השהיה", "מקדים, זו אנטיציפציה", "אף אחד מהם"], answer: 1,
+          why: "סי♭ של הטוניקה נשמע שמינית לפני שהטוניקה עצמה מגיעה. כשהיא נכנסת, הסופרן כבר שם.",
+        },
+        {
+          kind: "fig-ear", key: ["מי♭", "major"], rhythm: "h h | h h | w", rn: "I V6 I V7 I", voice: "b",
+          values: "h~ q q | h h | w", line: "Eb3 Eb3 D3 Eb3 Bb2 Eb3",
+          lines: { s: "Bb4 Bb4 G4 F4 Eb4", a: "G4 F4 Eb4 D4 Bb3", t: "Bb3 Bb3 Bb3 Ab3 G3", b: "Eb3 D3 Eb3 Bb2 Eb3" },
+          prompt: "באקורד השני קול אחד מתעכב. איזה?", options: ["הסופרן", "האלט", "הבס"], answer: 2,
+          why: "כולם כבר על הדומיננטה, והבס עוד מחזיק את הטוניקה. כאן הדיסוננס נוצר מלמטה: 2–3.",
+        },
+        {
+          kind: "fig-ear", key: ["דו", "major"], rhythm: "h h | h h", rn: "I IV V7 I", voice: "b", pedal: true,
+          values: "h~ h~ | h~ h", line: "C3 C3 C3 C3",
+          lines: { s: "E4 F4 F4 E4", a: "C4 C4 B3 C4", t: "G3 A3 G3 G3", b: "C3 F3 G3 C3" },
+          prompt: "מה קרה לבס?", options: ["הוא נקודת פדל", "הוא בהשהיה", "הוא מקדים"], answer: 0,
+          why: "דו אחד לאורך כל המהלך. השהיה חייבת להיפתר, ופדל פשוט ממתין עד שההרמוניה תחזור אליו.",
+        },
+      ],
+    },
+    {
+      id: "read",
+      title: "קוראים את הקשתות",
+      instructions: "קשת מעל החלפת אקורד היא רמז. בדקו: הצליל המוחזק שייך לאקורד החדש, או מפריע לו?",
+      items: [
+        {
+          kind: "fig-label", key: ["לה", "major"], rhythm: "h h | h h | h h | w", rn: "I I6 ii6 V I V7 I", voice: "s",
+          values: "q q h~ | q q q q | q q q. e | w", line: "E5 D5 C#5 C#5 B4 B4 G#4 A4 C#5 B4 A4 A4",
+          lines: {
+            s: "E5 C#5 B4 B4 A4 B4 A4",
+            a: "A4 A4 F#4 G#4 E4 G#4 E4",
+            t: "C#4 E4 D4 B3 C#4 D4 C#4",
+            b: "A2 C#3 D3 E3 A2 E3 A2",
+          },
+          prompt: "תנו שם לכל צליל קישוט.",
+          why: "דו♯ מאחר בתיבה 2, ולה מקדים בסוף תיבה 3. שניהם זרים לאקורד, מסיבות הפוכות.",
+        },
+        {
+          kind: "fig-label", key: ["סול", "minor"], rhythm: "h h | h h | w", rn: "i VI ii°6 V i", voice: "s",
+          values: "q q h~ | q q q. e | w", line: "G4 A4 Bb4 Bb4 A4 F#4 G4 G4",
+          lines: { s: "G4 Bb4 A4 F#4 G4", a: "G4 G4 Eb4 D4 D4", t: "Bb3 Bb3 C4 A3 Bb3", b: "G3 Eb3 C3 D3 G2" },
+          prompt: "ובמינור.",
+          why: "צליל עובר, השהיה 7–6 ואנטיציפציה: שלוש דרכים שונות להגיע לצליל הבא, במשפט של שלוש תיבות.",
+        },
+        {
+          kind: "fig-quiz", key: ["דו", "minor"], rhythm: "h h | h h", rn: "i iv V i", voice: "s",
+          values: "h h~ | q q h", line: "Eb5 C5 C5 B4 C5",
+          lines: { s: "Eb5 C5 B4 C5", a: "C5 Ab4 G4 G4", t: "G4 F4 D4 Eb4", b: "C3 F3 G3 C3" },
+          prompt: "איפה ההכנה של ההשהיה?",
+          options: ["דו שמעל [V]", "דו שמעל [iv]", "סי שמעל [V]"], answer: 1,
+          why: "ההכנה היא הרגע שבו הצליל עוד קונסוננטי: דו הוא הקווינטה של [iv]. אותו דו מעל [V] הוא כבר ההשהיה.",
+        },
+        {
+          kind: "quiz",
+          prompt: "הבס הוא פה, והסופרן מחזיק מעליו מי. לאן ההשהיה תיפתר?",
+          options: ["רה", "פה", "דו"], answer: 0,
+          why: "מי מעל פה הוא ספטימה, והפתרון הוא צעד למטה: 7–6. פה היה צעד למעלה.",
+        },
+        {
+          kind: "quiz",
+          prompt: "מי מינור. הסופרן מחזיק מי מעל אקורד V. מה הפתרון?",
+          options: ["רה", "רה♯", "פה♯"], answer: 1,
+          why: "הפתרון הוא הטרצה של הדומיננטה, והיא הצליל המוביל. זו 4–3 האהובה של המינור.",
+        },
+      ],
+    },
+    {
+      id: "warmup",
+      title: "חימום: להזיז צליל בזמן",
+      instructions: "המקצב והקשתות נתונים. השלימו את הצלילים החסרים.",
+      items: [
+        {
+          kind: "fig-write", key: ["סול", "major"], rhythm: "h h | h h", rn: "I IV V I", voice: "s",
+          values: "h h~ | q q h", line: "B4 G4 G4 F#4 G4",
+          lines: { s: "B4 G4 F#4 G4", a: "G4 E4 D4 D4", t: "D4 C4 A3 B3", b: "G2 C3 D3 G2" },
+          hints: [0, 1, 4], figs: "- - 4 3 -", need: { suspension: 1 },
+          prompt: "החזיקו את סול מעל הדומיננטה, ואז פתרו. הספרות מראות את המרחק מהבס.",
+        },
+        {
+          kind: "fig-write", key: ["סי♭", "major"], rhythm: "h h | h h", rn: "I ii6 V I", voice: "s",
+          values: "h~ q q | h h", line: "D5 D5 C5 A4 Bb4",
+          lines: { s: "D5 C5 A4 Bb4", a: "Bb4 G4 F4 F4", t: "F4 Eb4 C4 D4", b: "Bb2 Eb3 F3 Bb2" },
+          hints: [0, 3, 4], figs: "- 7 6 - -", need: { suspension: 1 },
+          prompt: "השהיה 7–6 מעל [ii6].",
+        },
+        {
+          kind: "fig-write", key: ["לה", "major"], rhythm: "h h | h h", rn: "I IV V I", voice: "s",
+          values: "h~ q q | h h", line: "E5 E5 D5 B4 C#5",
+          lines: { s: "E5 D5 B4 C#5", a: "E4 F#4 E4 E4", t: "C#4 A3 G#3 A3", b: "A2 D3 E3 A2" },
+          hints: [0, 3, 4], figs: "- 9 8 - -", need: { suspension: 1 },
+          prompt: "השהיה 9–8, אל הכפלת הבס.",
+        },
+        {
+          kind: "fig-write", key: ["פה", "minor"], rhythm: "h h | h h", rn: "i iv V i", voice: "s",
+          values: "h h~ | q q h", line: "Ab4 F4 F4 E4 F4",
+          lines: { s: "Ab4 F4 E4 F4", a: "F4 Db4 C4 C4", t: "C4 Bb3 G3 Ab3", b: "F2 Bb2 C3 F2" },
+          hints: [0, 1, 4], need: { suspension: 1 },
+          prompt: "פה ממתין מעל הדומיננטה. לאיזה מי הוא נפתר?",
+        },
+        {
+          kind: "fig-write", key: ["רה♭", "major"], rhythm: "h h | h h", rn: "I IV V I", voice: "s",
+          values: "h h | q. e h", line: "F5 Gb5 Eb5 Db5 Db5",
+          lines: { s: "F5 Gb5 Eb5 Db5", a: "Ab4 Bb4 Ab4 F4", t: "Db4 Db4 C4 Ab3", b: "Db3 Gb2 Ab2 Db3" },
+          hints: [0, 1, 2, 4], need: { anticipation: 1 },
+          prompt: "הוסיפו אנטיציפציה לפני הטוניקה.",
+        },
+        {
+          kind: "fig-write", key: ["פה", "major"], rhythm: "h h | h h | w", rn: "I V6 I V7 I", voice: "b",
+          values: "h~ q q | h h | w", line: "F3 F3 E3 F3 C3 F2",
+          lines: { s: "C5 C5 A4 G4 F4", a: "A4 G4 F4 E4 C4", t: "C4 C4 C4 Bb3 A3", b: "F3 E3 F3 C3 F2" },
+          hints: [0, 3, 4, 5], need: { suspension: 1 },
+          prompt: "עכשיו הבס מתעכב. החזיקו אותו, ופתרו אל הבס של [V6].",
+        },
+      ],
+    },
+    {
+      id: "hunt",
+      title: "ציד שגיאות",
+      instructions: "השהיה מוכנה מראש, ונפתרת בצעד למטה אל צליל שעוד לא נשמע. בכל קטע לכל היותר שגיאה אחת.",
+      items: [
+        {
+          kind: "fig-hunt", key: ["רה", "major"], rhythm: "h h | h h | w", rn: "I vi ii6 V I", voice: "s", plant: "resolution",
+          values: "q q h~ | q q h | w", line: "F#5 G5 F#5 F#5 B4 C#5 D5", fix: "F#5 G5 F#5 F#5 E5 C#5 D5",
+          lines: { s: "F#5 F#5 E5 C#5 D5", a: "A4 B4 B4 A4 A4", t: "D4 D4 B3 E4 F#4", b: "D3 B2 G2 A2 D3" },
+          why: "פה♯ קפץ אל סי והדיסוננס נשאר תלוי באוויר. הפתרון שלו הוא מי, צעד אחד למטה.",
+        },
+        {
+          kind: "fig-hunt", key: ["סי", "minor"], rhythm: "h h | h h | w", rn: "i iv V7 VI i6", voice: "s", plant: "inflection", open: true,
+          values: "q q h~ | q q h | w", line: "D5 C#5 B4 B4 A4 B4 D5", fix: "D5 C#5 B4 B4 A#4 B4 D5",
+          lines: { s: "D5 B4 A#4 B4 D5", a: "F#4 G4 E4 D4 F#4", t: "D4 E4 C#4 B3 B3", b: "B2 E3 F#3 G3 D3" },
+          why: "הכיוון נכון, הצבע לא. הטרצה של הדומיננטה במינור היא הצליל המוביל, לה♯.",
+        },
+        {
+          kind: "fig-hunt", key: ["מי♭", "major"], rhythm: "h h | h h | w", rn: "I ii6 V V7 I", voice: "s", plant: "doubled-resolution",
+          values: "h q q | h h | w", line: "G4 G4 F4 F4 D4 Eb4", fix: "G4 F4 Ab4 F4 D4 Eb4",
+          lines: { s: "G4 F4 F4 D4 Eb4", a: "Eb4 C4 D4 Bb3 Bb3", t: "Bb3 F3 F3 Ab3 G3", b: "Eb3 Ab2 Bb2 Bb2 Eb3" },
+          why: "הסופרן מחכה לפה, אבל הטנור כבר שר אותו. השהיה מעכבת צליל חסר. אם הוא כבר נוכח, אין למה לחכות.",
+        },
+        {
+          kind: "fig-hunt", key: ["סי♭", "major"], rhythm: "h h | h h | w", rn: "I IV V7 vi I6", voice: "s", plant: "figure", open: true,
+          values: "h h~ | q q q q | w", line: "D5 Bb4 Bb4 A4 Bb4 F4 F5", fix: "D5 Bb4 Bb4 A4 Bb4 D5 F5",
+          lines: { s: "D5 Bb4 A4 Bb4 F5", a: "F4 Eb4 Eb4 D4 Bb4", t: "F3 G3 C4 Bb3 Bb3", b: "Bb2 Eb3 F3 G3 D3" },
+          why: "ההשהיה דווקא תקינה. פה שאחריה זר ל־[vi], ובאים אליו והולכים ממנו בקפיצות. רה הוא דילוג אקורדי.",
+        },
+        {
+          kind: "fig-hunt", key: ["לה♭", "major"], rhythm: "h h | h h | w", rn: "I ii6 V V7 I", voice: "s", plant: "parallel-octaves",
+          values: "h~ q q~ | q q q. e | w", line: "C5 C5 Bb4 Bb4 G4 G4 Eb4 Ab4", fix: "C5 C5 Bb4 Bb4 G4 G4 Ab4 Ab4",
+          lines: { s: "C5 Bb4 Bb4 G4 Ab4", a: "Ab4 F4 G4 Eb4 Eb4", t: "Eb4 Db4 Bb3 Db4 C4", b: "Ab3 Db3 Eb3 Eb3 Ab2" },
+          why: "מי♭ מכפיל את הבס, ושניהם זזים יחד אל לה♭. אנטיציפציה הייתה מגיעה ללה♭ לבד, רגע קודם.",
+        },
+        {
+          kind: "fig-hunt", key: ["מי♭", "major"], rhythm: "h h | h h | w", rn: "I V6 I V7 I", voice: "b", plant: null,
+          values: "h~ q q | q q q q | w", line: "Eb3 Eb3 D3 Eb3 G2 Bb2 D3 Eb3",
+          lines: { s: "Bb4 Bb4 G4 F4 Eb4", a: "G4 F4 Eb4 D4 Bb3", t: "Bb3 Bb3 Bb3 Ab3 G3", b: "Eb3 D3 Eb3 Bb2 Eb3" },
+          why: "ההשהיה בבס, והיא נפתרת צעד למטה כמו כולן. אחריה הבס רק מדלג בתוך האקורדים.",
+        },
+      ],
+    },
+    {
+      id: "pedal",
+      title: "נקודת פדל",
+      instructions: "הבס עומד, וההרמוניה חיה מעליו. קראו רק את שלושת הקולות העליונים.",
+      items: [
+        {
+          kind: "fig-label", key: ["פה", "major"], rhythm: "h h | h h | h h | w", rn: "I IV V7 I ii V7 I", voice: "b", pedal: true,
+          values: "h~ h~ | h~ h~ | h~ h~ | w", line: "F2 F2 F2 F2 F2 F2 F2",
+          lines: {
+            s: "A4 Bb4 Bb4 A4 G4 G4 F4",
+            a: "F4 F4 E4 F4 D4 E4 C4",
+            t: "C4 D4 C4 C4 Bb3 Bb3 A3",
+            b: "F3 Bb2 C3 F2 G2 C3 F3",
+          },
+          chords: "I ii IV V7", fixed: [0, 6],
+          prompt: "איזה אקורד נשמע מעל הפדל בכל רגע?",
+          why: "הפדל לא משתתף בשמות. ״שלד״ משמיע את אותו מהלך עם בס רגיל, וההרמוניה זהה.",
+        },
+        {
+          kind: "fig-quiz", key: ["סול", "major"], rhythm: "h h | h h", rn: "I IV V7 I", voice: "b", pedal: true,
+          values: "h~ h~ | h~ h", line: "G2 G2 G2 G2",
+          lines: { s: "B4 C5 C5 B4", a: "D4 E4 D4 D4", t: "G3 G3 F#3 G3", b: "G2 C3 D3 G2" },
+          prompt: "איזה אקורד מתנגש עם הפדל?",
+          options: ["[IV]", "[V7]", "שניהם"], answer: 1,
+          why: "סול שייך גם ל־[IV]. ל־[V7] הוא זר לגמרי, ובכל זאת מותר: האוזן שומעת עוגן, לא טעות.",
+        },
+        {
+          kind: "fig-quiz", key: ["סול", "minor"], rhythm: "h h | h h | w", rn: "V i iv i V", voice: "b", pedal: true, open: true,
+          values: "h~ h~ | h~ h~ | w", line: "D3 D3 D3 D3 D3",
+          lines: { s: "F#4 G4 G4 G4 F#4", a: "D4 D4 Eb4 D4 D4", t: "A3 Bb3 C4 Bb3 A3", b: "D3 G2 C3 G2 D3" },
+          prompt: "איזה פדל זה, ולמה הוא מכין?",
+          options: ["פדל של טוניקה, לסיום רגוע", "פדל של דומיננטה, לשיבה לטוניקה", "פדל של סובדומיננטה, לדומיננטה"], answer: 1,
+          why: "רה הוא הדומיננטה של סול מינור. כל עוד הוא בבס, גם אקורד הטוניקה שמעליו לא נשמע כמו בית.",
+        },
+      ],
+    },
+    {
+      id: "decorate",
+      title: "קשט את השלד",
+      instructions: "משפטים שלמים. בכל קשת תכננו לאחור: מה הפתרון, ולכן איזה צליל להכין.",
+      items: [
+        {
+          kind: "fig-write", key: ["סול", "major"], rhythm: "h h | h h | h h", rn: "I IV6 iii6 ii6 V I", voice: "s", open: true, sequence: [1, 3],
+          values: "h~ q q~ | q q~ q q | h h", line: "D5 D5 C5 C5 B4 B4 A4 F#4 G4",
+          lines: { s: "D5 C5 B4 A4 F#4 G4", a: "D4 E4 F#4 C4 A3 B3", t: "B3 G3 F#3 E3 D3 D3", b: "G3 E3 D3 C3 D3 G2" },
+          hints: [0, 7, 8], figs: "- 7 6 7 6 7 6 - -", need: { suspension: 3 },
+          prompt: "שרשרת 7–6: כל פתרון הוא ההכנה של ההשהיה הבאה.",
+        },
+        {
+          kind: "fig-write", key: ["רה", "minor"], rhythm: "h h | h h | h h | w", rn: "i i6 iv V VI ii°6 V", voice: "a", open: true,
+          values: "h h | h~ q q | q q~ q q | w", line: "F4 A4 D4 D4 C#4 D4 F4 F4 E4 C#4",
+          lines: {
+            s: "A4 D5 Bb4 A4 D5 Bb4 A4",
+            a: "F4 A4 D4 C#4 D4 E4 C#4",
+            t: "A3 A3 G3 E3 D3 G3 E3",
+            b: "D3 F2 G2 A2 Bb2 G2 A2",
+          },
+          hints: [0, 1, 2, 5, 9], figs: "- - - 4 3 - - 7 6 -", need: { suspension: 2 },
+          prompt: "במינור, וההשהיות באלט. לפי הספרות.",
+        },
+        {
+          kind: "fig-write", key: ["מי♭", "major"], rhythm: "h h | h h | h h | h h", rn: "I vi ii6 V I IV V7 I", voice: "s",
+          values: "q q h~ | q q h | q q h~ | q q h", line: "Eb5 F5 G5 G5 F5 F5 G5 F5 Eb5 Eb5 D5 Eb5",
+          lines: {
+            s: "Eb5 G5 F5 F5 G5 Eb5 D5 Eb5",
+            a: "G4 C5 C5 Bb4 G4 Ab4 Ab4 G4",
+            t: "Eb4 Eb4 C4 D4 Bb3 C4 Bb3 Bb3",
+            b: "Eb3 C3 Ab2 Bb2 Eb3 Ab3 Bb3 Eb3",
+          },
+          hints: [0, 5, 6, 11], need: { suspension: 2 },
+          prompt: "קשטו את הסופרן. על כל קשת חייבת להישמע השהיה.",
+        },
+        {
+          kind: "fig-write", key: ["מי", "minor"], rhythm: "h h | h h | h h | h h", rn: "i iv V i VI ii°6 V i", voice: "s",
+          values: "q q h~ | q q q q | h~ q q | q. e h", line: "G5 F#5 E5 E5 D#5 E5 F#5 G5 G5 F#5 D#5 E5 E5",
+          lines: {
+            s: "G5 E5 D#5 E5 G5 F#5 D#5 E5",
+            a: "G4 A4 F#4 G4 G4 A4 F#4 G4",
+            t: "B3 C4 B3 B3 E4 C4 B3 B3",
+            b: "E3 A3 B3 E3 C3 A2 B2 E3",
+          },
+          hints: [0, 5, 12], need: { suspension: 2, anticipation: 1 },
+          prompt: "במינור: שתי השהיות, ואנטיציפציה לפני הסיום.",
+        },
+      ],
+    },
+    {
+      id: "notebook",
+      title: "למחברת",
+      instructions: "משימה פתוחה, בלי בדיקה.",
+      items: [
+        {
+          kind: "open",
+          prompt: "סיום ארוך מעל פדל.",
+          steps: [
+            "כתבו קדנצה פשוטה במינור, ארבעה אקורדים, והוסיפו לה השהיה 4–3 מעל הדומיננטה.",
+            "אחרי הטוניקה האחרונה השאירו את הבס במקום, והמשיכו מעליו עוד שלוש או ארבע הרמוניות עד שהכול נרגע.",
+            "נגנו פעם עם ההשהיה ופעם בלעדיה. מה היא מוסיפה לרגע הסיום?",
+          ],
+        },
+      ],
+    },
+  ],
+};

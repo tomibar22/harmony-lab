@@ -7,7 +7,7 @@ import { VOICES, Violation } from "../engine/voiceLeading";
 import { line as notesOf } from "./notes";
 import { gridFromChords, rhythm, satbVoices } from "./passage";
 import { SpelledPitch, midiOf } from "./pitch";
-import { Fig, FigHuntItem, FigLabelItem, FigWriteItem, Passage4, readMusic } from "./tasks";
+import { Fig, FigHuntItem, FigLabelItem, FigWriteItem, Passage4, checkPassage, readMusic } from "./tasks";
 
 export type FigPassage = Passage4 & {
   /** row of the decorated voice */
@@ -66,11 +66,13 @@ const surface = (f: Fig, m: FigPassage, line: SpelledPitch[]): Surface => ({
 
 export const figKinds = (f: Fig, line?: SpelledPitch[]): (FigureKind | null)[] => {
   const m = readFig(f);
-  return figuresOf(surface(f, m, line ?? m.line));
+  return f.pedal ? m.line.map(() => null) : figuresOf(surface(f, m, line ?? m.line));
 };
 
 export function checkFig(f: Fig, unit: number, line?: SpelledPitch[]): Violation[] {
   const m = readFig(f);
+  // a pedal is a layer of its own: only the four voices above and beside it are judged
+  if (f.pedal) return checkPassage(f, unit);
   return checkFiguration(surface(f, m, line ?? m.line), {
     rules: rulesFor(unit, f.rules),
     sequence: f.sequence,

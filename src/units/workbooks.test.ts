@@ -126,7 +126,13 @@ describe.each(books.map((b) => [b.unit, b] as const))("workbook %i", (unit, book
       if ("values" in item) {
         const m = readFig(item);
         const kinds = figKinds(item);
-        it(`${name}: the line stands on its skeleton`, () => {
+        if (item.pedal)
+          it(`${name}: a pedal that belongs to the first chord and the last`, () => {
+            const note = midiOf(m.line[0]);
+            expect(m.line.every((p) => midiOf(p) === note)).toBe(true);
+            for (const c of [m.specs[0], m.specs[m.specs.length - 1]]) expect(c.tones.map((t) => midiOf(t) % 12)).toContain(note % 12);
+          });
+        else it(`${name}: the line stands on its skeleton`, () => {
           const bare = reduce({ ...m, voice: item.voice, line: item.kind === "fig-hunt" ? readFig(fixedFig(item)).line : m.line });
           expect(bare.map((p) => p && midiOf(p))).toEqual(m.chords.map((c) => midiOf(c[item.voice])));
         });
