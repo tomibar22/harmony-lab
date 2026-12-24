@@ -23,6 +23,7 @@ export type Draft = {
   unit: number;
   sequence?: [number, number];
   off?: RuleId[];
+  on?: RuleId[];
   /** keep the soprano melodic when it is free */
   top?: number;
   open?: boolean;
@@ -39,7 +40,7 @@ const inRange = (t: SpelledPitch, v: VoiceName) => {
   return out;
 };
 
-export function solve(d: Draft): Realization[] {
+export function solve(d: Draft, keep = 40): Realization[] {
   const key = findKey(...d.key);
   const labels = words(d.rn);
   const specs = labels.map((l) => parseChord(l, key));
@@ -47,7 +48,7 @@ export function solve(d: Draft): Realization[] {
   given.forEach((g, i) => {
     if (g.length !== labels.length) throw new Error(`voice ${VOICES[i]}: ${g.length} notes for ${labels.length} chords`);
   });
-  const rules = rulesFor(d.unit, { off: d.off });
+  const rules = rulesFor(d.unit, { off: d.off, on: d.on });
   const inSeq = (i: number) => !!d.sequence && i >= d.sequence[0] && i <= d.sequence[1];
 
   const voicings = (spec: ChordSpec, i: number): SatbChord[] => {
@@ -127,9 +128,9 @@ export function solve(d: Draft): Realization[] {
     }
     if (!next.length) throw new Error(`dead end between chords ${i} and ${i + 1} (${labels[i - 1]}–${labels[i]})`);
     next.sort((x, y) => x.cost - y.cost);
-    row = next.slice(0, 700);
+    row = next.slice(0, Math.max(700, keep));
   }
-  return row.slice(0, 40).map((n) => {
+  return row.slice(0, keep).map((n) => {
     const cs: SatbChord[] = [];
     for (let p: Node | null = n; p; p = p.prev) cs.unshift(p.c);
     const text = (v: VoiceName) => cs.map((c) => noteText(c[v])).join(" ");
@@ -160,56 +161,64 @@ export function show(title: string, d: Draft, n = 1) {
   }
 }
 
+export type Planted = { cost: number; at: number; message: string; lines: { s: string; a: string; t: string; b: string }; fix: string };
+
 /** Spoil a clean passage so that exactly one rule is broken: tries every change
- *  of one voice on one or two neighbouring chords, smallest first. */
-export function plant(title: string, d: Draft, rule: RuleId, n = 3, voices: VoiceName[] = VOICES, from = 0) {
-  try {
-    const key = findKey(...d.key);
-    const specs = words(d.rn).map((l) => parseChord(l, key));
-    const rules = rulesFor(d.unit, { off: d.off });
-    const opts = { rules, sequence: d.sequence, closes: !d.open };
-    const seen = new Set<string>();
-    const hits: { cost: number; text: string }[] = [];
-    for (const r of solve(d).filter((x) => !x.notes.length).slice(from, from + 12)) {
-      const base = VOICES.map((v) => words(r[v]).map(note));
-      const tones = (i: number, v: VoiceName) => specs[i].tones.flatMap((t) => inRange(t, v));
-      const test = (vi: number, change: [number, SpelledPitch][]) => {
-        const g = base.map((l) => [...l]);
-        let cost = 0;
-        change.forEach(([i, p]) => {
-          cost += 3 + Math.abs(midiOf(p) - midiOf(g[vi][i])) * 0.2;
-          g[vi][i] = p;
-        });
-        for (let i = 1; i < specs.length; i++) cost += Math.abs(midiOf(g[vi][i]) - midiOf(g[vi][i - 1])) * 0.08;
-        const chords = specs.map((_, i) => ({ s: g[0][i], a: g[1][i], t: g[2][i], b: g[3][i] }));
-        const found = checkWriting(chords, specs, opts);
-        if (found.length !== 1 || found[0].rule !== rule) return;
-        const bad = g[vi].map(noteText).join(" ");
-        if (seen.has(VOICES[vi] + bad)) return;
-        seen.add(VOICES[vi] + bad);
-        const v = VOICES[vi];
-        hits.push({
-          cost: cost + r.cost,
-          text: `  ${found[0].chordIndex}: ${found[0].message}\n  lines: { s: "${VOICES[0] === v ? bad : r.s}", a: "${v === "a" ? bad : r.a}", t: "${v === "t" ? bad : r.t}", b: "${v === "b" ? bad : r.b}" },\n  fix: { ${v}: "${r[v]}" },`,
-        });
-      };
-      for (const v of voices) {
-        const vi = VOICES.indexOf(v);
-        for (let i = 0; i < specs.length; i++) {
-          const here = v === "b" ? inRange(specs[i].tones[specs[i].bassIdx], v) : tones(i, v);
-          for (const p of here) {
-            if (midiOf(p) === midiOf(base[vi][i])) continue;
-            test(vi, [[i, p]]);
-            if (i + 1 < specs.length)
-              for (const q of v === "b" ? inRange(specs[i + 1].tones[specs[i + 1].bassIdx], v) : tones(i + 1, v))
-                if (midiOf(q) !== midiOf(base[vi][i + 1])) test(vi, [[i, p], [i + 1, q]]);
-          }
+ *  of one voice on one or two neighbouring chords, least conspicuous first. */
+export function plantAll(d: Draft, rule: RuleId, voices: VoiceName[] = VOICES): Planted[] {
+  const key = findKey(...d.key);
+  const specs = words(d.rn).map((l) => parseChord(l, key));
+  const rules = rulesFor(d.unit, { off: d.off, on: d.on });
+  const opts = { rules, sequence: d.sequence, closes: !d.open };
+  const seen = new Set<string>();
+  const hits: Planted[] = [];
+  for (const r of solve(d).filter((x) => !x.notes.length).slice(0, 14)) {
+    const base = VOICES.map((v) => words(r[v]).map(note));
+    const tones = (i: number, v: VoiceName) =>
+      v === "b" ? inRange(specs[i].tones[specs[i].bassIdx], v) : specs[i].tones.flatMap((t) => inRange(t, v));
+    const test = (vi: number, change: [number, SpelledPitch][]) => {
+      const g = base.map((l) => [...l]);
+      let cost = r.cost;
+      change.forEach(([i, p]) => {
+        cost += 3 + Math.abs(midiOf(p) - midiOf(g[vi][i])) * 0.2;
+        g[vi][i] = p;
+      });
+      for (let i = 1; i < specs.length; i++) cost += Math.abs(midiOf(g[vi][i]) - midiOf(g[vi][i - 1])) * 0.08;
+      const chords = specs.map((_, i) => ({ s: g[0][i], a: g[1][i], t: g[2][i], b: g[3][i] }));
+      const found = checkWriting(chords, specs, opts);
+      if (found.length !== 1 || found[0].rule !== rule) return;
+      const v = VOICES[vi];
+      const bad = g[vi].map(noteText).join(" ");
+      if (seen.has(v + bad)) return;
+      seen.add(v + bad);
+      hits.push({
+        cost,
+        at: found[0].chordIndex,
+        message: found[0].message,
+        lines: { s: r.s, a: r.a, t: r.t, b: r.b, [v]: bad },
+        fix: r[v],
+      });
+    };
+    for (const v of voices) {
+      const vi = VOICES.indexOf(v);
+      for (let i = 0; i < specs.length; i++)
+        for (const p of tones(i, v)) {
+          if (midiOf(p) === midiOf(base[vi][i])) continue;
+          test(vi, [[i, p]]);
+          if (i + 1 < specs.length)
+            for (const q of tones(i + 1, v)) if (midiOf(q) !== midiOf(base[vi][i + 1])) test(vi, [[i, p], [i + 1, q]]);
         }
-      }
     }
-    hits.sort((x, y) => x.cost - y.cost);
+  }
+  return hits.sort((x, y) => x.cost - y.cost);
+}
+
+/** Print the best few ways to plant an error. */
+export function plant(title: string, d: Draft, rule: RuleId, n = 3, voices: VoiceName[] = VOICES) {
+  try {
+    const hits = plantAll(d, rule, voices);
     console.log(`\n# ${title} [${rule}] (${d.key.join(" ")}) ${d.rn}  - ${hits.length} hits`);
-    hits.slice(0, n).forEach((h) => console.log(h.text));
+    hits.slice(0, n).forEach((h) => console.log(`  ${h.at}: ${h.message}\n  ${JSON.stringify(h.lines)}  fix ${h.fix}`));
   } catch (e) {
     console.log(`\n# ${title}: FAILED ${(e as Error).message}`);
   }

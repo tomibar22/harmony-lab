@@ -3,6 +3,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, Fig, FigText, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 
 /* ---------------- root position vs first inversion, side by side ---------------- */
@@ -369,6 +370,11 @@ export function Unit08() {
         <Drill title="חוקי ההכפלה" generate={doublingQuestion} />
         <Drill title="תפקידי האקורדים" generate={roleQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="08"
+        blurb="בס שהולך בצעדים: זיהוי בשמיעה, שכנים וגשרים, החלפת קולות, ציד שגיאות, בס ממוספר והרמוניזציה של סופרן."
+      />
 
       <NextUnit current={8}>
         <b>הבא בתור - יחידה 9: היפוכי V7.</b>{" "}

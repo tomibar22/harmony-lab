@@ -124,6 +124,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "היפוכים ראשונים משחררים את הבס: הרחבת הטוניקה, שכן תחתון ואקורד מעבר.",
     ready: true,
     component: lazy(() => import("./unit08/Unit08").then((m) => ({ default: m.Unit08 }))),
+    workbook: lazy(() => import("./unit08/Workbook08").then((m) => ({ default: m.Workbook08 }))),
   },
   {
     id: "09",

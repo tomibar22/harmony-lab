@@ -37,6 +37,23 @@ export function Chain({ rn }: { rn: string }) {
   );
 }
 
+const ONE =
+  "(?:[♭♯]?(?:VII|III|IV|VI|II|I|V|vii|iii|iv|vi|ii|i|v)[°ø⁺]?(?:65|64|43|42|97|[5679])?(?:[♭♯][59])?" +
+  "(?:/[♭♯]?(?:VII|III|IV|VI|II|I|V|vii|iii|iv|vi|ii|i|v))?|(?:Ger65|Fr43|It6|CT°7))";
+/** numerals inside a Hebrew sentence, alone or strung together: "V7–I" */
+const NUMERALS = new RegExp(`(?<![A-Za-z])(${ONE}(?:–${ONE})*)(?![A-Za-z0-9])`);
+
+/** Hebrew text with its numerals set as numerals, so they never read backwards. */
+function Plain({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(NUMERALS).map((p, i) =>
+        i % 2 ? <Chain key={i} rn={p.replace(/–/g, " ")} /> : p ? <FigText key={i} text={p} /> : null
+      )}
+    </>
+  );
+}
+
 /** Text of the workbooks. Three marks beside plain Hebrew:
  *  {3} a scale degree with its caret, [I V65 I] a chain of chords, *bold*. */
 export function Rich({ text }: { text: string }) {
@@ -58,8 +75,8 @@ export function Rich({ text }: { text: string }) {
           );
         }
         if (p.startsWith("[")) return <Chain key={i} rn={p.slice(1, -1)} />;
-        if (p.startsWith("*")) return <b key={i}><FigText text={p.slice(1, -1)} /></b>;
-        return p ? <FigText key={i} text={p} /> : null;
+        if (p.startsWith("*")) return <b key={i}><Plain text={p.slice(1, -1)} /></b>;
+        return p ? <Plain key={i} text={p} /> : null;
       })}
     </>
   );
