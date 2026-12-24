@@ -184,6 +184,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "קווינטה, טרצה וסקונדה בין יסודות; המשולש האחרון של הסולם ותפקידו - במז'ור ובמינור.",
     ready: true,
     component: lazy(() => import("./unit14/Unit14").then((m) => ({ default: m.Unit14 }))),
+    workbook: lazy(() => import("./unit14/Workbook14").then((m) => ({ default: m.Workbook14 }))),
   },
   {
     id: "15",

@@ -2,6 +2,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, FigText, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 import { SeqEvent } from "../../engine/audio";
 
@@ -298,6 +299,11 @@ export function Unit14() {
         <Drill title="המדיאנטה" generate={iiiQuestion} />
         <Drill title="‏III במינור" generate={minorQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="14"
+        blurb="‏שלוש משפחות של תנועת יסודות, III שתומך בצליל מוביל יורד, ו־III המז'ורי של המינור."
+      />
 
       <NextUnit current={14}>
         <b>הבא בתור - יחידה 15: סקוונצות דיאטוניות.</b> מה קורה כשתנועת יסודות אחת חוזרת שוב ושוב,
