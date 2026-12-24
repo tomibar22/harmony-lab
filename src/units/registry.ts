@@ -285,6 +285,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "משולש מז'ורי על ♭2: הסקסטה הנפוליטנית, הטרצה המוקטנת, הדרכים אליו וממנו - וכללי הכתיב הכרומטי.",
     ready: true,
     component: lazy(() => import("./unit24/Unit24").then((m) => ({ default: m.Unit24 }))),
+    workbook: lazy(() => import("./unit24/Workbook24").then((m) => ({ default: m.Workbook24 }))),
   },
   {
     id: "25",

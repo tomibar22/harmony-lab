@@ -3,6 +3,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 
 /* ---------------- meet the chord: diatonic ii° vs. the Phrygian II ----------------
@@ -458,6 +459,11 @@ export function Unit24() {
         <Drill title="הובלת קולות" generate={voiceQuestion} />
         <Drill title="הקשרים ומודולציה" generate={contextQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="24"
+        blurb="הסקסטה הנפוליטנית: כניסות, ירידות, ושימוש בה כדלת לסולם אחר."
+      />
 
       <NextUnit current={24}>
         הנפוליטני הנמיך את הדרך אל הדומיננטה מלמעלה. האקורד הבא תוקף מלמטה וגם מלמעלה{" "}
