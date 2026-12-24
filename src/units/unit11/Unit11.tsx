@@ -2,6 +2,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick } from "../../components/Drill";
 import { Callout, Deg, Fig, FigText, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 import { SeqEvent } from "../../engine/audio";
 
@@ -344,6 +345,11 @@ export function Unit11() {
         <Drill title="חובות הפתרון" generate={resolveQuestion} />
         <Drill title="מלאכת הקדנצה" generate={craftQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="11"
+        blurb="‏V64 בשמיעה ובכתב: מאיפה הוא בא, איך הוא נפתר, ומתי אין לו מקום."
+      />
 
       <NextUnit current={11}>
         <b>הבא בתור - יחידה 12: ‏VI ו־IV6.</b> ההפתעה הגדולה של ההרמוניה - הקדנצה הנמנעת, שבה V הולך

@@ -15,8 +15,14 @@ const isWorkbook = (x: unknown): x is WorkbookData =>
   typeof x === "object" && x !== null && "exercises" in x && "unit" in x;
 const books = Object.values(files).flatMap((m) => Object.values(m).filter(isWorkbook));
 
+/** Everything a student reads as text: no labels, no note names. */
+const DATA = new Set(["rn", "palette", "rhythm", "lines", "fix", "figs", "key", "id", "kind", "plant", "given", "harmony"]);
 const strings = (x: unknown): string[] =>
-  typeof x === "string" ? [x] : x && typeof x === "object" ? Object.values(x).flatMap(strings) : [];
+  typeof x === "string"
+    ? [x.replace(/\[[^\]]*\]/g, "")]
+    : x && typeof x === "object"
+      ? Object.entries(x).flatMap(([k, v]) => (DATA.has(k) ? [] : strings(v)))
+      : [];
 const say = (v: { chordIndex: number; rule: string; message: string }[]) =>
   v.map((x) => `${x.chordIndex}:${x.rule} ${x.message}`);
 

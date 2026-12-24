@@ -154,6 +154,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "צלילי הטוניקה על בס הדומיננטה: ‏6/4 שנמס אל 5/3 - העיכוב הדרמטי שלפני הקדנצה.",
     ready: true,
     component: lazy(() => import("./unit11/Unit11").then((m) => ({ default: m.Unit11 }))),
+    workbook: lazy(() => import("./unit11/Workbook11").then((m) => ({ default: m.Workbook11 }))),
   },
   {
     id: "12",

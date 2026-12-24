@@ -2,7 +2,7 @@
  *  exchange here", "end on 1̂". Each returns null when met. */
 
 import { bassTone, chroma, displayLabel } from "../engine/chords";
-import { VOICES, VOICE_HE, VoiceName } from "../engine/voiceLeading";
+import { VOICES, VOICE_HE, VoiceName, stepsDown } from "../engine/voiceLeading";
 import { Constraint } from "./tasks";
 import { degreePitch, midiOf, nameHeOf } from "./pitch";
 
@@ -132,6 +132,14 @@ export const heldSeventh =
     return voice && midiOf(chords[at][voice]) === midiOf(chords[at - 1][voice])
       ? null
       : { at, voices: voice ? [voice] : [], message: "הספטימה צריכה להישאר באותו קול מן האקורד הקודם" };
+  };
+
+/** All three upper voices step down together from chord `at` to the next. */
+export const cascade =
+  (at: number): Constraint =>
+  ({ chords }) => {
+    const off = (["s", "a", "t"] as VoiceName[]).filter((v) => !stepsDown(chords[at][v], chords[at + 1][v]));
+    return off.length ? { at: at + 1, voices: off, message: "כאן כל שלושת הקולות העליונים יורדים בצעד" } : null;
   };
 
 /** All chord tones present in chord `at`. */

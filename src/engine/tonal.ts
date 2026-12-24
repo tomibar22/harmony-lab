@@ -314,8 +314,9 @@ function checkCadential({ a, b, sa, sb, i }: Step): Violation[] {
         add("warning", [v], `הקוורטה ${nameHeOf(b[v])} ${inHe(v)} באה בקפיצה - עדיף צליל משותף או צעד`);
   }
   if (sa.kind !== "cad64" || sb.kind === "cad64") return out;
-  const dominant = sb.family === `D${sa.rootPc}` && chroma(b.b) === chroma(a.b);
-  if (!dominant) {
+  // V on the same bass - or the bass itself steps down to the seventh, V42
+  const falls = chroma(b.b) === sb.seventhPc && stepsDown(a.b, b.b);
+  if (sb.family !== `D${sa.rootPc}` || !(chroma(b.b) === chroma(a.b) || falls)) {
     add("error", ["b"], "הקוורט־סקסט הקדנציאלי נפתר אל V על אותו בס");
     return out;
   }
