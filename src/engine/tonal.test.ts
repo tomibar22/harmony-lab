@@ -186,3 +186,21 @@ describe("borrowed chords", () => {
     expect(rules(run(Cm, "iv i", { ...bad, t: "C4 Eb4" }))).not.toContain("borrowed");
   });
 });
+
+describe("the Neapolitan", () => {
+  const rn = "♭II6 V";
+  it("drops from ♭2̂ to the leading tone", () => {
+    expect(run(Am, rn, { s: "Bb4 G#4", a: "F4 E4", t: "D4 B3", b: "D3 E3" })).toEqual([]);
+  });
+  it("does not climb back to ♮2̂ in the soprano, though an inner voice may", () => {
+    const bad = run(Am, rn, { s: "Bb4 B4", a: "F4 E4", t: "D4 G#3", b: "D3 E3" });
+    expect(rules(errorsOf(bad))).toContain("chromatic-tone");
+    const inner = run(Am, rn, { s: "F5 E5", a: "Bb4 B4", t: "D4 G#3", b: "D3 E3" });
+    expect(rules(errorsOf(inner))).not.toContain("chromatic-tone");
+  });
+  it("hides in IV6 of the major key a third below", () => {
+    const F = findKey("פה", "major");
+    const [a, b] = [parseChord("♭II6", Am), parseChord("IV6", F)];
+    expect(a.tones.map((t) => t.letter + ":" + t.alter)).toEqual(b.tones.map((t) => t.letter + ":" + t.alter));
+  });
+});

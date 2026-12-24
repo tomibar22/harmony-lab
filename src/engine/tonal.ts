@@ -175,7 +175,7 @@ export function checkContent(chord: SatbChord, spec: ChordSpec, i = 0): Violatio
 
 /** ♭II6 likes its bass doubled, not its chromatic root. */
 function checkNeapolitanDoubling(chord: SatbChord, spec: ChordSpec, i: number): Violation[] {
-  if (!spec.id.startsWith("♭II") || spec.id.startsWith("♭III")) return [];
+  if (!isNeapolitan(spec)) return [];
   const flat2 = holders(chord, spec.rootPc);
   if (flat2.length < 2) return [];
   return [
@@ -188,6 +188,8 @@ function checkNeapolitanDoubling(chord: SatbChord, spec: ChordSpec, i: number): 
     },
   ];
 }
+
+const isNeapolitan = (s: ChordSpec) => /^♭II(6|64|$)/.test(s.id);
 
 /* ================= two chords ================= */
 
@@ -395,6 +397,21 @@ function checkSeventhIntoBass({ a, b, sa, sb, i }: Step): Violation[] {
   return out;
 }
 
+/** ♭2̂ falls. Straight up to ♮2̂ it sounds like a correction, above all in the soprano. */
+function checkNeapolitanLine({ a, b, sa, sb, i }: Step): Violation[] {
+  if (!isNeapolitan(sa) || isNeapolitan(sb)) return [];
+  if (chroma(a.s) !== sa.rootPc || midiOf(b.s) - midiOf(a.s) !== 1) return [];
+  return [
+    {
+      rule: "chromatic-tone",
+      severity: "error",
+      chordIndex: i,
+      voices: ["s"],
+      message: `${nameHeOf(a.s)}–${nameHeOf(b.s)} בסופרן: הסקונדה המונמכת רוצה לרדת, לא לחזור מיד לגובה הרגיל שלה`,
+    },
+  ];
+}
+
 /** ♭6̂ borrowed from minor leans on 5̂: when 5̂ arrives, the voice that held it goes there. */
 function checkBorrowed({ a, b, sa, sb, i }: Step): Violation[] {
   if (sa.flat6 == null || has(sb, sa.flat6)) return [];
@@ -495,7 +512,8 @@ export function checkWriting(
       ...checkUnequalFifths(step),
       ...checkSeventhIntoBass(step),
       ...checkCrossRelation(step),
-      ...checkBorrowed(step)
+      ...checkBorrowed(step),
+      ...checkNeapolitanLine(step)
     );
   }
 

@@ -247,7 +247,9 @@ function build(tonic: Tonic, mode: Mode, label: string): ChordSpec {
   }
   if (isSeventh) tones.push(spellUp(root, 6, seventhSemis(tonic, mode, l, root)));
   if (isNinth) {
-    const semis = l.alt === "♭9" || mode === "minor" ? 13 : 14;
+    const ninth = scale.find((p) => p.letter === (root.letter + 1) % 7)!;
+    const own = mod12(chroma(ninth) - chroma(root)) + 12; // the ninth the key offers
+    const semis = l.alt === "♭9" ? 13 : l.alt === "♯9" ? 15 : own;
     tones.push(spellUp(root, 8, semis));
     down.push(chroma(tones[4]));
   }

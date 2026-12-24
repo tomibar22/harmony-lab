@@ -3,6 +3,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 
 /* ---------------- building the ninth: V7 grows one more tone ---------------- */
@@ -454,6 +455,11 @@ export function Unit23() {
         <Drill title="טיבו של הדיסוננס" generate={conceptQuestion} />
         <Drill title="נונות בתנועה" generate={seqQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="23"
+        blurb="נונה גדולה וקטנה, הספטאקורד שמסתתר בה, ושרשרת קווינטות שלמה."
+      />
 
       <NextUnit current={23}>
         הנונה העשירה את הדומיננטה מבפנים. האקורד הבא בדרכנו נועז יותר: הוא מחליף דרגה שלמה בגרסה

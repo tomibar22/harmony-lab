@@ -60,6 +60,12 @@ describe("parseChord", () => {
     expect(tones("Fr43")).toBe("לה♭ דו רה פה♯");
   });
 
+  it("takes the ninth from the key", () => {
+    expect(tones("V97")).toBe("סול סי רה פה לה");
+    expect(tones("V97", Cm)).toBe("סול סי רה פה לה♭");
+    expect(tones("iii97")).toBe("מי סול סי רה פה");
+    expect(tones("ii97")).toBe("רה פה לה דו מי");
+  });
   it("reads ninths, altered fifths and the common-tone diminished seventh", () => {
     expect(tones("V97")).toBe("סול סי רה פה לה");
     expect(tones("V97", Cm)).toBe("סול סי רה פה לה♭");

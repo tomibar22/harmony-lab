@@ -275,6 +275,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "נונות מעל V7: שכן והשהיה, ‏♭9 מן המיקסטורה, הקשר ל־vii°7, סקוונצות - ו«אקורדי 11 ו־13».",
     ready: true,
     component: lazy(() => import("./unit23/Unit23").then((m) => ({ default: m.Unit23 }))),
+    workbook: lazy(() => import("./unit23/Workbook23").then((m) => ({ default: m.Workbook23 }))),
   },
   {
     id: "24",
