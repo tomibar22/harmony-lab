@@ -2,6 +2,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick } from "../../components/Drill";
 import { Callout, Deg, FigText, PlayButton, Rn, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 
 /* ---------------- the preparation chords grow a seventh ---------------- */
@@ -302,6 +303,11 @@ export function Unit13() {
         <Drill title="מלאכת החיבור" generate={craftQuestion} />
         <Drill title="הצבע החצי־מוקטן" generate={minorQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="13"
+        blurb="‏ii7 על היפוכיו ו־IV7: הכנה, מתח ופתרון, מלכודת הקווינטות, ובס שמחזיק ספטימה."
+      />
 
       <NextUnit current={13}>
         <b>סוף החלק השני - ותחילת השלישי.</b> מ־I–V–I החשוף של יחידה 7 ועד קדנצות עם ספטימות מוכנות,

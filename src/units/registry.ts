@@ -174,6 +174,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "ספטימות מוכנות לאקורדי ההכנה: ‏II65, שרשרת הקווינטות, מלכודת IV7 והצבע החצי־מוקטן.",
     ready: true,
     component: lazy(() => import("./unit13/Unit13").then((m) => ({ default: m.Unit13 }))),
+    workbook: lazy(() => import("./unit13/Workbook13").then((m) => ({ default: m.Workbook13 }))),
   },
   {
     id: "14",
