@@ -204,3 +204,18 @@ describe("the Neapolitan", () => {
     expect(a.tones.map((t) => t.letter + ":" + t.alter)).toEqual(b.tones.map((t) => t.letter + ":" + t.alter));
   });
 });
+
+describe("around the augmented sixths", () => {
+  it("♭3̂–♯4̂ is a free step in the upper voices", () => {
+    const v = run(Am, "i It6 V", { s: "C5 D#5 E5", a: "A4 A4 G#4", t: "E4 A3 B3", b: "A3 F3 E3" });
+    expect(rules(v)).not.toContain("melodic");
+    const elsewhere = run(Am, "iv V", { s: "F4 G#4", a: "D4 E4", t: "A3 B3", b: "D3 E3" });
+    expect(rules(errorsOf(elsewhere))).toContain("melodic");
+  });
+  it("a voice exchange may carry the chromatic step from the bass upwards", () => {
+    const swap = run(Am, "iv Ger65 Cad64", { s: "F4 D#4 E4", a: "D4 C4 C4", t: "A3 A3 A3", b: "D3 F3 E3" });
+    expect(rules(swap)).not.toContain("cross-relation");
+    const clash = run(Am, "iv It6", { s: "A4 D#5", a: "F4 A4", t: "D4 A3", b: "D3 F3" });
+    expect(rules(clash)).toContain("cross-relation");
+  });
+});

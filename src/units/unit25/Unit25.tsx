@@ -3,6 +3,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 
 /* ---------------- the interval and its resolution: two half steps, one goal ----------------
@@ -454,6 +455,11 @@ export function Unit25() {
         <Drill title="שלושת הלאומים" generate={voiceQuestion} />
         <Drill title="מבט לעומק" generate={deepQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="25"
+        blurb="איטלקית, צרפתית וגרמנית: לשמוע את הצבת נפתחת, לבנות אותה, ולהגיע ממנה לדומיננטה."
+      />
 
       <NextUnit current={25}>
         <b>נונות, נפוליטני, סקסטות מוגדלות</b> - שלושה שערים אל הכרומטיקה הבשלה נפתחו. בהמשך הדרך

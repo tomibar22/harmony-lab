@@ -295,6 +295,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "‏♭6 בבס, ‏♯4 מעליה - צבת שנסגרת על הדומיננטה: האיטלקית, הגרמנית והצרפתית, בס הקינה, והתאומות האנהרמוניות.",
     ready: true,
     component: lazy(() => import("./unit25/Unit25").then((m) => ({ default: m.Unit25 }))),
+    workbook: lazy(() => import("./unit25/Workbook25").then((m) => ({ default: m.Workbook25 }))),
   },
   {
     id: "26",

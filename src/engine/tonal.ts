@@ -195,10 +195,16 @@ const isNeapolitan = (s: ChordSpec) => /^♭II(6|64|$)/.test(s.id);
 
 type Step = { a: SatbChord; b: SatbChord; sa: ChordSpec; sb: ChordSpec; i: number };
 
-function checkMelodic({ a, b, i }: Pick<Step, "a" | "b" | "i">): Violation[] {
+/** ♭3̂–♯4̂ into or out of an augmented sixth: both tones live inside the chord. */
+const insideAug6 = (p: SpelledPitch, q: SpelledPitch, specs: (ChordSpec | null)[]) =>
+  Math.abs(midiOf(q) - midiOf(p)) === 3 &&
+  specs.some((s) => s?.kind === "aug6" && s.resolvePc != null && [p, q].map(chroma).sort().join() === [mod12(s.resolvePc - 1), mod12(s.resolvePc - 4)].sort().join());
+
+function checkMelodic({ a, b, i }: Pick<Step, "a" | "b" | "i">, specs: (ChordSpec | null)[] = []): Violation[] {
   const out: Violation[] = [];
   for (const v of VOICES) {
     const fault = melodicFault(a[v], b[v]);
+    if (fault === "augmented" && v !== "b" && insideAug6(a[v], b[v], specs)) continue;
     const move = `${nameHeOf(a[v])}–${nameHeOf(b[v])}`;
     if (fault) {
       const what =
@@ -429,13 +435,16 @@ function checkBorrowed({ a, b, sa, sb, i }: Step): Violation[] {
   ];
 }
 
-function checkCrossRelation({ a, b, sa, i }: Step): Violation[] {
+function checkCrossRelation({ a, b, sa, sb, i }: Step): Violation[] {
   const out: Violation[] = [];
   const seen = new Set<string>();
   for (const { from, to, eased } of crossRelations(a, b)) {
     if (eased) continue;
     // ♭2̂–♮2̂ after the Neapolitan is part of its sound
     if (/^♭II(6|$)/.test(sa.id) && chroma(a[from]) === sa.rootPc) continue;
+    // the bass trades places with the voice that brings ♯4̂
+    if (sb.kind === "aug6" && chroma(a[from]) === chroma(a.b) && chroma(b[to]) === sb.ltPc && chroma(a[to]) === chroma(b.b))
+      continue;
     // the same voice carries the inflection as well: nothing to hear
     if (b[from].letter === a[from].letter && b[from].alter === b[to].alter) continue;
     const key = `${nameHeOf(a[from])}${nameHeOf(b[to])}`;
@@ -498,7 +507,7 @@ export function checkWriting(
           : v
       );
     }
-    out.push(...checkHidden(a, b, i), ...checkOverlap(a, b, i), ...checkMelodic({ a, b, i }));
+    out.push(...checkHidden(a, b, i), ...checkOverlap(a, b, i), ...checkMelodic({ a, b, i }, [specs[i - 1], specs[i]]));
     const before = specs[i - 1];
     const sb = specs[i];
     if (!before || !sb) continue;
