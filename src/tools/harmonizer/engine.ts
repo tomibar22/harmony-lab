@@ -19,16 +19,14 @@ import {
   Key,
   MinorForm,
   SpelledPitch,
-  degreePitch,
-  diaOf,
   diatonicTriad,
   intervalBetween,
   midiOf,
   nameHeOf,
   numeralOf,
   sameSpelling,
-  spellScale,
 } from "../../workbook/pitch";
+import { ChordSpec, chroma, parseChord, sameChord } from "../../engine/chords";
 import {
   RANGES,
   SatbChord,
@@ -36,29 +34,16 @@ import {
   checkHidden,
   checkOverlap,
   checkParallels,
+  crossRelations,
+  leadingToneMove,
+  melodicFault,
+  stepsDown,
 } from "../../engine/voiceLeading";
+import { NEXT } from "../../engine/syntax";
+
+export type { ChordSpec };
 
 export type Level = 1 | 2 | 3;
-
-export type ChordSpec = {
-  /** unique id, doubles as the display label: "I", "ii6", "V65", "V7/ii" */
-  id: string;
-  /** root-position tones [root, 3rd, 5th, (7th)], spelled (octave arbitrary) */
-  tones: SpelledPitch[];
-  /** which tone is in the bass (inversion) */
-  bassIdx: number;
-  /** diatonic root degree; for a secondary dominant - the TARGET's degree */
-  degree: number;
-  /** set when the chord is an applied dominant of that degree */
-  secondaryOf?: number;
-  isSeventh: boolean;
-  /** pc that behaves as a leading tone in this chord (never doubled) */
-  ltPc: number | null;
-  seventhPc: number | null;
-  rootPc: number;
-  /** pc the leading tone must resolve to, when the chord has dominant duty */
-  resolvePc: number | null;
-};
 
 export type Voicing = { spec: ChordSpec; chord: SatbChord; cost: number };
 
@@ -73,149 +58,49 @@ export type Solution = {
 
 export type HarmonizeResult = { solutions: Solution[]; problems: string[] };
 
-const chroma = (p: SpelledPitch) => ((midiOf(p) % 12) + 12) % 12;
-
 /* ================= vocabulary ================= */
 
 const TRIAD_FIGS = ["", "6"];
 const SEVENTH_FIGS = ["7", "65", "43", "42"];
-
-function diatonicSeventhTones(key: Key, degree: number, form: MinorForm): SpelledPitch[] {
-  const lower = spellScale({ ...key.tonic, octave: 4 }, key.mode, form);
-  const upper = spellScale({ ...key.tonic, octave: 5 }, key.mode, form);
-  const scale = [...lower.slice(0, 7), ...upper.slice(0, 7)];
-  return [scale[degree - 1], scale[degree + 1], scale[degree + 3], scale[degree + 5]];
-}
 
 /** In minor, dominant-function chords borrow the raised 7̂; the rest stay natural. */
 function formFor(key: Key, degree: number): MinorForm {
   return key.mode === "minor" && (degree === 5 || degree === 7) ? "harmonic" : "natural";
 }
 
-function keyLtPc(key: Key): number {
-  return ((midiOf(degreePitch(key, 7, 4, "harmonic")) % 12) + 12) % 12;
+/** Half steps from the root to the fifth: 6 diminished, 7 perfect, 8 augmented. */
+function fifthOf(key: Key, degree: number): number {
+  const [root, , fifth] = diatonicTriad(key, degree, 4, formFor(key, degree));
+  return midiOf(fifth) - midiOf(root);
 }
 
-function mkSpec(
-  base: Omit<ChordSpec, "isSeventh" | "seventhPc" | "rootPc">
-): ChordSpec {
-  return {
-    ...base,
-    isSeventh: base.tones.length === 4,
-    seventhPc: base.tones.length === 4 ? chroma(base.tones[3]) : null,
-    rootPc: chroma(base.tones[0]),
-  };
-}
-
+/** The chord labels each level works with; `parseChord` gives them meaning. */
 export function vocabulary(key: Key, level: Level): ChordSpec[] {
-  const out: ChordSpec[] = [];
-  const lt = keyLtPc(key);
-  const tonicPc = ((midiOf({ ...key.tonic, octave: 4 }) % 12) + 12) % 12;
+  const labels: string[] = [];
+  const numeral = (d: number) => numeralOf(key, d, formFor(key, d));
 
   for (let d = 1; d <= 7; d++) {
-    const form = formFor(key, d);
-    const tones = diatonicTriad(key, d, 4, form);
-    const fifthSemis = ((midiOf(tones[2]) - midiOf(tones[0])) % 12 + 12) % 12;
-    if (fifthSemis === 8) continue; // augmented triad (III+ etc.) - out of scope
-    const dim = fifthSemis === 6;
-    const numeral = numeralOf(key, d, form);
+    const fifth = fifthOf(key, d);
+    if (fifth === 8) continue; // augmented triad (III+ etc.) - out of scope
     // diminished triads appear in first inversion only (the book's rule)
-    const inversions = dim ? [1] : [0, 1];
-    for (const inv of inversions) {
-      const hasLt = tones.some((t) => chroma(t) === lt);
-      out.push(
-        mkSpec({
-          id: numeral + TRIAD_FIGS[inv],
-          tones,
-          bassIdx: inv,
-          degree: d,
-          ltPc: hasLt ? lt : null,
-          resolvePc: d === 5 || d === 7 ? tonicPc : null,
-        })
-      );
-    }
+    const figs = fifth === 6 ? ["6"] : TRIAD_FIGS;
+    labels.push(...figs.map((f) => numeral(d) + f));
   }
 
   if (level >= 2) {
-    const sevenths: { degree: number; inversions: number[] }[] = [
-      { degree: 5, inversions: [0, 1, 2, 3] },
-      { degree: 2, inversions: [0, 1] },
-    ];
-    for (const { degree, inversions } of sevenths) {
-      const form = formFor(key, degree);
-      const tones = diatonicSeventhTones(key, degree, form);
-      const thirdSemis = ((midiOf(tones[1]) - midiOf(tones[0])) % 12 + 12) % 12;
-      const fifthSemis = ((midiOf(tones[2]) - midiOf(tones[0])) % 12 + 12) % 12;
-      let base = numeralOf(key, degree, form);
-      if (fifthSemis === 6 && thirdSemis === 3) base = base.replace("°", "") + "ø";
-      const hasLt = tones.some((t) => chroma(t) === lt);
-      for (const inv of inversions) {
-        out.push(
-          mkSpec({
-            id: base + SEVENTH_FIGS[inv],
-            tones,
-            bassIdx: inv,
-            degree,
-            ltPc: hasLt ? lt : null,
-            resolvePc: degree === 5 ? tonicPc : null,
-          })
-        );
-      }
-    }
+    labels.push(...SEVENTH_FIGS.map((f) => "V" + f));
+    const ii = numeral(2).replace("°", "ø");
+    labels.push(ii + "7", ii + "65");
   }
 
   if (level >= 3) {
-    const targets = key.mode === "minor" ? [3, 4, 5, 6] : [2, 3, 4, 5, 6];
-    for (const t of targets) {
-      const targetTones = diatonicTriad(key, t, 4, formFor(key, t));
-      const targetFifth = ((midiOf(targetTones[2]) - midiOf(targetTones[0])) % 12 + 12) % 12;
-      if (targetFifth === 6 || targetFifth === 8) continue; // no dominant of °/+
-      const targetRoot = targetTones[0];
-      // the applied dominant sits a perfect 5th above its target root
-      const root = spellUp(targetRoot, 4, 7);
-      const tones3 = [root, spellUp(root, 2, 4), spellUp(root, 4, 7)];
-      const tones4 = [...tones3, spellUp(root, 6, 10)];
-      const targetLabel = numeralOf(key, t, formFor(key, t));
-      const resolvePc = chroma(targetRoot);
-      for (const inv of [0, 1]) {
-        out.push(
-          mkSpec({
-            id: `V${TRIAD_FIGS[inv]}/${targetLabel}`,
-            tones: tones3,
-            bassIdx: inv,
-            degree: t,
-            secondaryOf: t,
-            ltPc: chroma(tones3[1]),
-            resolvePc,
-          })
-        );
-      }
-      for (const inv of [0, 1, 2, 3]) {
-        out.push(
-          mkSpec({
-            id: `V${SEVENTH_FIGS[inv]}/${targetLabel}`,
-            tones: tones4,
-            bassIdx: inv,
-            degree: t,
-            secondaryOf: t,
-            ltPc: chroma(tones4[1]),
-            resolvePc,
-          })
-        );
-      }
+    for (const t of key.mode === "minor" ? [3, 4, 5, 6] : [2, 3, 4, 5, 6]) {
+      if (fifthOf(key, t) !== 7) continue; // no dominant of °/+
+      labels.push(...[...TRIAD_FIGS, ...SEVENTH_FIGS].map((f) => `V${f}/${numeral(t)}`));
     }
   }
 
-  return out;
-}
-
-/** Spell the note `diaSteps` letters and `semis` semitones above base. */
-function spellUp(base: SpelledPitch, diaSteps: number, semis: number): SpelledPitch {
-  const dia = diaOf(base) + diaSteps;
-  const letter = ((dia % 7) + 7) % 7;
-  const octave = Math.floor(dia / 7);
-  const natural: SpelledPitch = { letter, alter: 0, octave };
-  return { letter, alter: midiOf(base) + semis - midiOf(natural), octave };
+  return labels.map((l) => parseChord(l, key));
 }
 
 /* ================= voicings for one soprano tone ================= */
@@ -324,17 +209,6 @@ export function voicingsFor(
 
 /* ================= grammar ================= */
 
-/** Functional successions the book teaches; same-degree repeats are allowed. */
-const NEXT: Record<number, number[]> = {
-  1: [1, 2, 3, 4, 5, 6, 7],
-  2: [2, 5, 7],
-  3: [3, 4, 6],
-  4: [1, 2, 4, 5, 7],
-  5: [1, 5, 6],
-  6: [2, 3, 4, 5, 6],
-  7: [1, 7],
-};
-
 function stepAllowed(a: number, b: number): number | null {
   if (!NEXT[a].includes(b)) return null;
   if (a === b) return 0.15;
@@ -346,7 +220,7 @@ function grammarCost(a: ChordSpec, b: ChordSpec): number | null {
   if (a.secondaryOf != null) {
     if (b.secondaryOf != null) {
       if (b.secondaryOf === a.secondaryOf) return 0.2; // revoiced / 7th added
-      if (chroma0(b.rootPc) === a.resolvePc) return 0.3; // chain of dominants
+      if (b.rootPc === a.resolvePc) return 0.3; // chain of dominants
       return null;
     }
     return b.degree === a.secondaryOf ? 0 : null;
@@ -359,18 +233,14 @@ function grammarCost(a: ChordSpec, b: ChordSpec): number | null {
   return stepAllowed(a.degree, b.degree);
 }
 
-const chroma0 = (pc: number) => ((pc % 12) + 12) % 12;
-
 /* ================= transitions ================= */
 
-/** Melodic legality/quality of one inner or bass voice's move. */
+/** Melodic quality of one inner or bass voice's move; null when illegal. */
 function melodicCost(p: SpelledPitch, q: SpelledPitch, voice: VoiceName): number | null {
-  const d = midiOf(q) - midiOf(p);
-  if (d === 0 && sameSpelling(p, q)) return 0;
+  if (melodicFault(p, q)) return null;
+  if (sameSpelling(p, q) && midiOf(p) === midiOf(q)) return 0;
   const iv = intervalBetween(p, q);
   if (!iv) return null;
-  if (iv.quality === "aug" && iv.size > 1) return null; // aug 2nd/4th... - never
-  if (iv.size > 8 || iv.size === 7) return null;
   let c = 0;
   if (iv.quality === "aug" && iv.size === 1) c += 0.15; // chromatic semitone - fine
   if (iv.quality === "dim") c += 0.7;
@@ -378,11 +248,6 @@ function melodicCost(p: SpelledPitch, q: SpelledPitch, voice: VoiceName): number
   else if (iv.size === 6) c += voice === "b" ? 0.25 : 0.8;
   else if (iv.size >= 4) c += voice === "b" ? 0.05 : 0.25;
   return c;
-}
-
-/** Same chord (root + type): inversion shifts may carry LT/7th along. */
-function sameFamily(a: ChordSpec, b: ChordSpec): boolean {
-  return a.rootPc === b.rootPc && a.isSeventh === b.isSeventh;
 }
 
 const INNER: VoiceName[] = ["a", "t", "b"];
@@ -405,14 +270,7 @@ export function transition(
   }
 
   // cross-relation: a chromatic inflection must stay in one voice
-  for (const v of ALL) {
-    for (const w of ALL) {
-      if (v === w) continue;
-      const p = a.chord[v];
-      const q = b.chord[w];
-      if (p.letter === q.letter && p.alter !== q.alter) return null;
-    }
-  }
+  if (crossRelations(a.chord, b.chord).length > 0) return null;
 
   if (checkParallels(a.chord, b.chord).length > 0) return null;
   for (const h of checkHidden(a.chord, b.chord)) {
@@ -425,7 +283,7 @@ export function transition(
   }
 
   // leading-tone duty: on resolution to the target (or deceptively to VI)
-  const fam = sameFamily(a.spec, b.spec);
+  const fam = sameChord(a.spec, b.spec);
   if (a.spec.ltPc != null && a.spec.resolvePc != null && !fam) {
     const isDiatonicDom = a.spec.secondaryOf == null;
     const resolvesNow =
@@ -433,15 +291,12 @@ export function transition(
       (b.spec.degree === a.spec.degree ? false : b.spec.degree === (a.spec.secondaryOf ?? 1));
     const deceptive = isDiatonicDom && b.spec.secondaryOf == null && b.spec.degree === 6;
     if (resolvesNow || deceptive) {
-      const fifthPc = chroma0(a.spec.resolvePc + 7);
       for (const v of ALL) {
         if (chroma(a.chord[v]) !== a.spec.ltPc) continue;
-        const d = midiOf(b.chord[v]) - midiOf(a.chord[v]);
-        const toTonic = d === 1 && chroma(b.chord[v]) === a.spec.resolvePc;
+        const move = leadingToneMove(a.chord[v], b.chord[v], a.spec.resolvePc);
         // an inner-voice leading tone may fall a third to the fifth
-        const innerDrop =
-          v !== "s" && !deceptive && d === -4 && chroma(b.chord[v]) === fifthPc;
-        if (!toTonic && !innerDrop) return null;
+        const innerDrop = v !== "s" && !deceptive && move === "drops";
+        if (move !== "resolves" && !innerDrop) return null;
       }
     }
   }
@@ -450,14 +305,12 @@ export function transition(
   if (a.spec.seventhPc != null && !fam) {
     for (const v of ALL) {
       if (chroma(a.chord[v]) !== a.spec.seventhPc) continue;
-      const dDia = diaOf(b.chord[v]) - diaOf(a.chord[v]);
-      const d = midiOf(b.chord[v]) - midiOf(a.chord[v]);
-      if (dDia !== -1 || d < -2 || d > -1) return null;
+      if (!stepsDown(a.chord[v], b.chord[v])) return null;
     }
   }
 
   // approaching a seventh: common tone is best, step is fine, leap is marked
-  if (b.spec.seventhPc != null && !sameFamily(b.spec, a.spec)) {
+  if (b.spec.seventhPc != null && !sameChord(b.spec, a.spec)) {
     for (const v of ALL) {
       if (chroma(b.chord[v]) !== b.spec.seventhPc) continue;
       const d = Math.abs(midiOf(b.chord[v]) - midiOf(a.chord[v]));
@@ -510,7 +363,7 @@ function cadenceOf(
   soprano: SpelledPitch,
   key: Key
 ): { bonus: number; label: string | null } {
-  const tonicPc = ((midiOf({ ...key.tonic, octave: 4 }) % 12) + 12) % 12;
+  const tonicPc = chroma({ ...key.tonic, octave: 4 });
   const prevDiatonic = prev && prev.secondaryOf == null;
   if (last.secondaryOf == null && last.degree === 1 && !last.isSeventh) {
     if (last.bassIdx === 0) {

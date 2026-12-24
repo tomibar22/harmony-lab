@@ -1,0 +1,163 @@
+import { describe, expect, it } from "vitest";
+import { findKey, Key } from "../workbook/pitch";
+import { chordsOf, Lines, words } from "../workbook/notes";
+import { parseChord } from "./chords";
+import { checkSyntax } from "./syntax";
+import { checkWriting, errorsOf, rulesFor, RULE_UNIT } from "./tonal";
+
+const C = findKey("דו", "major");
+const Am = findKey("לה", "minor");
+const Cm = findKey("דו", "minor");
+
+const run = (key: Key, rn: string, lines: Lines, unit = 28, sequence?: [number, number]) =>
+  checkWriting(chordsOf(lines), words(rn).map((l) => parseChord(l, key)), { rules: rulesFor(unit), sequence });
+const rules = (v: { rule: string }[]) => [...new Set(v.map((x) => x.rule))].sort();
+
+describe("leading tone", () => {
+  it("rises in the soprano", () => {
+    expect(run(C, "I V I", { s: "C5 B4 C5", a: "G4 G4 G4", t: "E4 D4 E4", b: "C3 G3 C3" })).toEqual([]);
+    const v = run(C, "V I", { s: "B4 G4", a: "G4 E4", t: "D4 C4", b: "G3 C3" });
+    expect(rules(errorsOf(v))).toContain("leading-tone");
+  });
+  it("may drop to 5̂ or leap to 3̂ in an inner voice", () => {
+    expect(rules(errorsOf(run(C, "V I", { s: "D5 C5", a: "B4 G4", t: "G4 E4", b: "G3 C4" })))).toEqual([]);
+    expect(rules(errorsOf(run(C, "V I", { s: "G4 G4", a: "D4 E4", t: "B3 C4", b: "G2 C3" })))).toEqual([]);
+  });
+  it("in the bass resolves up, unless it passes down to VI", () => {
+    expect(rules(run(C, "V6 I", { s: "G4 G4", a: "D4 C4", t: "G3 E3", b: "B2 C3" }))).toEqual([]);
+    expect(rules(run(C, "V6 I6", { s: "G4 G4", a: "D4 C4", t: "G3 G3", b: "B2 E3" }))).toContain("leading-tone");
+    expect(rules(run(C, "V6 vi", { s: "D5 C5", a: "G4 E4", t: "G4 C4", b: "B2 A2" }))).not.toContain("leading-tone");
+  });
+  it("is free inside an expanded dominant and in a sequence", () => {
+    expect(rules(run(C, "V V7", { s: "B4 D5", a: "G4 B4", t: "D4 F4", b: "G3 G3" }))).not.toContain("leading-tone");
+    const seq: Lines = { s: "F4 E4", a: "D4 B3", t: "B3 G3", b: "B2 E3" };
+    expect(rules(run(C, "vii° iii", seq))).not.toContain("leading-tone");
+  });
+  it("is never doubled when it leads", () => {
+    const v = run(C, "V", { s: "B4", a: "G4", t: "D4", b: "G3" });
+    expect(v).toEqual([]);
+    expect(rules(run(C, "V6", { s: "B4", a: "G4", t: "D4", b: "B2" }))).toContain("doubled-leading-tone");
+  });
+});
+
+describe("sevenths", () => {
+  it("resolve down by step", () => {
+    expect(run(C, "V7 I", { s: "F4 E4", a: "D4 C4", t: "B3 C4", b: "G3 C3" })).toEqual([]);
+    const up = run(C, "V7 I", { s: "F4 G4", a: "D4 E4", t: "B3 C4", b: "G2 C3" });
+    expect(rules(errorsOf(up))).toContain("seventh-resolution");
+  });
+  it("may move to another voice before resolving", () => {
+    const ok = run(C, "V7 V65 I", { s: "F4 G4 G4", a: "D4 F4 E4", t: "B3 D4 C4", b: "G3 B2 C3" });
+    expect(rules(errorsOf(ok))).toEqual([]);
+  });
+  it("may rise with the bass in V43–I6", () => {
+    const ok = run(C, "V43 I6", { s: "F4 G4", a: "B3 C4", t: "G3 G3", b: "D3 E3" });
+    expect(rules(errorsOf(ok))).toEqual([]);
+  });
+  it("in IIm7 are prepared", () => {
+    const good = run(C, "I ii42 V65", { s: "G4 A4 G4", a: "E4 F4 D4", t: "C4 D4 G3", b: "C3 C3 B2" });
+    expect(rules(errorsOf(good)).filter((r) => r.startsWith("seventh"))).toEqual([]);
+    const leap = run(C, "I6 ii7", { s: "G4 C5", a: "G4 F4", t: "C4 A3", b: "E3 D3" });
+    expect(rules(errorsOf(leap))).toContain("seventh-preparation");
+  });
+  it("are not doubled", () => {
+    expect(rules(run(C, "V7", { s: "F4", a: "B3", t: "F3", b: "G2" }))).toContain("doubled-dissonance");
+  });
+});
+
+describe("melodic lines", () => {
+  it("reject the augmented second of the minor mode", () => {
+    const v = run(Am, "iv V", { s: "F4 G#4", a: "D4 E4", t: "A3 B3", b: "D3 E3" });
+    expect(rules(errorsOf(v))).toContain("melodic");
+  });
+  it("accept a chromatic half step and a diminished fourth", () => {
+    const v = run(C, "ii V7/V", { s: "A4 A4", a: "F4 F#4", t: "D4 C4", b: "D3 D3" });
+    expect(rules(v)).not.toContain("melodic");
+  });
+});
+
+describe("cadential six-four", () => {
+  it("resolves downward over the same bass", () => {
+    const ok = run(C, "ii6 Cad64 V7 I", {
+      s: "D5 C5 B4 C5",
+      a: "A4 G4 F4 E4",
+      t: "D4 E4 D4 C4",
+      b: "F3 G3 G3 C3",
+    });
+    expect(rules(errorsOf(ok))).toEqual([]);
+  });
+  it("complains when the fourth goes up", () => {
+    const v = run(C, "Cad64 V", { s: "C5 D5", a: "G4 G4", t: "E4 B3", b: "G3 G3" });
+    expect(rules(errorsOf(v))).toContain("six-four");
+  });
+  it("doubles its bass", () => {
+    expect(rules(run(C, "Cad64", { s: "C5", a: "E4", t: "C4", b: "G3" }))).toContain("doubling");
+  });
+});
+
+describe("chromatic chords", () => {
+  it("flags a cross relation and accepts the same line in one voice", () => {
+    const bad = run(C, "IV V7/V", { s: "F5 D5", a: "A4 A4", t: "C4 F#4", b: "F3 D3" });
+    expect(rules(bad)).toContain("cross-relation");
+    const good = run(C, "IV V7/V", { s: "C5 C5", a: "A4 A4", t: "F4 F#4", b: "F3 D3" });
+    expect(rules(good)).not.toContain("cross-relation");
+  });
+  it("opens the augmented sixth to an octave", () => {
+    const ok = run(Cm, "It6 V", { s: "F#4 G4", a: "C4 D4", t: "C4 B3", b: "Ab2 G2" });
+    expect(rules(errorsOf(ok))).toEqual([]);
+    const bad = run(Cm, "It6 V", { s: "F#4 D4", a: "C4 B3", t: "C4 G3", b: "Ab2 G2" });
+    expect(rules(errorsOf(bad))).toContain("leading-tone");
+  });
+  it("lets the Neapolitan clash with V", () => {
+    const v = run(Cm, "♭II6 V", { s: "Db5 B4", a: "Ab4 G4", t: "F4 D4", b: "F3 G3" });
+    expect(rules(v)).not.toContain("cross-relation");
+    expect(rules(errorsOf(v))).toEqual([]);
+  });
+  it("lets a chain of dominants slide by half step", () => {
+    const v = run(C, "V7/V V7 I", { s: "F#4 F4 E4", a: "D4 D4 C4", t: "C4 B3 G3", b: "D3 G2 C3" });
+    expect(rules(errorsOf(v))).toEqual([]);
+  });
+});
+
+describe("spelling", () => {
+  it("comments on the wrong enharmonic instead of failing", () => {
+    const v = run(Am, "V i", { s: "Ab4 A4", a: "E4 E4", t: "B3 C4", b: "E3 A2" });
+    expect(rules(errorsOf(v))).toEqual([]);
+    expect(rules(v)).toEqual(["spelling"]);
+  });
+});
+
+describe("rule profile", () => {
+  it("teaches nothing ahead of time", () => {
+    const six = rulesFor(6);
+    expect(six.has("leading-tone")).toBe(false);
+    expect(rulesFor(7).has("leading-tone")).toBe(true);
+    expect(rulesFor(12).has("seventh-preparation")).toBe(false);
+    for (const unit of [6, 9, 13, 20, 28])
+      for (const r of rulesFor(unit)) expect(RULE_UNIT[r]).toBeLessThanOrEqual(unit);
+  });
+});
+
+describe("syntax", () => {
+  const verdicts = (rn: string, weights?: number[]) =>
+    checkSyntax(words(rn).map((l) => parseChord(l, C)), weights).map((v) => `${v.chordIndex}:${v.severity}`);
+  it("accepts the ordinary sentence", () => {
+    expect(verdicts("I V43 I6 ii6 Cad64 V7 I")).toEqual([]);
+    expect(verdicts("I vi IV V7/V V I")).toEqual([]);
+    expect(verdicts("I V IV6 V6 I")).toEqual([]);
+  });
+  it("rejects retrogressions", () => {
+    expect(verdicts("I V IV I")).toEqual(["2:error"]);
+    expect(verdicts("I ii I")).toEqual(["2:error"]);
+    expect(verdicts("I V7/V I")).toEqual(["2:error"]);
+    expect(verdicts("I V42 I")).toEqual(["2:error"]);
+  });
+  it("hears a chord repeated into a strong beat", () => {
+    expect(verdicts("I V V I", [3, 1, 3, 1])).toEqual(["2:warning"]);
+    expect(verdicts("I I V I", [1, 3, 1, 3])).toEqual([]);
+  });
+  it("wants the cadential six-four on the stronger beat", () => {
+    expect(verdicts("I IV Cad64 V I", [3, 1, 3, 1, 3])).toEqual([]);
+    expect(verdicts("I Cad64 V I", [3, 1, 3, 1])).toEqual(["1:error"]);
+  });
+});

@@ -3,7 +3,7 @@
  *  Hebrew messages ready for the UI. Pitch-class comparisons use chroma
  *  (midi mod 12), never string equality. */
 
-import { SpelledPitch, midiOf, nameHeOf } from "../workbook/pitch";
+import { SpelledPitch, diaOf, intervalBetween, midiOf, nameHeOf, sameSpelling } from "../workbook/pitch";
 
 export type VoiceName = "s" | "a" | "t" | "b";
 export const VOICES: VoiceName[] = ["s", "a", "t", "b"];
@@ -28,11 +28,29 @@ export type RuleId =
   | "parallel-octaves"
   | "hidden-fifths"
   | "hidden-octaves"
-  | "overlap";
+  | "overlap"
+  // chord-aware rules (see tonal.ts)
+  | "spelling"
+  | "doubled-leading-tone"
+  | "doubled-dissonance"
+  | "leading-tone"
+  | "seventh-resolution"
+  | "seventh-preparation"
+  | "melodic"
+  | "melodic-leap"
+  | "unequal-fifths"
+  | "cross-relation"
+  | "six-four"
+  | "chromatic-tone"
+  | "syntax"
+  | "weak-strong"
+  // exercise constraints, phrased by the task itself
+  | "task";
 
 export type Violation = {
   rule: RuleId;
   severity: "error" | "warning";
+  /** the chord the message belongs to; for a move - the chord it arrives at */
   chordIndex: number;
   voices: VoiceName[];
   message: string;
@@ -172,6 +190,52 @@ export function checkChordContent(
   return out;
 }
 
+/* ---------------- single-voice moves ----------------
+   Verdicts about one voice going from p to q. They return facts, not
+   messages: the harmonizer turns them into rejections and costs, the workbook
+   checker into explanations. */
+
+/** Is q exactly the same note as p, held or repeated? */
+export const isHeld = (p: SpelledPitch, q: SpelledPitch) => midiOf(p) === midiOf(q);
+
+export type MelodicFault = "augmented" | "seventh" | "wide";
+
+/** Melodic intervals the style avoids in any voice. The chromatic semitone
+ *  (augmented unison) is not one of them. */
+export function melodicFault(p: SpelledPitch, q: SpelledPitch): MelodicFault | null {
+  if (isHeld(p, q) && sameSpelling(p, q)) return null;
+  const iv = intervalBetween(p, q);
+  if (!iv) return Math.abs(midiOf(q) - midiOf(p)) > 12 ? "wide" : "augmented";
+  if (iv.quality === "aug" && iv.size > 1) return "augmented";
+  if (iv.size === 7) return "seventh";
+  if (iv.size > 8) return "wide";
+  return null;
+}
+
+/** One letter down, by a half or whole step - how a dissonance resolves. */
+export function stepsDown(p: SpelledPitch, q: SpelledPitch): boolean {
+  const d = midiOf(p) - midiOf(q);
+  return diaOf(p) - diaOf(q) === 1 && (d === 1 || d === 2);
+}
+
+export type LeadingToneMove =
+  | "resolves" // up a half step to its tonic
+  | "drops" // down a third to the fifth of the resolution
+  | "leaps" // up a fourth to the third of the resolution
+  | "slides" // down a chromatic half step, same letter (chains of dominants)
+  | "strays";
+
+/** What a leading tone does on its way to the chord of `resolvePc`. */
+export function leadingToneMove(p: SpelledPitch, q: SpelledPitch, resolvePc: number): LeadingToneMove {
+  const d = midiOf(q) - midiOf(p);
+  const target = chroma(q);
+  if (d === 1 && target === resolvePc) return "resolves";
+  if (d === -4 && target === (resolvePc + 7) % 12) return "drops";
+  if ((d === 5 && target === (resolvePc + 4) % 12) || (d === 4 && target === (resolvePc + 3) % 12)) return "leaps";
+  if (d === -1 && p.letter === q.letter) return "slides";
+  return "strays";
+}
+
 /* ---------------- chord-pair checks ---------------- */
 
 const IV_CLASS = (semis: number) => ((semis % 12) + 12) % 12;
@@ -187,6 +251,7 @@ const PAIRS: [VoiceName, VoiceName][] = [
 ];
 
 /** Parallel and antiparallel perfect fifths/octaves between two chords.
+ *  Contrary motion does not redeem them, only changes what the student hears.
  *  `chordIndex` refers to the SECOND chord of the pair. */
 export function checkParallels(a: SatbChord, b: SatbChord, chordIndex = 1): Violation[] {
   const out: Violation[] = [];
@@ -195,13 +260,15 @@ export function checkParallels(a: SatbChord, b: SatbChord, chordIndex = 1): Viol
     const iv2 = IV_CLASS(midiOf(b[hi]) - midiOf(b[lo]));
     const moved = midiOf(a[hi]) !== midiOf(b[hi]) && midiOf(a[lo]) !== midiOf(b[lo]);
     if (!moved) continue;
+    const contrary = midiOf(b[hi]) > midiOf(a[hi]) !== midiOf(b[lo]) > midiOf(a[lo]);
+    const how = contrary ? "בתנועה נגדית" : "מקבילות";
     if (iv1 === 7 && iv2 === 7) {
       out.push({
         rule: "parallel-fifths",
         severity: "error",
         chordIndex,
         voices: [hi, lo],
-        message: `קווינטות מקבילות בין ${VOICE_HE[hi]} ל${VOICE_HE[lo]}`,
+        message: `קווינטות ${how} בין ${VOICE_HE[hi]} ל${VOICE_HE[lo]}`,
       });
     }
     if (iv1 === 0 && iv2 === 0) {
@@ -210,7 +277,7 @@ export function checkParallels(a: SatbChord, b: SatbChord, chordIndex = 1): Viol
         severity: "error",
         chordIndex,
         voices: [hi, lo],
-        message: `אוקטבות מקבילות בין ${VOICE_HE[hi]} ל${VOICE_HE[lo]}`,
+        message: `אוקטבות ${how} בין ${VOICE_HE[hi]} ל${VOICE_HE[lo]}`,
       });
     }
   }
@@ -267,6 +334,26 @@ export function checkOverlap(a: SatbChord, b: SatbChord, chordIndex = 1): Violat
         voices: [hi, lo],
         message: `חפיפת קולות בין ${VOICE_HE[hi]} ל${VOICE_HE[lo]} במעבר בין האקורדים`,
       });
+    }
+  }
+  return out;
+}
+
+export type CrossRelation = { from: VoiceName; to: VoiceName; eased: boolean };
+
+/** A letter that changes its accidental from one voice to another. `eased`
+ *  when the arriving voice itself makes the chromatic half step (the clash
+ *  comes only from a doubling elsewhere). */
+export function crossRelations(a: SatbChord, b: SatbChord): CrossRelation[] {
+  const out: CrossRelation[] = [];
+  for (const from of VOICES) {
+    for (const to of VOICES) {
+      if (from === to) continue;
+      const p = a[from];
+      const q = b[to];
+      if (p.letter !== q.letter || p.alter === q.alter) continue;
+      const own = a[to];
+      out.push({ from, to, eased: own.letter === q.letter && own.alter !== q.alter });
     }
   }
   return out;

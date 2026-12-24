@@ -1,0 +1,103 @@
+/** Which chord may follow which - the grammar behind the voices.
+ *  The harmonizer uses the bare degree table as a search space; the workbooks
+ *  use `checkSyntax` to comment on progressions a student chose. */
+
+import { ChordSpec, chroma, mod12, sameChord } from "./chords";
+import { Violation } from "./voiceLeading";
+
+/** Functional successions between diatonic degrees; repeats are allowed. */
+export const NEXT: Record<number, number[]> = {
+  1: [1, 2, 3, 4, 5, 6, 7],
+  2: [2, 5, 7],
+  3: [3, 4, 6],
+  4: [1, 2, 4, 5, 7],
+  5: [1, 5, 6],
+  6: [2, 3, 4, 5, 6],
+  7: [1, 7],
+};
+
+type Verdict = { severity: "error" | "warning"; message: string } | null;
+
+const bad = (message: string): Verdict => ({ severity: "error", message });
+const weak = (message: string): Verdict => ({ severity: "warning", message });
+
+const isDominant = (s: ChordSpec) => s.secondaryOf == null && s.family.startsWith("D");
+
+/** Verdict on one succession; `next` lets passing chords look one step ahead. */
+export function successionVerdict(a: ChordSpec, b: ChordSpec, next?: ChordSpec): Verdict {
+  if (sameChord(a, b)) return null;
+
+  if (a.kind === "cad64")
+    return b.family === `D${a.rootPc}` ? null : bad("אחרי הקוורט־סקסט הקדנציאלי בא V, על אותו בס");
+
+  if (a.kind === "aug6")
+    return b.kind === "cad64" || b.kind === "aug6" || isDominant(b)
+      ? null
+      : bad("הסקסטה המוגדלת מכוונת אל הדומיננטה");
+
+  // applied dominants go to their target, to another dominant, or deceive
+  if (a.secondaryOf != null) {
+    if (a.family === b.family || b.rootPc === a.resolvePc) return null;
+    if (b.kind === "cad64" && a.resolvePc === chroma(b.tones[2])) return null;
+    if (a.resolvePc != null && (b.rootPc === mod12(a.resolvePc + 9) || b.rootPc === mod12(a.resolvePc + 8)))
+      return weak("הדומיננטה המשנית נפתרה בהטעיה - ודאו שהתכוונתם");
+    return bad("דומיננטה משנית נפתרת אל האקורד שלשמו הובאה");
+  }
+  if (b.secondaryOf != null || b.kind === "aug6" || b.kind === "ct" || a.kind === "ct") return null;
+
+  if (b.kind === "cad64")
+    return isDominant(a) ? weak("הקדנציאלי בא בדרך כלל אחרי אקורד הכנה, לא אחרי V") : null;
+
+  const [x, y] = [a.degree, b.degree];
+  if (x === y) return null;
+  if (isDominant(a)) {
+    if (y === 1 || y === 5 || y === 7) {
+      if (y === 1 && a.kind === "seventh" && a.bassIdx === 3 && b.bassIdx !== 1)
+        return bad("‏V42 נפתר אל I6: הספטימה בבס יורדת בצעד");
+      return null;
+    }
+    if (y === 6) return a.degree === 7 ? weak("‏VII6 נפתר בדרך כלל אל I") : null;
+    if (y === 4 && b.bassIdx === 1 && next && isDominant(next)) return null; // V–IV6–V6
+    if (y === 3) return weak("‏III אחרי הדומיננטה הוא מהלך נדיר - V רוצה אל I");
+    return bad("הדומיננטה לא חוזרת אחורה אל אקורד הכנה");
+  }
+  if (x === 2 && y === 1)
+    return b.bassIdx === 1 ? weak("‏II ממשיך בדרך כלל אל V, לא אל I6") : bad("‏II לא חוזר אל I - הוא מוביל אל V");
+  if (x === 2 && y === 4) return weak("המהלך הטבעי הפוך: IV ואחריו II");
+  if (x === 2 && y !== 5 && y !== 7) return bad("‏II מוביל אל V");
+  if (x === 6 && y === 1) return weak("‏VI–I הוא מהלך חלש - הטרצות יורדות מן הטוניקה, לא אליה");
+  if (x === 3 && (y === 1 || y === 7)) return weak("‏III מוביל בדרך כלל אל VI או אל IV");
+  return null;
+}
+
+/** Comments on the harmony alone: successions, and how it sits in the bar.
+ *  `weights` - metric weight of each chord's beat, higher is stronger. */
+export function checkSyntax(specs: (ChordSpec | null)[], weights?: number[]): Violation[] {
+  const out: Violation[] = [];
+  for (let i = 1; i < specs.length; i++) {
+    const a = specs[i - 1];
+    const b = specs[i];
+    if (!a || !b) continue;
+    const verdict = successionVerdict(a, b, specs[i + 1] ?? undefined);
+    if (verdict) out.push({ rule: "syntax", chordIndex: i, voices: [], ...verdict });
+    if (!weights) continue;
+    // the opening tonic may repeat from an upbeat
+    if (i > 1 && weights[i] >= 3 && weights[i - 1] < 3 && sameChord(a, b) && a.bassIdx === b.bassIdx)
+      out.push({
+        rule: "weak-strong",
+        severity: "warning",
+        chordIndex: i,
+        voices: [],
+        message: "אותו אקורד חוזר אל תוך הפעמה החזקה - היא מאבדת את כוחה",
+      });
+    if (b.kind === "cad64" && specs[i + 1] && weights[i + 1] > weights[i])
+      out.push({
+        rule: "six-four",
+        severity: "error",
+        chordIndex: i,
+        voices: [],
+        message: "הקוורט־סקסט הקדנציאלי צריך לשבת על פעמה חזקה מזו של פתרונו",
+      });
+  }
+  return out;
+}
