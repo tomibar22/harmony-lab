@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { checkPassage, checkWrite, fixedMusic, lockedCells, Music, readMusic, sameLabel, WorkbookData } from "../workbook/tasks";
 import { words } from "../workbook/notes";
+import { checkDuo, duoIntervals, fixedDuo, readDuo } from "../workbook/duoLogic";
 import registry from "./registry.ts?raw";
 
 /* Every data-driven workbook is proved here, item by item: the model solution of
@@ -16,7 +17,7 @@ const isWorkbook = (x: unknown): x is WorkbookData =>
 const books = Object.values(files).flatMap((m) => Object.values(m).filter(isWorkbook));
 
 /** Everything a student reads as text: no labels, no note names. */
-const DATA = new Set(["rn", "palette", "rhythm", "lines", "fix", "figs", "key", "id", "kind", "plant", "given", "harmony"]);
+const DATA = new Set(["rn", "palette", "rhythm", "lines", "fix", "figs", "key", "id", "kind", "plant", "given", "harmony", "cantus", "line"]);
 const strings = (x: unknown): string[] =>
   typeof x === "string"
     ? [x.replace(/\[[^\]]*\]/g, "")]
@@ -35,7 +36,7 @@ describe.each(books.map((b) => [b.unit, b] as const))("workbook %i", (unit, book
     expect(n).toBeLessThanOrEqual(8);
     expect(book.exercises[n - 1].items.map((i) => i.kind)).toEqual(["open"]);
     expect(new Set(book.exercises.map((e) => e.id)).size).toBe(n);
-    const kinds = new Set(book.exercises.flatMap((e) => e.items.map((i) => i.kind)));
+    const kinds = new Set(book.exercises.flatMap((e) => e.items.map((i) => i.kind.replace("duo-", ""))));
     for (const k of ["ear", "write", "hunt"]) expect(kinds).toContain(k);
   });
 
@@ -95,6 +96,30 @@ describe.each(books.map((b) => [b.unit, b] as const))("workbook %i", (unit, book
               expect(words(item.options[item.answer].slice(1, -1))).toEqual(words(item.rn));
           } else if (item.music) clean(item.music);
         });
+      if (item.kind.startsWith("duo-") && "cantus" in item) {
+        const remarks = (line?: string) => say(checkDuo(line ? { ...item, line } : item));
+        if (item.kind !== "duo-hunt") it(`${name}: the two voices are clean`, () => expect(remarks()).toEqual([]));
+        else
+          it(`${name}: breaks ${item.plant ?? "nothing"}, and only that`, () => {
+            expect(checkDuo(item).map((v) => v.rule)).toEqual(item.plant ? [item.plant] : []);
+            if (item.plant) expect(remarks(fixedDuo(item).line)).toEqual([]);
+            expect(!!item.fix).toBe(!!item.plant);
+          });
+        if (item.kind === "duo-ear" || item.kind === "duo-quiz")
+          it(`${name}: has one answer`, () => {
+            expect(new Set(item.options).size).toBe(item.options.length);
+            expect(item.options[item.answer]).toBeDefined();
+          });
+        if (item.kind === "duo-label")
+          it(`${name}: every interval is on offer`, () => {
+            for (const a of duoIntervals(item)) if (a) expect(words(item.palette)).toContain(a);
+          });
+        if (item.kind === "duo-write")
+          it(`${name}: something is left to write`, () => {
+            const { line, rests } = readDuo(item);
+            expect(line.some((_, k) => !rests[k] && !item.hints?.includes(k))).toBe(true);
+          });
+      }
       if (item.kind === "open" && item.music) it(`${name}: the seed is clean`, () => clean(item.music!));
     })
   );

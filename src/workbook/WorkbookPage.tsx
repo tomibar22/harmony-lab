@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { DuoEar, DuoHunt, DuoLabel, DuoQuiz, DuoWrite } from "./duoTasks";
 import { ExerciseCard, useWbProgress } from "./exercise";
 import { WorkbookHero } from "./items";
 import { Rich } from "./Rich";
@@ -10,7 +11,7 @@ const LETTERS = ["א", "ב", "ג", "ד", "ה", "ו", "ז", "ח"];
 /** The kinds of error an exercise hunts for, plus "all is well". */
 const huntOptions = (ex: Exercise): string[] => {
   const kinds = new Set<string>();
-  ex.items.forEach((it) => it.kind === "hunt" && it.plant && kinds.add(it.plant));
+  ex.items.forEach((it) => (it.kind === "hunt" || it.kind === "duo-hunt") && it.plant && kinds.add(it.plant));
   return [...kinds, "none"];
 };
 
@@ -62,6 +63,16 @@ export function WorkbookPage({ data }: { data: WorkbookData }) {
                 return <EarTask item={item} {...common} />;
               case "quiz":
                 return <QuizTask item={item} {...common} />;
+              case "duo-write":
+                return <DuoWrite item={item} saveKey={saveKey} {...common} />;
+              case "duo-label":
+                return <DuoLabel item={item} saveKey={saveKey} {...common} />;
+              case "duo-hunt":
+                return <DuoHunt item={item} options={options.get(ex.id)!} {...common} />;
+              case "duo-ear":
+                return <DuoEar item={item} {...common} />;
+              case "duo-quiz":
+                return <DuoQuiz item={item} {...common} />;
               case "open":
                 return <OpenTask item={item} {...common} />;
             }

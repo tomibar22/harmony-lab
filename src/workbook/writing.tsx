@@ -28,9 +28,9 @@ import {
   sameLabel,
 } from "./tasks";
 
-type ItemProps = { solved: boolean; markSolved: () => void };
+export type ItemProps = { solved: boolean; markSolved: () => void };
 
-const BPM = 76;
+export const BPM = 76;
 
 /** How far each voice's notes may wander while being written: a little past
  *  the legal range, so the range rule still has something to say. */
@@ -42,9 +42,9 @@ const editorVoices = (durs: number[]): EditorVoice[] =>
 
 /* ---------------- work in progress survives a reload ---------------- */
 
-type Saved = { notes: Notes; labels: (string | null)[] };
+export type Saved = { notes: Notes; labels: (string | null)[] };
 
-function useSaved(key: string, init: () => Saved): [Saved, (s: Saved) => void] {
+export function useSaved(key: string, init: () => Saved): [Saved, (s: Saved) => void] {
   const [value, setValue] = useState<Saved>(() => {
     const fresh = init();
     try {
@@ -145,24 +145,26 @@ function paint(violations: Violation[], n: number): (CellTone | null)[][] {
   return out;
 }
 
-function Remarks({
+const chordPlace = (v: Violation) =>
+  PAIRWISE.includes(v.rule) && v.chordIndex > 0
+    ? `אקורדים ${v.chordIndex}–${v.chordIndex + 1}`
+    : `אקורד ${v.chordIndex + 1}`;
+
+export function Remarks({
   violations,
   onPick,
+  place = chordPlace,
 }: {
   violations: Violation[];
   onPick: (v: Violation) => void;
+  place?: (v: Violation) => string;
 }) {
   const [all, setAll] = useState(false);
   const shown = all ? violations : violations.slice(0, 6);
   return (
     <ul className="wb-violations" aria-live="polite">
       {shown.map((v, i) => {
-        const where =
-          v.chordIndex < 0
-            ? null
-            : PAIRWISE.includes(v.rule) && v.chordIndex > 0
-              ? `אקורדים ${v.chordIndex}–${v.chordIndex + 1}`
-              : `אקורד ${v.chordIndex + 1}`;
+        const where = v.chordIndex < 0 ? null : place(v);
         return (
           <li key={i} className={v.severity === "error" ? "err" : "warn"}>
             <button className="wb-remark" onClick={() => onPick(v)} disabled={v.chordIndex < 0}>
@@ -455,15 +457,32 @@ export function LabelTask({ item, saveKey, solved, markSolved }: ItemProps & { i
  * Error hunt: where is it, and what is it?
  * ========================================================================= */
 
-export function HuntTask({
-  item,
-  unit,
+/** The game itself, whatever the score behind it looks like. */
+export function HuntShell({
+  prompt,
+  keyName,
   options,
+  answer,
+  spots,
+  why,
+  hint,
+  view,
+  fixed,
   solved,
   markSolved,
-}: ItemProps & { item: HuntItem; unit: number; options: string[] }) {
-  const m = useMemo(() => readMusic(item), [item]);
-  const answer = useMemo(() => huntAnswer(item, unit), [item, unit]);
+}: ItemProps & {
+  prompt: string;
+  keyName: string;
+  options: string[];
+  answer: Violation | null;
+  /** the columns that count as "here" */
+  spots: number[];
+  why: string;
+  /** where to look, after two misses */
+  hint: string;
+  view: (p: { activeCol: number | null; onTap: (col: number) => void; found: boolean }) => ReactNode;
+  fixed: ReactNode;
+}) {
   const [col, setCol] = useState<number | null>(null);
   const [what, setWhat] = useState<string | null>(null);
   const [state, setState] = useState<"ok" | "where" | "what" | "bad" | null>(null);
@@ -471,8 +490,7 @@ export function HuntTask({
   const clean = answer === null;
 
   const check = () => {
-    const pairwise = answer && PAIRWISE.includes(answer.rule);
-    const place = clean || col === answer.chordIndex || (pairwise && col === answer.chordIndex - 1);
+    const place = clean || (col !== null && spots.includes(col));
     const kind = clean ? what === "none" : what === answer.rule;
     const next = place && kind ? "ok" : kind ? "where" : place && col !== null && !clean ? "what" : "bad";
     setState(next);
@@ -484,21 +502,18 @@ export function HuntTask({
   return (
     <div>
       <p className="wb-task">
-        <span className="wb-key">{m.key.nameHe}</span>{" "}
-        <Rich text={item.prompt ?? "האזינו, הקישו על האקורד שבו השגיאה, ובחרו מה היא."} />
+        <span className="wb-key">{keyName}</span> <Rich text={prompt} />
         {solved && <span className="wb-solvedmark"> ✓ נפתר</span>}
       </p>
-      <PassageView
-        music={item}
-        showRn
-        activeCol={what === "none" ? null : col}
-        onTap={(c) => {
+      {view({
+        activeCol: what === "none" ? null : col,
+        onTap: (c) => {
           setCol(c);
           if (what === "none") setWhat(null);
           setState(null);
-        }}
-        tones={state === "ok" && answer ? paint([answer], m.chords.length) : undefined}
-      />
+        },
+        found: state === "ok" && !clean,
+      })}
       <Chips
         compact
         label="מה השגיאה?"
@@ -513,31 +528,45 @@ export function HuntTask({
         <button className="play-btn" onClick={check} disabled={!ready}>
           בדיקה
         </button>
-        {!ready && what !== null && <span className="si-hint always">הקישו על האקורד בתווים</span>}
+        {!ready && what !== null && <span className="si-hint always">הקישו על המקום בתווים</span>}
       </div>
       <div className="wb-feedback" aria-live="polite">
         {state === "ok" && (
           <>
-            <span className="wb-ok">נכון!</span> <Rich text={item.why} />
+            <span className="wb-ok">נכון!</span> <Rich text={why} />
           </>
         )}
-        {state === "where" && <span className="wb-bad">השגיאה נכונה, המקום לא. חפשו באקורד אחר.</span>}
+        {state === "where" && <span className="wb-bad">השגיאה נכונה, המקום לא. חפשו במקום אחר.</span>}
         {state === "what" && <span className="wb-bad">המקום נכון. מה בדיוק קורה בו?</span>}
         {state === "bad" && <span className="wb-bad">עוד לא. האזינו שוב ועקבו אחרי כל קול לבדו.</span>}
         {state !== "ok" && fails >= 2 && (
-          <div className="wb-hint">
-            {clean
-              ? "רמז: אולי אין כאן שגיאה בכלל?"
-              : `רמז: ${RULE_HE[answer.rule]}, סביב אקורד ${answer.chordIndex + 1}.`}
-          </div>
+          <div className="wb-hint">{clean ? "רמז: אולי אין כאן שגיאה בכלל?" : `רמז: ${RULE_HE[answer.rule]}, ${hint}.`}</div>
         )}
       </div>
-      {state === "ok" && item.fix && (
-        <div className="wb-solution">
-          <PassageView music={fixedMusic(item)} showRn caption="תיקון אפשרי" />
-        </div>
-      )}
+      {state === "ok" && fixed && <div className="wb-solution">{fixed}</div>}
     </div>
+  );
+}
+
+export function HuntTask({ item, unit, options, ...rest }: ItemProps & { item: HuntItem; unit: number; options: string[] }) {
+  const m = useMemo(() => readMusic(item), [item]);
+  const answer = useMemo(() => huntAnswer(item, unit), [item, unit]);
+  const at = answer?.chordIndex ?? 0;
+  return (
+    <HuntShell
+      prompt={item.prompt ?? "האזינו, הקישו על האקורד שבו השגיאה, ובחרו מה היא."}
+      keyName={m.key.nameHe}
+      options={options}
+      answer={answer}
+      spots={answer && PAIRWISE.includes(answer.rule) ? [at, at - 1] : [at]}
+      why={item.why}
+      hint={`סביב אקורד ${at + 1}`}
+      view={({ found, ...v }) => (
+        <PassageView music={item} showRn {...v} tones={found && answer ? paint([answer], m.chords.length) : undefined} />
+      )}
+      fixed={item.fix && <PassageView music={fixedMusic(item)} showRn caption="תיקון אפשרי" />}
+      {...rest}
+    />
   );
 }
 
@@ -589,7 +618,7 @@ export function EarTask({ item, solved, markSolved }: ItemProps & { item: EarIte
   );
 }
 
-function Options({
+export function Options({
   options,
   picked,
   state,

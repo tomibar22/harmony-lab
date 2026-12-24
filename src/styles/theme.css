@@ -407,6 +407,8 @@ footer.site { text-align: center; color: var(--ink-soft); font-size: 0.8rem; pad
 .wb-solution { margin-top: 0.9rem; padding: 0.8rem 1rem; background: var(--paper-deep); border-radius: 8px; }
 .wb-solution-label { font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 0.3rem; }
 .wb-solution .score { direction: ltr; }
+/* a narrow frame would cost the engraving a whole bar per line */
+@media (max-width: 480px) { .wb-solution { margin-inline: -0.35rem; padding-inline: 0.35rem; } }
 .wb-sig-preview { margin-top: 0.6rem; direction: ltr; }
 
 /* staff input */

@@ -116,6 +116,62 @@ export type QuizItem = {
   };
 };
 
+/** Two voices: a cantus firmus in whole notes and a line against it. */
+export type Duo = {
+  key: KeyRef;
+  cantus: string;
+  /** the counterpoint; in second species it may open with a half rest, "r" */
+  line: string;
+  above: boolean;
+  species: 1 | 2;
+  /** false for a fragment without the opening, or without the ending */
+  starts?: boolean;
+  ends?: boolean;
+};
+
+export type DuoEarItem = Duo & {
+  kind: "duo-ear";
+  prompt: string;
+  options: string[];
+  answer: number;
+  why: string;
+  bpm?: number;
+};
+
+export type DuoQuizItem = Duo & {
+  kind: "duo-quiz";
+  prompt: string;
+  options: string[];
+  answer: number;
+  why: string;
+  /** print the intervals between the staves */
+  intervals?: boolean;
+  /** notes of the counterpoint to point at */
+  marks?: number[];
+};
+
+/** Write the number of each interval. */
+export type DuoLabelItem = Duo & { kind: "duo-label"; prompt: string; palette: string; fixed?: number[]; why?: string };
+
+export type DuoWriteItem = Duo & {
+  kind: "duo-write";
+  prompt: string;
+  /** notes of the line printed in advance */
+  hints?: number[];
+  remark?: string;
+};
+
+export type DuoHuntItem = Duo & {
+  kind: "duo-hunt";
+  prompt?: string;
+  plant: RuleId | null;
+  /** the line, corrected */
+  fix?: string;
+  why: string;
+};
+
+export type DuoItem = DuoEarItem | DuoQuizItem | DuoLabelItem | DuoWriteItem | DuoHuntItem;
+
 export type OpenItem = {
   kind: "open";
   prompt: string;
@@ -124,7 +180,7 @@ export type OpenItem = {
   music?: Music & { showRn?: boolean };
 };
 
-export type Item = WriteItem | HuntItem | LabelItem | EarItem | QuizItem | OpenItem;
+export type Item = WriteItem | HuntItem | LabelItem | EarItem | QuizItem | OpenItem | DuoItem;
 
 export type Exercise = { id: string; title: string; instructions: string; items: Item[] };
 
@@ -188,7 +244,7 @@ const CONTENT: RuleId[] = ["wrong-tone", "wrong-bass", "incomplete", "crossing",
 export const PAIRWISE: RuleId[] = [
   "parallel-fifths", "parallel-octaves", "hidden-fifths", "hidden-octaves", "overlap", "leading-tone",
   "seventh-resolution", "seventh-preparation", "melodic", "melodic-leap", "unequal-fifths", "cross-relation",
-  "six-four",
+  "six-four", "direct", "interval-run",
 ];
 
 const optionsFor = (
@@ -293,5 +349,11 @@ export const RULE_HE: Record<RuleId, string> = {
   "chromatic-tone": "צליל כרומטי לא מטופל",
   syntax: "סדר אקורדים שגוי",
   "weak-strong": "חזרה אל פעמה חזקה",
+  dissonance: "דיסוננס אסור",
+  direct: "תנועה ישרה אל מרווח זך",
+  frame: "פתיחה או סיום שגויים",
+  "interval-run": "יותר מדי מרווחים מקבילים",
+  unison: "פרימה באמצע הדרך",
+  line: "קו לא מאוזן",
   task: "דרישת התרגיל",
 };

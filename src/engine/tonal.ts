@@ -33,6 +33,12 @@ import {
 
 /** First unit in which a rule is taught - from there on it is checked. */
 export const RULE_UNIT: Record<RuleId, number> = {
+  dissonance: 5,
+  direct: 5,
+  frame: 5,
+  "interval-run": 5,
+  unison: 5,
+  line: 5,
   range: 6,
   spacing: 6,
   crossing: 6,

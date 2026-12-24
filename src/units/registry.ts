@@ -95,6 +95,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "קאנטוס פירמוס, סוגי תנועה, חמשת המינים וההשהיה.",
     ready: true,
     component: lazy(() => import("./unit05/Unit05").then((m) => ({ default: m.Unit05 }))),
+    workbook: lazy(() => import("./unit05/Workbook05").then((m) => ({ default: m.Workbook05 }))),
   },
   {
     id: "06",

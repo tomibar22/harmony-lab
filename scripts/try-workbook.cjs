@@ -33,7 +33,7 @@ const file = fs.readdirSync(dir).find((f) => /^wb.*data\.ts$/.test(f));
 const entry = path.join(tmp, "e.ts");
 fs.writeFileSync(
   entry,
-  `export * from ${JSON.stringify(path.join(dir, file))};\nexport { lockedCells, huntAnswer } from ${JSON.stringify(path.join(root, "src/workbook/tasks.ts"))};`
+  `export * from ${JSON.stringify(path.join(dir, file))};\nexport { lockedCells, huntAnswer } from ${JSON.stringify(path.join(root, "src/workbook/tasks.ts"))};\nexport { duoAnswer, duoIntervals } from ${JSON.stringify(path.join(root, "src/workbook/duoLogic.ts"))};`
 );
 execFileSync(esbuild, [entry, "--bundle", "--platform=node", "--format=cjs", `--outfile=${tmp}/d.cjs`, "--log-level=error"]);
 const mod = require(`${tmp}/d.cjs`);
@@ -89,10 +89,12 @@ const parse = (t) => {
         (await card.locator(".wb-feedback, .wb-violations").allInnerTexts()).filter(Boolean).join(" | ");
       const press = (t) => card.getByRole("button", { name: t, exact: true }).first().click();
       await snap("0");
-      if (it.kind === "open") {
+      const duo = it.kind.startsWith("duo-");
+      const kind = it.kind.replace("duo-", "");
+      if (kind === "open") {
         await press("עשיתי");
         report(true, name, "open");
-      } else if (it.kind === "ear" || it.kind === "quiz") {
+      } else if (kind === "ear" || kind === "quiz") {
         const wrong = it.options.findIndex((_, j) => j !== it.answer);
         await card.locator(".wb-option").nth(wrong).click();
         const a = await said();
@@ -101,9 +103,9 @@ const parse = (t) => {
         await p.waitForTimeout(100);
         await snap("1");
         report(!a.includes("נכון!") && b.includes("נכון!"), name, `${a} // ${b}`);
-      } else if (it.kind === "hunt") {
+      } else if (kind === "hunt") {
         const plants = [...new Set(ex.items.map((x) => x.plant).filter(Boolean)), "none"];
-        const ans = mod.huntAnswer(it, book.unit);
+        const ans = duo ? mod.duoAnswer(it) : mod.huntAnswer(it, book.unit);
         const chip = (r) => card.locator(".wb-chip").nth(plants.indexOf(r)).click();
         const tapCol = async (c) => {
           const band = card.locator(`[data-col="${c}"]`).first();
@@ -123,8 +125,8 @@ const parse = (t) => {
         await p.waitForTimeout(150);
         await snap("1");
         report(!a.includes("נכון!") && b.includes("נכון!"), name, `${a} // ${b}`);
-      } else if (it.kind === "label") {
-        const labels = it.rn.trim().split(/\s+/);
+      } else if (kind === "label") {
+        const labels = duo ? mod.duoIntervals(it) : it.rn.trim().split(/\s+/);
         const pal = it.palette.trim().split(/\s+/);
         const next = () => card.locator('.pe-key[aria-label="לתו הבא"]').click();
         const prev = card.locator('.pe-key[aria-label="לתו הקודם"]');
@@ -147,15 +149,11 @@ const parse = (t) => {
         const b = await said();
         await snap("1");
         report(!a.includes("נכון, כל") && b.includes("נכון, כל"), name, `${a} // ${b}`);
-      } else if (it.kind === "write") {
-        const labels = it.rn.trim().split(/\s+/);
-        const n = labels.length;
-        const locked = mod.lockedCells(it, n);
+      } else if (kind === "write") {
         const staff = card.locator(".pe-staff");
         const saved = () =>
           p.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? "null"), `hl-wb-${unit}-work-${ex.id}-${i}`);
         const prev = card.locator('.pe-key[aria-label="לתו הקודם"]');
-        const open = V.filter((_, vi) => locked[vi].some((x) => !x));
         const enter = async (vi, j, t) => {
           const want = parse(t);
           await p.keyboard.press(L[want.letter].toLowerCase());
@@ -177,44 +175,65 @@ const parse = (t) => {
           if (got.letter !== want.letter || got.octave !== want.octave || got.alter !== want.alter)
             throw new Error(`${name}: could not enter ${t}, got ${JSON.stringify(got)}`);
         };
-        if (it.harmony === "choose") {
-          const pal = it.palette.trim().split(/\s+/);
-          while (await prev.isEnabled()) await prev.click();
-          for (let j = 0; j < n; j++) {
-            if (!it.fixed?.includes(j)) await card.locator(".pe-rn").nth(pal.indexOf(labels[j])).click();
-            if (j < n - 1) await card.locator('.pe-key[aria-label="לתו הבא"]').click();
-          }
-        }
-        for (const v of [...open].reverse()) {
-          const vi = V.indexOf(v);
-          if (open.length > 1) await card.locator(".si-voice", { hasText: HE[v] }).click();
+        // spoil the last note entered, check, repair, check
+        const verify = async (vi, j, t) => {
+          await p.keyboard.press("ArrowUp");
+          await press("בדיקה");
+          const a = await said();
+          await snap("1");
+          await staff.focus();
+          await enter(vi, j, t);
+          await press("בדיקה");
+          const b = await said();
+          const modelBtn = card.getByRole("button", { name: "פתרון לדוגמה" });
+          if (await modelBtn.count()) await modelBtn.click();
+          await p.waitForTimeout(150);
+          await snap("2");
+          report(!a.includes("נכון") && b.includes("נכון, כל הכבוד"), name, `${a} // ${b}`);
+        };
+        if (duo) {
+          const vi = it.above ? 0 : 1;
+          const line = it.line.trim().split(/\s+/);
+          const cells = line.map((_, j) => j).filter((j) => line[j] !== "r" && !it.hints?.includes(j));
+          await staff.focus();
           while (await prev.isEnabled()) await prev.click();
           await staff.focus();
-          const line = it.lines[v].trim().split(/\s+/);
-          const cells = line.map((_, j) => j).filter((j) => it.harmony === "choose" || !locked[vi][j]);
           for (const [q, j] of cells.entries()) {
-            if (!locked[vi][j]) await enter(vi, j, line[j]);
+            await enter(vi, j, line[j]);
             if (q < cells.length - 1) await p.keyboard.press("ArrowRight");
           }
+          const j = cells[cells.length - 1];
+          await verify(vi, j, line[j]);
+        } else {
+          const labels = it.rn.trim().split(/\s+/);
+          const n = labels.length;
+          const locked = mod.lockedCells(it, n);
+          const open = V.filter((_, vi) => locked[vi].some((x) => !x));
+          if (it.harmony === "choose") {
+            const pal = it.palette.trim().split(/\s+/);
+            while (await prev.isEnabled()) await prev.click();
+            for (let j = 0; j < n; j++) {
+              if (!it.fixed?.includes(j)) await card.locator(".pe-rn").nth(pal.indexOf(labels[j])).click();
+              if (j < n - 1) await card.locator('.pe-key[aria-label="לתו הבא"]').click();
+            }
+          }
+          for (const v of [...open].reverse()) {
+            const vi = V.indexOf(v);
+            if (open.length > 1) await card.locator(".si-voice", { hasText: HE[v] }).click();
+            while (await prev.isEnabled()) await prev.click();
+            await staff.focus();
+            const line = it.lines[v].trim().split(/\s+/);
+            const cells = line.map((_, j) => j).filter((j) => it.harmony === "choose" || !locked[vi][j]);
+            for (const [q, j] of cells.entries()) {
+              if (!locked[vi][j]) await enter(vi, j, line[j]);
+              if (q < cells.length - 1) await p.keyboard.press("ArrowRight");
+            }
+          }
+          const v = open[0];
+          const vi = V.indexOf(v);
+          const j = locked[vi].lastIndexOf(false);
+          await verify(vi, j, it.lines[v].trim().split(/\s+/)[j]);
         }
-        // spoil the last note of the last voice, check, repair, check
-        const v = open[0];
-        const vi = V.indexOf(v);
-        const j = locked[vi].lastIndexOf(false);
-        const line = it.lines[v].trim().split(/\s+/);
-        await p.keyboard.press("ArrowUp");
-        await press("בדיקה");
-        const a = await said();
-        await snap("1");
-        await staff.focus();
-        await enter(vi, j, line[j]);
-        await press("בדיקה");
-        const b = await said();
-        const modelBtn = card.getByRole("button", { name: "פתרון לדוגמה" });
-        if (await modelBtn.count()) await modelBtn.click();
-        await p.waitForTimeout(150);
-        await snap("2");
-        report(!a.includes("נכון") && b.includes("נכון, כל הכבוד"), name, `${a} // ${b}`);
       }
       const wide = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (wide > 1) report(false, name, `page scrolls sideways by ${wide}px`);

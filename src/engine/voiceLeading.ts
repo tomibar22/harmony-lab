@@ -44,6 +44,13 @@ export type RuleId =
   | "chromatic-tone"
   | "syntax"
   | "weak-strong"
+  // two-voice counterpoint (see counterpoint.ts)
+  | "dissonance"
+  | "direct"
+  | "frame"
+  | "interval-run"
+  | "unison"
+  | "line"
   // exercise constraints, phrased by the task itself
   | "task";
 

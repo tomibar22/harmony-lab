@@ -3,6 +3,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { SeqEvent } from "../../engine/audio";
 
 /* ---------------- Fux's cantus firmus in D (Gradus ad Parnassum, 1725) ---------------- */
@@ -407,6 +408,11 @@ export function Unit05() {
         <Drill title="מקבילות - מותר או אסור?" generate={parallelQuestion} />
         <Drill title="שלבי ההשהיה" generate={suspensionQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="05"
+        blurb="‏שני קולות מול קאנטוס: מין ראשון ומין שני. המנוע בודק כל קו חוקי, ומסביר מה מפריע."
+      />
 
       <NextUnit current={5}>
         <b>הבא בתור - יחידה 6: כתיבה בארבעה קולות.</b> הקונטרפונקט פוגש את האקורדים: מקהלת סופרן–אלט–טנור–בס,
