@@ -17,6 +17,14 @@ export const uses =
     return { message: times === 1 ? `חסר כאן ${list(labels)} - התרגיל מבקש אחד לפחות` : `צריך לפחות ${times} פעמים ${list(labels)}` };
   };
 
+/** At least `n` different chords out of the given labels. */
+export const variety =
+  (labels: string[], n: number): Constraint =>
+  ({ labels: mine }) =>
+    new Set(mine.filter((l) => labels.includes(l))).size >= n
+      ? null
+      : { message: `התרגיל מבקש לפחות ${n} אקורדים שונים מתוך ${labels.map(displayLabel).join(", ")}` };
+
 export const avoids =
   (labels: string[], why = ""): Constraint =>
   ({ labels: mine }) => {

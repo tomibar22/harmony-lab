@@ -3,6 +3,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, Fig, FigText, PlayButton, Rn, Section, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 
 /* ---------------- V7 and its three inversions, side by side ---------------- */
@@ -362,6 +363,11 @@ export function Unit09() {
         <Drill title="פתרונות ותפקידים" generate={resolveQuestion} />
         <Drill title="קריאת ספרורים" generate={figureQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="09"
+        blurb="איזה היפוך שמעתם, סופרן אחד עם כמה בסים, ציד שגיאות, בס ממוספר והרמוניזציה של סופרן עם V65, V43 ו־V42."
+      />
 
       <NextUnit current={9}>
         <b>הבא בתור - יחידה 10: בדרך אל V.</b> עד עכשיו הגענו לדומיננטה ישירות מהטוניקה. ‏IV, ‏II

@@ -134,6 +134,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "‏6/5, ‏4/3 ו־4/2 - הדומיננטה בכל מצביה, שלמה תמיד, וקו הבס הגדול.",
     ready: true,
     component: lazy(() => import("./unit09/Unit09").then((m) => ({ default: m.Unit09 }))),
+    workbook: lazy(() => import("./unit09/Workbook09").then((m) => ({ default: m.Workbook09 }))),
   },
   {
     id: "10",
