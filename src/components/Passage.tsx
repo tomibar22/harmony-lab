@@ -1,0 +1,654 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  Accidental,
+  Beam,
+  Dot,
+  Formatter,
+  GhostNote,
+  Renderer,
+  Stave,
+  StaveConnector,
+  StaveNote,
+  StaveTie,
+  StemmableNote,
+  TickContext,
+  Voice,
+} from "vexflow";
+import { playNote } from "../engine/audio";
+import { SpelledPitch, diaOf, midiOf, vexKeyOf } from "../workbook/pitch";
+import { drawBracket, drawDegree, drawFigures, drawNumeral, svgEl } from "./engraveText";
+
+/* A multi-measure, multi-voice passage on a grand staff.
+ *
+ * Unlike `SatbScores` (whole-note chords in one line) it knows rhythm, barlines
+ * and system breaks, and it wraps to the width it is given, so a phone gets
+ * more systems rather than smaller notes. Column positions are computed here
+ * and not by VexFlow's formatter: while a student writes, notes must not dance. */
+
+export type PNote = {
+  /** null = an empty cell waiting for a note */
+  p: SpelledPitch | null;
+  /** length in quarter notes */
+  dur: number;
+  rest?: boolean;
+  /** tied to the next note of the voice */
+  tie?: boolean;
+};
+export type PVoice = { staff: 0 | 1; stem?: 1 | -1; notes: PNote[] };
+
+export type CellTone = "ok" | "bad" | "warn" | "soft" | "active" | "mark";
+export type Bracket = { from: number; to: number; text: string };
+
+export type PassageTap = { col: number; staff: 0 | 1 | null; dia: number };
+
+type Props = {
+  voices: PVoice[];
+  keySig: string;
+  meter?: [number, number];
+  /** measure lengths in quarters; omit for unbarred notes */
+  bars?: number[];
+  /** roman numerals per column */
+  numerals?: (string | null)[];
+  numeralTones?: (CellTone | null)[];
+  /** figured bass per column */
+  figures?: (string[] | null)[];
+  /** scale degrees of the soprano per column */
+  degrees?: (string | null)[];
+  /** short captions above the system, spanning columns */
+  brackets?: Bracket[];
+  /** colour of one cell: tones[voice][note] */
+  tones?: (CellTone | null)[][];
+  highlight?: number | null;
+  activeCol?: number | null;
+  /** per voice: where to draw the dashed placeholder in the active column */
+  placeholders?: { voice: number; at: SpelledPitch; active: boolean }[];
+  onTap?: (tap: PassageTap) => void;
+  /** keep the staves at a steady distance while notes are being written */
+  steady?: boolean;
+  label: string;
+};
+
+const BOTTOM = [30, 18]; // E4, G2
+const TOP = [38, 26]; // F5, A3
+const DUR: [number, string, number][] = [
+  [6, "w", 1],
+  [4, "w", 0],
+  [3, "h", 1],
+  [2, "h", 0],
+  [1.5, "q", 1],
+  [1, "q", 0],
+  [0.75, "8", 1],
+  [0.5, "8", 0],
+  [0.375, "16", 1],
+  [0.25, "16", 0],
+];
+const vexDur = (d: number) => DUR.find(([q]) => Math.abs(q - d) < 1e-6) ?? DUR[5];
+const ACC: Record<number, string> = { [-2]: "bb", [-1]: "b", 0: "n", 1: "#", 2: "##" };
+
+function cssVar(name: string): string {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+export function useThemeVersion(): number {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    const bump = () => setV((x) => x + 1);
+    const mo = new MutationObserver(bump);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    mq.addEventListener("change", bump);
+    return () => {
+      mo.disconnect();
+      mq.removeEventListener("change", bump);
+    };
+  }, []);
+  return v;
+}
+
+const SHARP_ORDER = [3, 0, 4, 1, 5, 2, 6];
+const MAJOR_SHARPS: Record<string, number> = {
+  C: 0, G: 1, D: 2, A: 3, E: 4, B: 5, "F#": 6, "C#": 7,
+  F: -1, Bb: -2, Eb: -3, Ab: -4, Db: -5, Gb: -6, Cb: -7,
+};
+const MINOR_SHARPS: Record<string, number> = {
+  Am: 0, Em: 1, Bm: 2, "F#m": 3, "C#m": 4, "G#m": 5, "D#m": 6, "A#m": 7,
+  Dm: -1, Gm: -2, Cm: -3, Fm: -4, Bbm: -5, Ebm: -6, Abm: -7,
+};
+
+/** Alteration each letter gets from a key signature. */
+export function signatureAlters(keySig: string): number[] {
+  const n = MAJOR_SHARPS[keySig] ?? MINOR_SHARPS[keySig] ?? 0;
+  const out = [0, 0, 0, 0, 0, 0, 0];
+  if (n > 0) SHARP_ORDER.slice(0, n).forEach((l) => (out[l] = 1));
+  if (n < 0) [...SHARP_ORDER].reverse().slice(0, -n).forEach((l) => (out[l] = -1));
+  return out;
+}
+
+export type Grid = {
+  /** onset of each column, in quarters */
+  onsets: number[];
+  /** column of every note: cols[voice][note] */
+  cols: number[][];
+  /** measures as column ranges [first, last] with start time and length */
+  measures: { first: number; last: number; start: number; len: number }[];
+  total: number;
+};
+
+const near = (a: number, b: number) => Math.abs(a - b) < 1e-6;
+
+/** Where every note stands in time. Shared by the engraver and the editor. */
+export function gridOf(voices: PVoice[], bars?: number[]): Grid {
+  const starts = voices.map((v) => {
+    let t = 0;
+    return v.notes.map((n) => {
+      const at = t;
+      t += n.dur;
+      return at;
+    });
+  });
+  const onsets = [...new Set(starts.flat().map((x) => Math.round(x * 1e4) / 1e4))].sort((a, b) => a - b);
+  const cols = starts.map((v) => v.map((t) => onsets.findIndex((o) => near(o, t))));
+  const total = Math.max(...voices.map((v) => v.notes.reduce((s, n) => s + n.dur, 0)));
+  const measures: Grid["measures"] = [];
+  let t = 0;
+  for (const len of bars ?? onsets.map((o, i) => (onsets[i + 1] ?? total) - o)) {
+    const inside = onsets.map((o, i) => ({ o, i })).filter(({ o }) => o >= t - 1e-6 && o < t + len - 1e-6);
+    if (inside.length) measures.push({ first: inside[0].i, last: inside[inside.length - 1].i, start: t, len });
+    t += len;
+  }
+  return { onsets, cols, measures, total };
+}
+
+const colWidth = (dur: number) =>
+  dur >= 4 ? 62 : dur >= 3 ? 56 : dur >= 2 ? 50 : dur >= 1.5 ? 46 : dur >= 1 ? 42 : dur >= 0.5 ? 31 : 26;
+const PAD_L = 21;
+
+type SystemBox = {
+  y: number;
+  upperTop: number;
+  lowerTop: number;
+  bottom: number;
+  colX: Map<number, number>;
+};
+
+export function Passage(props: Props) {
+  const { voices, keySig, meter, bars, highlight, label } = props;
+  const hostRef = useRef<HTMLDivElement>(null);
+  const [cssWidth, setCssWidth] = useState(0);
+  const theme = useThemeVersion();
+  const bands = useRef<Map<number, SVGRectElement>>(new Map());
+  const colEls = useRef<Map<number, SVGGElement[]>>(new Map());
+  const tapRef = useRef(props.onTap);
+  tapRef.current = props.onTap;
+
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host) return;
+    const measure = () => setCssWidth(Math.floor(host.clientWidth));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(host);
+    return () => ro.disconnect();
+  }, []);
+
+  const sig = JSON.stringify([
+    voices, keySig, meter, bars, props.numerals, props.numeralTones, props.figures, props.degrees,
+    props.brackets, props.tones, props.activeCol, props.placeholders, props.steady,
+  ]);
+
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!host || cssWidth < 40) return;
+    host.innerHTML = "";
+    bands.current = new Map();
+    colEls.current = new Map();
+
+    const color = {
+      notation: cssVar("--notation") || "#2a333e",
+      ink: cssVar("--ink"),
+      soft: cssVar("--ink-soft"),
+      ok: cssVar("--stable"),
+      bad: cssVar("--accent"),
+      warn: cssVar("--gold"),
+      active: cssVar("--gold"),
+      mark: cssVar("--accent"),
+      band: cssVar("--gold-soft"),
+    };
+    const scale = cssWidth < 480 ? 1.14 : 1.24;
+    const W = cssWidth / scale;
+
+    const grid = gridOf(voices, bars);
+    const { onsets, cols, measures, total } = grid;
+    const barred = !!bars;
+    const durOf = (c: number) => (onsets[c + 1] ?? total) - onsets[c];
+    const alters = signatureAlters(keySig);
+    const staves = [...new Set(voices.map((v) => v.staff))].sort() as (0 | 1)[];
+
+    /* ---- how much room the notes need above and below each staff ---- */
+    const reach = (staff: 0 | 1, m0: number, m1: number) => {
+      let up = 0;
+      let down = 0;
+      voices.forEach((v, vi) => {
+        if (v.staff !== staff) return;
+        v.notes.forEach((n, ni) => {
+          if (!n.p || cols[vi][ni] < m0 || cols[vi][ni] > m1) return;
+          const d = diaOf(n.p);
+          const stem = n.dur >= 4 ? 0 : 33;
+          const dir = v.stem ?? (d >= (BOTTOM[staff] + TOP[staff]) / 2 ? -1 : 1);
+          up = Math.max(up, (d - TOP[staff]) * 5 + (dir === 1 ? stem : 0) + 6);
+          down = Math.max(down, (BOTTOM[staff] - d) * 5 + (dir === -1 ? stem : 0) + 6);
+        });
+      });
+      return { up, down };
+    };
+
+    /* ---- break measures into systems ---- */
+    const probe = (first: boolean) => {
+      const st = new Stave(0, 0, 400);
+      st.addClef("treble");
+      st.addKeySignature(keySig);
+      if (first && meter && barred) st.addTimeSignature(`${meter[0]}/${meter[1]}`);
+      Stave.formatBegModifiers([st]);
+      return st.getNoteStartX();
+    };
+    const begFirst = probe(true);
+    const begRest = probe(false);
+    const X0 = staves.length > 1 ? 15 : 4;
+    const natural = (m: Grid["measures"][number]) => {
+      let w = barred ? PAD_L : 6;
+      for (let c = m.first; c <= m.last; c++) w += colWidth(durOf(c));
+      return w;
+    };
+    const systems: Grid["measures"][] = [];
+    let row: Grid["measures"] = [];
+    let used = X0 + begFirst;
+    const limit = W - 5;
+    // measures may be squeezed a little before a line is broken
+    const SQUEEZE = 0.86;
+    for (const m of measures) {
+      const w = natural(m) * SQUEEZE;
+      if (row.length && used + w > limit) {
+        systems.push(row);
+        row = [];
+        used = X0 + begRest;
+      }
+      row.push(m);
+      used += w;
+    }
+    if (row.length) systems.push(row);
+    // an orphan measure on the last line borrows a neighbour
+    if (systems.length > 1) {
+      const last = systems[systems.length - 1];
+      const prev = systems[systems.length - 2];
+      if (last.length === 1 && prev.length > 2) last.unshift(prev.pop()!);
+    }
+
+    const renderer = new Renderer(host as HTMLDivElement, Renderer.Backends.SVG);
+    renderer.resize(W, 4000);
+    const ctx = renderer.getContext();
+    const svg = host.querySelector("svg")!;
+    const under = svgEl(svg, "g", {}); // column bands sit behind the notes
+    svg.insertBefore(under, svg.firstChild);
+
+    const boxes: SystemBox[] = [];
+    const noteOf: (StaveNote | null)[][] = voices.map((v) => v.notes.map(() => null));
+    const systemOfCol = new Map<number, number>();
+
+    let y = 2;
+    systems.forEach((sys, si) => {
+      const c0 = sys[0].first;
+      const c1 = sys[sys.length - 1].last;
+      const r = { 0: reach(0, c0, c1), 1: reach(1, c0, c1) };
+      const hasBracket = props.brackets?.some((b) => b.from <= c1 && b.to >= c0);
+      const captions = (props.degrees ? 20 : 0) + (hasBracket ? 24 : 0);
+      const floor = props.steady ? 30 : 12;
+      const upTop = Math.max(floor, r[staves[0]].up) + captions;
+      const upperTop = y + upTop; // y of the top line of the first staff
+      const gap = staves.length > 1 ? Math.max(props.steady ? 62 : 44, r[0].down + r[1].up + 4) : 0;
+      const lowerTop = staves.length > 1 ? upperTop + 40 + gap : upperTop;
+      const downMost = Math.max(props.steady ? 30 : 12, r[staves[staves.length - 1]].down);
+      const lowerBottom = lowerTop + 40;
+
+      const beg = si === 0 ? begFirst : begRest;
+      const natTotal = sys.reduce((s, m) => s + natural(m), 0);
+      const room = limit - X0 - beg;
+      const isLast = si === systems.length - 1;
+      const stretch = Math.min(room / natTotal, isLast || systems.length === 1 ? 1.35 : 1.8);
+
+      const colX = new Map<number, number>();
+      let x = X0;
+      const first: Stave[] = [];
+      sys.forEach((m, mi) => {
+        const lead = mi === 0 ? beg : 0;
+        const w = lead + natural(m) * stretch;
+        const pair = staves.map((staff) => {
+          const top = staff === staves[0] ? upperTop : lowerTop;
+          const st = new Stave(x, top - 40, w);
+          if (mi === 0) {
+            st.addClef(staff === 0 ? "treble" : "bass");
+            st.addKeySignature(keySig);
+            if (si === 0 && meter && barred) st.addTimeSignature(`${meter[0]}/${meter[1]}`);
+          }
+          const final = isLast && mi === sys.length - 1;
+          st.setBegBarType(1 + 6); // NONE: the previous measure drew the line
+          st.setEndBarType(!barred && !final ? 7 : final ? 3 : 1);
+          return st;
+        });
+        Stave.formatBegModifiers(pair);
+        if (mi === 0) first.push(...pair);
+        pair.forEach((st) => st.setContext(ctx).draw());
+
+        // column positions, ours and not the formatter's
+        let cx = x + lead + (barred ? PAD_L : 6) * stretch;
+        for (let c = m.first; c <= m.last; c++) {
+          colX.set(c, cx);
+          systemOfCol.set(c, si);
+          cx += colWidth(durOf(c)) * stretch;
+        }
+
+        /* ---- the voices of this measure ---- */
+        const all: Voice[] = [];
+        const byStaff: { stave: Stave; voices: Voice[] }[] = pair.map((stave) => ({ stave, voices: [] }));
+        const beams: Beam[] = [];
+        const state = pair.map(() => new Map<number, number>()); // accidentals in force
+        const fresh: { col: number; staffIdx: number; sn: StaveNote; p: SpelledPitch }[] = [];
+
+        voices.forEach((v, vi) => {
+          const staffIdx = staves.indexOf(v.staff);
+          const ticks: StemmableNote[] = [];
+          let group: StaveNote[] = [];
+          let groupBeat = -1;
+          const flush = () => {
+            if (group.length > 1) beams.push(new Beam(group));
+            group = [];
+          };
+          v.notes.forEach((n, ni) => {
+            const c = cols[vi][ni];
+            if (c < m.first || c > m.last) return;
+            const [, vd, dots] = vexDur(n.dur);
+            if (!n.p && !n.rest) {
+              flush();
+              ticks.push(new GhostNote({ duration: vd, dots }));
+              return;
+            }
+            const sn = n.rest
+              ? new StaveNote({ keys: [v.staff === 0 ? "b/4" : "d/3"], duration: `${vd}r`, dots, clef: v.staff === 0 ? "treble" : "bass" })
+              : new StaveNote({
+                  keys: [vexKeyOf(n.p!)],
+                  duration: vd,
+                  dots,
+                  clef: v.staff === 0 ? "treble" : "bass",
+                  ...(v.stem ? { stemDirection: v.stem } : { autoStem: true }),
+                });
+            if (dots) Dot.buildAndAttach([sn]);
+            ticks.push(sn);
+            if (n.rest) {
+              flush();
+              return;
+            }
+            noteOf[vi][ni] = sn;
+            fresh.push({ col: c, staffIdx, sn, p: n.p! });
+            const beat = Math.floor((onsets[c] - m.start) / 1 + 1e-6);
+            if (n.dur < 1) {
+              if (beat !== groupBeat) flush();
+              groupBeat = beat;
+              group.push(sn);
+            } else flush();
+          });
+          flush();
+          if (!ticks.length) return;
+          const voice = new Voice({ numBeats: 4, beatValue: 4 }).setMode(Voice.Mode.SOFT);
+          voice.addTickables(ticks);
+          all.push(voice);
+          byStaff[staffIdx].voices.push(voice);
+        });
+
+        // accidentals: a line keeps its alteration until the barline
+        fresh.sort((p, q) => p.col - q.col);
+        for (const col of new Set(fresh.map((f) => f.col))) {
+          const now = fresh.filter((f) => f.col === col);
+          const written = new Set<string>();
+          for (const f of now) {
+            const dia = diaOf(f.p);
+            const inForce = (barred ? state[f.staffIdx].get(dia) : undefined) ?? alters[f.p.letter];
+            const id = `${f.staffIdx}:${dia}:${f.p.alter}`;
+            if (inForce !== f.p.alter && !written.has(id)) {
+              f.sn.addModifier(new Accidental(ACC[f.p.alter]), 0);
+              written.add(id);
+            }
+          }
+          now.forEach((f) => state[f.staffIdx].set(diaOf(f.p), f.p.alter));
+        }
+
+        const spine = new Voice({ numBeats: 4, beatValue: 4 }).setMode(Voice.Mode.SOFT);
+        const spineTicks: GhostNote[] = [];
+        for (let c = m.first; c <= m.last; c++) {
+          const [, vd, dots] = vexDur(durOf(c));
+          spineTicks.push(new GhostNote({ duration: vd, dots }));
+        }
+        spine.addTickables(spineTicks);
+
+        const fmt = new Formatter();
+        byStaff.forEach(({ voices: vs }) => vs.length && fmt.joinVoices(vs));
+        fmt.joinVoices([spine]);
+        fmt.format([...all, spine], w - lead);
+        spineTicks.forEach((g, k) => {
+          g.setStave(pair[0]);
+          const tc = g.getTickContext() as TickContext;
+          tc.setX(tc.getX() + colX.get(m.first + k)! - g.getAbsoluteX());
+        });
+        byStaff.forEach(({ stave, voices: vs }) => vs.forEach((voice) => voice.draw(ctx, stave)));
+        beams.forEach((b) => b.setContext(ctx).draw());
+        x += w;
+      });
+
+      if (staves.length > 1) {
+        new StaveConnector(first[0], first[1]).setType(StaveConnector.type.BRACE).setContext(ctx).draw();
+        new StaveConnector(first[0], first[1]).setType(StaveConnector.type.SINGLE_LEFT).setContext(ctx).draw();
+        // barlines run through both staves
+        if (barred) {
+          let bx = X0;
+          sys.forEach((m, mi) => {
+            bx += (mi === 0 ? beg : 0) + natural(m) * stretch;
+            svgEl(svg, "path", {
+              d: `M ${bx + 0.5} ${upperTop + 40} L ${bx + 0.5} ${lowerTop}`,
+              stroke: color.notation,
+              "stroke-width": 1,
+              fill: "none",
+            });
+          });
+        }
+      }
+
+      /* ---- text around the system ---- */
+      let textY = lowerBottom + downMost + 6;
+      if (props.figures) {
+        let rows = 1;
+        for (let c = c0; c <= c1; c++) {
+          const f = props.figures[c];
+          if (!f?.length) continue;
+          drawFigures(svg, f, colX.get(c)! + 6, textY + 8, color.ink);
+          rows = Math.max(rows, f.length);
+        }
+        textY += rows * 12 + 6;
+      }
+      if (props.numerals) {
+        textY += 12;
+        for (let c = c0; c <= c1; c++) {
+          const n = props.numerals[c];
+          if (!n) continue;
+          const tone = props.numeralTones?.[c];
+          drawNumeral(svg, n, colX.get(c)! + 6, textY, tone ? color[tone] : color.ink);
+        }
+        textY += 7;
+      }
+      const capY = upperTop - upTop + captions;
+      props.degrees?.forEach((d, c) => {
+        if (d && c >= c0 && c <= c1) drawDegree(svg, d, colX.get(c)! + 6, capY - 4, color.soft);
+      });
+      props.brackets?.forEach((b) => {
+        const from = Math.max(b.from, c0);
+        const to = Math.min(b.to, c1);
+        if (from > to) return;
+        const by = capY - (props.degrees ? 20 : 0) - 6;
+        drawBracket(svg, colX.get(from)! - 6, colX.get(to)! + 18, by, b.text, color.soft);
+      });
+
+      const bottom = textY + 4;
+      boxes.push({ y, upperTop, lowerTop, bottom, colX });
+      y = bottom + 12;
+    });
+
+    /* ---- ties, also across the end of a line ---- */
+    voices.forEach((v, vi) =>
+      v.notes.forEach((n, ni) => {
+        const next = v.notes[ni + 1];
+        if (!n.tie || !n.p || !next?.p) return;
+        const [a, b] = [noteOf[vi][ni]!, noteOf[vi][ni + 1]!];
+        const same = systemOfCol.get(cols[vi][ni]) === systemOfCol.get(cols[vi][ni + 1]);
+        const draw = (firstNote: StaveNote | null, lastNote: StaveNote | null) =>
+          new StaveTie({ firstNote: firstNote ?? undefined, lastNote: lastNote ?? undefined, firstIndexes: [0], lastIndexes: [0] } as never)
+            .setContext(ctx)
+            .draw();
+        if (same) draw(a, b);
+        else {
+          draw(a, null);
+          draw(null, b);
+        }
+      })
+    );
+
+    /* ---- theme colours ---- */
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", label);
+    svg.setAttribute("fill", color.notation);
+    svg.setAttribute("stroke", color.notation);
+    svg.querySelectorAll('[stroke="#444"],[stroke="#999999"],[stroke="black"]').forEach((el) => el.removeAttribute("stroke"));
+    svg.querySelectorAll('[fill="#444"],[fill="black"]').forEach((el) => el.removeAttribute("fill"));
+
+    const paint = (el: SVGGElement | null, c: string) => {
+      if (!el) return;
+      el.style.fill = c;
+      el.style.stroke = c;
+    };
+    noteOf.forEach((row, vi) =>
+      row.forEach((sn, ni) => {
+        if (!sn) return;
+        const el = (sn as unknown as { getSVGElement?: () => SVGGElement | undefined }).getSVGElement?.() ?? null;
+        if (!el) return;
+        const tone = props.tones?.[vi]?.[ni];
+        if (tone) paint(el, color[tone]);
+        el.dataset.base = tone ? color[tone] : "";
+        const c = cols[vi][ni];
+        colEls.current.set(c, [...(colEls.current.get(c) ?? []), el]);
+      })
+    );
+
+    /* ---- column bands: the active column, and playback ---- */
+    boxes.forEach((box) =>
+      box.colX.forEach((cx, c) => {
+        const rect = svgEl(under, "rect", {
+          x: cx - 9,
+          y: box.upperTop - 14,
+          width: 30,
+          height: (staves.length > 1 ? box.lowerTop : box.upperTop) + 54 - box.upperTop + 14,
+          rx: 7,
+          fill: color.band,
+          stroke: "none",
+          opacity: c === props.activeCol ? 1 : 0,
+        });
+        rect.dataset.on = c === props.activeCol ? "1" : "0";
+        rect.dataset.col = String(c);
+        bands.current.set(c, rect);
+      })
+    );
+
+    props.placeholders?.forEach(({ voice, at, active }) => {
+      const c = props.activeCol;
+      if (c == null) return;
+      const box = boxes[systemOfCol.get(c) ?? 0];
+      const staff = voices[voice].staff;
+      const top = staff === staves[0] ? box.upperTop : box.lowerTop;
+      const cy = top + 40 - (diaOf(at) - BOTTOM[staff]) * 5;
+      svgEl(svg, "ellipse", {
+        cx: box.colX.get(c)! + 6,
+        cy,
+        rx: 6.6,
+        ry: 4.8,
+        fill: "none",
+        stroke: active ? color.active : color.soft,
+        "stroke-width": active ? 1.7 : 1.1,
+        "stroke-dasharray": "3 2.4",
+        opacity: active ? 1 : 0.55,
+      });
+    });
+
+    /* ---- size ---- */
+    const H = Math.ceil(y - 8);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("width", String(cssWidth));
+    svg.setAttribute("height", String(Math.round(H * scale)));
+    svg.style.width = "";
+    svg.style.height = "";
+
+    /* ---- tapping ---- */
+    // VexFlow lets only the notes catch the pointer; here blank paper counts too
+    svg.setAttribute("pointer-events", "all");
+    svg.style.pointerEvents = "all";
+    const paper = svgEl(svg, "rect", { x: 0, y: 0, width: W, height: H, fill: "transparent", stroke: "none" });
+    svg.insertBefore(paper, svg.firstChild);
+    svg.addEventListener("click", (ev) => {
+      const pt = svg.createSVGPoint();
+      pt.x = ev.clientX;
+      pt.y = ev.clientY;
+      const at = pt.matrixTransform(svg.getScreenCTM()!.inverse());
+      const box = boxes.find((b) => at.y <= b.bottom + 6) ?? boxes[boxes.length - 1];
+      let col = -1;
+      let best = Infinity;
+      box.colX.forEach((cx, c) => {
+        const d = Math.abs(cx + 6 - at.x);
+        if (d < best) {
+          best = d;
+          col = c;
+        }
+      });
+      if (col < 0) return;
+      const mid = (box.upperTop + 40 + box.lowerTop) / 2;
+      const staff: 0 | 1 = staves.length > 1 ? (at.y < mid ? 0 : 1) : staves[0];
+      const top = staff === staves[0] ? box.upperTop : box.lowerTop;
+      const low = (staves.length > 1 ? box.lowerTop : box.upperTop) + 40;
+      const dia = BOTTOM[staff] + Math.round((top + 40 - at.y) / 5);
+      if (tapRef.current) {
+        const inLabels = at.y > low + 34;
+        tapRef.current({ col, staff: inLabels ? null : staff, dia });
+        return;
+      }
+      const midis: number[] = [];
+      voices.forEach((v, vi) =>
+        v.notes.forEach((n, ni) => {
+          const c = cols[vi][ni];
+          if (n.p && c <= col && onsets[c] + n.dur > onsets[col] + 1e-6) midis.push(midiOf(n.p));
+        })
+      );
+      if (midis.length) void playNote(midis);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sig, cssWidth, theme, label]);
+
+  /* playback highlight without re-engraving */
+  useEffect(() => {
+    const gold = cssVar("--gold");
+    colEls.current.forEach((els, c) =>
+      els.forEach((el) => {
+        const v = c === highlight ? gold : (el.dataset.base ?? "");
+        el.style.fill = v;
+        el.style.stroke = v;
+      })
+    );
+    bands.current.forEach((rect, c) =>
+      rect.setAttribute("opacity", c === highlight || (highlight == null && rect.dataset.on === "1") ? "1" : "0")
+    );
+  }, [highlight, sig, cssWidth, theme]);
+
+  return <div className={"score passage" + (props.onTap ? " tappable" : "")} ref={hostRef} />;
+}

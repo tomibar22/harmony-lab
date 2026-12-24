@@ -229,6 +229,11 @@ section.lesson-section { margin-bottom: 4rem; scroll-margin-top: 5rem; }
 .score svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
 .score .clickable-note { cursor: pointer; }
 
+/* multi-system passage: fills its container, wraps instead of scrolling */
+.passage { direction: ltr; width: 100%; }
+.passage svg { width: 100%; height: auto; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.passage.tappable svg { -webkit-tap-highlight-color: transparent; }
+
 /* degree chip (inline in prose): the number stays on the text baseline,
    the caret floats above it without affecting the line box */
 .deg {
@@ -358,7 +363,7 @@ footer.site { text-align: center; color: var(--ink-soft); font-size: 0.8rem; pad
 .workbook .wb-back:hover { text-decoration: underline; }
 
 /* exercise card (accordion) */
-.wb-card { padding: 0; overflow: hidden; }
+.wb-card { padding: 0; overflow: hidden; overflow: clip; } /* clip: keeps the sticky toolbar alive */
 .wb-cardhead {
   display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem;
   background: none; border: none; cursor: pointer; color: var(--ink);
@@ -487,6 +492,89 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 
 /* phrase-group score lines */
 .wb-phrase-lines { direction: ltr; overflow-x: auto; display: grid; gap: 0.25rem; }
+
+/* writing tasks: prompt, choices, remarks */
+.wb-task { margin: 0 0 0.9rem; max-width: 62ch; }
+.wb-key {
+  display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--stable);
+  background: var(--stable-soft); border-radius: 999px; padding: 0.05rem 0.65rem; margin-inline-end: 0.35rem;
+}
+.wb-options { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.wb-option {
+  border: 1.5px solid var(--line); background: var(--card); color: var(--ink); text-align: start;
+  border-radius: 10px; padding: 0.5rem 0.95rem; font-size: 0.95rem; font-weight: 600; line-height: 1.5;
+  min-height: 2.75rem; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+}
+.wb-option:hover { border-color: var(--ink-soft); }
+.wb-option.ok { background: var(--stable-soft); border-color: var(--stable); color: var(--stable); }
+.wb-option.bad { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.wb-remark {
+  display: flex; gap: 0.6rem; align-items: baseline; width: 100%; background: none; border: none; padding: 0.15rem 0;
+  color: inherit; font: inherit; text-align: start; cursor: pointer; line-height: 1.55;
+}
+.wb-remark:disabled { cursor: default; }
+.wb-remark:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
+.wb-remark.more { color: var(--ink-soft); }
+.wb-where { flex: 0 0 auto; font-size: 0.8rem; color: var(--ink-soft); font-weight: 600; min-width: 4.6em; }
+.wb-hint { margin-top: 0.3rem; color: var(--ink-soft); font-size: 0.9rem; }
+.si-hint.always { display: inline; }
+.wb-quiet {
+  background: none; border: none; color: var(--ink-soft); font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px; padding: 0.5rem 0.3rem;
+}
+.wb-steps { margin: 0 0 1rem; padding-inline-start: 1.3rem; display: grid; gap: 0.35rem; max-width: 60ch; }
+.rn-sup { font-size: 0.7em; line-height: 0; vertical-align: 0.5em; }
+.rn-chain { white-space: normal; unicode-bidi: isolate; display: inline-block; }
+.rn-dash { margin: 0 0.18em; color: var(--ink-soft); }
+
+/* passage editor */
+.pe-staff { border-radius: 8px; }
+.pe-staff:focus { outline: none; }
+.pe-staff:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pe-bar {
+  position: sticky; bottom: 0; z-index: 5; display: grid; gap: 0.45rem;
+  margin: 0.4rem -0.4rem 0; padding: 0.55rem 0.4rem calc(0.55rem + env(safe-area-inset-bottom, 0px));
+  background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--card-line);
+}
+.pe-row { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+.pe-row .play-btn { margin-inline-start: auto; padding: 0.4rem 0.95rem; }
+.pe-voices { display: flex; gap: 0.3rem; }
+.pe-voices .si-voice { padding: 0.35rem 0.8rem; }
+.pe-name { min-width: 2.6em; font-weight: 700; color: var(--gold); font-size: 0.92rem; }
+.pe-group { display: flex; gap: 0.25rem; }
+.pe-keys { justify-content: flex-start; gap: 0.7rem; }
+.pe-key {
+  min-width: 2.5rem; height: 2.5rem; border-radius: 9px; border: 1.5px solid var(--line);
+  background: var(--card); color: var(--ink); font-size: 1rem; cursor: pointer; padding: 0 0.3rem;
+  display: grid; place-items: center; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+.pe-key.wide { min-width: 3.1rem; }
+.pe-key:hover:not(:disabled) { border-color: var(--ink-soft); }
+.pe-key:active:not(:disabled) { background: var(--gold-soft); }
+.pe-key:disabled { opacity: 0.35; cursor: default; }
+.pe-key.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.pe-palette { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.pe-rn {
+  min-width: 2.9rem; min-height: 2.35rem; border-radius: 9px; border: 1.5px solid var(--line);
+  background: var(--card); color: var(--ink); font-size: 1rem; font-weight: 600; cursor: pointer; padding: 0.1rem 0.55rem;
+  touch-action: manipulation;
+}
+.pe-rn:hover:not(:disabled) { border-color: var(--ink-soft); }
+.pe-rn.on { border-color: var(--gold); background: var(--gold-soft); }
+.pe-rn:disabled { opacity: 0.45; cursor: default; }
+@media (max-width: 480px) {
+  .workbook-wrap { padding: 1.5rem 0.75rem 5rem; }
+  .wb-cardhead { padding: 0.95rem 1rem; }
+  .wb-cardbody { padding: 0.9rem 0.8rem 1.1rem; }
+  .pe-keys { gap: 0.55rem; flex-wrap: nowrap; }
+  .pe-keys .pe-group { flex: 2 1 0; }
+  .pe-keys .pe-group:last-child:not(:first-child) { flex: 4 1 0; }
+  .pe-key, .pe-key.wide { flex: 1 1 0; min-width: 0; height: 2.75rem; padding: 0; }
+  .pe-voices .si-voice { padding: 0.35rem 0.6rem; }
+}
 
 /* CTA card inside a unit */
 .wb-cta {

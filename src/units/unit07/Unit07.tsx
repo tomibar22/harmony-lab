@@ -3,6 +3,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 import { SeqEvent } from "../../engine/audio";
 
@@ -445,6 +446,11 @@ export function Unit07() {
         <Drill title="חובות הפתרון" generate={resolutionQuestion} />
         <Drill title="הדומיננטה במינור" generate={minorQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="07"
+        blurb="קדנצות בשמיעה, חיבורים קצרים, ציד שגיאות, בס ממוספר והרמוניזציה של סופרן - עם בדיקה שמסבירה כל הערה."
+      />
 
       <NextUnit current={7}>
         <b>הבא בתור - יחידה 8: סקסט־אקורדים.</b> ‏I6, V6 ו־VII6 משחררים את קו הבס: איך היפוכים ראשונים

@@ -114,6 +114,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "שני האקורדים שמגדירים סולם, חיבורם בארבעה קולות, והקדנצות הראשונות.",
     ready: true,
     component: lazy(() => import("./unit07/Unit07").then((m) => ({ default: m.Unit07 }))),
+    workbook: lazy(() => import("./unit07/Workbook07").then((m) => ({ default: m.Workbook07 }))),
   },
   {
     id: "08",
