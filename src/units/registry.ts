@@ -194,6 +194,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "מודל שנודד לאורך הסולם: מעגל הקווינטות המלא, תבנית 5–6, והרישיון שהתבנית מעניקה.",
     ready: true,
     component: lazy(() => import("./unit15/Unit15").then((m) => ({ default: m.Unit15 }))),
+    workbook: lazy(() => import("./unit15/Workbook15").then((m) => ({ default: m.Workbook15 }))),
   },
   {
     id: "16",

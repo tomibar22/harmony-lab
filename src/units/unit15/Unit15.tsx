@@ -2,6 +2,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Fig, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 
 /* ---------------- the reusable four-voice chords ----------------
@@ -304,6 +305,11 @@ export function Unit15() {
         <Drill title="חוקי הסקוונצה" generate={licenseQuestion} />
         <Drill title="המעגל במינור" generate={minorQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="15"
+        blurb="‏קווינטות יורדות, חילופי 5–6 וירידה בטרצות: לזהות את המודל, להמשיך אותו, ולצאת בזמן."
+      />
 
       <NextUnit current={15}>
         <b>הבא בתור - יחידה 16: טכניקות 6/3.</b> מה קורה כשמצעידים סקסט־אקורדים ברצף מקביל? המרקם

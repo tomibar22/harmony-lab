@@ -213,8 +213,11 @@ export function checkWrite(
       out.push({ rule: "task", severity: "error", chordIndex: i, voices: [], message: "עוד לא נבחרה דרגה לאקורד הזה" });
   });
   out.push(...checkWriting(chords, specs, opts));
-  if (item.harmony === "choose")
-    out.push(...checkSyntax(specs, m.weights).filter((v) => opts.rules.has(v.rule)));
+  if (item.harmony === "choose") {
+    // inside a sequence the pattern outranks the usual successions
+    const free = (i: number) => !!item.sequence && i >= item.sequence[0] && i <= item.sequence[1];
+    out.push(...checkSyntax(specs, m.weights).filter((v) => opts.rules.has(v.rule) && !(v.rule === "syntax" && free(v.chordIndex))));
+  }
 
   if (specs.every((s): s is ChordSpec => !!s)) {
     for (const want of item.want ?? []) {

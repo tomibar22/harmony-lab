@@ -50,6 +50,9 @@ export function successionVerdict(a: ChordSpec, b: ChordSpec, next?: ChordSpec):
 
   const [x, y] = [a.degree, b.degree];
   if (x === y) return null;
+  // the natural VII of minor belongs to III, its relative major
+  const subtonic = a.degree === 7 && mod12(chroma(a.tones[1]) - a.rootPc) === 4;
+  if (subtonic && y === 3) return null;
   if (isDominant(a)) {
     if (y === 1 || y === 5 || y === 7) {
       if (y === 1 && a.kind === "seventh" && a.bassIdx === 3 && b.bassIdx !== 1)

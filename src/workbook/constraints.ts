@@ -4,7 +4,7 @@
 import { bassTone, chroma, displayLabel } from "../engine/chords";
 import { VOICES, VOICE_HE, VoiceName, stepsDown } from "../engine/voiceLeading";
 import { Constraint } from "./tasks";
-import { degreePitch, midiOf, nameHeOf } from "./pitch";
+import { degreePitch, diaOf, midiOf, nameHeOf } from "./pitch";
 
 const list = (labels: string[]) => labels.map(displayLabel).join(" או ");
 
@@ -141,6 +141,28 @@ export const cascade =
     const off = (["s", "a", "t"] as VoiceName[]).filter((v) => !stepsDown(chords[at][v], chords[at + 1][v]));
     return off.length ? { at: at + 1, voices: off, message: "כאן כל שלושת הקולות העליונים יורדים בצעד" } : null;
   };
+
+/** A true sequence: chords `from`..., in `links` groups of `size`, each group the
+ *  same as the one before in all voices, `step` scale steps away. */
+export const sequential =
+  (from: number, size: number, links: number, step: number): Constraint =>
+  ({ chords }) => {
+    for (let i = from + size; i < from + size * links; i++) {
+      const off = VOICES.filter((v) => {
+        const d = diaOf(chords[i][v]) - diaOf(chords[i - size][v]) - step;
+        return v === "b" ? d % 7 !== 0 : d !== 0;
+      });
+      if (off.length)
+        return {
+          at: i,
+          voices: off,
+          message: `כאן ${VOICE_HE[off[0]]} עוזב את התבנית: כל חוליה מעתיקה את קודמתה ${STEP_HE[step] ?? "באותו מרחק"}`,
+        };
+    }
+    return null;
+  };
+
+const STEP_HE: Record<number, string> = { [-1]: "צעד אחד למטה", 1: "צעד אחד למעלה", [-2]: "טרצה למטה" };
 
 /** All chord tones present in chord `at`. */
 export const complete =
