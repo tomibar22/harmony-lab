@@ -119,9 +119,11 @@ export const TC_UNITS: TcUnitMeta[] = [
     workbook: lazy(() => import("./unit14/Workbook14").then((m) => ({ default: m.Workbook14 }))),
   },
   {
-    id: "15", num: 15, part: 3, ready: false,
+    id: "15", num: 15, part: 3, ready: true,
     title: "זמן ודינמיקה",
     blurb: "קצב הרמוני, משקלים מתחלפים, שכבות של משקל והרמוניה כמו כלי הקשה.",
+    component: lazy(() => import("./unit15/Unit15").then((m) => ({ default: m.Unit15 }))),
+    workbook: lazy(() => import("./unit15/Workbook15").then((m) => ({ default: m.Workbook15 }))),
   },
   {
     id: "16", num: 16, part: 3, ready: false,

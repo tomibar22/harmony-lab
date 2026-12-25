@@ -17,6 +17,10 @@ export type Music = Pick<LessonExample, "meter" | "s" | "a" | "t" | "b" | "rn" |
   meters?: [number, number][];
   /** dynamics per column, "." where nothing changes: "p . . f" */
   dyn?: string;
+  /** columns with an accent, seen and heard */
+  accents?: number[];
+  /** unequal beats, in eighths: [3, 3, 2], or one such list for every bar */
+  groups?: number[] | number[][];
   /** strokes of a drum-like layer instead of pitches */
   beat?: true;
 };
@@ -41,7 +45,7 @@ const READ = new WeakMap<Music, Read>();
 export function readMusic(m: Music): Read {
   const old = READ.get(m);
   if (old) return old;
-  const x = readExample({ ...m, key: ["דו", "major"], label: "" });
+  const x = readExample({ ...m, meter: m.meter ?? m.meters?.[0], key: ["דו", "major"], label: "" });
   const { onsets, cols } = gridOf(x.voices, x.bars);
   const soundsAt = (v: number, c: number) => {
     let k = 0;
@@ -78,7 +82,9 @@ export function seqOf(m: Music, only?: number): SeqEvent[] {
     while (c + 1 < r.onsets.length && r.onsets[c + 1] <= t + 1e-6) c += 1;
     return level[c];
   };
-  return passageSeq(voices, r.onsets).map((e) => (Array.isArray(e.midi) && !e.midi.length ? e : { ...e, vel: Math.min(1, (e.vel ?? 0.6) * scale * (marks ? at(e.time) / 0.8 : 1)), ...(m.beat && { perc: true }) }));
+  const strong = new Set(m.accents?.map((c) => r.onsets[c]));
+  const push = (t: number) => (!m.accents ? 1 : strong.has(t) ? 1.3 : 0.7);
+  return passageSeq(voices, r.onsets).map((e) => (Array.isArray(e.midi) && !e.midi.length ? e : { ...e, vel: Math.min(1, (e.vel ?? 0.6) * scale * push(e.time) * (marks ? at(e.time) / 0.8 : 1)), ...(m.beat && { perc: true }) }));
 }
 
 /** A chord on its own: "C3 G3 E4", one column, split between the two staves at middle C. */

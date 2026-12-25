@@ -67,6 +67,8 @@ export function MusicView({
       brackets={music.brackets}
       tones={tones ?? r.tones}
       fermatas={music.fermatas && r.onsets.map((_, c) => music.fermatas!.includes(c))}
+      accents={music.accents && r.onsets.map((_, c) => music.accents!.includes(c))}
+      groups={music.groups}
       highlight={player.index}
       activeCol={cursor ?? activeCol}
       onTap={

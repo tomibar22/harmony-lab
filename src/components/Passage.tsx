@@ -84,6 +84,10 @@ type Props = {
   tones?: (CellTone | null)[][];
   /** a fermata over these columns, on the first voice: the end of a phrase */
   fermatas?: boolean[];
+  /** an accent on these columns, on the first voice */
+  accents?: boolean[];
+  /** unequal beats, in eighths: [3, 3, 2], or one such list for every measure */
+  groups?: number[] | number[][];
   /** let long numerals push the columns apart in barred music too */
   roomy?: boolean;
   highlight?: number | null;
@@ -205,7 +209,7 @@ export function Passage(props: Props) {
 
   const sig = JSON.stringify([
     voices, keySig, keyChange, meter, props.meters, bars, props.numerals, props.numeralTones, props.numeralKeys, props.figures, props.degrees,
-    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas, props.roomy, props.tight, props.clefs, props.levelBeams, props.excerpt, props.spaced,
+    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas, props.roomy, props.tight, props.clefs, props.levelBeams, props.excerpt, props.spaced, props.accents, props.groups,
   ]);
 
   useEffect(() => {
@@ -241,6 +245,12 @@ export function Passage(props: Props) {
     const staves = [...new Set(voices.map((v) => v.staff))].sort() as (0 | 1)[];
     // three, six, nine or twelve eighths are felt in dotted quarters
     const beatLength = meter && meter[1] === 8 && meter[0] % 3 === 0 ? 1.5 : 1;
+    const beatAt = (t: number, bar: number) => {
+      const g = props.groups;
+      if (!g) return Math.floor(t / beatLength + 1e-6);
+      let end = 0;
+      return (Array.isArray(g[0]) ? (g as number[][])[bar] : (g as number[])).findIndex((x) => (end += x / 2) > t + 1e-6);
+    };
 
     /* ---- how much room the notes need above and below each staff ---- */
     const reach = (staff: 0 | 1, m0: number, m1: number) => {
@@ -256,7 +266,7 @@ export function Passage(props: Props) {
           const dir = v.stem ?? ((d + low) / 2 >= (BOTTOM[staff] + TOP[staff]) / 2 ? -1 : 1);
           const arc = props.tight && props.marks && n.tie && dir === -1 ? 9 : 0; // words stand clear of a tie
           const reach = (d - TOP[staff]) * 5 + (dir === 1 ? stem : 0) + 6 + arc;
-          const above = n.trill || isTriplet(n.dur) || (vi === 0 && props.fermatas?.[cols[vi][ni]]);
+          const above = n.trill || isTriplet(n.dur) || (vi === 0 && (props.fermatas?.[cols[vi][ni]] || props.accents?.[cols[vi][ni]]));
           up = Math.max(up, above ? Math.max(reach, 6) + 20 : reach);
           down = Math.max(down, (BOTTOM[staff] - low) * 5 + (dir === -1 || props.levelBeams ? stem + (props.levelBeams ? 8 : 0) : 0) + (n.more ? 11 : 6));
         });
@@ -505,6 +515,7 @@ export function Passage(props: Props) {
             if (v.stem === -1 && beside(c, v.staff)) sn.setXShift(BESIDE);
             if (dots) Dot.buildAndAttach([sn], { all: true });
             if (vi === 0 && props.fermatas?.[c] && n.p) sn.addModifier(new Articulation("a@a").setPosition(Modifier.Position.ABOVE), 0);
+            if (vi === 0 && props.accents?.[c] && n.p) sn.addModifier(new Articulation("a>").setPosition(Modifier.Position.ABOVE), 0);
             if (n.trill) sn.addModifier(new Ornament("tr"), 0);
             if (n.grace) {
               const small = new GraceNote({ keys: [vexKeyOf(n.grace)], duration: "8", slash: true, clef: clefs[v.staff] });
@@ -529,7 +540,7 @@ export function Passage(props: Props) {
             [n.p!, ...(n.more ?? [])]
               .sort((p, q) => diaOf(p) - diaOf(q))
               .forEach((p, at) => fresh.push({ col: c, staffIdx, sn, p, at }));
-            const beat = Math.floor((onsets[c] - m.start) / beatLength + 1e-6);
+            const beat = beatAt(onsets[c] - m.start, measures.indexOf(m));
             if (vexDur(n.dur)[0] < 1) {
               if (beat !== groupBeat) flush();
               groupBeat = beat;

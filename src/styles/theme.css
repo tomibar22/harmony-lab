@@ -941,3 +941,15 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .tc-steps-more { display: inline-flex; gap: 0.3rem; margin-inline-start: 0.5rem; }
 .tc-steps .wb-chip:disabled, .tc-acts .wb-chip:disabled { opacity: 0.35; }
 .tc-acts { margin-top: 0.9rem; }
+.tc-beats { display: flex; gap: 0.35rem; margin: 1.1rem 0; }
+.tc-beats button { flex: 1; max-width: 4rem; height: 3.6rem; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); cursor: pointer; transition: background 0.12s, transform 0.12s; }
+.tc-beats button.start { background: var(--gold-soft); border-color: var(--gold); }
+.tc-beats button.start:not(:first-child) { margin-left: 0.7rem; }
+.tc-beats button.on { background: var(--stable); border-color: var(--stable); transform: translateY(-3px); }
+.tc-beats button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.tc-loops { margin: 1.1rem 0; display: grid; gap: 0.5rem; }
+.tc-loop { display: flex; gap: 2px; }
+.tc-loop i { flex: 1; height: 1.9rem; border-radius: 3px; background: var(--paper-deep); }
+.tc-loop i.start { background: var(--gold); }
+.tc-loop:last-child i.start { background: var(--stable); }
+.tc-loop i.on { background: var(--ink); }
