@@ -623,24 +623,75 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .hz-results { margin-top: 2rem; }
 .hz-results h2 { font-size: 1.3rem; margin: 0 0 1rem; }
 .hz-sub { color: var(--ink-soft); font-size: 0.85rem; font-family: var(--font-body); }
-.hz-card {
+.hz-examples { margin-inline-start: auto; width: 7.6rem; }
+.hz-foot { justify-content: space-between; }
+.hz-link {
+  color: var(--stable); font: inherit; font-size: 0.9em; font-weight: 600; background: none; border: none; padding: 0;
+  cursor: pointer; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;
+}
+
+.hz-reading { margin-top: 1.2rem; }
+.hz-reading summary, .hz-more summary, .hz-remarks summary { cursor: pointer; font-weight: 700; width: fit-content; }
+.hz-reading ol { margin: 0.6rem 0 0; padding-inline-start: 1.5rem; display: grid; gap: 0.4rem; max-width: 68ch; font-size: 0.95rem; line-height: 1.6; }
+.hz-reading li::marker { color: var(--gold); font-weight: 700; }
+
+.hz-settings { margin-top: 1.6rem; display: grid; gap: 0.8rem; }
+.hz-settings .wb-chips-label { min-width: 4.2rem; }
+.hz-hint { margin: -0.35rem 0 0; }
+.hz-more[open] { display: grid; gap: 0.7rem; }
+.hz-more .hz-row { margin-top: 0.7rem; }
+.hz-jump { justify-self: start; }
+
+.hz-results { scroll-margin-top: 4.5rem; }
+.hz-ideas { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 0.7rem; }
+.hz-idea {
+  display: flex; flex-direction: column; gap: 0.35rem; text-align: start; font: inherit; color: var(--ink);
+  background: var(--card); border: 1.5px solid var(--card-line); border-radius: var(--radius); padding: 0.85rem 1rem;
+  cursor: pointer; transition: border-color 0.15s;
+}
+.hz-idea:hover:not(:disabled) { border-color: var(--ink-soft); }
+.hz-idea.on { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-soft); }
+.hz-idea b { font-family: var(--font-display); font-weight: 400; font-size: 1.08rem; }
+.hz-idea-text { font-size: 0.9rem; line-height: 1.5; color: var(--ink-soft); }
+.hz-idea-more { align-items: center; justify-content: center; border-style: dashed; background: none; color: var(--ink-soft); font-weight: 600; min-height: 4rem; }
+.hz-plan { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: auto; padding-top: 0.2rem; }
+@media (max-width: 640px) {
+  .hz-ideas { display: flex; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: -1rem; padding: 0.2rem 1rem 0.6rem; }
+  .hz-idea { flex: 0 0 78%; scroll-snap-align: center; }
+  .hz-idea-more { flex-basis: 45%; }
+}
+@media (max-width: 480px) {
+  .tool-wrap { padding: 1.5rem 0.75rem 5rem; }
+  .hz-panel { padding: 0.9rem 0.8rem 1rem; }
+  .hz-ideas { margin-inline: -0.75rem; padding-inline: 0.75rem; }
+}
+
+.hz-stage {
   background: var(--card); border: 1px solid var(--card-line); border-radius: var(--radius);
-  box-shadow: var(--shadow); margin-bottom: 0.7rem;
+  box-shadow: var(--shadow); padding: 1rem 1.2rem 1.2rem; margin-top: 1rem;
 }
-.hz-rank {
-  flex: 0 0 auto; width: 1.9rem; height: 1.9rem; border-radius: 50%;
-  display: grid; place-items: center; background: var(--paper-deep);
-  font-size: 0.85rem; font-weight: 700; color: var(--ink-soft);
-  font-variant-numeric: tabular-nums;
+@media (max-width: 480px) { .hz-stage { padding: 0.8rem 0.6rem 1rem; } }
+.hz-tip { margin: 0.9rem 0 0; }
+.hz-chord { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--card-line); display: grid; gap: 0.6rem; }
+.hz-chord p { margin: 0; max-width: 68ch; line-height: 1.65; }
+.hz-chord-head { display: flex; align-items: center; gap: 0.6rem; }
+.hz-chord-head b { flex: 1 1 auto; }
+.hz-chord-name { font-size: 1.45rem; font-weight: 600; color: var(--gold); white-space: nowrap; }
+.hz-swaps { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.4rem, 1fr)); gap: 0.45rem; }
+.hz-swap {
+  display: grid; gap: 0.1rem; justify-items: start; text-align: start; font: inherit; font-weight: 600; color: var(--ink);
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 9px; padding: 0.45rem 0.7rem; cursor: pointer;
+  touch-action: manipulation;
 }
-.hz-card:first-of-type .hz-rank { background: var(--gold-soft); color: var(--gold); }
-.hz-chain { flex: 1 1 auto; font-size: 1.02rem; font-weight: 600; text-align: left; overflow-x: auto; white-space: nowrap; }
-.hz-badges { display: flex; gap: 0.35rem; flex: 0 0 auto; }
+.hz-swap:hover { border-color: var(--ink-soft); }
+.hz-swap small { font-weight: 400; font-size: 0.8rem; color: var(--ink-soft); }
+.hz-remarks { margin-top: 0.9rem; font-size: 0.92rem; color: var(--ink-soft); }
+.hz-remarks ul { margin: 0.5rem 0 0; padding-inline-start: 1.2rem; display: grid; gap: 0.3rem; }
+
 .hz-badge {
   font-size: 0.74rem; font-weight: 700; border-radius: 999px; padding: 0.14rem 0.65rem; white-space: nowrap;
 }
 .hz-badge.cadence { background: var(--stable-soft); color: var(--stable); }
-.hz-badge.warn { background: var(--gold-soft); color: var(--gold); }
 
 .hz-details { margin-top: 2.2rem; color: var(--ink-soft); font-size: 0.92rem; }
 .hz-details summary { cursor: pointer; font-weight: 700; color: var(--ink); }

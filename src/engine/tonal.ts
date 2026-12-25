@@ -102,7 +102,7 @@ function toneHe(spec: ChordSpec, idx: number): string {
 }
 
 /** Rewrite a note with the spelling its chord calls for, same key on the piano. */
-function respell(p: SpelledPitch, spec: ChordSpec): SpelledPitch {
+export function respell(p: SpelledPitch, spec: ChordSpec): SpelledPitch {
   const tone = spec.tones.find((t) => chroma(t) === chroma(p));
   if (!tone || (tone.letter === p.letter && tone.alter === p.alter)) return p;
   for (const o of [p.octave - 1, p.octave, p.octave + 1]) {
@@ -175,7 +175,7 @@ export function checkContent(chord: SatbChord, spec: ChordSpec, i = 0): Violatio
 }
 
 /** ♭II6 likes its bass doubled, not its chromatic root. */
-function checkNeapolitanDoubling(chord: SatbChord, spec: ChordSpec, i: number): Violation[] {
+export function checkNeapolitanDoubling(chord: SatbChord, spec: ChordSpec, i: number): Violation[] {
   if (!isNeapolitan(spec)) return [];
   const flat2 = holders(chord, spec.rootPc);
   if (flat2.length < 2) return [];
@@ -477,6 +477,46 @@ export type WritingOptions = {
 
 const SEQUENCE_FREE: RuleId[] = ["leading-tone", "doubled-leading-tone", "unequal-fifths", "melodic", "syntax"];
 
+/** Everything two neighbouring chords may do to each other. Both are expected in
+ *  the spelling of their own chords; `ending` marks the last move of a piece. */
+export function moveViolations(
+  from: SatbChord,
+  b: SatbChord,
+  before: ChordSpec | null,
+  sb: ChordSpec | null,
+  i = 1,
+  ending = false
+): Violation[] {
+  const out: Violation[] = [];
+  // an enharmonic pivot leaves with the spelling of the key it leads to
+  const reread = before?.as;
+  const a = reread ? mapVoices(from, (p) => respell(p, reread)) : from;
+  for (const v of checkParallels(a, b, i)) {
+    const [hi, lo] = v.voices;
+    const contrary = Math.sign(midiOf(b[hi]) - midiOf(a[hi])) !== Math.sign(midiOf(b[lo]) - midiOf(a[lo]));
+    out.push(
+      contrary && ending && v.rule === "parallel-octaves"
+        ? { ...v, severity: "warning", message: `${v.message} - נסבל רק כהדגשה של סיום` }
+        : v
+    );
+  }
+  out.push(...checkHidden(a, b, i), ...checkOverlap(a, b, i), ...checkMelodic({ a, b, i }, [before, sb]));
+  if (!before || !sb) return out;
+  const step: Step = { a, b, sa: leaving(before), sb, i };
+  out.push(
+    ...checkLeadingTone(step),
+    ...checkDissonance(step),
+    ...checkPreparation(step),
+    ...checkCadential(step),
+    ...checkUnequalFifths(step),
+    ...checkSeventhIntoBass(step),
+    ...checkCrossRelation(step),
+    ...checkBorrowed(step),
+    ...checkNeapolitanLine(step)
+  );
+  return out;
+}
+
 /** Full check of a four-voice passage against its chords. */
 export function checkWriting(
   chords: SatbChord[],
@@ -496,39 +536,8 @@ export function checkWriting(
     return spec ? mapVoices(c, (p) => respell(p, spec)) : c;
   });
 
-  for (let i = 1; i < clean.length; i++) {
-    // an enharmonic pivot leaves with the spelling of the key it leads to
-    const reread = specs[i - 1]?.as;
-    const a = reread ? mapVoices(clean[i - 1], (p) => respell(p, reread)) : clean[i - 1];
-    const b = clean[i];
-    const ending = closes && i === clean.length - 1;
-    for (const v of checkParallels(a, b, i)) {
-      const [hi, lo] = v.voices;
-      const contrary = Math.sign(midiOf(b[hi]) - midiOf(a[hi])) !== Math.sign(midiOf(b[lo]) - midiOf(a[lo]));
-      out.push(
-        contrary && ending && v.rule === "parallel-octaves"
-          ? { ...v, severity: "warning", message: `${v.message} - נסבל רק כהדגשה של סיום` }
-          : v
-      );
-    }
-    out.push(...checkHidden(a, b, i), ...checkOverlap(a, b, i), ...checkMelodic({ a, b, i }, [specs[i - 1], specs[i]]));
-    const before = specs[i - 1];
-    const sb = specs[i];
-    if (!before || !sb) continue;
-    const sa = leaving(before);
-    const step: Step = { a, b, sa, sb, i };
-    out.push(
-      ...checkLeadingTone(step),
-      ...checkDissonance(step),
-      ...checkPreparation(step),
-      ...checkCadential(step),
-      ...checkUnequalFifths(step),
-      ...checkSeventhIntoBass(step),
-      ...checkCrossRelation(step),
-      ...checkBorrowed(step),
-      ...checkNeapolitanLine(step)
-    );
-  }
+  for (let i = 1; i < clean.length; i++)
+    out.push(...moveViolations(clean[i - 1], clean[i], specs[i - 1], specs[i], i, closes && i === clean.length - 1));
 
   const inSequence = (v: Violation) =>
     !!sequence && v.chordIndex >= sequence[0] && v.chordIndex <= sequence[1] && SEQUENCE_FREE.includes(v.rule);

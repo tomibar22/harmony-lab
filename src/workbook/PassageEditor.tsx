@@ -49,6 +49,7 @@ export function PassageEditor({
   brackets,
   marks,
   markTones,
+  fermatas,
   doubles,
   lead,
   palette,
@@ -59,6 +60,7 @@ export function PassageEditor({
   highlight,
   focusRequest,
   disabled,
+  flow,
   label,
   playSlot,
 }: {
@@ -77,6 +79,7 @@ export function PassageEditor({
   brackets?: Bracket[];
   marks?: (string | null)[];
   markTones?: (CellTone | null)[];
+  fermatas?: boolean[];
   /** the voice whose notes the arrows follow when nothing is to be written */
   lead?: number;
   /** offer double sharps and flats (only keys that need them) */
@@ -93,6 +96,8 @@ export function PassageEditor({
   /** move the focus from outside, e.g. when a remark is tapped */
   focusRequest?: { voice: number | null; col: number; stamp: number } | null;
   disabled?: boolean;
+  /** typing letters runs along the line: the next letter writes the next note */
+  flow?: boolean;
   label: string;
   playSlot?: ReactNode;
 }) {
@@ -125,6 +130,7 @@ export function PassageEditor({
     const asked = openVoices.length ? -1 : grid.cols[voice].findIndex((c) => !numeralLocked?.[c]);
     return { voice, note: Math.max(0, empty >= 0 ? empty : first, asked) };
   });
+  const typing = useRef(false);
   const hostRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const col = grid.cols[focus.voice][focus.note];
@@ -210,6 +216,7 @@ export function PassageEditor({
     isOpen({ voice: focus.voice, note: k }) || (!!palette && (!chosen || !numeralLocked?.[grid.cols[focus.voice][k]]));
   /** previous / next note of the same voice that can be written */
   const travel = (dir: 1 | -1) => {
+    typing.current = false;
     for (let k = focus.note + dir; k >= 0 && k < notes[focus.voice].length; k += dir)
       if (stops(k)) {
         setFocus({ voice: focus.voice, note: k });
@@ -226,6 +233,7 @@ export function PassageEditor({
   /* ---- tapping the staff ---- */
   const tap = ({ col: c, staff, dia }: PassageTap) => {
     hostRef.current?.focus({ preventScroll: true });
+    typing.current = false;
     if (disabled) return;
     if (staff === null) {
       setFocus({ voice: focus.voice, note: noteAt(focus.voice, c) });
@@ -264,11 +272,15 @@ export function PassageEditor({
     const k = e.key.toLowerCase();
     if (k in LETTER_KEYS && !(k === "b" && e.shiftKey)) {
       if (!editable) return;
+      const next = { voice: focus.voice, note: focus.note + 1 };
+      const at = flow && typing.current && cur && next.note < notes[focus.voice].length && isOpen(next) ? next : focus;
+      typing.current = true;
       // the nearest such note that this voice can reach
       const near = diaOf(nearestTo(LETTER_KEYS[k], 0, cur ?? anchor(focus)));
       const [low, high] = voices[focus.voice].span;
       const dia = near < low ? near + 7 : near > high ? near - 7 : near;
-      write(focus, pitchFromDia(dia, alterAt(focus.voice, col, dia)));
+      write(at, pitchFromDia(dia, alterAt(at.voice, grid.cols[at.voice][at.note], dia)));
+      if (at !== focus) setReveal((x) => x + 1);
     } else if (e.key === "ArrowUp") nudge(1, e.shiftKey);
     else if (e.key === "ArrowDown") nudge(-1, e.shiftKey);
     else if (e.key === "ArrowRight") travel(1);
@@ -326,6 +338,7 @@ export function PassageEditor({
           brackets={brackets}
           marks={marks}
           markTones={markTones}
+          fermatas={fermatas}
           tones={toneGrid}
           highlight={highlight}
           activeCol={disabled ? null : col}

@@ -16,7 +16,7 @@ export const TOOLS: ToolMeta[] = [
     id: "harmonizer",
     title: "סדנת ההרמוניזציה",
     blurb:
-      "מזינים קו סופרן - והכלי מוצא את כל ההרמוניזציות בארבעה קולות שעומדות בכללי הובלת הקולות, מדורגות מהחלקה ביותר.",
+      "כותבים קו, ומקבלים כמה דרכים שונות להרמן אותו בארבעה קולות. בכל הצעה אפשר לשאול למה, להחליף אקורד ולנעול.",
     ready: true,
     component: lazy(() =>
       import("./harmonizer/Harmonizer").then((m) => ({ default: m.Harmonizer }))

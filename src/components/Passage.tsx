@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Accidental,
+  Articulation,
   Beam,
   Dot,
   Formatter,
   GhostNote,
+  Modifier,
   Renderer,
   Stave,
   StaveConnector,
@@ -65,6 +67,8 @@ type Props = {
   markTones?: (CellTone | null)[];
   /** colour of one cell: tones[voice][note] */
   tones?: (CellTone | null)[][];
+  /** a fermata over these columns, on the first voice: the end of a phrase */
+  fermatas?: boolean[];
   highlight?: number | null;
   activeCol?: number | null;
   /** per voice: where to draw the dashed placeholder in the active column */
@@ -200,7 +204,7 @@ export function Passage(props: Props) {
 
   const sig = JSON.stringify([
     voices, keySig, meter, bars, props.numerals, props.numeralTones, props.numeralKeys, props.figures, props.degrees,
-    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady,
+    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas,
   ]);
 
   useEffect(() => {
@@ -242,7 +246,8 @@ export function Passage(props: Props) {
           const d = diaOf(n.p);
           const stem = n.dur >= 4 ? 0 : 33;
           const dir = v.stem ?? (d >= (BOTTOM[staff] + TOP[staff]) / 2 ? -1 : 1);
-          up = Math.max(up, (d - TOP[staff]) * 5 + (dir === 1 ? stem : 0) + 6);
+          const reach = (d - TOP[staff]) * 5 + (dir === 1 ? stem : 0) + 6;
+          up = Math.max(up, vi === 0 && props.fermatas?.[cols[vi][ni]] ? Math.max(reach, 6) + 20 : reach);
           down = Math.max(down, (BOTTOM[staff] - d) * 5 + (dir === -1 ? stem : 0) + 6);
         });
       });
@@ -261,9 +266,15 @@ export function Passage(props: Props) {
     const begFirst = probe(true);
     const begRest = probe(false);
     const X0 = staves.length > 1 ? 15 : 4;
+    /** a column is never narrower than its numeral: "vii°65/III" needs room */
+    const wide = (c: number) => {
+      const text = barred ? "" : (props.numerals?.[c] ?? "").split("=")[0];
+      const slash = text.indexOf("/");
+      return Math.max(colWidth(durOf(c)), slash < 0 ? 0 : 20 + text.replace(/\d+/, "0").length * 5.4);
+    };
     const natural = (m: Grid["measures"][number]) => {
       let w = barred ? PAD_L : 6;
-      for (let c = m.first; c <= m.last; c++) w += colWidth(durOf(c));
+      for (let c = m.first; c <= m.last; c++) w += wide(c);
       return w;
     };
     const systems: Grid["measures"][] = [];
@@ -350,7 +361,7 @@ export function Passage(props: Props) {
         for (let c = m.first; c <= m.last; c++) {
           colX.set(c, cx);
           systemOfCol.set(c, si);
-          cx += colWidth(durOf(c)) * stretch;
+          cx += wide(c) * stretch;
         }
 
         /* ---- the voices of this measure ---- */
@@ -388,6 +399,7 @@ export function Passage(props: Props) {
                   ...(v.stem ? { stemDirection: v.stem } : { autoStem: true }),
                 });
             if (dots) Dot.buildAndAttach([sn]);
+            if (vi === 0 && props.fermatas?.[c] && n.p) sn.addModifier(new Articulation("a@a").setPosition(Modifier.Position.ABOVE), 0);
             ticks.push(sn);
             if (n.rest) {
               flush();
