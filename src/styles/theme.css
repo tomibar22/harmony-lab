@@ -127,6 +127,7 @@ button { font-family: var(--font-body); }
 .cover:hover { transform: translateY(-4px); box-shadow: inset -7px 0 0 rgba(0, 0, 0, 0.16), var(--shadow-lift); }
 .cover-harmony { --cover: linear-gradient(150deg, #a9484b, #7f3040); }
 .cover-twentieth { --cover: linear-gradient(150deg, #4d6a94, #2c3f61); }
+.cover-bartok { --cover: linear-gradient(150deg, #7d5b86, #483355); }
 .cover-counterpoint { --cover: linear-gradient(150deg, #37877a, #22594f); }
 .cover-title { font-family: var(--font-display); font-size: 1.55rem; line-height: 1.25; }
 .cover-notes { width: 100%; direction: ltr; }
@@ -953,3 +954,21 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .tc-loop i.start { background: var(--gold); }
 .tc-loop:last-child i.start { background: var(--stable); }
 .tc-loop i.on { background: var(--ink); }
+
+/* ---------- Bartók: three functions in three colours ---------- */
+.bb-wheel .axis { stroke-width: 2; opacity: 0.55; }
+.bb-wheel .axis.side { stroke-dasharray: 3 5; }
+.bb-wheel .axis.T, .bb-wheel .node.T circle { stroke: var(--stable); }
+.bb-wheel .axis.D, .bb-wheel .node.D circle { stroke: var(--accent); }
+.bb-wheel .axis.S, .bb-wheel .node.S circle { stroke: var(--gold); }
+.bb-wheel .node circle { stroke-width: 2.5; }
+.bb-wheel .node text { fill: var(--ink); }
+.bb-wheel .node.dim { opacity: 0.35; }
+.bb-wheel .node.home circle { stroke-width: 5; }
+.bb-wheel .node.T.on circle { fill: var(--stable); }
+.bb-wheel .node.D.on circle { fill: var(--accent); }
+.bb-wheel .node.S.on circle { fill: var(--gold); stroke: var(--gold); }
+.bb-fns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1.1rem; margin: 0.7rem 0 0; font-size: 0.88rem; color: var(--ink-soft); }
+.bb-fns span::before { content: ""; display: inline-block; width: 0.72rem; height: 0.72rem; border-radius: 50%; margin-inline-end: 0.4rem; vertical-align: -0.05rem; background: var(--stable); }
+.bb-fns .D::before { background: var(--accent); }
+.bb-fns .S::before { background: var(--gold); }

@@ -1,0 +1,49 @@
+import { ComponentType, lazy } from "react";
+
+/** The fourth book of the hub: the musical language of Béla Bartók. It has its own units
+ *  and addresses (#/bartok/01), so nothing here touches the other three. */
+export type BbUnitMeta = {
+  id: string;
+  num: number;
+  part: number;
+  title: string;
+  blurb: string;
+  ready: boolean;
+  component?: ComponentType;
+  workbook?: ComponentType;
+};
+
+export const BB_PARTS: { num: number; title: string; desc: string }[] = [
+  { num: 1, title: "חלק ראשון · הצירים", desc: "שנים־עשר צלילים ושלושה תפקידים: ארבעה צלילים לכל תפקיד." },
+  { num: 2, title: "חלק שני · הצורה", desc: "כמה ארוך כל חלק, ואיפה עומד השיא." },
+  { num: 3, title: "חלק שלישי · העולם הכרומטי", desc: "תאים, אקורדים וסולמות שנסגרים במעגל." },
+  { num: 4, title: "חלק רביעי · העולם הדיאטוני", desc: "צלילים עיליים, קווים פתוחים והמראה של כל מה שלמדנו." },
+  { num: 5, title: "חלק חמישי · הכול יחד", desc: "קצב, ואז יצירה שלמה." },
+];
+
+export const BB_UNITS: BbUnitMeta[] = [
+  {
+    id: "01", num: 1, part: 1, ready: true,
+    title: "שלושה צירים",
+    blurb: "טוניקה, דומיננטה וסובדומיננטה, וכל אחת מהן בארבעה מקומות.",
+    component: lazy(() => import("./unit01/Unit01").then((m) => ({ default: m.Unit01 }))),
+    workbook: lazy(() => import("./unit01/Workbook01").then((m) => ({ default: m.Workbook01 }))),
+  },
+  { id: "02", num: 2, part: 1, ready: false, title: "קוטב וקוטב נגדי", blurb: "שני צלילים במרחק טריטון שיכולים להחליף זה את זה." },
+  { id: "03", num: 3, part: 1, ready: false, title: "מהקלאסיקה אל הציר", blurb: "יחסי מז'ור ומינור, צלילים עיליים וצלילים מובילים: שלוש דרכים אל אותו מקום." },
+  { id: "04", num: 4, part: 1, ready: false, title: "מרחקים שווים", blurb: "לחלק את האוקטבה לחלקים שווים, ולבנות מזה תוכנית של יצירה שלמה." },
+  { id: "05", num: 5, part: 2, ready: false, title: "חתך הזהב", blurb: "איפה מגיע השיא, ולמה לא באמצע." },
+  { id: "06", num: 6, part: 2, ready: false, title: "פיבונאצ'י והגל", blurb: "מספרים שגדלים כמו צמח, ופרק שעולה ויורד כמו גל." },
+  { id: "07", num: 7, part: 3, ready: false, title: "תאים של 2, 3, 5 ו־8", blurb: "ארבעה מרווחים שמהם נבנים גם המנגינה וגם האקורד." },
+  { id: "08", num: 8, part: 3, ready: false, title: "אקורד מז'ור־מינור", blurb: "שתי טרצות על שורש אחד, ומשפחה של אקורדים שנולדת מהן." },
+  { id: "09", num: 9, part: 3, ready: false, title: "פנטטוניות", blurb: "הסולם העתיק ביותר, והתאים שמסתתרים בו." },
+  { id: "10", num: 10, part: 3, ready: false, title: "שלושה מודלים", blurb: "סולמות שחוזרים על צעד קטן וצעד גדול, וכל אחד מהם הוא ציר." },
+  { id: "11", num: 11, part: 3, ready: false, title: "מרווחים שווים", blurb: "טונים שלמים, קוורטות ושאר שרשראות שאין להן התחלה." },
+  { id: "12", num: 12, part: 4, ready: false, title: "הסולם האקוסטי", blurb: "הסולם שיוצא מתוך צליל אחד, והאקורד שלו." },
+  { id: "13", num: 13, part: 4, ready: false, title: "עולם ומראה", blurb: "הופכים כל מרווח, והכרומטי נעשה דיאטוני." },
+  { id: "14", num: 14, part: 4, ready: false, title: "מעגל וקו", blurb: "מנגינה שסוגרת סביב צליל, ומנגינה שהולכת קדימה." },
+  { id: "15", num: 15, part: 4, ready: false, title: "מתח והשלמה", blurb: "פלגלי מול אותנטי, ושתי טונליות שמשלימות זו את זו." },
+  { id: "16", num: 16, part: 4, ready: false, title: "אקורדים פתוחים", blurb: "ספטימה גדולה, קווינטות וערימות של טרצות." },
+  { id: "17", num: 17, part: 5, ready: false, title: "זוגי ואי־זוגי", blurb: "אותה מנגינה בשני משקלים, וסיום חזק מול סיום חלש." },
+  { id: "18", num: 18, part: 5, ready: false, title: "סינתזה", blurb: "קטע אחד, שני עולמות, וכל הכלים ביחד." },
+];

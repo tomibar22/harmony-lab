@@ -50,6 +50,7 @@ export const SCALES = {
   prometheus: { he: "פרומתאוס", en: "Prometheus", semis: [0, 2, 4, 6, 9, 10], letters: [0, 1, 2, 3, 5, 6] },
   prometheusNeapolitan: { he: "פרומתאוס נפוליטני", en: "Prometheus Neapolitan", semis: [0, 1, 4, 6, 9, 10], letters: [0, 1, 2, 3, 5, 6] },
   hexaSymmetric: { he: "הקסטוני סימטרי", en: "Symmetrical hexatonic", semis: [0, 1, 4, 5, 8, 9], letters: [0, 1, 2, 3, 4, 5] },
+  oneFive: { he: "מודל 1:5", en: "Model 1:5", semis: [0, 1, 6, 7], letters: [0, 0, 3, 4] },
 } satisfies Record<string, Scale>;
 
 export type ScaleId = keyof typeof SCALES;

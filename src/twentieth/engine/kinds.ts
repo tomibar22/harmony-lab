@@ -1,5 +1,6 @@
 /** Questions with a yes or a no about one chord. */
 
+import { CELLS, Greek, acousticOf, greekOf, stepsOf } from "./greek";
 import { addedOf, drawerOf, fourthsOf, hasSharp, hasTritone, inThirds, isMirror, mod12, pairsOf, pcsOf, secondsOf, seventhOf, thirdsOf, triadOf } from "./sonority";
 
 export const KINDS = {
@@ -46,8 +47,19 @@ export const KINDS = {
   untritone: "אקורד בלי טריטון",
   fifth: "קווינטה או אוקטבה",
   any: "כל אקורד",
+  note: "צליל אחד",
+  majmin: "אקורד מז'ור־מינור",
+  alpha: "אלפא",
+  beta: "בטא",
+  gamma: "גמא",
+  delta: "דלתא",
+  epsilon: "אפסילון",
+  acoustic: "האקורד האקוסטי",
+  cells: "אקורד מתאים של 2, 3, 5 ו־8",
 } as const;
 export type Kind = keyof typeof KINDS;
+
+const GREEK: Partial<Record<Kind, Greek>> = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε" };
 
 const added = (m: number[], want: number[][]) => {
   const a = addedOf(m);
@@ -99,6 +111,11 @@ export function isKind(m: number[], k: Kind): boolean {
     case "unsharp": return !hasSharp(m);
     case "untritone": return !hasTritone(m);
     case "fifth": return pairsOf(m).every((p) => p.tension === "open");
+    case "note": return n === 1;
+    case "alpha": case "beta": case "gamma": case "delta": case "epsilon": return greekOf(m)?.g === GREEK[k];
+    case "majmin": return greekOf(m)?.g === "γ";
+    case "acoustic": return acousticOf(m) !== null;
+    case "cells": return n > 1 && stepsOf(m).every((x) => CELLS.includes(x));
   }
 }
 
@@ -110,4 +127,13 @@ export function rootOf(m: number[]): number | null {
   const a = addedOf(m);
   if (a && a.root === mod12(Math.min(...m))) return a.root;
   return fourthsOf(m)?.root ?? null;
+}
+
+/** The note a sonority leans on, when even one note or a bare fifth has to have one. */
+export function centreOf(m: number[]): number | null {
+  const pcs = pcsOf(m);
+  if (pcs.length === 1) return pcs[0];
+  if (pcs.length === 2) return mod12(pcs[1] - pcs[0]) === 7 ? pcs[0] : mod12(pcs[1] - pcs[0]) === 5 ? pcs[1] : mod12(Math.min(...m));
+  if (triadOf(m) || seventhOf(m)) return rootOf(m);
+  return greekOf(m)?.root ?? acousticOf(m) ?? rootOf(m);
 }

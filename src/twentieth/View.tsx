@@ -1,4 +1,4 @@
-import { ReactNode, useMemo, useState } from "react";
+import { ReactNode, createContext, useContext, useMemo, useState } from "react";
 import { CellTone, Passage } from "../components/Passage";
 import { tokens } from "../components/examples";
 import { PlayButton, Player, usePlayer } from "../components/ui";
@@ -9,6 +9,9 @@ import { TapKeys } from "../counterpoint/Choice";
 import { Music, readMusic, seqOf, vexSig } from "./engine/music";
 import { describe } from "./engine/describe";
 import { Pair, TENSION_HE, Tension, pairsOf, semiHe, tensionLevel } from "./engine/sonority";
+
+/** What is said of a chord that was tapped. A book may have names of its own. */
+export const Tell = createContext(describe);
 
 export const bpmOf = (m: Music) => m.bpm ?? 72;
 
@@ -53,7 +56,8 @@ export function MusicView({
   const player = given ?? own;
   const [touched, setTouched] = useState<number | null>(null);
   const seq = useMemo(() => seqOf(music), [music]);
-  const said = about && touched !== null ? describe(r.chords[touched]) : null;
+  const tell = useContext(Tell);
+  const said = about && touched !== null ? tell(r.chords[touched]) : null;
   const view = (cursor: number | null) => (
     <Passage
       voices={r.voices}

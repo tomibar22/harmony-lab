@@ -4,7 +4,9 @@
 import type { VoiceName } from "../../engine/voiceLeading";
 import { note } from "../../workbook/notes";
 import { SpelledPitch, diaOf, midiOf, nameHeOf } from "../../workbook/pitch";
-import { KINDS, Kind, isKind, rootOf } from "./kinds";
+import { FN_HE, Fn, fnOf } from "./axis";
+import { stepsOf } from "./greek";
+import { KINDS, Kind, centreOf, isKind, rootOf } from "./kinds";
 import { Music, readMusic } from "./music";
 import { ORNAMENT_HE, Ornament, ornaments } from "./ornament";
 import { isRow } from "./rows";
@@ -50,6 +52,16 @@ export type Want = Where &
     | { rule: "apart"; semis: number }
     | { rule: "peak" }
     | { rule: "gaps"; min: number }
+    /** the function of every chord, by the axis its centre belongs to */
+    | { rule: "fn"; tonic: string; are: (Fn | null)[] }
+    /** how far a line may go at every step, in semitones */
+    | { rule: "moves"; semis: number[] }
+    /** the distances inside a chord, from the bottom */
+    | { rule: "stack"; semis: number[] }
+    /** every step of a line is wider, or narrower, than the one before it */
+    | { rule: "widen"; how: "wider" | "narrower" }
+    /** the highest note comes at the golden section: "+" after the longer part, "-" after the shorter */
+    | { rule: "golden"; sign: "+" | "-"; within?: number }
   );
 export type RuleId = Want["rule"];
 
@@ -88,6 +100,11 @@ export const RULE_HE: Record<RuleId, string> = {
   span: "רחב מדי",
   apart: "מרחק לא נכון בין הקולות",
   peak: "השיא חוזר",
+  fn: "אקורד מציר אחר",
+  moves: "צעד בגודל אחר",
+  stack: "מבנה אחר",
+  widen: "ההתרחבות נשברת",
+  golden: "השיא לא במקום",
 };
 
 export type Remark = { rule: RuleId; cols: number[]; message: string };
@@ -293,6 +310,34 @@ export function checkRule(m: Music, w: Want): Remark[] {
         const at = l.notes.filter((n) => midiOf(n.p) === top);
         return at.length > 1 ? [say(at[1].col, "הצליל הגבוה ביותר צריך להופיע פעם אחת")] : [];
       });
+    case "fn": {
+      const home = pcsOfText(w.tonic)[0];
+      return s.cols.flatMap((c, i) => {
+        const want = w.are[w.are.length === 1 ? 0 : i];
+        const at = centreOf(midis(c));
+        return !want || (at !== null && fnOf(at, home) === want) ? [] : [say(c, `כאן צריך ${FN_HE[want]}, מהציר שלה`)];
+      });
+    }
+    case "moves":
+      return s.lines.flatMap((l) => l.notes.slice(1).flatMap((n, i) => {
+        const by = Math.abs(midiOf(n.p) - midiOf(l.notes[i].p));
+        return w.semis.includes(by) ? [] : [say(n.col, `הצעד אל ${he(n.p)} הוא ${by === 1 ? "חצי טון" : `${by} חצאי טונים`}`)];
+      }));
+    case "stack":
+      return s.cols.flatMap((c) => (stepsOf(midis(c)).join() === w.semis.join() ? [] : [say(c, `מלמטה למעלה צריך ${w.semis.map((x) => SEMI_HE[x] ?? "נונה קטנה").join(", ")}`)]));
+    case "widen":
+      return s.lines.flatMap((l) => {
+        const by = l.notes.slice(1).map((n, i) => Math.abs(midiOf(n.p) - midiOf(l.notes[i].p)));
+        return by.slice(1).flatMap((x, i) => ((w.how === "wider" ? x > by[i] : x < by[i]) ? [] : [say(l.notes[i + 2].col, `כאן המרווח צריך להיות ${w.how === "wider" ? "גדול" : "קטן"} מקודמו`)]));
+      });
+    case "golden": {
+      const r = readMusic(m);
+      const long = Math.max(...r.voices.map((v) => v.notes.reduce((a, n) => a + n.dur, 0)));
+      const at = long * (w.sign === "+" ? 0.618 : 0.382);
+      const top = Math.max(...s.cols.flatMap(midis));
+      const c = s.cols.find((x) => midis(x).includes(top))!;
+      return Math.abs(r.onsets[c] - at) <= (w.within ?? 1) ? [] : [say(c, `השיא צריך להגיע ${w.sign === "+" ? "אחרי החלק הארוך" : "אחרי החלק הקצר"}`)];
+    }
   }
 }
 

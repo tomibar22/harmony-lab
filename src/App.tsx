@@ -2,6 +2,7 @@ import { ReactNode, Suspense, useEffect, useState } from "react";
 import { PARTS, UNITS } from "./units/registry";
 import { CP_PARTS, CP_UNITS } from "./counterpoint/registry";
 import { TC_PARTS, TC_UNITS } from "./twentieth/registry";
+import { BB_PARTS, BB_UNITS } from "./bartok/registry";
 import { TOOLS } from "./tools/registry";
 import { FigText } from "./components/ui";
 
@@ -119,6 +120,18 @@ const BOOKS = {
     edition: "",
     subject: "בהרמוניה של המאה העשרים",
   },
+  bartok: {
+    href: "#/bartok",
+    unitHref: "#/bartok/",
+    title: "השפה של ברטוק",
+    link: "ספר ברטוק",
+    cover: [[32, 4], [70, 3], [70, 5], [110, 1], [110, 7], [150, 3], [150, 5], [188, 4]] as [number, number][],
+    parts: BB_PARTS,
+    units: BB_UNITS,
+    source: "Béla Bartók: An Analysis of His Music",
+    edition: " (Ernő Lendvai)",
+    subject: "בשפה ההרמונית של ברטוק",
+  },
 };
 type Book = (typeof BOOKS)[keyof typeof BOOKS];
 
@@ -215,14 +228,16 @@ function BookPage({ book }: { book: Book }) {
 export default function App() {
   const route = useHashRoute();
   const { theme, cycle } = useTheme();
-  const unitMatch = route.match(/^#\/(unit|counterpoint|twentieth)\/(\d+)(\/workbook)?/);
+  const unitMatch = route.match(/^#\/(unit|counterpoint|twentieth|bartok)\/(\d+)(\/workbook)?/);
   const book: Book | undefined = /^#\/(unit|harmony)\b/.test(route)
     ? BOOKS.harmony
     : /^#\/counterpoint\b/.test(route)
       ? BOOKS.counterpoint
       : /^#\/twentieth\b/.test(route)
         ? BOOKS.twentieth
-        : undefined;
+        : /^#\/bartok\b/.test(route)
+          ? BOOKS.bartok
+          : undefined;
   // compare numerically so a typed "#/unit/8" matches the zero-padded id "08"
   const unit = unitMatch
     ? book?.units.find((u) => Number(u.id) === Number(unitMatch[2]) && u.ready)

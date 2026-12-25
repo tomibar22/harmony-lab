@@ -3,7 +3,9 @@
 import type { VoiceName } from "../../engine/voiceLeading";
 import type { Notes } from "../../workbook/PassageEditor";
 import { SpelledPitch, midiOf, nameHeOf } from "../../workbook/pitch";
-import { Kind, handsOf, isKind, rootOf } from "../engine/kinds";
+import { Fn, TIE_HE, fnOf, tieOf } from "../engine/axis";
+import { greekOf } from "../engine/greek";
+import { Kind, centreOf, handsOf, isKind, rootOf } from "../engine/kinds";
 import { Music, readMusic } from "../engine/music";
 import { reflectSpelled, spellMidi } from "../engine/rows";
 import { ORNAMENT_HE, crossings, ornaments } from "../engine/ornament";
@@ -19,13 +21,14 @@ export type KeysItem = Named & { kind: "keys"; prompt: string; given?: string; r
 /** Write one or more lines of a passage. The music here is a model solution. */
 export type WriteItem = Music & Named & { kind: "write"; prompt: string; open: VoiceName[]; hints?: Partial<Record<VoiceName, number[]>>; want: Want[]; why: string };
 export type Ask =
-  | "tension" | "triad" | "seventh" | "family" | "fourths" | "seconds" | "drawer" | "cycle" | "root" | "size" | "height" | "added" | "upper" | "lower" | "ornament"
+  | "tension" | "triad" | "seventh" | "family" | "fourths" | "seconds" | "drawer" | "cycle" | "root" | "size" | "height" | "added" | "upper" | "lower" | "ornament" | "step" | "greek" | "tie"
   | { mirror: string }
+  | { fn: string }
   | { degree: [string, ScaleId] }
   | { given: (string | null)[] };
 /** Name every chord, or every step between two. */
 export type LabelItem = Music & Named & { kind: "label"; prompt: string; ask: Ask; palette: string[]; fixed?: number[]; why: string };
-export type Find = { is: Kind } | { out: [string, ScaleId] } | { tell: [string, ScaleId] } | { cycle: Cycle } | { holds: Tension } | { ornament: true } | { cross: true } | { cols: number[] };
+export type Find = { is: Kind } | { out: [string, ScaleId] } | { tell: [string, ScaleId] } | { cycle: Cycle } | { holds: Tension } | { ornament: true } | { cross: true } | { fn: [string, Fn] } | { step: number[] } | { cols: number[] };
 export type TapItem = Music & Named & { kind: "tap"; prompt: string; find: Find; why: string };
 export type HuntItem = Music & Named & { kind: "hunt"; /** what the passage set out to do */ prompt: string; want: Want[]; plant: RuleId | null; fix?: Pick<Music, "s" | "a" | "t" | "b">; why: string };
 export type EarItem = Music & { kind: "ear"; prompt: string; options: string[]; answer: number; why: string; scores?: Music[]; is?: Want[] };
@@ -48,6 +51,7 @@ export function labelAnswer(it: LabelItem): (string | null)[] {
   if (typeof ask === "object" && "given" in ask) return ask.given;
   const each = (f: (x: number[], c: number) => string | null | undefined) => m.map((x, c) => (x.length ? (f(x, c) ?? null) : null));
   if (typeof ask === "object" && "mirror" in ask) return each((x, c) => (x.length === 1 ? nameHeOf(reflectSpelled(r.chords[c][0], note(ask.mirror))) : null));
+  if (typeof ask === "object" && "fn" in ask) return each((x) => { const at = centreOf(x); return at === null ? null : fnOf(at, mod12(midiOf(note(`${ask.fn}4`)))); });
   if (typeof ask === "object") {
     const pcs = scalePcs(`${ask.degree[0]}4`, ask.degree[1]);
     return each((x) => {
@@ -57,6 +61,10 @@ export function labelAnswer(it: LabelItem): (string | null)[] {
   }
   if (ask === "ornament") return ornaments(it).map((o) => (o && o !== "chord" ? ORNAMENT_HE[o] : null));
   switch (ask) {
+    // how far the top note came, and how its chord stands to the one before it
+    case "step": return each((x, c) => (c && m[c - 1].length ? String(Math.abs(x[x.length - 1] - m[c - 1][m[c - 1].length - 1])) : null));
+    case "tie": return each((x, c) => { const [a, b] = [c ? centreOf(m[c - 1]) : null, centreOf(x)]; return a === null || b === null ? null : TIE_HE[tieOf(a, b)]; });
+    case "greek": return each((x) => greekOf(x)?.g);
     case "tension": return each((x) => TENSION_WORD[tensionOf(x[x.length - 1] - x[0])]);
     case "size": return each((x) => String(x[x.length - 1] - x[0]));
     // the triad in one hand of a polychord
@@ -97,6 +105,8 @@ export function tapAnswer(it: TapItem): number[] {
   const m = r.chords.map((c) => c.map(midiOf));
   const at = (ok: (x: number[], c: number) => boolean) => m.flatMap((x, c) => (x.length && ok(x, c) ? [c] : []));
   if ("is" in f) return at((x) => isKind(x, f.is));
+  if ("fn" in f) { const home = mod12(midiOf(note(`${f.fn[0]}4`))); return at((x) => { const c = centreOf(x); return c !== null && fnOf(c, home) === f.fn[1]; }); }
+  if ("step" in f) return at((x, c) => c > 0 && m[c - 1].length > 0 && f.step.includes(Math.abs(x[x.length - 1] - m[c - 1][m[c - 1].length - 1])));
   if ("holds" in f) return at((x) => pairsOf(x).some((p) => p.tension === f.holds));
   const fresh = (c: number) => r.voices.flatMap((v, vi) => { const n = v.notes[r.cols[vi].indexOf(c)]; return n?.p ? [n.p, ...(n.more ?? [])].map((p) => mod12(midiOf(p))) : []; });
   if ("out" in f) {

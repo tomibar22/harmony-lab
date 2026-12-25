@@ -3,9 +3,10 @@
 עיבוד עברי אינטראקטיבי, יחידה אחר יחידה, של המהלך הפדגוגי בספר
 *Harmony & Voice Leading* (אלדוול, שכטר וקדוולדר, מהדורה 5).
 
-באפליקציה יש שלושה ספרים, כל אחד עם מפת לימוד משלו: הרמוניה (`src/units`), קונטרפונקט
-(`src/counterpoint`, ‏[תוכנית](docs/counterpoint-plan.md)) והרמוניה של המאה העשרים
-(`src/twentieth`, ‏[תוכנית](docs/twentieth-plan.md)).
+באפליקציה יש ארבעה ספרים, כל אחד עם מפת לימוד משלו: הרמוניה (`src/units`), קונטרפונקט
+(`src/counterpoint`, ‏[תוכנית](docs/counterpoint-plan.md)), הרמוניה של המאה העשרים
+(`src/twentieth`, ‏[תוכנית](docs/twentieth-plan.md)) והשפה של ברטוק
+(`src/bartok`, ‏[תוכנית](docs/bartok-plan.md)).
 
 ## What the tool teaches
 Classical tonal harmony from the ground up — keys, scales, scale degrees,

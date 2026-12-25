@@ -9,10 +9,14 @@ const LETTERS = ["א", "ב", "ג", "ד", "ה", "ו", "ז", "ח"];
 
 export const huntOptions = (ex: TcExercise): (RuleId | "none")[] => [...new Set(ex.items.flatMap((it) => (it.kind === "hunt" && it.plant ? [it.plant] : []))), "none"];
 
-/** A workbook of this book: one exercise open at a time. */
-export function TcWorkbookPage({ data }: { data: TcWorkbook }) {
+/** The book a workbook belongs to: its name, where its units live, and where its progress is kept. */
+export type Home = { label: string; href: string; store: string };
+const TWENTIETH: Home = { label: "המאה העשרים", href: "#/twentieth/", store: "tc" };
+
+/** A workbook made of these tasks: one exercise open at a time. */
+export function TcWorkbookPage({ data, home = TWENTIETH }: { data: TcWorkbook; home?: Home }) {
   const unitId = String(data.unit).padStart(2, "0");
-  const store = `tc${unitId}`; // apart from the units of the same number in the other books
+  const store = `${home.store}${unitId}`; // apart from the units of the same number in the other books
   const { progress, mark } = useWbProgress(store);
   const [openId, setOpenId] = useState<string | null>(data.exercises[0].id);
   const page = useRef<HTMLDivElement>(null);
@@ -32,12 +36,12 @@ export function TcWorkbookPage({ data }: { data: TcWorkbook }) {
   return (
     <div className="workbook" ref={page}>
       <div className="lesson-hero">
-        <div className="unit-label">המאה העשרים · ספר עבודה · יחידה {data.unit}</div>
+        <div className="unit-label">{home.label} · ספר עבודה · יחידה {data.unit}</div>
         <h1>{data.title}</h1>
         <p className="lede">
           <Rich text={data.lede} /> נפתרו {solved} מתוך {total}.
         </p>
-        <a className="wb-back" href={`#/twentieth/${unitId}`}>
+        <a className="wb-back" href={`${home.href}${unitId}`}>
           → חזרה ליחידה {data.unit}
         </a>
       </div>

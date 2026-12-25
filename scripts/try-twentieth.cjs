@@ -1,7 +1,7 @@
-/** Goes through a unit of the twentieth-century book in a real browser: every tab and
- *  lab of the lesson, then the workbook, a wrong answer first and then the right one.
+/** Goes through a unit of the twentieth-century book, or of the Bartók book, in a real browser:
+ *  every tab and lab of the lesson, then the workbook, a wrong answer first and then the right one.
  *
- *    node scripts/try-twentieth.cjs 01 [--phone] [--dark] [--out DIR] [--only EXERCISE] [--lesson | --workbook] [--url http://localhost:5176] */
+ *    node scripts/try-twentieth.cjs 01 [--book bartok] [--phone] [--dark] [--out DIR] [--only EXERCISE] [--lesson | --workbook] [--url http://localhost:5176] */
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const os = require("os");
@@ -16,6 +16,8 @@ const phone = has("phone");
 const out = value("out", null);
 const base = value("url", "http://localhost:5176");
 const only = value("only", null);
+const home = value("book", "twentieth");
+const short = { twentieth: "tc", bartok: "bb" }[home];
 const root = path.join(__dirname, "..");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "tc-"));
 const store = path.join(root, "node_modules/.pnpm");
@@ -23,7 +25,7 @@ const esbuild = path.join(store, fs.readdirSync(store).find((d) => /^esbuild@/.t
 const src = (p) => JSON.stringify(path.join(root, "src", p));
 fs.writeFileSync(
   `${tmp}/e.ts`,
-  `export * from ${src(`twentieth/unit${unit}/wb${unit}data.ts`)};\nexport * from ${src("twentieth/workbook/tasks.ts")};\nexport { readMusic } from ${src("twentieth/engine/music.ts")};\nexport { midiOf } from ${src("workbook/pitch.ts")};\nexport { note } from ${src("workbook/notes.ts")};`
+  `export * from ${src(`${home}/unit${unit}/wb${unit}data.ts`)};\nexport * from ${src("twentieth/workbook/tasks.ts")};\nexport { readMusic } from ${src("twentieth/engine/music.ts")};\nexport { midiOf } from ${src("workbook/pitch.ts")};\nexport { note } from ${src("workbook/notes.ts")};`
 );
 execFileSync(esbuild, [`${tmp}/e.ts`, "--bundle", "--platform=node", "--format=cjs", `--outfile=${tmp}/d.cjs`, "--jsx=automatic", "--define:import.meta.glob=Object", "--log-level=error"]);
 const mod = require(`${tmp}/d.cjs`);
@@ -46,7 +48,7 @@ const tag = `${phone ? "-m" : ""}${has("dark") ? "-d" : ""}`;
     p.setDefaultTimeout(15000);
     p.on("console", (m) => m.type() === "error" && errors.push(m.text().slice(0, 300)));
     p.on("pageerror", (e) => errors.push("PAGE " + e.message.slice(0, 300)));
-    await p.goto(`${base}/#/twentieth/${hash}`);
+    await p.goto(`${base}/#/${home}/${hash}`);
     return p;
   };
   const wide = async (p, name) => {
@@ -128,7 +130,7 @@ const tag = `${phone ? "-m" : ""}${has("dark") ? "-d" : ""}`;
         const r = mod.readMusic(it);
         const start = mod.startOf(it);
         const staff = card.locator(".pe-staff");
-        const saved = () => p.evaluate((x) => JSON.parse(localStorage.getItem(x) ?? "null")?.notes, `hl-wb-tc${unit}-work-${ex.id}-${i}`);
+        const saved = () => p.evaluate((x) => JSON.parse(localStorage.getItem(x) ?? "null")?.notes, `hl-wb-${short}${unit}-work-${ex.id}-${i}`);
         const NAMES = { s: "עליון", a: "שני", t: "שלישי", b: "בס" };
         await press("בדיקה");
         await snap("0");
@@ -228,7 +230,7 @@ const tag = `${phone ? "-m" : ""}${has("dark") ? "-d" : ""}`;
   if (!has("workbook") && !only) jobs.push(lesson().catch((e) => report(false, "lesson", e.message)));
   if (!has("lesson")) book.exercises.forEach((ex, k) => (!only || ex.id === only) && jobs.push(run(ex, k).catch((e) => report(false, ex.id, e.message))));
   await Promise.all(jobs);
-  console.log(`twentieth ${unit}${tag}: ${good} good, ${bad} bad`);
+  console.log(`${home} ${unit}${tag}: ${good} good, ${bad} bad`);
   if (errors.length) console.log("page errors:", [...new Set(errors)].slice(0, 5));
   await browser.close();
   fs.rmSync(tmp, { recursive: true, force: true });
