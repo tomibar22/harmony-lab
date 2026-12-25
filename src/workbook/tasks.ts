@@ -434,6 +434,7 @@ export const RULE_HE: Record<RuleId, string> = {
   unison: "פרימה באמצע הדרך",
   line: "קו לא מאוזן",
   figure: "צליל זר לא מוסבר",
+  eighths: "שמיניות לא בצעד",
   skeleton: "השלד נעלם",
   inflection: "סימן היתק שגוי",
   resolution: "השהיה שלא נפתרה",

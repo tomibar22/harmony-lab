@@ -705,8 +705,8 @@ function rhythmRemarks(piece: Piece, part: Part, l: LineEv[], say: (rule: RuleId
   l.forEach((e, k) => {
     if (e.end - e.t > 0.5 + 1e-6) return;
     const [a, c] = [l[k - 1], l[k + 1]];
-    if (c && Math.abs(steps(e.p, c.p)) !== 1) say("figure", "error", [e, c], "משמינית ממשיכים רק בצעד");
-    else if (a && Math.abs(steps(a.p, e.p)) > 2) say("figure", "error", [e, a], "אל שמינית לא קופצים. נכנסים אליה בצעד");
+    if (c && Math.abs(steps(e.p, c.p)) !== 1) say("eighths", "error", [e, c], "משמינית ממשיכים רק בצעד");
+    else if (a && Math.abs(steps(a.p, e.p)) > 2) say("eighths", "error", [e, a], "אל שמינית לא קופצים. נכנסים אליה בצעד");
   });
   /* one value for too long, or one rhythm again and again */
   let run = 1;
