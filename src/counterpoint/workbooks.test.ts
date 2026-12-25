@@ -102,8 +102,8 @@ describe.each(books.map((b) => [b.unit, b] as const))("counterpoint workbook %i"
           const own = item.open.flatMap((v) => start.parts[v].notes.map((p, i) => ({ p, rest: start.parts[v].rests[i] })));
           if (item.start) {
             expect(checkWriting(item, start).some((r) => r.severity === "error")).toBe(true);
-            for (const v of item.open) expect(item.hints![v].length).toBeLessThan(model.parts[v].notes.length);
-            for (const v of item.open) for (const i of item.hints![v]) expect(midiOf(start.parts[v].notes[i]!)).toBe(midiOf(model.parts[v].notes[i]!));
+            for (const v of item.open) expect((item.hints?.[v] ?? []).length).toBeLessThan(model.parts[v].notes.length);
+            for (const v of item.open) for (const i of item.hints?.[v] ?? []) expect(midiOf(start.parts[v].notes[i]!)).toBe(midiOf(model.parts[v].notes[i]!));
           } else expect(own.filter((x) => !x.p && !x.rest).length).toBeGreaterThanOrEqual(3);
           expect(!!item.rhythm).toBe(!!item.rhythm && model.parts[item.open[0]].sp === "5");
         });

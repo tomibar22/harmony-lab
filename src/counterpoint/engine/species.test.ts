@@ -140,7 +140,7 @@ describe("fifth species, two voices", () => {
   it("keeps eighths on weak quarters, in steps, one pair to a bar", () => {
     expect(errors(["5 E4e F4 G4q A4 G4", "cf C4"])).toContain("rhythm");
     expect(errors(["5 E4q F4e G4 A4q G4", "cf C4"])).toEqual([]);
-    expect(errors(["5 E4q G4e E4 F4q G4", "cf C4"])).toContain("figure");
+    expect(errors(["5 E4q G4e E4 F4q G4", "cf C4"])).toContain("eighths");
     expect(errors(["5 E4q F4e G4 A4q B4e C5", "cf C4"])).toContain("rhythm");
     expect(errors(["5 E4q G4h F4q", "cf C4"])).toContain("rhythm");
   });

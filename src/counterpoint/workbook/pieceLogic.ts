@@ -10,6 +10,8 @@ import { Analysis, Remark, Role, analyse, motionOf } from "../engine/species";
 
 /** What a writing task asks for beyond the rules: at least so many of each. */
 export type Ask = Partial<Record<Exclude<Role, "free">, number>> & {
+  /** suspensions whose resolution is decorated (fifth species) */
+  ornament?: number;
   /** the highest note of this voice, reached once */
   peak?: string;
   /** a climax in this half */
@@ -31,7 +33,7 @@ export type WriteItem = PieceText & {
   remark?: string;
 };
 
-export type LabelAsk = "interval" | "role" | "motion" | "chord" | "function" | "harmony" | "tie";
+export type LabelAsk = "interval" | "role" | "motion" | "chord" | "function" | "harmony" | "tie" | "species";
 export type LabelItem = PieceText & {
   kind: "label";
   prompt: string;
@@ -190,6 +192,16 @@ const HARMONY_HE = ["דיסוננס", "אותו אקורד", "אקורד אחר"
 /** Do these letters fit into one triad? */
 const oneTriad = (letters: Set<number>): boolean => [...letters].some((r) => [...letters].every((x) => [0, 2, 4].includes((x - r + 7) % 7)));
 
+const SPECIES_HE = ["שני", "שלישי", "רביעי", "מעורב"] as const;
+
+/** Which species the bar beginning with this note borrows from. */
+function speciesOf(part: Part, i: number, bar: number, tied: boolean): (typeof SPECIES_HE)[number] {
+  const durs: number[] = [];
+  for (let k = i, t = 0; t < bar - 1e-6 && k < part.durs.length; t += part.durs[k++]) durs.push(part.durs[k]);
+  const shape = durs.join();
+  return shape === "2,2" ? (tied ? "רביעי" : "שני") : shape === "1,1,1,1" && !tied ? "שלישי" : "מעורב";
+}
+
 const CONSONANT_HE = "קונסוננטית";
 
 /** A tied note: which suspension it is, counted from the voice it leans on. */
@@ -227,6 +239,11 @@ export function labelAnswer(item: LabelItem): (string | null)[] {
       const s = figs && new Set(figs);
       return s?.has("5") && s.has("3") ? "5/3" : s?.has("6") && s.has("3") ? "6/3" : "חסר";
     }
+    if (item.ask === "species") {
+      const b = barAt(piece, item.voice, i);
+      const first = b > 1 && b < piece.bars && barAt(piece, item.voice, i - 1) < b;
+      return first ? speciesOf(piece.parts[item.voice], i, piece.bar, ties[i - 1]) : null;
+    }
     if (item.ask === "tie") return i && ties[i - 1] ? tieName(piece, item.voice, i, roles[i]!, at[c], at[cols[i + 1]] ?? at[c]) : null;
     if (item.ask === "function") {
       const t = piece.parts[item.voice].durs.slice(0, i).reduce((a, b) => a + b, 0) % piece.bar;
@@ -250,6 +267,7 @@ export function labelPalette(item: LabelItem): string[] {
   if (item.ask === "motion") return Object.values(MOTION_HE);
   if (item.ask === "chord") return ["5/3", "6/3", "חסר"];
   if (item.ask === "harmony") return [...HARMONY_HE];
+  if (item.ask === "species") return [...SPECIES_HE];
   if (item.ask === "function") return [...FUNCTIONS_HE];
   const used = new Set(labelAnswer(item).filter((x): x is string => !!x));
   if (item.ask === "tie") {
@@ -259,6 +277,15 @@ export function labelPalette(item: LabelItem): string[] {
   if (item.ask === "role") return Object.values(ROLE_HE).filter((x) => used.has(x) || x === ROLE_HE.passing || x === ROLE_HE.neighbour);
   const n = [...used].map(Number);
   return Array.from({ length: Math.max(...n) - Math.min(...n) + 1 }, (_, i) => String(Math.min(...n) + i));
+}
+
+/** Where a suspension comes to rest: a step lower, on the second half of the bar. */
+function resolutionOf(piece: Piece, voice: number, i: number): number {
+  const { notes, durs } = piece.parts[voice];
+  let t = durs[i];
+  let k = i + 1;
+  while (k < notes.length - 1 && t < piece.bar / 2 - 1e-6) t += durs[k++];
+  return k;
 }
 
 /** Numbers of the notes a tapping task looks for. */
@@ -277,7 +304,7 @@ export function tapAnswer(item: TapItem): number[] {
     case "dissonant": return all.filter((i) => own[i] !== "free");
     case "ornament": return all.filter((i) => own[i] !== "free" && own[i] !== "suspension");
     case "suspension": return all.filter((i) => own[i] === "suspension");
-    case "resolution": return all.filter((i) => own[i - 1] === "suspension");
+    case "resolution": return all.filter((i) => own[i] === "suspension").map((i) => resolutionOf(piece, voice, i));
     case "preparation": return all.filter((i) => own[i + 1] === "suspension" && ties[i]);
     case "passing": return all.filter((i) => own[i] === "passing");
     case "neighbour": return all.filter((i) => own[i] === "neighbour");
@@ -307,6 +334,10 @@ export function checkWriting(item: PieceText & { ask?: Ask; open?: number[] }, p
     // the double neighbour counts once, though two notes may clash
     const got = r === "double" ? new Set(open.flatMap((v) => roles[v].flatMap((x, i) => (x === r ? [barAt(piece, v, i)] : [])))).size : open.reduce((s, v) => s + roles[v].filter((x) => x === r).length, 0);
     if (got < need) add(need === 1 ? `התרגיל מבקש לפחות ${r === "passing" ? "צליל עובר דיסוננטי אחד" : r === "neighbour" ? "שכן דיסוננטי אחד" : r === "suspension" ? "השהיה דיסוננטית אחת" : ROLE_MANY[r]}` : `התרגיל מבקש לפחות ${need} ${ROLE_MANY[r]}, ויש כאן ${got || "אפס"}`);
+  }
+  if (ask.ornament) {
+    const got = open.reduce((n, v) => n + roles[v].filter((x, i) => x === "suspension" && piece.parts[v].durs[i] < 2).length, 0);
+    if (got < ask.ornament) add(ask.ornament === 1 ? "התרגיל מבקש לפחות השהיה אחת עם פתרון מעוטר" : `התרגיל מבקש לפחות ${ask.ornament} השהיות עם פתרון מעוטר, ויש כאן ${got || "אפס"}`);
   }
   if (ask.half) {
     const l = piece.parts[open[0]].notes;
