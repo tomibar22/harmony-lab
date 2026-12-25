@@ -10,7 +10,7 @@ export function RichDrill({ title, list }: { title: string; list: Question[] }) 
 }
 
 // the drill draws a new question whenever its generator changes, so each list keeps one
-const VERDICTS = new Set(["מותר", "נסבל"]);
+const VERDICTS = new Set(["מותר", "נסבל", "כן", "נכון"]);
 const LISTS = new Map<Question[], () => Question>();
 function remember(list: Question[]) {
   let deck: Question[] = [];

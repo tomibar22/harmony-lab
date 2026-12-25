@@ -40,6 +40,22 @@ const musicIn = (x: unknown): string[] => {
 
 it("finds the workbooks", () => expect(books.length).toBeGreaterThan(0));
 
+it("asks quick questions that can be answered, each of them once", () => {
+  for (const [file, text] of Object.entries(lessons)) {
+    const lists = [...text.matchAll(/const (\w+): Question\[\] = \[\n([\s\S]*?)\n\];/g)];
+    expect(lists.length, file).toBeGreaterThan(0);
+    for (const [, name, body] of lists) {
+      const qs = body.split("\n").map((l) => ({ prompt: l.match(/prompt: (.*?), options:/)?.[1], options: [...(l.match(/options: \[(.*?)\]/)?.[1] ?? "").matchAll(/"([^"]*)"/g)].map((m) => m[1]), answer: l.match(/answer: "([^"]*)"/)?.[1] }));
+      expect(qs.length, `${file} ${name}`).toBeGreaterThanOrEqual(5);
+      expect(new Set(qs.map((q) => q.prompt)).size, `${file} ${name}`).toBe(qs.length);
+      for (const q of qs) {
+        expect(q.options, `${file} ${name} ${q.prompt}`).toContain(q.answer);
+        expect(new Set(q.options).size).toBe(q.options.length);
+      }
+    }
+  }
+});
+
 describe.each(books.map((b) => [b.unit, b] as const))("counterpoint workbook %i", (unit, book) => {
   const id = String(unit).padStart(2, "0");
 
