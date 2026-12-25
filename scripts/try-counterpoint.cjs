@@ -22,7 +22,7 @@ fs.writeFileSync(
   `${tmp}/e.ts`,
   `export * from ${JSON.stringify(path.join(root, `src/counterpoint/unit${unit}/wb${unit}data.ts`))};\nexport * from ${JSON.stringify(path.join(root, "src/counterpoint/workbook/lineLogic.ts"))};\nexport * from ${JSON.stringify(path.join(root, "src/counterpoint/workbook/pieceLogic.ts"))};\nexport { readPiece } from ${JSON.stringify(path.join(root, "src/counterpoint/engine/piece.ts"))};`
 );
-execFileSync(esbuild, [`${tmp}/e.ts`, "--bundle", "--platform=node", "--format=cjs", `--outfile=${tmp}/d.cjs`, "--jsx=automatic", "--log-level=error"]);
+execFileSync(esbuild, [`${tmp}/e.ts`, "--bundle", "--platform=node", "--format=cjs", `--outfile=${tmp}/d.cjs`, "--jsx=automatic", "--define:import.meta.glob=Object", "--log-level=error"]);
 const mod = require(`${tmp}/d.cjs`);
 const book = Object.values(mod).find((x) => x && x.exercises);
 
@@ -54,7 +54,7 @@ const book = Object.values(mod).find((x) => x && x.exercises);
       const said = async () => (await card.locator(".wb-feedback, .wb-violations").allInnerTexts()).filter(Boolean).join(" | ");
       const press = (t) => card.getByRole("button", { name: t, exact: true }).first().click();
       const tap = async (c) => {
-        const band = card.locator(`[data-col="${c}"]`).first();
+        const band = card.locator(`[data-col="${c}"]:not(.cp-above [data-col])`).first();
         await band.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
         const r = await band.boundingBox();
         await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
@@ -113,7 +113,7 @@ const book = Object.values(mod).find((x) => x && x.exercises);
             const opens = j === 0 || mod.barAt(model, v, j - 1) !== bar || part.rests[j - 1];
             if (it.rhythm && opens && bar < model.bars) {
               const l = part.durs.filter((_, k) => mod.barAt(model, v, k) === bar);
-              await card.getByRole("radio", { name: l.map((d, k) => (bar === 1 && !k ? "הפוגה" : DUR[d])).join(", "), exact: true }).click();
+              await card.getByRole("radio", { name: l.map((d, k) => (bar === 1 && !k && part.rests[0] ? "הפוגה" : DUR[d])).join(", "), exact: true }).click();
               await staff.focus();
             }
             await typeNote(part.notes[j], async () => (await saved())[v].notes[j]);

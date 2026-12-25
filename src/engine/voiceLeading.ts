@@ -55,6 +55,7 @@ export type RuleId =
   // figuration (see figuration.ts)
   | "figure"
   | "eighths"
+  | "stranger"
   | "skeleton"
   | "inflection"
   | "resolution"

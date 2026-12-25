@@ -79,6 +79,9 @@ const RANK: Role[] = ["suspension", "passing", "neighbour", "double", "cambiata"
 
 export function analyse(piece: Piece): Analysis {
   const { key, parts, bar, bars, starts, ends } = piece;
+  // free music is read, not judged
+  if (parts.some((p) => p.sp === "x"))
+    return { roles: parts.map((p) => p.notes.map((n) => (n ? "free" : null))), dissonant: parts.map((p) => p.notes.map(() => false)), remarks: [] };
   const out: Remark[] = [];
 
   /* ---- everything on one time line ---- */
@@ -549,8 +552,19 @@ export function analyse(piece: Piece): Analysis {
   return {
     roles,
     dissonant: roles.map((l) => l.map((r) => !!r && r !== "free")),
-    remarks: out.sort((a, b) => (a.severity === b.severity ? a.chordIndex - b.chordIndex : a.severity === "error" ? -1 : 1)),
+    remarks: out.filter((r) => !piece.light || lawful(piece, r)).sort((a, b) => (a.severity === b.severity ? a.chordIndex - b.chordIndex : a.severity === "error" ? -1 : 1)),
   };
+}
+
+/** What still counts when the piece is the skeleton of real music. */
+const LAWS: ReadonlySet<RuleId> = new Set<RuleId>(["dissonance", "parallel-fifths", "parallel-octaves", "direct", "crossing", "preparation", "resolution", "doubled-resolution", "melodic"]);
+function lawful({ parts }: Piece, r: Remark): boolean {
+  if (!LAWS.has(r.rule) || r.severity !== "error") return false;
+  if (r.rule !== "direct") return true;
+  // a top voice that comes in by step makes the open interval harmless
+  const top = Math.min(...r.at.map((s) => s.voice));
+  const [a, b] = r.at.filter((s) => s.voice === top).map((s) => parts[top].notes[s.note]!);
+  return !b || Math.abs(diaOf(a) - diaOf(b)) !== 1;
 }
 
 export const checkPiece = (piece: Piece): Remark[] => analyse(piece).remarks;

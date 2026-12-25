@@ -29,7 +29,7 @@ export const BOTH: Example[] = [
 ];
 
 export const STEPS: Example[] = [
-  { label: "1. השהיות פשוטות", key: C, ...part, allow: ["spacing"], voices: ["4 r D5 | D5 C5 | C5 B4 | B4 A4", "cf F3 E3 G3 F3"], note: "שלד: [7–6], [4–3], ושוב [4–3]." },
+  { label: "1. השהיות פשוטות", key: C, ...part, allow: ["spacing"], voices: ["4 r D5 | D5 C5 | C5 B4 | B4 A4", "cf F3 E3 G3 F3"], note: "שלד: [7–6], [4–3], ושוב [4–3], בתוספת אוקטבה." },
   { label: "2. קול שלישי", key: C, ...part, voices: ["4 r D5 | D5 C5 | C5 B4 | B4 A4", "1 A4 | G4 | D4 | D4", "cf F3 E3 G3 F3"], note: "הקול הנוסף משלים אקורד בכל פתרון." },
   { label: "3. קישוט", key: C, ...part, voices: ["5 rh D5h | D5q B4q C5h | C5q D5e C5e B4h | B4h A4h", "1 A4 | G4 | D4 | D4", "cf F3 E3 G3 F3"], note: "שתי השהיות מעוטרות, כל אחת אחרת. האחרונה נשארה פשוטה, והקו נח." },
 ];

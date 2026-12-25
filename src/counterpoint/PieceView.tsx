@@ -5,6 +5,7 @@ import { passageSeq } from "../workbook/passage";
 import { midiOf } from "../workbook/pitch";
 import { vertical } from "../engine/counterpoint";
 import { Piece } from "./engine/piece";
+import { lengthOf } from "./engine/surface";
 import { Remark, Role, analyse } from "./engine/species";
 import { ROLE_HE, barsOf, bpmOf, clefsOf, colsOf, figureRow, intervalRow, meterOf, pieceVoices } from "./workbook/pieceLogic";
 
@@ -46,6 +47,7 @@ export function PieceView({
   marks,
   caption,
   extra,
+  fermatas,
   onTap,
   activeCol,
   silent,
@@ -58,6 +60,7 @@ export function PieceView({
   marks?: (string | null)[];
   caption?: ReactNode;
   extra?: ReactNode;
+  fermatas?: boolean[];
   onTap?: (col: number) => void;
   activeCol?: number | null;
   silent?: boolean;
@@ -72,7 +75,7 @@ export function PieceView({
   const clefs = useMemo(() => clefsOf(piece.parts), [piece]);
   return (
     <div className="pv">
-      {caption && <div className="wb-solution-label">{caption}</div>}
+      {caption && <div className="wb-solution-label" dir="rtl">{caption}</div>}
       <Passage
         voices={voices}
         keySig={piece.key.vex}
@@ -83,10 +86,11 @@ export function PieceView({
         tones={tones}
         {...under}
         {...(marks ? { marks } : {})}
+        fermatas={fermatas}
         highlight={player.index}
         activeCol={activeCol}
         onTap={onTap ? ({ col }) => onTap(col) : undefined}
-        label={`${label ?? (piece.parts.length === 2 ? "שני קולות" : "שלושה קולות")}, ${piece.key.nameHe}, ${piece.bars} תיבות`}
+        label={`${label ?? (["", "קול אחד", "שני קולות", "שלושה קולות", "ארבעה קולות"][piece.parts.length])}, ${piece.key.nameHe}, ${piece.bars} תיבות`}
       />
       {!silent && (
         <div className="wb-actions">
@@ -105,8 +109,10 @@ export function PieceView({
 
 type Kind = "perfect" | "imperfect" | "dissonant";
 
-export function Roll({ piece, player }: { piece: Piece; player: Player }) {
-  const { bars, bar, parts } = piece;
+export function Roll({ piece, player, bones }: { piece: Piece; player: Player; bones?: Piece }) {
+  const { parts } = piece;
+  const total = lengthOf(piece);
+  const walls = barsOf(piece).reduce<number[]>((l, d) => [...l, l[l.length - 1] + d], [0]);
   const W = 640;
   const H = 210;
   const pad = 14;
@@ -122,13 +128,14 @@ export function Roll({ piece, player }: { piece: Piece; player: Player }) {
       });
     });
     const midis = lines.flat().flatMap((n) => (n.p ? [midiOf(n.p)] : []));
-    return { grid, lines, lo: Math.min(...midis) - 1, hi: Math.max(...midis) + 1 };
-  }, [piece, parts]);
-  const x = (t: number) => pad + (t / (bars * bar)) * (W - 2 * pad);
+    const all = [...midis, ...(bones?.parts.flatMap((p) => p.notes.flatMap((n) => (n ? [midiOf(n)] : []))) ?? [])];
+    return { grid, lines, lo: Math.min(...all) - 1, hi: Math.max(...all) + 1 };
+  }, [piece, parts, bones]);
+  const x = (t: number) => pad + (t / total) * (W - 2 * pad);
   const y = (m: number) => H - pad - ((m - data.lo) / (data.hi - data.lo)) * (H - 2 * pad);
   const { onsets } = data.grid;
   const spans = onsets.flatMap((t, c) => {
-    const end = onsets[c + 1] ?? bars * bar;
+    const end = onsets[c + 1] ?? total;
     const s = data.lines.map((l) => l.find((n) => n.t <= t + 1e-6 && n.end > t + 1e-6)?.p).filter((p) => !!p);
     if (s.length < 2) return [];
     const sorted = [...s].sort((a, b) => midiOf(a!) - midiOf(b!));
@@ -137,21 +144,37 @@ export function Roll({ piece, player }: { piece: Piece; player: Player }) {
     return [{ c, t, end, kind, lo: midiOf(sorted[0]!), hi: midiOf(sorted[sorted.length - 1]!) }];
   });
   const now = player.index;
+  // the skeleton, stretched to the length of the music
+  const under = (bones?.parts ?? []).map((p) => {
+    const k = (total - (piece.pickup ?? 0)) / lengthOf(bones!);
+    let t = piece.pickup ?? 0;
+    let d = "";
+    p.notes.forEach((n, i) => {
+      const end = t + p.durs[i] * k;
+      if (n) d += `${d ? "L" : "M"} ${x(t) + 3} ${y(midiOf(n))} L ${x(end) - 3} ${y(midiOf(n))} `;
+      t = end;
+    });
+    return d;
+  });
   return (
     <div className="cp-roll" dir="ltr">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="שני הקווים במרחב: גובה הוא צליל, רוחב הוא זמן">
-        {Array.from({ length: bars + 1 }, (_, b) => (
-          <line key={b} x1={x(b * bar)} x2={x(b * bar)} y1={4} y2={H - 4} className="cp-roll-bar" />
+        {walls.map((t) => (
+          <line key={t} x1={x(t)} x2={x(t)} y1={4} y2={H - 4} className="cp-roll-bar" />
         ))}
         {spans.map((s) => (
           <rect key={s.c} x={x(s.t) + 1} width={Math.max(1, x(s.end) - x(s.t) - 2)} y={y(s.hi)} height={Math.max(2, y(s.lo) - y(s.hi))} className={`cp-roll-gap ${s.kind}${now === s.c ? " on" : ""}`} />
         ))}
+        {under.map((d, v) => (
+          <path key={v} d={d} className="cp-roll-bone" />
+        ))}
         {data.lines.map((l, v) => {
           const d = l.filter((n) => n.p).map((n, i) => `${i ? "L" : "M"} ${x(n.t) + 2} ${y(midiOf(n.p!))} L ${x(n.end) - 2} ${y(midiOf(n.p!))}`).join(" ");
-          return <path key={v} d={d} className={`cp-roll-line v${v}`} />;
+          return <path key={v} d={d} className={`cp-roll-line v${v}${bones ? " thin" : ""}`} />;
         })}
       </svg>
       <div className="cp-roll-key" dir="rtl">
+        {bones && <span className="bone">השלד</span>}
         <span className="imperfect">קונסוננס לא זך</span>
         <span className="perfect">קונסוננס זך</span>
         <span className="dissonant">דיסוננס</span>

@@ -4,9 +4,10 @@ import { line as notesOf } from "../workbook/notes";
 import { midiOf } from "../workbook/pitch";
 import registry from "./registry.ts?raw";
 import * as lesson1 from "./unit01/examples";
-import { Example, Fit, fillGap } from "./lesson";
+import { Example, Fit, Story, fillGap } from "./lesson";
 import { PieceText, readPiece } from "./engine/piece";
 import { checkPiece } from "./engine/species";
+import { linksOf, strayNotes } from "./engine/surface";
 import { checkWriting, labelAnswer, labelPalette, startPiece, tapAnswer } from "./workbook/pieceLogic";
 import { CpWorkbook, Line, checkLine, markAnswer, readLine, startLine } from "./workbook/lineLogic";
 
@@ -122,6 +123,11 @@ describe.each(books.map((b) => [b.unit, b] as const))("counterpoint workbook %i"
           expect(new Set(asked).size).toBeGreaterThan(1);
           for (const a of asked) expect(labelPalette(item)).toContain(a);
         });
+      if ("over" in item && item.over && item.kind === "write")
+        it(`${name}: the model is in the music`, () => {
+          const links = linksOf(readPiece(item.over!), readPiece(item), item.over!.of);
+          for (const v of item.open) expect(links[v]).not.toContain(null);
+        });
       if (item.kind === "tap")
         it(`${name}: has something to find`, () => {
           expect(hear(item)).toEqual([]);
@@ -145,6 +151,11 @@ describe.each(books.map((b) => [b.unit, b] as const))("counterpoint workbook %i"
           if (item.piece) {
             const piece = readPiece(item.piece);
             for (const [v, i] of item.marks ?? []) expect(piece.parts[v].notes[i]).toBeTruthy();
+            // only the right skeleton is in the music
+            if (item.scores) {
+              expect(item.scores.length).toBe(item.options.length);
+              item.scores.forEach((s, i) => expect(linksOf(piece, readPiece(s)).flat().includes(null)).toBe(i !== item.answer));
+            }
           }
         });
     })
@@ -177,6 +188,17 @@ const shown = import.meta.glob<Record<string, unknown>>("./unit*/examples.ts", {
 describe.each(Object.entries(shown).filter(([p]) => !p.includes("unit01")))("the passages of %s", (_, mod) => {
   for (const [group, list] of Object.entries(mod)) {
     if (!Array.isArray(list)) continue;
+    (list as Story[]).filter((e) => e && "music" in e).forEach((e, i) => {
+      const music = readPiece(e.music);
+      if (e.chords) it(`${group} ${i + 1}, ${e.label}: every note belongs`, () => expect(strayNotes(music, e.chords!)).toEqual([]));
+      for (const s of e.steps)
+        it(`${group} ${i + 1}, ${e.label}, ${s.label}: comes from the music`, () => {
+          const bones = readPiece(s);
+          expect(checkPiece(bones).filter((r) => !s.allow?.includes(r.rule)).map((r) => `${r.rule} ${r.message}`)).toEqual([]);
+          if (!s.loose) expect(linksOf(music, bones, s.of).flatMap((l, v) => l.flatMap((k, n) => (k === null ? [`${v}:${n}`] : [])))).toEqual([]);
+          expect(e.note + s.note + e.credit).not.toMatch(/מושלמ|מושלם/);
+        });
+    });
     (list as (Example | Fit)[]).filter((e) => e && "voices" in e).forEach((e, i) => {
       if ("gap" in e)
         it(`${group} ${i + 1}: some notes fit and some do not`, () => {

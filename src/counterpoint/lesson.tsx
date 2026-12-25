@@ -7,6 +7,7 @@ import { nameHeOf } from "../workbook/pitch";
 import { note } from "../workbook/notes";
 import { PieceText, readPiece } from "./engine/piece";
 import { checkPiece } from "./engine/species";
+import { Reduction, boneNotes } from "./engine/surface";
 import { Numbers, PieceView, Roll, paintPiece } from "./PieceView";
 
 /** A short passage shown in a lesson, with what to notice in it. */
@@ -145,3 +146,59 @@ function OneFit({ f }: { f: Fit }) {
 }
 
 export const Note = ({ children }: { children: ReactNode }) => <p className="cp-note">{children}</p>;
+
+/** A piece of music, and what is left of it once the ornaments are taken away. */
+export type Story = {
+  label: string;
+  /** whose music it is; original passages say so */
+  credit: string;
+  note: string;
+  music: PieceText;
+  /** letters of the chord in each equal stretch, e.g. "GBD CEG": the tests hold the ornaments to them */
+  chords?: string;
+  /** simpler and simpler versions, down to the skeleton */
+  steps: (Reduction & { label: string; note: string; numbers?: Numbers; allow?: RuleId[]; /** a version with notes of its own, not drawn from the music */ loose?: true })[];
+};
+
+export function Layers({ title, items }: { title: string; items: Story[] }) {
+  const [at, setAt] = useState(0);
+  return (
+    <Widget title={title} foot={items.length > 1 ? <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} /> : undefined}>
+      <OneStory key={at} s={items[at]} />
+    </Widget>
+  );
+}
+
+function OneStory({ s }: { s: Story }) {
+  const [level, setLevel] = useState(0);
+  const player = usePlayer();
+  const music = useMemo(() => readPiece(s.music), [s]);
+  const steps = useMemo(() => s.steps.map((x) => readPiece(x)), [s]);
+  const bones = s.steps[s.steps.length - 1];
+  const kept = useMemo(() => boneNotes(s.music, bones), [s, bones]);
+  const step = level ? s.steps[level - 1] : null;
+  const pick = (i: number) => {
+    player.stop();
+    setLevel(i);
+  };
+  return (
+    <>
+      <div className="cp-levels" dir="rtl" role="radiogroup" aria-label="שכבות">
+        {["המוזיקה", ...s.steps.map((x) => x.label)].map((x, i) => (
+          <button key={x} role="radio" aria-checked={level === i} className={"wb-chip" + (level === i ? " sel" : "")} onClick={() => pick(i)}>
+            {x}
+          </button>
+        ))}
+      </div>
+      {step ? (
+        <PieceView key={level} piece={steps[level - 1]} numbers={step.numbers ?? "intervals"} player={player} label={step.label} />
+      ) : (
+        <PieceView key="music" piece={music} tones={music.parts.map((p, v) => p.notes.map((_, i): CellTone | null => (kept[v].has(i) ? "mark" : null)))} player={player} label="המוזיקה" caption={s.credit} />
+      )}
+      <Roll key={`r${level}`} piece={step ? steps[level - 1] : music} bones={steps[steps.length - 1]} player={player} />
+      <p className="cp-note">
+        <Rich text={step ? step.note : s.note} />
+      </p>
+    </>
+  );
+}

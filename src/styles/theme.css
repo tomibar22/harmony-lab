@@ -756,6 +756,9 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .cp-roll-gap.perfect { fill: var(--gold); }
 .cp-roll-gap.dissonant { fill: var(--accent); }
 .cp-roll-line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.cp-roll-line.thin { stroke-width: 2.2; }
+.cp-roll-bone { fill: none; stroke: var(--gold); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
+.cp-roll-key .bone::before { background: var(--gold); opacity: 0.9; height: 0.4rem; vertical-align: 0.05rem; }
 .cp-roll-key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.45rem; }
 .cp-roll-key span::before { content: ""; display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 3px; margin-inline-end: 0.4rem; vertical-align: -0.08rem; opacity: 0.6; }
 .cp-roll-key .imperfect::before { background: var(--stable); }
@@ -770,3 +773,6 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .cp-shape:hover:not(:disabled) { border-color: var(--ink-soft); }
 .cp-shape.on { border-color: var(--gold); background: var(--gold-soft); }
 .cp-shape:disabled { opacity: 0.4; cursor: default; }
+.cp-levels { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
+.cp-above { border-bottom: 1px solid var(--line); margin-bottom: 0.9rem; padding-bottom: 0.4rem; }
+.cp-above .wb-actions { margin-bottom: 0.8rem; }

@@ -7,12 +7,16 @@
  *    "3 ..."                  quarters        "3t ..."  three quarters to a bar of 3/4
  *    "4 r G4 | G4 F4 | F4 E4" halves, tied over the barline when the note stays
  *    "5 rh C5h | C5q B4 A4 G4e F4 | ..."  any values; a value holds until the next one
- *  A letter after a note (w h q e) changes its length in any species. */
+ *  A letter after a note (w h q e) changes its length in any species.
+ *
+ *  Music that is no exercise is written "x": any values down to sixteenths (s),
+ *  dots, rests anywhere, and "~" after a note tied to the next:
+ *    "x D5q G4e A4e B4e C5e | D5q. E5e D5q~ | ..." */
 
 import { note } from "../../workbook/notes";
 import { Key, Mode, SpelledPitch, findKey, midiOf } from "../../workbook/pitch";
 
-export type Species = "cf" | "1" | "2" | "3" | "3t" | "4" | "5";
+export type Species = "cf" | "1" | "2" | "3" | "3t" | "4" | "5" | "x";
 
 export type PieceText = {
   key: [string, Mode];
@@ -21,6 +25,13 @@ export type PieceText = {
   /** a passage that does not begin, or end, a whole exercise */
   starts?: false;
   ends?: false;
+  /** the skeleton of real music: only the laws of consonance and of parallels hold,
+   *  not the habits of an exercise */
+  light?: true;
+  /** free music only: its meter, the length of an upbeat in quarters, its tempo */
+  meter?: [number, number];
+  pickup?: number;
+  bpm?: number;
 };
 
 export type Part = {
@@ -28,13 +39,15 @@ export type Part = {
   notes: (SpelledPitch | null)[];
   durs: number[];
   rests: boolean[];
+  /** written ties, in free music */
+  ties?: boolean[];
 };
 
-export type Piece = { key: Key; parts: Part[]; bar: 3 | 4; bars: number; starts: boolean; ends: boolean };
+export type Piece = { key: Key; parts: Part[]; bar: number; bars: number; starts: boolean; ends: boolean; light?: true; meter?: [number, number]; pickup?: number; bpm?: number };
 
-const LEN: Record<string, number> = { w: 4, h: 2, q: 1, e: 0.5 };
-const TOKEN = /^(r|[A-G](?:##|#|bb|b)?\d)([whqe])?$/;
-const perBar: Record<Species, number> = { cf: 1, "1": 1, "2": 2, "3": 4, "3t": 3, "4": 2, "5": 0 };
+const LEN: Record<string, number> = { w: 4, h: 2, q: 1, e: 0.5, s: 0.25 };
+const TOKEN = /^(r|[A-G](?:##|#|bb|b)?\d)(?:([whqes])(\.)?)?(~)?$/;
+const perBar: Record<Species, number> = { cf: 1, "1": 1, "2": 2, "3": 4, "3t": 3, "4": 2, "5": 0, x: 0 };
 
 export const splitVoice = (text: string): { sp: Species; tokens: string[] } => {
   const [sp, ...tokens] = text.split(/\s+/).filter((t) => t && t !== "|");
@@ -42,8 +55,49 @@ export const splitVoice = (text: string): { sp: Species; tokens: string[] } => {
   return { sp: sp as Species, tokens };
 };
 
+function freePart(tokens: string[], text: string): Part {
+  let held = 1;
+  const part: Part = { sp: "x", notes: [], durs: [], rests: [], ties: [] };
+  for (const raw of tokens) {
+    const m = TOKEN.exec(raw);
+    if (!m) throw new Error(`unreadable note "${raw}" (${text})`);
+    if (m[2]) held = LEN[m[2]] * (m[3] ? 1.5 : 1);
+    part.notes.push(m[1] === "r" ? null : note(m[1]));
+    part.rests.push(m[1] === "r");
+    part.durs.push(held);
+    part.ties!.push(!!m[4]);
+  }
+  return part;
+}
+
+/** Music that is no exercise: nothing here is judged, only read. */
+function readFree(p: PieceText): Piece {
+  const [n, d] = p.meter ?? [4, 4];
+  const bar = (n * 4) / d;
+  const parts = p.voices.map((v) => readPart(v, bar, 0));
+  const long = parts.map((x) => x.durs.reduce((a, b) => a + b, 0));
+  if (long.some((x) => Math.abs(x - long[0]) > 1e-6)) throw new Error(`voices of different lengths: ${long.join()} (${p.voices.join(" / ")})`);
+  // barlines are written out, so a slip of the pen shows up at once
+  p.voices.forEach((v) => {
+    const cells = v.replace(/^x\s+/, "").split("|");
+    let held = 1;
+    cells.forEach((c, i) => {
+      const words = c.split(/\s+/).filter(Boolean);
+      const len = words.reduce((sum, w) => {
+        const m = TOKEN.exec(w)!;
+        if (m[2]) held = LEN[m[2]] * (m[3] ? 1.5 : 1);
+        return sum + held;
+      }, 0);
+      const full = i === 0 && p.pickup ? p.pickup : bar;
+      if (Math.abs(len - full) > 1e-6 && !(i === cells.length - 1 && len < full)) throw new Error(`bar ${i + 1} is ${len} quarters long, not ${full} (${v})`);
+    });
+  });
+  return { key: findKey(...p.key), parts, bar, bars: Math.ceil((long[0] - (p.pickup ?? 0)) / bar - 1e-6), starts: p.starts !== false, ends: p.ends !== false, light: p.light, meter: [n, d], pickup: p.pickup, bpm: p.bpm };
+}
+
 function readPart(text: string, bar: number, bars: number): Part {
   const { sp, tokens } = splitVoice(text);
+  if (sp === "x") return freePart(tokens, text);
   const unit = sp === "5" ? 2 : bar / perBar[sp];
   let held = unit;
   const part: Part = { sp, notes: [], durs: [], rests: [] };
@@ -67,6 +121,7 @@ function readPart(text: string, bar: number, bars: number): Part {
 
 export function readPiece(p: PieceText): Piece {
   const split = p.voices.map(splitVoice);
+  if (split.some((s) => s.sp === "x")) return readFree(p);
   const bar = split.some((s) => s.sp === "3t") ? 3 : 4;
   const whole = split.find((s) => perBar[s.sp] === 1);
   const bars = whole
@@ -87,12 +142,13 @@ export function readPiece(p: PieceText): Piece {
     bar,
     bars,
     starts: p.starts !== false,
-    ends: p.ends !== false,
+    ends: p.ends !== false, light: p.light,
   };
 }
 
 /** Is this note held into the next one? Only syncopated voices tie, only over a barline. */
 export function tieAfter(part: Part, bar: number): boolean[] {
+  if (part.ties) return part.ties;
   let t = 0;
   return part.notes.map((p, i) => {
     t += part.durs[i];

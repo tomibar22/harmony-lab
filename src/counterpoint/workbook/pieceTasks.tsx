@@ -15,6 +15,7 @@ import {
   FIRST_SHAPES,
   HuntItem,
   LabelItem,
+  Over,
   QuizItem,
   TapItem,
   WriteItem,
@@ -30,13 +31,26 @@ import {
   layout,
   meterOf,
   pieceVoices,
+  sameAnswer,
   setBarRhythm,
   soundingAt,
   startPiece,
   tapAnswer,
 } from "./pieceLogic";
 
-export const voiceName = (v: number, n: number) => (n === 2 ? ["עליון", "תחתון"][v] : ["עליון", "אמצעי", "תחתון"][v]);
+export const voiceName = (v: number, n: number) => [["יחיד"], ["עליון", "תחתון"], ["עליון", "אמצעי", "תחתון"], ["סופרן", "אלט", "טנור", "בס"]][n - 1][v];
+
+/** The music an exercise is drawn from. */
+function Above({ over }: { over?: Over }) {
+  const piece = useMemo(() => (over ? readPiece(over) : null), [over]);
+  if (!piece) return null;
+  return (
+    <div className="cp-above">
+      <PieceView piece={piece} caption={over!.caption ?? "הקטע"} label="הקטע המקורי" />
+      <div className="wb-solution-label" dir="rtl">השלד</div>
+    </div>
+  );
+}
 
 const placeIn = (piece: Piece) => (v: Violation) => {
   const bars = [...new Set((v as Remark).at.map((s) => barAt(piece, s.voice, s.note)))].sort((a, b) => a - b);
@@ -175,6 +189,7 @@ export function PieceWrite({ item, saveKey, solved, markSolved }: ItemProps & { 
   return (
     <div>
       <Task keyName={piece.key.nameHe} prompt={item.prompt} solved={solved} />
+      <Above over={item.over} />
       <PassageEditor
         key={parts.map((p) => p.durs.length).join()}
         voices={voices}
@@ -320,7 +335,7 @@ export function PieceLabel({ item, saveKey, solved, markSolved }: ItemProps & { 
   const [focus, setFocus] = useState<{ voice: number | null; col: number; stamp: number } | null>(null);
   const player = usePlayer();
   const ok = marks !== null && marks.every((m, c) => !byCol[c] || m === "ok");
-  const once = item.ask === "function" || item.ask === "harmony" || item.ask === "tie" || item.ask === "species"; // one label a bar
+  const once = item.ask === "function" || item.ask === "harmony" || item.ask === "tie" || item.ask === "species" || item.ask === "given"; // one label a bar
   const inWords = item.ask === "role" || item.ask === "motion" || once;
   const look = layout(piece.parts);
   const clefs = useMemo(() => clefsOf(piece.parts), [piece]);
@@ -412,15 +427,16 @@ export function PieceTap({ item, solved, markSolved }: ItemProps & { item: TapIt
   const [checked, setChecked] = useState(false);
   const [fails, setFails] = useState(0);
   const [reveal, setReveal] = useState(false);
-  const extra = [...picked].filter((i) => !answer.includes(i)).length;
-  const short = answer.filter((i) => !picked.has(i)).length;
+  const said = new Set([...picked].map((i) => sameAnswer(item, i)));
+  const extra = [...said].filter((i) => !answer.includes(i)).length;
+  const short = answer.filter((i) => !said.has(i)).length;
   const ok = checked && !extra && !short;
   const tones = piece.parts.map((p, v) =>
     p.notes.map((_, i): CellTone | null => {
       if (v !== item.voice) return "soft";
       if (reveal) return answer.includes(i) ? "ok" : null;
       if (!picked.has(i)) return null;
-      return checked ? (answer.includes(i) ? "ok" : "bad") : "active";
+      return checked ? (answer.includes(sameAnswer(item, i)) ? "ok" : "bad") : "active";
     })
   );
   return (
@@ -492,7 +508,7 @@ export function PieceHunt({ item, options, ...rest }: ItemProps & { item: HuntIt
       spots={spotsOf(piece, answer)}
       why={item.why}
       hint={answer ? placeIn(piece)(answer) : ""}
-      view={({ found, ...v }) => <PieceView piece={piece} {...v} numbers={found && "intervals"} tones={found && answer ? paintPiece(piece, [answer]) : undefined} />}
+      view={({ found, ...v }) => <><Above over={item.over} /><PieceView piece={piece} {...v} numbers={found && "intervals"} tones={found && answer ? paintPiece(piece, [answer]) : undefined} /></>}
       fixed={fixed && <PieceView piece={fixed} numbers="intervals" caption="תיקון אפשרי" />}
       {...rest}
     />
@@ -564,7 +580,20 @@ export function PieceQuiz({ item, solved, markSolved }: ItemProps & { item: Quiz
         {solved && <span className="wb-solvedmark"> ✓ נפתר</span>}
       </p>
       {piece && <PieceView piece={piece} numbers={item.numbers && "intervals"} tones={tones} />}
-      <Options options={item.options} state={state} {...choice} />
+      {item.scores ? (
+        <div className="cp-scores" role="radiogroup" aria-label="הקטעים לבחירה">
+          {item.scores.map((text, i) => (
+            <div key={i} className={"cp-score" + (choice.picked === i && state ? ` ${state}` : "")}>
+              <button role="radio" aria-checked={choice.picked === i} className="wb-option" onClick={() => choice.onPick(i)}>
+                {item.options[i]}
+              </button>
+              <PieceView piece={readPiece(text)} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <Options options={item.options} state={state} {...choice} />
+      )}
       <div className="wb-feedback" aria-live="polite">
         {state === "ok" && (
           <>
