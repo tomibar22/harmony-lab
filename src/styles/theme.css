@@ -942,6 +942,7 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .tc-steps-more { display: inline-flex; gap: 0.3rem; margin-inline-start: 0.5rem; }
 .tc-steps .wb-chip:disabled, .tc-acts .wb-chip:disabled { opacity: 0.35; }
 .tc-acts { margin-top: 0.9rem; direction: rtl; }
+.tc-acts + .cp-levels { margin-top: 0.9rem; }
 .tc-beats { display: flex; gap: 0.35rem; margin: 1.1rem 0; }
 .tc-beats button { flex: 1; max-width: 4rem; height: 3.6rem; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); cursor: pointer; transition: background 0.12s, transform 0.12s; }
 .tc-beats button.start { background: var(--gold-soft); border-color: var(--gold); }
@@ -982,6 +983,13 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .bb-ruler .seg.none { visibility: hidden; padding: 0; }
 .bb-ruler .pin { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--accent); transition: left 0.35s var(--ease); }
 .bb-ruler .pin.soft { background: var(--ink-soft); opacity: 0.45; }
+.bb-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 4.2rem); gap: 0.3rem; margin: 1.1rem 0 0.3rem; direction: ltr; }
+.bb-row button { padding: 0.55rem 0; border: 1.5px solid var(--line); border-bottom-width: 4px; border-radius: 9px; background: var(--card); color: var(--ink); font: inherit; font-weight: 600; font-size: 0.92rem; cursor: pointer; transition: opacity 0.15s, background 0.15s; }
+@media (max-width: 480px) { .bb-row button { font-size: 0.82rem; } }
+.bb-row .low { border-bottom-color: var(--accent); }
+.bb-row .high { border-bottom-color: var(--stable); }
+.bb-row .off { opacity: 0.4; }
+.bb-row .on { background: var(--gold-soft); }
 .bb-slide { display: flex; align-items: center; gap: 0.9rem; direction: rtl; margin-top: 0.9rem; font-size: 0.92rem; color: var(--ink-soft); }
 .bb-slide input { flex: 1; accent-color: var(--accent); min-width: 0; }
 .bb-seeds { display: block; width: min(100%, 17rem); margin: 0 auto; }

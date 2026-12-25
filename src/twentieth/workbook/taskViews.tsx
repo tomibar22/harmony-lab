@@ -100,7 +100,9 @@ export function KeysTask({ item, solved, markSolved }: ItemProps & { item: KeysI
  * Write the missing lines
  * ========================================================================= */
 
-const SPAN: Record<0 | 1, [number, number]> = { 0: [24, 44], 1: [11, 33] };
+const SPAN = { treble: [24, 44], bass: [11, 33] } as const;
+/** What can be written on a staff follows its clef, not its place. */
+const clefOf = (item: WriteItem, staff: 0 | 1) => item.clefs?.[staff] ?? (staff ? "bass" : "treble");
 
 export function WriteTask({ item, saveKey, solved, markSolved }: ItemProps & { item: WriteItem; saveKey: string }) {
   const r = readMusic(item);
@@ -139,14 +141,15 @@ export function WriteTask({ item, saveKey, solved, markSolved }: ItemProps & { i
   };
   const near = (v: number): SpelledPitch => {
     const p = r.voices[v].notes.find((n) => n.p)!.p!;
-    return nearestTo(p.letter, p.alter, { letter: r.voices[v].staff ? 1 : 6, alter: 0, octave: r.voices[v].staff ? 3 : 4 });
+    const low = clefOf(item, r.voices[v].staff) === "bass";
+    return nearestTo(p.letter, p.alter, { letter: low ? 1 : 6, alter: 0, octave: low ? 3 : 4 });
   };
   return (
     <div>
       <Prompt text={item.prompt} name={item.key} solved={solved} />
       <PassageEditor
         spaced
-        voices={r.voices.map((v, vi) => ({ name: VOICE_HE[r.names[vi]], staff: v.staff, stem: v.stem, durs: v.notes.map((n) => n.dur), rests: v.notes.map((n) => !!n.rest), ties: v.notes.map((n) => !!n.tie), more: v.notes.map((n) => n.more), span: SPAN[v.staff], home: near(vi) }))}
+        voices={r.voices.map((v, vi) => ({ name: VOICE_HE[r.names[vi]], staff: v.staff, stem: v.stem, durs: v.notes.map((n) => n.dur), rests: v.notes.map((n) => !!n.rest), ties: v.notes.map((n) => !!n.tie), more: v.notes.map((n) => n.more), span: [...SPAN[clefOf(item, v.staff)]], home: near(vi) }))}
         notes={notes}
         locked={locked}
         onChange={change}
