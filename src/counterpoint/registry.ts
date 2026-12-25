@@ -138,7 +138,13 @@ export const CP_UNITS: CpUnitMeta[] = [
     component: lazy(() => import("./unit17/Unit17").then((m) => ({ default: m.Unit17 }))),
     workbook: lazy(() => import("./unit17/Workbook17").then((m) => ({ default: m.Workbook17 }))),
   },
-  { id: "18", num: 18, part: 2, ready: false, title: "מינים משולבים", blurb: "שני קולות בתנועה מעל קאנטוס, כל אחד במין אחר." },
+  {
+    id: "18", num: 18, part: 2, ready: true,
+    title: "מינים משולבים",
+    blurb: "שני קולות בתנועה מעל קאנטוס, כל אחד במין אחר.",
+    component: lazy(() => import("./unit18/Unit18").then((m) => ({ default: m.Unit18 }))),
+    workbook: lazy(() => import("./unit18/Workbook18").then((m) => ({ default: m.Workbook18 }))),
+  },
   { id: "19", num: 19, part: 2, ready: false, title: "חיקוי בשני קווים פורחים", blurb: "שני קולות עצמאיים שעונים זה לזה." },
   { id: "20", num: 20, part: 2, ready: false, title: "הובלת קולות לאורך הדורות", blurb: "ניתוחים קצרים, מהמאה ה־15 ועד סוף המאה ה־19." },
 ];

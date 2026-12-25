@@ -7,7 +7,7 @@ import { vertical } from "../../engine/counterpoint";
 import { note } from "../../workbook/notes";
 import { SpelledPitch, degreePitch, diaOf, midiOf, nameHeOf } from "../../workbook/pitch";
 import { Part, Piece, PieceText, readPiece, tieAfter } from "../engine/piece";
-import { Analysis, Remark, Role, analyse, motionOf } from "../engine/species";
+import { agreeing, Analysis, Remark, Role, analyse, motionOf } from "../engine/species";
 import { Reduction, boneNotes, soundsIn, strangers, strayNotes } from "../engine/surface";
 
 /** What a writing task asks for beyond the rules: at least so many of each. */
@@ -59,7 +59,7 @@ export type WriteItem = PieceText & {
   remark?: string;
 };
 
-export type LabelAsk = "interval" | "role" | "motion" | "chord" | "function" | "harmony" | "tie" | "species" | "given";
+export type LabelAsk = "interval" | "role" | "motion" | "chord" | "function" | "harmony" | "tie" | "species" | "against" | "given";
 export type LabelItem = PieceText & {
   kind: "label";
   prompt: string;
@@ -194,6 +194,25 @@ export function intervalRow(piece: Piece): (string | null)[] {
   });
 }
 
+/** Two of the voices by themselves: their intervals, and the notes at which they clash. */
+export function pairRow(piece: Piece, pair: [number, number]): { sizes: (string | null)[]; clash: Record<number, Set<number>> } {
+  const at = soundingAt(piece);
+  const cols = colsOf(piece);
+  const clash: Record<number, Set<number>> = { [pair[0]]: new Set(), [pair[1]]: new Set() };
+  const sizes = at.map((here, c) => {
+    const struck = pair.filter((v) => here[v] !== null && cols[v][here[v]!] === c);
+    const [p, q] = pair.map((v) => (here[v] === null ? null : piece.parts[v].notes[here[v]!]));
+    if (!p || !q || !struck.length) return null;
+    const all = here.flatMap((i, v) => (i === null || !piece.parts[v].notes[i] ? [] : [piece.parts[v].notes[i]!]));
+    const low = all.reduce((m, x) => (midiOf(x) < midiOf(m) ? x : m));
+    if (!agreeing(p, q, low)) pair.forEach((v) => piece.parts[v].sp !== "cf" && struck.includes(v) && clash[v].add(here[v]!));
+    let size = Math.abs(vertical(...lowHigh(p, q)).size);
+    while (size > 10) size -= 7;
+    return String(size);
+  });
+  return { sizes, clash };
+}
+
 /** Three voices: the distances above the bass, like figures. */
 export function figureRow(piece: Piece): (string[] | null)[] {
   return soundingAt(piece).map((at) => {
@@ -291,6 +310,12 @@ export function labelAnswer(item: LabelItem): (string | null)[] {
       const first = b > 1 && b < piece.bars && barAt(piece, item.voice, i - 1) < b;
       return first ? speciesOf(piece.parts[item.voice], i, piece.bar, ties[i - 1]) : null;
     }
+    if (item.ask === "against") {
+      const sounding = at[c].map((n, v) => (n === null ? null : piece.parts[v].notes[n]));
+      const low = sounding.filter((x): x is SpelledPitch => !!x).reduce((m, x) => (midiOf(x) < midiOf(m) ? x : m));
+      const hit = sounding.flatMap((q, v) => (q && v !== item.voice && !agreeing(p, q, low) ? [piece.parts[v].sp === "cf"] : []));
+      return !hit.length ? null : hit.length > 1 ? AGAINST_HE[2] : hit[0] ? AGAINST_HE[0] : AGAINST_HE[1];
+    }
     if (item.ask === "tie") return i && ties[i - 1] ? tieName(piece, item.voice, i, roles[i]!, at[c], at[cols[i + 1]] ?? at[c]) : null;
     if (item.ask === "function") {
       const t = piece.parts[item.voice].durs.slice(0, i).reduce((a, b) => a + b, 0) % piece.bar;
@@ -310,12 +335,16 @@ export function labelAnswer(item: LabelItem): (string | null)[] {
   });
 }
 
+/** Whom a note clashes with, in combined species over a cantus in the bass. */
+export const AGAINST_HE = ["הבס", "השני", "שניהם"];
+
 export function labelPalette(item: LabelItem): string[] {
   if (item.ask === "given") return item.palette!;
   if (item.ask === "motion") return Object.values(MOTION_HE);
   if (item.ask === "chord") return ["5/3", "6/3", "חסר"];
   if (item.ask === "harmony") return [...HARMONY_HE];
   if (item.ask === "species") return [...SPECIES_HE];
+  if (item.ask === "against") return [...AGAINST_HE];
   if (item.ask === "function") return [...FUNCTIONS_HE];
   const used = new Set(labelAnswer(item).filter((x): x is string => !!x));
   if (item.ask === "tie") {

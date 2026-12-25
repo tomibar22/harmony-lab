@@ -230,3 +230,25 @@ describe("chorale texture", () => {
     expect(two("C5q D5 E5h", "C3q D3 E3h")).toEqual(["parallel-octaves", "parallel-octaves"]);
   });
 });
+
+describe("combined species", () => {
+  const F = { starts: false, ends: false } as const;
+  const e = (...voices: string[]) => errors(voices, C, F);
+  it("lets two voices pass together when they agree", () => {
+    expect(e("2 E4 D4 | C4", "2 C4 B3 | A3", "cf C3 F3")).toEqual([]);
+    expect(e("2 E4 D4 | C4", "2 G3 C4 | A3", "cf C3 F3")).toEqual(["dissonance"]);
+  });
+  it("holds the quicker voice to steps against the slower one too", () => {
+    expect(e("3 E5 D5 C5 B4 | A4", "2 G4 E4 | F4", "cf C4 F3")).toEqual([]);
+    expect(e("3 C5 G4 F4 E4 | F4", "2 E4 D4 | C4", "cf C3 A2")).toEqual([]);
+    expect(e("3 G4 A4 G4 E4 | F4", "2 E4 D4 | C4", "cf C3 A2")).toEqual(["dissonance"]);
+  });
+  it("rests on the second beat under a syncopation", () => {
+    expect(e("4 G4 C5 | C5 B4 | C5", "2 E4 C4 | D4 G4 | E4", "cf E3 G3 C3")).toEqual([]);
+    expect(e("4 G4 C5 | C5 B4 | C5", "2 E4 C4 | E4 F4 | G4", "cf E3 G3 C3")).toEqual(["dissonance"]);
+  });
+  it("is content with one quiet quarter after the resolution", () => {
+    expect(e("4 G4 C5 | C5 B4 | C5", "3 E4 F4 G4 E4 | F4 D4 E4 F4 | E4", "cf E3 D3 C3")).toEqual([]);
+    expect(e("4 G4 C5 | C5 B4 | C5", "3 E4 F4 G4 E4 | F4 E4 G4 A4 | G4", "cf E3 D3 E3")).toContain("dissonance");
+  });
+});

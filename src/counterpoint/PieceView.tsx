@@ -65,6 +65,8 @@ export function PieceView({
   silent,
   player: outer,
   label,
+  under: given,
+  seq: played,
 }: {
   piece: Piece;
   numbers?: Numbers;
@@ -82,12 +84,16 @@ export function PieceView({
   silent?: boolean;
   player?: Player;
   label?: string;
+  /** numbers of one's own under the notes, and something else to play */
+  under?: { numerals: (string | null)[] };
+  seq?: ReturnType<typeof pieceSeq>;
 }) {
   const own = usePlayer();
   const player = outer ?? own;
   const voices = useMemo(() => pieceVoices(piece), [piece]);
-  const seq = useMemo(() => pieceSeq(piece), [piece]);
-  const under = useNumbers(piece, numbers);
+  const seq = useMemo(() => played ?? pieceSeq(piece), [piece, played]);
+  const counted = useNumbers(piece, numbers);
+  const under = given ?? counted;
   const clefs = useMemo(() => clefsOf(piece.parts), [piece]);
   const above = useMemo(() => {
     const { onsets } = gridOf(voices, barsOf(piece));
@@ -135,7 +141,7 @@ export function PieceView({
 
 type Kind = "perfect" | "imperfect" | "dissonant";
 
-export function Roll({ piece, player, bones }: { piece: Piece; player: Player; bones?: Piece }) {
+export function Roll({ piece, player, bones, pair }: { piece: Piece; player: Player; bones?: Piece; /** look at two of the voices only */ pair?: [number, number] }) {
   const { parts } = piece;
   const total = lengthOf(piece);
   const walls = barsOf(piece).reduce<number[]>((l, d) => [...l, l[l.length - 1] + d], [0]);
@@ -162,11 +168,13 @@ export function Roll({ piece, player, bones }: { piece: Piece; player: Player; b
   const { onsets } = data.grid;
   const spans = onsets.flatMap((t, c) => {
     const end = onsets[c + 1] ?? total;
-    const s = data.lines.map((l) => l.find((n) => n.t <= t + 1e-6 && n.end > t + 1e-6)?.p).filter((p) => !!p);
+    const s = data.lines.filter((_, v) => !pair || pair.includes(v)).map((l) => l.find((n) => n.t <= t + 1e-6 && n.end > t + 1e-6)?.p).filter((p) => !!p);
     if (s.length < 2) return [];
     const sorted = [...s].sort((a, b) => midiOf(a!) - midiOf(b!));
     const above = sorted.slice(1).map((p) => vertical(sorted[0]!, p!));
-    const kind: Kind = above.some((v) => !v.consonant) ? "dissonant" : above.every((v) => v.perfect) ? "perfect" : "imperfect";
+    // two upper voices may stand a fourth apart: the bass explains it
+    const upper = !!pair && !pair.includes(data.lines.length - 1) && data.lines.length > 2;
+    const kind: Kind = above.some((v) => !v.consonant && !(upper && v.simple === 4)) ? "dissonant" : above.every((v) => v.perfect) ? "perfect" : "imperfect";
     return [{ c, t, end, kind, lo: midiOf(sorted[0]!), hi: midiOf(sorted[sorted.length - 1]!) }];
   });
   const now = player.index;
@@ -197,7 +205,7 @@ export function Roll({ piece, player, bones }: { piece: Piece; player: Player; b
         ))}
         {data.lines.map((l, v) => {
           const d = l.filter((n) => n.p).map((n, i) => `${i ? "L" : "M"} ${x(n.t) + 2} ${y(midiOf(n.p!))} L ${x(n.end) - 2} ${y(midiOf(n.p!))}`).join(" ");
-          return <path key={v} d={d} className={`cp-roll-line v${v}${bones ? " thin" : ""}`} />;
+          return <path key={v} d={d} className={`cp-roll-line v${v}${bones ? " thin" : ""}${pair && !pair.includes(v) ? " away" : ""}`} />;
         })}
       </svg>
       <div className="cp-roll-key" dir="rtl">

@@ -757,6 +757,7 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .cp-roll-gap.dissonant { fill: var(--accent); }
 .cp-roll-line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .cp-roll-line.thin { stroke-width: 2.2; }
+.cp-roll-line.away { opacity: 0.18; }
 .cp-roll-bone { fill: none; stroke: var(--gold); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
 .cp-roll-key .bone::before { background: var(--gold); opacity: 0.9; height: 0.4rem; vertical-align: 0.05rem; }
 .cp-roll-key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.45rem; }

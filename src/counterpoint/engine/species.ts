@@ -59,6 +59,10 @@ const upperOk = (a: SpelledPitch, b: SpelledPitch) => {
   return v.consonant || (v.simple === 4 && (semis === 5 || semis === 6)) || (v.simple === 5 && semis === 6);
 };
 
+/** Do two of the notes sounding together agree? A fourth above a third voice does no harm. */
+export const agreeing = (a: SpelledPitch, b: SpelledPitch, lowest: SpelledPitch) =>
+  between(a, b).consonant || (midiOf(lowest) < Math.min(midiOf(a), midiOf(b)) && upperOk(a, b));
+
 /** The first two notes that clash, or null. */
 function clash(set: Ev[], bassGone = false): [Ev, Ev] | null {
   const s = [...set].sort((a, b) => midiOf(a.p) - midiOf(b.p));
@@ -180,6 +184,18 @@ export function analyse(piece: Piece): Analysis {
   const goals = new Set<Ev>();
 
   /* ---- consonance and dissonance ---- */
+  /** two added voices over a cantus: each keeps to its own species, and they listen to each other */
+  const pairs = three && parts.filter((p) => p.sp !== "cf" && p.sp !== "1").length > 1;
+  const lowestAt = (t: number) => parts.map((_, v) => sounding(v, t)).filter((e): e is Ev => !!e).reduce((m, e) => (midiOf(e.p) < midiOf(m.p) ? e : m));
+  const agree = (a: Ev, b: Ev, t: number) => between(a.p, b.p).consonant || (lowestAt(t) !== a && lowestAt(t) !== b && upperOk(a.p, b.p));
+  /** ornaments struck together have to fit each other, whatever they do to the cantus */
+  const fits = (r: Ev[], t: number) => !pairs || !misfit(r, t);
+  const misfit = (r: Ev[], t: number): [Ev, Ev] | null => {
+    for (const e of r)
+      for (const f of parts.map((_, v) => sounding(v, t)))
+        if (f && f !== e && !isWhole(f) && !e.tied && !f.tied && near(e.t, t) && near(f.t, t) && (r.includes(f) || near(e.end, f.end)) && !agree(e, f, t)) return [e, f];
+    return null;
+  };
   const role = new Map<Ev, Role>();
   const told = new Set<string>();
   for (const t of onsets) {
@@ -190,8 +206,11 @@ export function analyse(piece: Piece): Analysis {
     // already explained by an ornament that is still sounding?
     const subsets = able.flatMap((e, i) => [[e], ...able.slice(i + 1).map((f) => [e, f])]).sort((a, b) => a.length - b.length || Number(b.some((e) => role.has(e))) - Number(a.some((e) => role.has(e))) || Number(b[0].tied) - Number(a[0].tied));
     const low = set.reduce((m, e) => (midiOf(e.p) < midiOf(m.p) ? e : m));
-    const gone = subsets.find((r) => r.length < set.length && !clash(set.filter((e) => !r.includes(e)), r.includes(low)));
+    const ways = subsets.filter((r) => r.length < set.length && !clash(set.filter((e) => !r.includes(e)), r.includes(low)));
+    const gone = ways.find((r) => fits(r, t)) ?? ways[0];
     if (gone) {
+      const off = pairs ? misfit(gone, t) : null;
+      if (off) say("dissonance", "error", off, `שני הקולות זזים יחד, וביניהם ${ivHe(off[0].p, off[1].p)}. צלילים שנעים יחד צריכים להתאים זה לזה`);
       for (const e of gone) {
         if (!role.has(e)) role.set(e, RANK.find((r) => licences.get(e)!.includes(r))!);
         const goal = role.get(e) === "suspension" ? goalOf(e) : null;
@@ -232,6 +251,46 @@ export function analyse(piece: Piece): Analysis {
       if (three.every((x) => x && role.has(x)) && !role.has(l[k - 1])) say("dissonance", "error", three, "שלושה דיסוננסים ברצף. הקו צריך להישען על קונסוננס ביניהם");
     });
 
+  if (pairs) {
+    const movers = all.filter((e) => !isWhole(e));
+    for (const e of movers) {
+      if (e.tied) continue;
+      const [a, c] = [prevOf(e), nextOf(e)];
+      const down = near(e.pos, 0);
+      for (const f of movers) {
+        // the quicker voice answers for a dissonance between the two
+        if (f.v === e.v || f.t > e.t + 1e-6 || f.end < e.t + 1e-6 || f.end - f.t <= e.end - e.t || role.has(e) || agree(e, f, e.t)) continue;
+        const covered = f.tied && all.some((x) => x.part.sp === "cf" && x.bar === e.bar && x.p.letter === e.p.letter);
+        const into = !down && a && Math.abs(steps(a.p, e.p)) > 1;
+        const away = c && Math.abs(steps(e.p, c.p)) > 1;
+        if (!covered && (into || away)) say("dissonance", down ? "warning" : "error", into ? [e, f, a] : [e, f, c!], `${ivHe(e.p, f.p)} בין שני הקולות הנעים. הקול המהיר צריך להיכנס אליה ולצאת ממנה בצעד`);
+      }
+      // a neighbour has to be framed by the note it decorates, at rest
+      if (role.get(e) === "neighbour" && e.end - e.t <= 1) {
+        const loose = [a, c].find((x) => x && !near(x.pos, 0) && (role.has(x) || movers.some((f) => f.v !== x.v && !f.tied && f.t <= x.t + 1e-6 && f.end > x.t + 1e-6 && !agree(x, f, x.t))));
+        if (loose) say("dissonance", "error", [e, loose], "שכן דיסוננטי ולידו עוד דיסוננס. השכן צריך קונסוננס משני צדדיו");
+      }
+    }
+    for (let b = 0; b < bars - (ends ? 1 : 0); b++) {
+      const held = movers.find((e) => e.bar === b && e.tied && e.part.sp !== "3");
+      if (!held) continue;
+      const half = onsets.filter((t) => t >= b * bar + 2 - 1e-6 && t < (b + 1) * bar - 1e-6);
+      const sets = half.map((t) => parts.map((_, v) => sounding(v, t)).filter((x): x is Ev => !!x));
+      const slow = movers.find((e) => e.bar === b && near(e.pos, 2) && e.part.sp === "2" && role.has(e));
+      const goal = goalOf(held);
+      if (slow) {
+        const cf = sounding(parts.findIndex((p) => p.sp === "cf"), slow.t);
+        const mild = !!goal && !!cf && agree(slow, goal, slow.t) && (between(slow.p, cf.p).simple === 5 || between(slow.p, cf.p).simple === 4);
+        if (!mild) say("dissonance", "error", [slow, ...(goal ? [goal] : [])], "כשיש סינקופה, הפעמה השנייה היא המנוחה של התיבה. גם החצי השני צריך להיות קונסוננטי");
+      } else if (sets.length > 1 && role.get(held) === "suspension" && sets.every((s) => clash(s)))
+        say("dissonance", "error", movers.filter((e) => e.bar === b && e.pos >= 2 - 1e-6 && role.has(e)), "אין רגע של מנוחה אחרי ההשהיה. הרבע השלישי או הרביעי חייב להיות קונסוננטי מול כל הקולות");
+      if (goal && role.get(held) === "suspension") {
+        const early = movers.find((e) => e.bar === b && e.v !== held.v && near(e.pos, 1) && spelled(e.p, goal.p) && e.v !== parts.length - 1);
+        if (early) say("doubled-resolution", "warning", [early, goal], `${nameHeOf(goal.p)} נשמע לפני שההשהיה נפתרת אליו, והפתרון מאבד מכוחו`);
+      }
+    }
+  }
+
   /* ---- suspensions: which kind, and who already sounds the resolution ---- */
   const chains: { kind: string; at: Ev[] }[] = [];
   for (const e of all) {
@@ -262,6 +321,7 @@ export function analyse(piece: Piece): Analysis {
     for (let j = i + 1; j < parts.length; j++) {
       const outer = i === 0 && j === parts.length - 1;
       const slow = [parts[i], parts[j]].every((p) => p.sp === "cf" || p.sp === "1");
+      const even = slow || [parts[i], parts[j]].every((p) => p.sp === "2");
       const times = onsets.filter((t) => [i, j].some((v) => evs[v].some((e) => near(e.t, t) && !e.tied)));
       const downs = onsets.filter((t) => near(t / bar, Math.round(t / bar)));
       let overlapTold = false;
@@ -297,7 +357,7 @@ export function analyse(piece: Piece): Analysis {
       for (const t of times) {
         const [a, b, c, d] = [before(i, t), sounding(i, t), before(j, t), sounding(j, t)];
         if (!a || !b || !c || !d || !near(b.t, t) || !near(d.t, t) || same(a.p, b.p) || same(c.p, d.p)) {
-          if (slow && b && d) run = [];
+          if (even && b && d) run = [];
           continue;
         }
         const [x, y] = [cons(a, c), cons(b, d)];
@@ -318,7 +378,7 @@ export function analyse(piece: Piece): Analysis {
             const against = !!f && !!g && dir(f.p, g.p) === -dir(a.p, b.p);
             const jump = i === 0 && Math.abs(steps(a.p, b.p)) > 1;
             const eased = !!g && role.get(g) === "suspension";
-            if (!leapHome && !eased && (!against || jump))
+              if (!leapHome && !eased && (!against || jump) && !(pairs && !near(b.t / bar, Math.round(b.t / bar))))
               say("direct", plain ? "error" : "warning", [...mine, ...from], jump && against ? `הסופרן קופץ אל ${name} באותו כיוון עם הקול האמצעי` : `תנועה ישרה אל ${name}. היא מותרת רק אם הקול החיצוני השני זז בכיוון הנגדי`);
           }
         }
@@ -329,7 +389,7 @@ export function analyse(piece: Piece): Analysis {
         }
         if (plain && (midiOf(b.p) < midiOf(c.p) || midiOf(d.p) > midiOf(a.p)))
           say("overlap", "warning", mine, "אחד הקולות עובר את המקום שבו השני עמד רגע קודם, וקשה לעקוב מי זה מי");
-        if (slow) {
+        if (even) {
           runs(mine[0], !y.perfect && y.consonant && x.simple === y.simple && together, from[0]);
           if (run.length >= 4)
             say("interval-run", run.length > 4 ? "error" : "warning", run.slice(), run.length > 4 ? `חמש ${y.simple === 3 ? "טרצות" : "סקסטות"} ברצף. הקו מפסיק להיות עצמאי` : `ארבע ${y.simple === 3 ? "טרצות" : "סקסטות"} ברצף. עדיף לעצור אחרי שלוש`);
