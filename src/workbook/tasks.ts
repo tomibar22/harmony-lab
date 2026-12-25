@@ -435,6 +435,7 @@ export const RULE_HE: Record<RuleId, string> = {
   line: "קו לא מאוזן",
   figure: "צליל זר לא מוסבר",
   eighths: "שמיניות לא בצעד",
+  imitation: "החיקוי נשבר",
   stranger: "צליל שלא נמצא בקטע",
   skeleton: "השלד נעלם",
   inflection: "סימן היתק שגוי",

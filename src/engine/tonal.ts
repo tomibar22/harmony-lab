@@ -66,6 +66,7 @@ export const RULE_UNIT: Record<RuleId, number> = {
   "seventh-preparation": 13,
   figure: 18,
   eighths: 18,
+  imitation: 24,
   stranger: 30,
   skeleton: 18,
   inflection: 18,

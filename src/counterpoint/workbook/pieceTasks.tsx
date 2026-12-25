@@ -10,7 +10,6 @@ import { PieceView, haltCols, paintPiece, pieceSeq, useNumbers } from "../PieceV
 import { Piece, readPiece, tieAfter, withNotes } from "../engine/piece";
 import { Remark } from "../engine/species";
 import {
-  BAR_SHAPES,
   EarItem,
   FIRST_SHAPES,
   HuntItem,
@@ -32,6 +31,7 @@ import {
   meterOf,
   pieceVoices,
   sameAnswer,
+  shapesOf,
   setBarRhythm,
   soundingAt,
   startPiece,
@@ -78,7 +78,7 @@ function useWork(key: string, item: WriteItem): [Piece, (p: Piece) => void, () =
         old.every((o, v) => o.notes.length === o.durs.length && o.durs.reduce((a, b) => a + b, 0) === total && (item.rhythm || o.durs.join() === fresh.parts[v].durs.join()));
       if (fits)
         // printed notes always come from the exercise itself
-        return { ...fresh, parts: fresh.parts.map((p, v) => (item.open.includes(v) ? { ...p, durs: old[v].durs, rests: old[v].durs.map((_, i) => p.rests[0] && i === 0), notes: old[v].notes.map((x, i) => (isPrinted(item, v, i) ? p.notes[i] : x)) } : p)) };
+        return { ...fresh, parts: fresh.parts.map((p, v) => (item.open.includes(v) ? { ...p, durs: old[v].durs, rests: item.rhythm ? old[v].durs.map((_, i) => p.rests[0] && i === 0) : p.rests, notes: old[v].notes.map((x, i) => (isPrinted(item, v, i) ? p.notes[i] : x)) } : p)) };
     } catch {
       /* unreadable storage: start clean */
     }
@@ -109,6 +109,7 @@ function Shape({ durs, rest }: { durs: number[]; rest?: boolean }) {
           <g key={i}>
             <ellipse cx={at} cy={20} rx={3.9} ry={2.9} transform={`rotate(-18 ${at} 20)`} fill={d >= 2 ? "none" : "currentColor"} stroke="currentColor" strokeWidth="1.4" />
             <line x1={at + 3.7} x2={at + 3.7} y1={19} y2={4} stroke="currentColor" strokeWidth="1.3" />
+            {d === 3 && <circle cx={at + 7} cy={18.5} r={1.5} fill="currentColor" />}
             {beamed && <rect x={at + 3.1} y={3.5} width={14.2} height={3} fill="currentColor" />}
           </g>
         );
@@ -116,7 +117,7 @@ function Shape({ durs, rest }: { durs: number[]; rest?: boolean }) {
     </svg>
   );
 }
-const SHAPE_WORD: Record<string, string> = { "2": "חצי", "1": "רבע", "0.5": "שמינית" };
+const SHAPE_WORD: Record<string, string> = { "3": "חצי מנוקדת", "2": "חצי", "1": "רבע", "0.5": "שמינית" };
 
 export function PieceWrite({ item, saveKey, solved, markSolved }: ItemProps & { item: WriteItem; saveKey: string }) {
   const model = useMemo(() => readPiece(item), [item]);
@@ -220,7 +221,7 @@ export function PieceWrite({ item, saveKey, solved, markSolved }: ItemProps & { 
             : (c) => {
                 const b = barOfCol(c);
                 if (piece.ends && b === piece.bars - 1) return null;
-                const first = piece.starts && b === 0;
+                const first = piece.starts && b === 0 && parts[florid].rests[0];
                 let t = 0;
                 const now = parts[florid].durs.filter((d) => {
                   const inBar = Math.floor(t / piece.bar + 1e-6) === b;
@@ -229,7 +230,7 @@ export function PieceWrite({ item, saveKey, solved, markSolved }: ItemProps & { 
                 });
                 return (
                   <div className="cp-shapes" role="radiogroup" aria-label={`מקצב לתיבה ${b + 1}`}>
-                    {(first ? FIRST_SHAPES : BAR_SHAPES).map((s) => (
+                    {(first ? FIRST_SHAPES : shapesOf(piece)).map((s) => (
                       <button
                         key={s.join()}
                         role="radio"

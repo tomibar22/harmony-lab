@@ -95,7 +95,7 @@ const book = Object.values(mod).find((x) => x && x.exercises);
         const model = mod.readPiece(it);
         const n = model.parts.length;
         const staff = card.locator(".pe-staff");
-        const DUR = { 2: "חצי", 1: "רבע", 0.5: "שמינית" };
+        const DUR = { 3: "חצי מנוקדת", 2: "חצי", 1: "רבע", 0.5: "שמינית" };
         if (!it.start) await press("בדיקה"); // unfinished: the page asks for the rest
         for (const v of it.open) {
           if (it.open.length > 1) await card.getByRole("button", { name: `קול ${n === 2 ? ["עליון", "תחתון"][v] : n === 4 ? ["סופרן", "אלט", "טנור", "בס"][v] : ["עליון", "אמצעי", "תחתון"][v]}`, exact: true }).first().click();

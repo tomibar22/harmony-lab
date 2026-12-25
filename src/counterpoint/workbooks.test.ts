@@ -5,8 +5,10 @@ import { degreePitch, midiOf } from "../workbook/pitch";
 import registry from "./registry.ts?raw";
 import * as lesson1 from "./unit01/examples";
 import { Example, Fit, Story, fillGap } from "./lesson";
+import type { EchoItem } from "./Echo";
 import { PlanItem, goalsOnly, phrasesOf } from "./Plan";
 import { PieceText, readPiece } from "./engine/piece";
+import { echoOf } from "./engine/imitation";
 import { checkPiece } from "./engine/species";
 import { linksOf, strayNotes } from "./engine/surface";
 import { checkWriting, labelAnswer, labelPalette, startPiece, tapAnswer } from "./workbook/pieceLogic";
@@ -208,6 +210,13 @@ describe.each(Object.entries(shown).filter(([p]) => !p.includes("unit01")))("the
         const bass = readPiece(goalsOnly(e.music)).parts.slice(-1)[0].notes;
         expect(bass.slice(1).map((p) => p!.letter)).toEqual(e.goals.map((g) => degreePitch(piece.key, g.d, 3).letter));
         expect(bass[bass.length - 1]!.letter).toBe(piece.key.tonic.letter);
+      })
+    );
+    (list as EchoItem[]).filter((e) => e && "answer" in e).forEach((e) =>
+      it(`${group}, ${e.label}: the second voice repeats as much as the page says`, () => {
+        const echo = echoOf(readPiece(e), e.lead, e.answer);
+        expect(echo.count).toBe(e.count);
+        expect(echo.delay).toBeGreaterThan(0);
       })
     );
     (list as (Example | Fit)[]).filter((e) => e && "voices" in e).forEach((e, i) => {

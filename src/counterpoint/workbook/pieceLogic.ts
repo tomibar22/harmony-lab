@@ -6,6 +6,7 @@ import { RuleId } from "../../engine/voiceLeading";
 import { vertical } from "../../engine/counterpoint";
 import { note } from "../../workbook/notes";
 import { SpelledPitch, degreePitch, diaOf, midiOf, nameHeOf } from "../../workbook/pitch";
+import { echoOf, entries } from "../engine/imitation";
 import { Part, Piece, PieceText, readPiece, tieAfter } from "../engine/piece";
 import { agreeing, Analysis, Remark, Role, analyse, motionOf } from "../engine/species";
 import { Reduction, boneNotes, soundsIn, strangers, strayNotes } from "../engine/surface";
@@ -74,7 +75,7 @@ export type LabelItem = PieceText & {
   why?: string;
 };
 
-export type TapAsk = "dissonant" | "suspension" | "resolution" | "preparation" | "passing" | "neighbour" | "perfect" | "peak" | "leap" | "incomplete" | "ornament" | "skeleton";
+export type TapAsk = "dissonant" | "suspension" | "resolution" | "preparation" | "passing" | "neighbour" | "perfect" | "peak" | "leap" | "incomplete" | "ornament" | "skeleton" | "echo";
 export type TapItem = PieceText & {
   /** for "skeleton": what is left of this music once the ornaments are gone */
   bones?: Reduction;
@@ -383,6 +384,12 @@ export function tapAnswer(item: TapItem): number[] {
     case "ornament": return all.filter((i) => own[i] !== "free" && own[i] !== "suspension");
     case "suspension": return all.filter((i) => own[i] === "suspension");
     case "resolution": return all.filter((i) => own[i] === "suspension").map((i) => resolutionOf(piece, voice, i));
+    case "echo": {
+      // the notes of this voice that repeat the one before it
+      const pair = entries(piece);
+      const e = pair && echoOf(piece, { voice: pair[0] }, { voice: pair[1] });
+      return e && pair![1] === voice ? e.answer.slice(0, e.count).map((n) => n.i) : [];
+    }
     case "preparation": return all.filter((i) => own[i + 1] === "suspension" && ties[i]);
     case "passing": return all.filter((i) => own[i] === "passing");
     case "neighbour": return all.filter((i) => own[i] === "neighbour");
@@ -402,8 +409,11 @@ export function tapAnswer(item: TapItem): number[] {
 /** Another note that says the same thing: the same name in the same bar as an answer. */
 export function sameAnswer(item: TapItem, i: number): number {
   const answer = tapAnswer(item);
-  if (item.ask !== "skeleton" || answer.includes(i)) return i;
+  if (answer.includes(i)) return i;
   const piece = readPiece(item);
+  // the second half of a tied note is still the same note
+  if (item.ask === "echo") return tieAfter(piece.parts[item.voice], piece.bar)[i - 1] && answer.includes(i - 1) ? i - 1 : i;
+  if (item.ask !== "skeleton") return i;
   const l = piece.parts[item.voice].notes;
   return answer.find((k) => l[k]!.letter === l[i]?.letter && l[k]!.alter === l[i]?.alter && barAt(piece, item.voice, k) === barAt(piece, item.voice, i)) ?? i;
 }
@@ -534,7 +544,7 @@ export function startPiece(item: WriteItem): Piece {
         for (let b = 0; b < model.bars; b++) {
           const final = model.ends && b === model.bars - 1;
           for (const d of final ? [model.bar] : [2, 2]) {
-            notes.rests.push(model.starts && b === 0 && notes.notes.length === 0);
+            notes.rests.push(model.starts && b === 0 && notes.notes.length === 0 && part.rests[0]);
             notes.notes.push(null);
             notes.durs.push(d);
           }
@@ -552,6 +562,7 @@ export const isPrinted = (item: WriteItem, v: number, i: number): boolean => !it
 export function setBarRhythm(piece: Piece, v: number, bar: number, durs: number[]): Piece {
   const part = piece.parts[v];
   const next: Part = { sp: part.sp, notes: [], durs: [], rests: [] };
+  const late = piece.starts && bar === 0 && part.rests[0];
   let t = 0;
   let done = false;
   const old = part.notes.map((p, i) => {
@@ -574,16 +585,18 @@ export function setBarRhythm(piece: Piece, v: number, bar: number, durs: number[
       const was = old.find((y) => near(y.t, at));
       next.notes.push(was && !was.rest ? was.p : null);
       next.durs.push(d);
-      next.rests.push(piece.starts && bar === 0 && k === 0);
+      next.rests.push(late && k === 0);
       at += d;
     });
-    if (piece.starts && bar === 0) next.notes[next.notes.length - durs.length] = null;
+    if (late) next.notes[next.notes.length - durs.length] = null;
   }
   return { ...piece, parts: piece.parts.map((p, i) => (i === v ? next : p)) };
 }
 
 /** Note values offered for a bar of florid counterpoint. */
 export const BAR_SHAPES: number[][] = [[2, 2], [2, 1, 1], [1, 1, 2], [1, 1, 1, 1], [2, 1, 0.5, 0.5], [1, 0.5, 0.5, 2], [1, 0.5, 0.5, 1, 1], [1, 1, 1, 0.5, 0.5]];
+/** When another florid voice keeps the beat, a note may last longer. */
+export const shapesOf = (piece: Piece): number[][] => (piece.parts.filter((p) => p.sp === "5").length > 1 ? [...BAR_SHAPES, [3, 1], [3, 0.5, 0.5]] : BAR_SHAPES);
 export const FIRST_SHAPES: number[][] = [[2, 2], [2, 1, 1], [1, 1, 1, 1]];
 
 export type { Analysis, Remark };

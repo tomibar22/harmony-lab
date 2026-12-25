@@ -72,6 +72,7 @@ export type RuleId =
   | "pattern"
   | "static"
   // species counterpoint in two and three voices (see counterpoint/engine/species.ts)
+  | "imitation"
   | "preparation"
   | "weak-suspension"
   | "together"

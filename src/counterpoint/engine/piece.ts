@@ -14,6 +14,7 @@
  *    "x D5q G4e A4e B4e C5e | D5q. E5e D5q~ | ..." */
 
 import { note } from "../../workbook/notes";
+import type { EchoAsk } from "./imitation";
 import { Key, Mode, SpelledPitch, findKey, midiOf } from "../../workbook/pitch";
 
 export type Species = "cf" | "1" | "2" | "3" | "3t" | "4" | "5" | "x";
@@ -34,6 +35,8 @@ export type PieceText = {
   chorale?: true;
   /** where the phrases come to rest, in quarters from the start: a fermata stands there */
   halts?: number[];
+  /** the second voice comes in later and has to imitate the first */
+  echo?: EchoAsk;
   /** free music only: its meter, the length of an upbeat in quarters, its tempo */
   meter?: [number, number];
   pickup?: number;
@@ -49,7 +52,7 @@ export type Part = {
   ties?: boolean[];
 };
 
-export type Piece = { key: Key; parts: Part[]; bar: number; bars: number; starts: boolean; ends: boolean; light?: true; chromatic?: true; chorale?: true; halts?: number[]; meter?: [number, number]; pickup?: number; bpm?: number };
+export type Piece = { key: Key; parts: Part[]; bar: number; bars: number; starts: boolean; ends: boolean; light?: true; chromatic?: true; chorale?: true; halts?: number[]; echo?: EchoAsk; meter?: [number, number]; pickup?: number; bpm?: number };
 
 const LEN: Record<string, number> = { w: 4, h: 2, q: 1, e: 0.5, s: 0.25 };
 const NAME: Record<number, string> = { 4: "w", 3: "h.", 2: "h", 1.5: "q.", 1: "q", 0.75: "e.", 0.5: "e", 0.25: "s" };
@@ -112,7 +115,7 @@ function readPart(text: string, bar: number, bars: number): Part {
   tokens.forEach((raw, i) => {
     const m = TOKEN.exec(raw);
     if (!m) throw new Error(`unreadable note "${raw}" (${text})`);
-    let dur = m[2] ? (m[2] === "w" ? bar : LEN[m[2]]) : held;
+    let dur = m[2] ? (m[2] === "w" ? bar : LEN[m[2]] * (m[3] ? 1.5 : 1)) : held;
     if (sp === "5") held = dur;
     // the last bar of an exercise is one long note
     else if (!m[2] && i === tokens.length - 1 && Math.abs(t - bar * (bars - 1)) < 1e-6) dur = bar;
@@ -122,7 +125,7 @@ function readPart(text: string, bar: number, bars: number): Part {
     t += dur;
   });
   if (Math.abs(t - bar * bars) > 1e-6) throw new Error(`the voice is ${t} quarters long, not ${bar * bars} (${text})`);
-  if (part.rests.lastIndexOf(true) > 0) throw new Error(`a rest may only open a voice (${text})`);
+  if (part.rests.some((r, i) => r && i > 0 && !part.rests[i - 1])) throw new Error(`a rest may only open a voice (${text})`);
   return part;
 }
 
@@ -160,8 +163,8 @@ export function readPiece(p: PieceText): Piece {
     : Math.round(
         split[0].tokens.reduce(
           ({ sum, held }, t) => {
-            const l = TOKEN.exec(t)?.[2];
-            const d = l ? LEN[l] : split[0].sp === "5" ? held : bar / perBar[split[0].sp];
+            const m = TOKEN.exec(t);
+            const d = m?.[2] ? LEN[m[2]] * (m[3] ? 1.5 : 1) : split[0].sp === "5" ? held : bar / perBar[split[0].sp];
             return { sum: sum + d, held: d };
           },
           { sum: 0, held: 2 }
@@ -173,7 +176,7 @@ export function readPiece(p: PieceText): Piece {
     bar,
     bars,
     starts: p.starts !== false,
-    ends: p.ends !== false, light: p.light, chromatic: p.chromatic,
+    ends: p.ends !== false, light: p.light, chromatic: p.chromatic, echo: p.echo,
   };
 }
 

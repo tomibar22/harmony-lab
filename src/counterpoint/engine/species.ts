@@ -12,6 +12,7 @@ import { RuleId, Violation, melodicFault } from "../../engine/voiceLeading";
 import { Vertical, vertical } from "../../engine/counterpoint";
 import { IV_NUMBER_HE, SpelledPitch, degreePitch, diaOf, intervalBetween, ivNameHe, midiOf, nameHeOf } from "../../workbook/pitch";
 import { choraleRemarks } from "./chorale";
+import { slipOf } from "./imitation";
 import { Part, Piece, tieAfter } from "./piece";
 
 export type Spot = { voice: number; note: number };
@@ -185,7 +186,7 @@ export function analyse(piece: Piece): Analysis {
 
   /* ---- consonance and dissonance ---- */
   /** two added voices over a cantus: each keeps to its own species, and they listen to each other */
-  const pairs = three && parts.filter((p) => p.sp !== "cf" && p.sp !== "1").length > 1;
+  const pairs = parts.filter((p) => p.sp !== "cf" && p.sp !== "1").length > 1;
   const lowestAt = (t: number) => parts.map((_, v) => sounding(v, t)).filter((e): e is Ev => !!e).reduce((m, e) => (midiOf(e.p) < midiOf(m.p) ? e : m));
   const agree = (a: Ev, b: Ev, t: number) => between(a.p, b.p).consonant || (lowestAt(t) !== a && lowestAt(t) !== b && upperOk(a.p, b.p));
   /** ornaments struck together have to fit each other, whatever they do to the cantus */
@@ -279,7 +280,8 @@ export function analyse(piece: Piece): Analysis {
       const slow = movers.find((e) => e.bar === b && near(e.pos, 2) && e.part.sp === "2" && role.has(e));
       const goal = goalOf(held);
       if (slow) {
-        const cf = sounding(parts.findIndex((p) => p.sp === "cf"), slow.t);
+        const c = parts.findIndex((p) => p.sp === "cf");
+        const cf = c < 0 ? null : sounding(c, slow.t);
         const mild = !!goal && !!cf && agree(slow, goal, slow.t) && (between(slow.p, cf.p).simple === 5 || between(slow.p, cf.p).simple === 4);
         if (!mild) say("dissonance", "error", [slow, ...(goal ? [goal] : [])], "כשיש סינקופה, הפעמה השנייה היא המנוחה של התיבה. גם החצי השני צריך להיות קונסוננטי");
       } else if (sets.length > 1 && role.get(held) === "suspension" && sets.every((s) => clash(s)))
@@ -574,6 +576,8 @@ export function analyse(piece: Piece): Analysis {
       const tonic = deg(lo.p) === 1;
       if (midiOf(up.p) >= midiOf(lo.p) && !(tonic && (v.simple === 1 || v.simple === 5) && v.perfect))
         say("frame", "error", [mine], mine === up ? "קול עליון נפתח בפרימה, בקווינטה או באוקטבה מעל הטוניקה" : "קול תחתון נפתח בפרימה או באוקטבה, כדי שהטוניקה תהיה בבס");
+    } else if (!three && heads.length === 1 && ![1, 3, 5].includes(deg(heads[0].p))) {
+      say("frame", "error", heads, "מי שנכנס ראשון פותח בצליל של אקורד הטוניקה");
     } else if (three) {
       const wrong = heads.filter((e) => (e === low ? deg(e.p) !== 1 : ![1, 3, 5].includes(deg(e.p))));
       if (wrong.length) say("frame", "error", wrong, wrong.includes(low!) ? "בפתיחה הטוניקה צריכה להיות בקול הנמוך" : "פותחים באקורד הטוניקה");
@@ -598,6 +602,7 @@ export function analyse(piece: Piece): Analysis {
           const want = deg(pen[1 - m].p) === 7 ? tone2 : lt;
           if (!spelled(p.p, want) || Math.abs(steps(p.p, q.p)) !== 1)
             say("frame", "error", [p, q], want === lt ? `לפני הסיום בא הצליל המוביל ${nameHeOf(lt)}, שעולה חצי טון אל הטוניקה` : `לפני הסיום בא ${nameHeOf(tone2)}, שיורד בצעד אל הטוניקה`);
+          else if (cf < 0 && ![lt, tone2].some((x) => spelled(pen[1].p, x))) say("frame", "error", [pen[1], fin[1]], `לפני הסיום אחד הקולות הוא ${nameHeOf(lt)} והשני ${nameHeOf(tone2)}`);
         }
       } else {
         const off = fin.filter((e) => (e === lo ? deg(e.p) !== 1 : ![1, 3, 5].includes(deg(e.p))));
@@ -632,6 +637,44 @@ export function analyse(piece: Piece): Analysis {
     if (a && b && a.bar === b.bar && a.bar > 0) say("climax", "warning", [a.part.sp === "cf" ? b : a], "שני הקולות מגיעים לשיא יחד. תנו לכל אחד רגע משלו");
   }
 
+  /* ---- two florid voices: they share the movement between them ---- */
+  const florid = parts.flatMap((p, v) => (p.sp === "5" ? [v] : []));
+  if (florid.length > 1) {
+    const from = Math.max(...florid.map((v) => evs[v][0]?.t ?? 0));
+    const inBar = (v: number, b: number) => evs[v].filter((e) => e.bar === b);
+    const shape = (v: number, b: number) => inBar(v, b).map((e) => `${e.pos}${e.tied ? "~" : ""}`).join();
+    const closed = ends || florid.every((v) => inBar(v, lastBar).length === 1);
+    for (let b = 0; b < bars - (closed ? 1 : 0); b++) {
+      for (const half of [0, 2]) {
+        const t = b * bar + half;
+        if (t < from - 1e-6 || florid.some((v) => evs[v].some((e) => near(e.t, t) && !e.tied))) continue;
+        const at = florid.map((v) => sounding(v, t)).filter((e): e is Ev => !!e);
+        // a pair of ties over the barline still moves on within the beat
+        if (half === 0 && florid.some((v) => evs[v].some((e) => near(e.t, t + 1)))) continue;
+        if (at.length) say("rhythm", "error", at, "שני הקולות עומדים יחד. לפחות אחד מהם צריך לזוז בכל חצי תיבה");
+      }
+      for (const v of florid)
+        for (const e of inBar(v, b)) {
+          if (!near(e.pos, 0) || e.end - e.t < 3 - 1e-6 || (ends && b === lastBar)) continue;
+          const others = parts.map((_, k) => (k === v ? null : sounding(k, e.t + 2))).filter((x): x is Ev => !!x);
+          const bad = others.find((x) => near(x.t, e.t + 2) && !agree(e, x, e.t + 2));
+          if (bad) say("dissonance", "error", [e, bad], `${ivHe(e.p, bad.p)} מול התו הארוך באמצע התיבה. שם הוא צריך להיות קונסוננטי`);
+        }
+      const [x, y] = florid;
+      if (b && b * bar >= from - 1e-6 && [b - 1, b].every((k) => shape(x, k) === shape(y, k) && inBar(x, k).length > 1))
+        say("rhythm", "warning", florid.flatMap((v) => inBar(v, b)), "שתי תיבות באותו מקצב בשני הקולות. כשאחד מאריך, השני יכול לזוז");
+      if (florid.every((v) => evs[v].some((e) => e.bar === b && near(e.pos, 0) && e.tied)))
+        say("syncopation", "warning", florid.flatMap((v) => inBar(v, b).slice(0, 1)), "שני הקולות נכנסים לתיבה בקשת, ואין מי שיסמן את הפעמה");
+    }
+  }
+
+  /* ---- a voice that comes in later says what the first one said ---- */
+  if (piece.echo) {
+    const slip = slipOf(piece, piece.echo);
+    const find = (v: number, i: number) => evs[v].find((e) => e.i === i)!;
+    if (slip) say("imitation", "error", [find(slip.voices[1], slip.note), find(slip.voices[0], slip.lead)], slip.message);
+  }
+
   /* ---- syncopation: how often the ties are given up ---- */
   parts.forEach((part, v) => {
     if (part.sp !== "4") return;
@@ -648,7 +691,7 @@ export function analyse(piece: Piece): Analysis {
 }
 
 /** What still counts when the piece is the skeleton of real music. */
-const LAWS: ReadonlySet<RuleId> = new Set<RuleId>(["dissonance", "parallel-fifths", "parallel-octaves", "direct", "crossing", "preparation", "resolution", "doubled-resolution", "melodic", "chromatic-tone", "cross-relation"]);
+const LAWS: ReadonlySet<RuleId> = new Set<RuleId>(["dissonance", "parallel-fifths", "parallel-octaves", "direct", "crossing", "preparation", "resolution", "doubled-resolution", "melodic", "chromatic-tone", "cross-relation", "imitation"]);
 function lawful({ parts, chromatic }: Piece, r: Remark): boolean {
   if (chromatic && r.rule === "doubled-leading-tone") return true;
   if (!LAWS.has(r.rule) || r.severity !== "error") return false;
@@ -795,18 +838,29 @@ function rhythmRemarks(piece: Piece, part: Part, l: LineEv[], say: (rule: RuleId
   });
   const ties = tieAfter(part, bar);
   const evOf = (i: number) => l.filter((e) => e.i === i);
+  /** does another florid voice move at this moment? */
+  const helped = (at: number) => piece.parts.some((p) => {
+    if (p === part || p.sp !== "5") return false;
+    let s = 0;
+    return p.durs.some((d, i) => {
+      const hit = !!p.notes[i] && near(s, at);
+      s += d;
+      return hit;
+    });
+  });
   for (let b = 0; b < bars; b++) {
     const here = all.filter((x) => x.bar === b);
     shape.push(here.map((x) => x.dur).join());
-    const final = ends && b === bars - 1;
-    if (!final && here.some((x) => x.dur >= 4)) say("rhythm", "error", evOf(here[0].i), "תו שלם באמצע עוצר את התנועה. הוא שמור לתיבה האחרונה");
+    const final = b === bars - 1 && (ends || here.length === 1);
+    if (!final && here.some((x) => x.dur === 3 && !part.rests[x.i]) && piece.parts.filter((p) => p.sp === "5").length === 1) say("rhythm", "error", evOf(here[0].i), "חצי מנוקדת עוצרת את התנועה. היא אפשרית כשקול אחר ממשיך לזוז");
+    if (!final && here.some((x) => x.dur >= 4 && !part.rests[x.i]) && !helped(b * bar + 2)) say("rhythm", "error", evOf(here[0].i), "תו שלם באמצע עוצר את התנועה. הוא שמור לתיבה האחרונה");
     const eighths = here.filter((x) => x.dur === 0.5);
     if (eighths.length > 2) say("rhythm", "error", eighths.flatMap((x) => evOf(x.i)), "יותר מזוג שמיניות אחד בתיבה");
     else if (eighths.length && ![1, 3].includes(eighths[0].pos)) say("rhythm", "error", eighths.flatMap((x) => evOf(x.i)), "שמיניות מקומן ברבע השני או הרביעי, לא על חלק חזק");
     for (const x of here) if (x.dur === 2 && x.pos === 1) say("rhythm", "error", evOf(x.i), "חצי שמתחיל ברבע השני שובר את הפעימה");
     const [last] = here.slice(-1);
     const early = here.length > 1 && here[0].dur < 2 && last.dur === 2 && last.pos === 2;
-    if (early && !ties[last.i] && !(ends && b === bars - 2)) say("rhythm", "error", evOf(last.i), "ערכים קצרים ואחריהם חצי: התנועה נעצרת. קשרו את החצי לתיבה הבאה, או המשיכו ברבעים");
+    if (early && !ties[last.i] && !helped((b + 1) * bar - 1) && !(ends && b === bars - 2)) say("rhythm", "error", evOf(last.i), "ערכים קצרים ואחריהם חצי: התנועה נעצרת. קשרו את החצי לתיבה הבאה, או המשיכו ברבעים");
   }
   /* eighths go by step */
   l.forEach((e, k) => {
@@ -819,6 +873,8 @@ function rhythmRemarks(piece: Piece, part: Part, l: LineEv[], say: (rule: RuleId
   let run = 1;
   for (let b = 1; b < bars - (ends ? 1 : 0); b++) {
     const flat = new Set(shape[b].split(",")).size === 1;
+    if (all.some((x) => x.bar === b && part.rests[x.i])) continue;
+    if (b === bars - 1 && all.filter((x) => x.bar === b).length === 1) break;
     run = shape[b] === shape[b - 1] ? run + 1 : 1;
     if (flat ? run === 3 : run === 2) say("rhythm", "warning", l.filter((e) => e.bar === b), flat ? "שלוש תיבות באותו ערך. הגיע הזמן לשנות" : "אותו מקצב בשתי תיבות רצופות נשמע כמו מוטיב");
   }
