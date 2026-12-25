@@ -19,8 +19,8 @@ export const MAIN: Example[] = [
 export const STEPS: Example[] = [
   { label: "עובר", key: C, ...part, voices: ["3 C5 B4 A4 G4 | F4", "cf A3 D4"], mark: [[0, 1], [0, 3]], note: "שני עוברים דיסוננטיים באותה תיבה, על הרבע השני והרביעי. הקו יורד סולם אחד רצוף." },
   { label: "שניים רצופים", key: C, ...part, voices: ["3 G4 F4 E4 D4 | C4", "cf B3 A3"], mark: [[0, 1], [0, 2]], note: "כאן פה ומי דיסוננטיים שניהם. בקו שיורד או עולה ברצף אפשר לעבור דרך שניים." },
-  { label: "שכן", key: C, ...part, voices: ["3 C5 B4 C5 D5 | E5", "cf A3 C4"], mark: [[0, 1]], note: "צעד הצידה וחזרה. במין השני זה היה אסור, וכאן זה מותר: התו קצר, והחזרה מיידית." },
-  { label: "קפיצה לדיסוננס", key: C, ...part, voices: ["3 E5 A4 D5 C5 | B4", "cf C4 D4"], breaks: "dissonance", note: "רה הוא נונה, ומגיעים אליו בקפיצה. גם במין השלישי דיסוננס רגיל נכנס ויוצא בצעד." },
+  { label: "שכן", key: C, ...part, voices: ["3 C5 B4 C5 D5 | E5", "cf A3 C4"], mark: [[0, 1]], note: "צעד הצידה וחזרה. בסוג השני זה היה אסור, וכאן זה מותר: התו קצר, והחזרה מיידית." },
+  { label: "קפיצה לדיסוננס", key: C, ...part, voices: ["3 E5 A4 D5 C5 | B4", "cf C4 D4"], breaks: "dissonance", note: "רה הוא נונה, ומגיעים אליו בקפיצה. גם בסוג השלישי דיסוננס רגיל נכנס ויוצא בצעד." },
 ];
 
 export const PATTERNS: Example[] = [
@@ -43,10 +43,10 @@ export const PERFECTS: Example[] = [
 ];
 
 export const GROW: Example[] = [
-  { label: "מין ראשון", key: C, voices: ["1 C5 B4 D5 C5 B4 A4 G4 B4 C5", "cf C4 D4 F4 E4 G4 F4 E4 D4 C4"], note: "זה השלד. תו אחד לכל תיבה." },
-  { label: "מין שני", key: C, voices: ["2 r C5 | B4 C5 | D5 A4 | C5 G4 | B4 G4 | A4 F4 | G4 E4 | A4 B4 | C5", "cf C4 D4 F4 E4 G4 F4 E4 D4 C4"], note: "אותו שלד, ועוד תו בכל תיבה." },
+  { label: "סוג ראשון", key: C, voices: ["1 C5 B4 D5 C5 B4 A4 G4 B4 C5", "cf C4 D4 F4 E4 G4 F4 E4 D4 C4"], note: "זה השלד. תו אחד לכל תיבה." },
+  { label: "סוג שני", key: C, voices: ["2 r C5 | B4 C5 | D5 A4 | C5 G4 | B4 G4 | A4 F4 | G4 E4 | A4 B4 | C5", "cf C4 D4 F4 E4 G4 F4 E4 D4 C4"], note: "אותו שלד, ועוד תו בכל תיבה." },
   {
-    label: "מין שלישי", key: C, voices: ["3 r C5 D5 C5 | B4 A4 B4 C5 | D5 E5 C5 D5 | C5 G5 E5 D5 | B4 C5 D5 C5 | A4 B4 C5 D5 | G4 A4 B4 A4 | B4 C5 A4 B4 | C5", "cf C4 D4 F4 E4 G4 F4 E4 D4 C4"],
+    label: "סוג שלישי", key: C, voices: ["3 r C5 D5 C5 | B4 A4 B4 C5 | D5 E5 C5 D5 | C5 G5 E5 D5 | B4 C5 D5 C5 | A4 B4 C5 D5 | G4 A4 B4 A4 | B4 C5 A4 B4 | C5", "cf C4 D4 F4 E4 G4 F4 E4 D4 C4"],
     mark: [[0, 1], [0, 4], [0, 8], [0, 12], [0, 16], [0, 20], [0, 24], [0, 28], [0, 32]],
     note: "הצלילים הירוקים הם אותו שלד בדיוק. מה שביניהם מקיף אותם, עובר ביניהם, ומטפס פעם אחת אל סול.",
   },

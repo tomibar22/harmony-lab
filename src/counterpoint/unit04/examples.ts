@@ -18,7 +18,7 @@ export const MAIN: Example[] = [
 export const PASSING: Example[] = [
   { label: "עובר", key: ["דו", "major"], ...part, voices: ["2 G4 F4 | E4 D4 | C4", "cf E4 C4 A3"], mark: [[0, 1], [0, 3]], note: "פה ורה דיסוננטיים. נכנסים אליהם בצעד, וממשיכים בצעד לאותו כיוון. האוזן שומעת דרך, לא התנגשות." },
   { label: "דילוג לדיסוננס", key: ["דו", "major"], ...part, voices: ["2 C5 G4 | A4 G4 | F4", "cf A3 F3 A3"], breaks: "dissonance", note: "אותו מרווח בין הקולות, אבל אל סול קופצים. בלי הצעד הוא נשמע כמו תו שגוי." },
-  { label: "חוזר אחורה", key: ["דו", "major"], ...part, voices: ["2 G4 F4 | G4 A4 | B4", "cf C4 B3 G3"], breaks: "dissonance", note: "נכנסים בצעד, אבל חוזרים לאותו צליל. במין השני שכן דיסוננטי עוד לא נכנס. הוא יגיע במין השלישי." },
+  { label: "חוזר אחורה", key: ["דו", "major"], ...part, voices: ["2 G4 F4 | G4 A4 | B4", "cf C4 B3 G3"], breaks: "dissonance", note: "נכנסים בצעד, אבל חוזרים לאותו צליל. בסוג השני שכן דיסוננטי עוד לא נכנס. הוא יגיע בסוג השלישי." },
   { label: "על הפעמה החזקה", key: ["דו", "major"], ...part, voices: ["2 E5 D5 | C5 B4", "cf C4 B3"], breaks: "dissonance", note: "הפעמה החזקה נשארת קונסוננטית תמיד. דיסוננס יושב רק על החלשה." },
 ];
 
@@ -28,11 +28,11 @@ export const JOBS: Example[] = [
   { label: "חלוקה", key: ["דו", "major"], ...part, voices: ["2 G4 C5 | E5 D5 | C5", "cf E4 C4 A3"], mark: [[0, 1]], note: "מחלק קפיצה גדולה לשתי קטנות. הסקסטה סול–מי עוברת דרך דו." },
   { label: "אוקטבה", key: ["דו", "major"], ...part, voices: ["2 E4 E5 | D5 C5 | B4", "cf C4 B3 G3"], mark: [[0, 1]], note: "אותו צליל באוקטבה אחרת. כך הקו עובר לאזור חדש בלי להחליף צליל." },
   { label: "עיקוף", key: ["דו", "major"], ...part, voices: ["2 G4 E4 | A4 F4 | G4", "cf C4 A3 B3"], mark: [[0, 1], [0, 3]], note: "סול–לה הוא צעד. התו שביניהם קופץ הצידה ומעכב אותו, וקו פשוט מקבל עניין." },
-  { label: "שכן", key: ["דו", "major"], ...part, voices: ["2 G4 A4 | G4 E4 | F4", "cf C4 E4 D4"], mark: [[0, 1]], note: "יוצא בצעד וחוזר. במין השני זה מותר רק כשהוא קונסוננטי." },
+  { label: "שכן", key: ["דו", "major"], ...part, voices: ["2 G4 A4 | G4 E4 | F4", "cf C4 E4 D4"], mark: [[0, 1]], note: "יוצא בצעד וחוזר. בסוג השני זה מותר רק כשהוא קונסוננטי." },
 ];
 
 export const PERFECTS: Example[] = [
-  { label: "מהחלשה לחזקה", key: ["דו", "major"], ...part, voices: ["2 E5 G4 | A4 F4", "cf C4 D4"], breaks: "parallel-fifths", note: "שתי קווינטות צמודות. האיסור מהמין הראשון נשאר." },
+  { label: "מהחלשה לחזקה", key: ["דו", "major"], ...part, voices: ["2 E5 G4 | A4 F4", "cf C4 D4"], breaks: "parallel-fifths", note: "שתי קווינטות צמודות. האיסור מהסוג הראשון נשאר." },
   { label: "מחזקה לחזקה", key: ["דו", "major"], ...part, voices: ["2 G4 C5 | A4 F4", "cf C4 D4"], breaks: "parallel-fifths", note: "דו שבאמצע לא מסתיר: האוזן מחברת את הפעמות החזקות ושומעת סול–לה מעל דו–רה." },
   { label: "מחלשה לחלשה", key: ["דו", "major"], ...part, voices: ["2 C5 G4 | F4 A4 | G4", "cf C4 D4 E4"], mark: [[0, 1], [0, 3]], note: "קווינטות על שתי פעמות חלשות. הן לא מודגשות ולא צמודות, ולכן מותרות." },
 ];
@@ -50,12 +50,12 @@ export const ENDINGS: Example[] = [
   { label: "קול עליון", key: ["דו", "major"], starts: false, voices: ["2 A4 B4 | C5", "cf D4 C4"], note: "קווינטה, סקסטה, אוקטבה. הצליל המוביל על הפעמה החלשה, רגע לפני הטוניקה." },
   { label: "קול תחתון", key: ["דו", "major"], starts: false, voices: ["cf F4 D4 C4", "2 A3 F3 | G3 B3 | C4"], note: "מתחת לקאנטוס {5} על הפעמה החזקה ואחריו {7}." },
   { label: "מינור", key: ["לה", "minor"], starts: false, voices: ["2 F#4 G#4 | A4", "cf B3 A3"], note: "במינור מגביהים את {6} ואת {7} כשהם עולים אל הטוניקה." },
-  { label: "תו שלם", key: ["דו", "major"], starts: false, voices: ["2 G4 A4 | B4w | C5", "cf E4 D4 C4"], note: "מותר גם לעצור בתיבה שלפני האחרונה, ולסיים כמו במין הראשון." },
+  { label: "תו שלם", key: ["דו", "major"], starts: false, voices: ["2 G4 A4 | B4w | C5", "cf E4 D4 C4"], note: "מותר גם לעצור בתיבה שלפני האחרונה, ולסיים כמו בסוג הראשון." },
 ];
 
 export const GROW: Example[] = [
-  { label: "מין ראשון", key: ["דו", "major"], voices: ["1 C5 B4 D5 C5 B4 A4 G4 B4 C5", "cf C4 D4 F4 E4 G4 F4 E4 D4 C4"], note: "תרגיל במין ראשון. הקו טוב, אבל כל הצלילים באותו משקל." },
-  { label: "אותו קו במין שני", key: ["דו", "major"], voices: ["2 r C5 | B4 C5 | D5 A4 | C5 G4 | B4 G4 | A4 F4 | G4 E4 | A4 B4 | C5", "cf C4 D4 F4 E4 G4 F4 E4 D4 C4"], mark: [[0, 2], [0, 4], [0, 6], [0, 8], [0, 10], [0, 12]], note: "הצלילים הירוקים הם הקו הקודם, עכשיו על הפעמות החזקות. ביניהם נכנסו עובר אחד ושורה של עיקופים." },
+  { label: "סוג ראשון", key: ["דו", "major"], voices: ["1 C5 B4 D5 C5 B4 A4 G4 B4 C5", "cf C4 D4 F4 E4 G4 F4 E4 D4 C4"], note: "תרגיל בסוג ראשון. הקו טוב, אבל כל הצלילים באותו משקל." },
+  { label: "אותו קו בסוג שני", key: ["דו", "major"], voices: ["2 r C5 | B4 C5 | D5 A4 | C5 G4 | B4 G4 | A4 F4 | G4 E4 | A4 B4 | C5", "cf C4 D4 F4 E4 G4 F4 E4 D4 C4"], mark: [[0, 2], [0, 4], [0, 6], [0, 8], [0, 10], [0, 12]], note: "הצלילים הירוקים הם הקו הקודם, עכשיו על הפעמות החזקות. ביניהם נכנסו עובר אחד ושורה של עיקופים." },
 ];
 
 export const FITS: Fit[] = [

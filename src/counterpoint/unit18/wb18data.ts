@@ -3,7 +3,7 @@ import { CpWorkbook } from "../workbook/lineLogic";
 /** Counterpoint, unit 18: species combined, two moving voices against a cantus. All original unless the text says otherwise. */
 export const CP18: CpWorkbook = {
   unit: 18,
-  title: "מינים משולבים",
+  title: "סוגים משולבים",
   lede: "שני קולות נעים, וקאנטוס אחד.",
   exercises: [
     {

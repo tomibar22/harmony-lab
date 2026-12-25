@@ -3,16 +3,16 @@ import { CpWorkbook } from "../workbook/lineLogic";
 /** Counterpoint, unit 12: species inside real textures. All original unless the text says otherwise. */
 export const CP12: CpWorkbook = {
   unit: 12,
-  title: "המינים בתוך יצירה",
+  title: "הסוגים בתוך יצירה",
   lede: "מוצאים את השלד, ובונים ממנו מוזיקה.",
   exercises: [
     {
-      id: "ear", title: "איזה מין?", instructions: "הקשיבו לצלילים החשובים, לא לקישוטים.",
+      id: "ear", title: "איזה סוג?", instructions: "הקשיבו לצלילים החשובים, לא לקישוטים.",
       items: [
-        {kind: "ear", prompt: "האזינו לקטע. איזה מין מסתתר בקול העליון?", options: ["מין ראשון", "מין שני", "מין שלישי", "מין רביעי"], answer: 1, why: "שני צלילים חשובים בכל תיבה: סול–לה, סי–דו. לה ודו הם צלילים עוברים.", key: ["סול", "major"], voices: ["x G4q B4e G4e A4q G4e A4e | B4q G4e B4e C5q B4e C5e | D5q. E5e D5q B4q | C5q E5e C5e B4q A4q | G4w", "x G3h D3h | G3h B3h | B3h G3h | A3h D3h | G3w"]},
-        {kind: "ear", prompt: "וכאן?", options: ["מין ראשון", "מין שני", "מין שלישי", "מין רביעי"], answer: 0, why: "צליל אחד בתיבה: פה♯, סול, לה, סול, פה♯. כל השאר מסתובב סביבו.", key: ["רה", "major"], voices: ["x F#4q D4e F#4e A4q | G4q E4e G4e B4q | A4q F#4e A4e D5q | G4q E4e F#4e G4q | F#4h.", "x D3h F#3q | E3h G3q | F#3h D3q | A3h C#4q | D4h."], meter: [3, 4], bpm: 104},
-        {kind: "ear", prompt: "וכאן?", options: ["מין ראשון", "מין שני", "מין שלישי", "מין רביעי"], answer: 3, why: "הקו מגיע מאוחר אל כל תיבה, ויורד בצעד: שרשרת [7–6].", key: ["פה", "major"], voices: ["x rq D5h.~ | D5q E5e D5e C5h~ | C5q D5e C5e Bb4h~ | Bb4q C5e Bb4e A4h~ | A4q Bb4e A4e G4q E4q | F4w", "x F4q D4q A3q D4q | E4h C4h | D4h Bb3h | C4h F3h | C4h C3h | F3w"]},
-        {kind: "ear", prompt: "וכאן?", options: ["מין ראשון", "מין שני", "מין שלישי", "מין רביעי"], answer: 2, why: "ארבעה צלילים בתיבה, בצעדים. המקצב המנוקד לא משנה את זה.", key: ["דו", "major"], voices: ["x E5q. F5e E5q. D5e | C5q. D5e E5q. F5e | G5q. A5e G5q. F5e | E5w", "x C4h G3h | A3h E3h | E4h C4h | C4w"]},
+        {kind: "ear", prompt: "האזינו לקטע. איזה סוג מסתתר בקול העליון?", options: ["סוג ראשון", "סוג שני", "סוג שלישי", "סוג רביעי"], answer: 1, why: "שני צלילים חשובים בכל תיבה: סול–לה, סי–דו. לה ודו הם צלילים עוברים.", key: ["סול", "major"], voices: ["x G4q B4e G4e A4q G4e A4e | B4q G4e B4e C5q B4e C5e | D5q. E5e D5q B4q | C5q E5e C5e B4q A4q | G4w", "x G3h D3h | G3h B3h | B3h G3h | A3h D3h | G3w"]},
+        {kind: "ear", prompt: "וכאן?", options: ["סוג ראשון", "סוג שני", "סוג שלישי", "סוג רביעי"], answer: 0, why: "צליל אחד בתיבה: פה♯, סול, לה, סול, פה♯. כל השאר מסתובב סביבו.", key: ["רה", "major"], voices: ["x F#4q D4e F#4e A4q | G4q E4e G4e B4q | A4q F#4e A4e D5q | G4q E4e F#4e G4q | F#4h.", "x D3h F#3q | E3h G3q | F#3h D3q | A3h C#4q | D4h."], meter: [3, 4], bpm: 104},
+        {kind: "ear", prompt: "וכאן?", options: ["סוג ראשון", "סוג שני", "סוג שלישי", "סוג רביעי"], answer: 3, why: "הקו מגיע מאוחר אל כל תיבה, ויורד בצעד: שרשרת [7–6].", key: ["פה", "major"], voices: ["x rq D5h.~ | D5q E5e D5e C5h~ | C5q D5e C5e Bb4h~ | Bb4q C5e Bb4e A4h~ | A4q Bb4e A4e G4q E4q | F4w", "x F4q D4q A3q D4q | E4h C4h | D4h Bb3h | C4h F3h | C4h C3h | F3w"]},
+        {kind: "ear", prompt: "וכאן?", options: ["סוג ראשון", "סוג שני", "סוג שלישי", "סוג רביעי"], answer: 2, why: "ארבעה צלילים בתיבה, בצעדים. המקצב המנוקד לא משנה את זה.", key: ["דו", "major"], voices: ["x E5q. F5e E5q. D5e | C5q. D5e E5q. F5e | G5q. A5e G5q. F5e | E5w", "x C4h G3h | A3h E3h | E4h C4h | C4w"]},
       ],
     },
     {

@@ -4,7 +4,7 @@ import { CpWorkbook } from "../workbook/lineLogic";
  *  written for this workbook. Voices run from top to bottom. */
 export const CP02: CpWorkbook = {
   unit: 2,
-  title: "מין ראשון בשני קולות",
+  title: "סוג ראשון בשני קולות",
   lede: "תו מול תו, רק קונסוננסים. כל פתרון חוקי מתקבל, גם אם הוא שונה מהפתרון לדוגמה.",
   exercises: [
     {

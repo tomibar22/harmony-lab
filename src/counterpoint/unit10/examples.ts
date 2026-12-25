@@ -23,7 +23,7 @@ export const MIX: Example[] = [
   { label: "שני זוגות", key: C, ...part, voices: ["5 C5q A4e G4e A4q G4e A4e | B4h G4h", "cf A3 G3"], breaks: "rhythm", note: "יותר מדי קישוט בתיבה אחת. זוג אחד מספיק." },
   { label: "חצי באמצע התיבה", key: C, ...part, voices: ["5 F4q G4h A4q | B4h G4h", "cf A3 G3"], breaks: "rhythm", note: "החצי מכסה את הפעמה השלישית, והמשקל מתבלבל." },
   { label: "עצירה פתאומית", key: C, ...part, voices: ["5 C5q A4q C5h | B4h G4h", "cf A3 G3"], breaks: "rhythm", note: "שני רבעים ואז חצי: הקו רץ ונתקע. אם קושרים את החצי הלאה, זה בסדר." },
-  { label: "אותו מקצב פעמיים", key: C, ...part, voices: ["5 C5h B4q A4q | B4h A4q G4q | E4h G4h", "cf A3 G3 C4"], breaks: "rhythm", note: "נשמע כמו מוטיב. במין החמישי המקצב משתנה מתיבה לתיבה." },
+  { label: "אותו מקצב פעמיים", key: C, ...part, voices: ["5 C5h B4q A4q | B4h A4q G4q | E4h G4h", "cf A3 G3 C4"], breaks: "rhythm", note: "נשמע כמו מוטיב. בסוג החמישי המקצב משתנה מתיבה לתיבה." },
 ];
 
 export const EIGHTHS: Example[] = [
@@ -33,7 +33,7 @@ export const EIGHTHS: Example[] = [
 
 const over = ["cf E4 D4 C4"];
 export const TURNS: Example[] = [
-  { label: "בלי קישוט", key: C, ...part, voices: ["5 rh C5h | C5h B4q A4q | C5h A4h", ...over], mark: [[0, 2], [0, 3]], note: "השהיה כמו במין הרביעי: דיסוננס בתחילת התיבה, פתרון באמצע שלה." },
+  { label: "בלי קישוט", key: C, ...part, voices: ["5 rh C5h | C5h B4q A4q | C5h A4h", ...over], mark: [[0, 2], [0, 3]], note: "השהיה כמו בסוג הרביעי: דיסוננס בתחילת התיבה, פתרון באמצע שלה." },
   { label: "דרך שמיניות", key: C, ...part, voices: ["5 rh C5h | C5q B4e A4e B4h | B4h A4h", ...over], mark: [[0, 2], [0, 5]], note: "ההשהיה מתקצרת לרבע. השמיניות נוגעות בפתרון ובשכן שמתחתיו, והפתרון עצמו מגיע בזמן." },
   { label: "שכן עליון", key: C, ...part, voices: ["5 rh C5h | C5q D5e C5e B4h | B4h A4h", ...over], mark: [[0, 2], [0, 5]], note: "הקו עולה לרגע לפני שהוא יורד אל סי." },
   { label: "הקדמה", key: C, ...part, voices: ["5 rh C5h | C5q B4q B4h | B4h A4h", ...over], mark: [[0, 2], [0, 4]], note: "סי נשמע רבע מוקדם מדי, וחוזר בזמן הנכון. זה המקום היחיד שבו מותר לחזור על צליל." },

@@ -3,8 +3,8 @@ import { CpWorkbook } from "../workbook/lineLogic";
 /** Counterpoint, unit 10: fifth species in two voices. All original. */
 export const CP10: CpWorkbook = {
   unit: 10,
-  title: "מין חמישי בשני קולות",
-  lede: "כל המינים בקו אחד. בתרגילי הכתיבה בוחרים גם את המקצב. כל פתרון חוקי מתקבל.",
+  title: "סוג חמישי בשני קולות",
+  lede: "כל הסוגים בקו אחד. בתרגילי הכתיבה בוחרים גם את המקצב. כל פתרון חוקי מתקבל.",
   exercises: [
     {
       id: "ear",
@@ -35,8 +35,8 @@ export const CP10: CpWorkbook = {
     },
     {
       id: "species",
-      title: "מאיזה מין?",
-      instructions: "לכל תיבה: שני חצאים בלי קשת הם מין שני, ארבעה רבעים הם מין שלישי, שני חצאים שנקשרו מהתיבה הקודמת הם מין רביעי. כל השאר מעורב.",
+      title: "מאיזה סוג?",
+      instructions: "לכל תיבה: שני חצאים בלי קשת הם סוג שני, ארבעה רבעים הם סוג שלישי, שני חצאים שנקשרו מהתיבה הקודמת הם סוג רביעי. כל השאר מעורב.",
       items: [
         {
           kind: "label", key: ["פה", "major"], voices: ["cf F4 A4 G4 Bb4 C5 D5 C5 A4 G4 F4", "5 rh F3h | F3h A3h | Bb3q C4q D4q E4q | D4h Bb3h | Bb3h A3h | Bb3q C4e D4e E4q F4q | E4q C4q Bb3q C4q | D4h F4h | F4h E4h | F4w"], ask: "species", voice: 1,
@@ -142,7 +142,7 @@ export const CP10: CpWorkbook = {
           prompt: "כתבו קו פורח על קאנטוס שלכם, ונגנו אותו בלי הקאנטוס.",
           steps: [
             "בחרו קאנטוס מיחידה 1, או כתבו חדש.",
-            "כתבו מעליו קו במין חמישי.",
+            "כתבו מעליו קו בסוג חמישי.",
             "נגנו או שירו את הקו לבד. אם הוא מחזיק כמלודיה, הוא טוב.",
             "סמנו שתי תיבות שהייתם משנים.",
           ],

@@ -3,7 +3,7 @@ import { CpWorkbook } from "../workbook/lineLogic";
 /** Counterpoint, unit 6: third species in two voices. All original. */
 export const CP06: CpWorkbook = {
   unit: 6,
-  title: "מין שלישי בשני קולות",
+  title: "סוג שלישי בשני קולות",
   lede: "ארבעה תווים מול כל תו של הקאנטוס. כל פתרון חוקי מתקבל, גם אם הוא שונה מהפתרון לדוגמה.",
   exercises: [
     {
@@ -109,7 +109,7 @@ export const CP06: CpWorkbook = {
     {
       id: "full",
       title: "תרגיל שלם",
-      instructions: "כתבו קול שלם במין שלישי. התחילו מהסוף ומהשלד.",
+      instructions: "כתבו קול שלם בסוג שלישי. התחילו מהסוף ומהשלד.",
       items: [
         {
           kind: "write", key: ["סול", "major"], voices: ["3 r G4 F#4 E4 | D4 F#4 G4 B4 | C5 D5 E5 D5 | C5 A4 G4 A4 | B4 C5 D5 E5 | F#5 E5 D5 A4 | G4 F#4 E4 G4 | E4 F#4 G4 A4 | G4 F#4 E4 D4 | E4 F#4 E4 F#4 | G4", "cf G3 B3 A3 C4 B3 D4 E4 C4 B3 A3 G3"], open: [0],

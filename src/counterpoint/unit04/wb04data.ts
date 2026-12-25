@@ -3,7 +3,7 @@ import { CpWorkbook } from "../workbook/lineLogic";
 /** Counterpoint, unit 4: second species in two voices. All original. */
 export const CP04: CpWorkbook = {
   unit: 4,
-  title: "מין שני בשני קולות",
+  title: "סוג שני בשני קולות",
   lede: "שני תווים מול כל תו של הקאנטוס. כל פתרון חוקי מתקבל, גם אם הוא שונה מהפתרון לדוגמה.",
   exercises: [
     {
@@ -110,7 +110,7 @@ export const CP04: CpWorkbook = {
     {
       id: "full",
       title: "תרגיל שלם",
-      instructions: "כתבו קול שלם במין שני. התחילו מהפעמות החזקות.",
+      instructions: "כתבו קול שלם בסוג שני. התחילו מהפעמות החזקות.",
       items: [
         {
           kind: "write", key: ["רה", "minor"], voices: ["2 r D5 | A4 Bb4 | C5 D5 | E5 G5 | A5 G5 | F5 A4 | Bb4 C5 | D5 A4 | B4 C#5 | D5", "cf D4 F4 E4 G4 F4 A4 G4 F4 E4 D4"], open: [0],
@@ -137,7 +137,7 @@ export const CP04: CpWorkbook = {
       items: [
         {
           kind: "open",
-          prompt: "קחו קול שכתבתם ביחידה 2, והפכו אותו למין שני.",
+          prompt: "קחו קול שכתבתם ביחידה 2, והפכו אותו לסוג שני.",
           steps: [
             "השאירו את הצלילים שלו על הפעמות החזקות, והוסיפו תו אחרי כל אחד.",
             "כתבו מעל כל תו חלש מה הוא עושה: עובר, עיקוף, חלוקה או אוקטבה.",

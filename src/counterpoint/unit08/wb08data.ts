@@ -3,7 +3,7 @@ import { CpWorkbook } from "../workbook/lineLogic";
 /** Counterpoint, unit 8: fourth species in two voices. All original. */
 export const CP08: CpWorkbook = {
   unit: 8,
-  title: "מין רביעי בשני קולות",
+  title: "סוג רביעי בשני קולות",
   lede: "תווים שנקשרים מעל קו התיבה. כל פתרון חוקי מתקבל, גם אם הוא שונה מהפתרון לדוגמה.",
   exercises: [
     {
@@ -105,7 +105,7 @@ export const CP08: CpWorkbook = {
         },
         {
           kind: "hunt", key: ["רה", "major"], voices: ["4 r D5 | D5 C#5 | B4 A4 | D5 F#5 | F#5 C#5 | C#5 B4 | B4 A4 | B4 C#5 | D5", "cf D4 E4 G4 F#4 A4 G4 F#4 E4 D4"], plant: "dissonance", fix: ["4 r D5 | D5 C#5 | B4 C#5 | D5 F#5 | F#5 C#5 | C#5 B4 | B4 A4 | B4 C#5 | D5", "cf D4 E4 G4 F#4 A4 G4 F#4 E4 D4"],
-          why: "לה מול סול על הפעמה החלשה של תיבה 3. במין הרביעי הפעמה החלשה קונסוננטית.",
+          why: "לה מול סול על הפעמה החלשה של תיבה 3. בסוג הרביעי הפעמה החלשה קונסוננטית.",
         },
         {
           kind: "hunt", key: ["מי♭", "major"], voices: ["4 r Eb5 | Eb5 D5 | D5 C5 | D5 G5 | F5 Bb5 | Bb5 Ab5 | Ab5 G5 | G5 Bb4 | C5 D5 | Eb5", "cf Eb4 F4 Ab4 G4 Bb4 C5 Bb4 G4 F4 Eb4"], plant: "parallel-fifths", fix: ["4 r Eb5 | Eb5 D5 | D5 C5 | D5 G5 | G5 Bb5 | Bb5 Ab5 | Ab5 G5 | G5 Bb4 | C5 D5 | Eb5", "cf Eb4 F4 Ab4 G4 Bb4 C5 Bb4 G4 F4 Eb4"],

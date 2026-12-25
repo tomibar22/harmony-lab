@@ -37,7 +37,7 @@ export const BELOW: Example[] = [
 
 export const FREE: Example[] = [
   { label: "קופצת", key: C, ...part, voices: ["4 r A4 | A4 C5 | D5", "cf C4 F4 B3"], mark: [[0, 2], [0, 3]], note: "לה נשאר קונסוננטי גם אחרי שהקאנטוס זז. הוא לא חייב כלום, ויכול לקפוץ." },
-  { label: "עולה בשרשרת", key: C, ...part, voices: ["4 r G4 | G4 A4 | A4 B4 | B4 C5 | C5", "cf B3 C4 D4 E4 F4"], mark: [[0, 3], [0, 5], [0, 7]], note: "חמש–שש, חמש–שש. קשתות קונסוננטיות הן הדרך לעלות במין הרביעי." },
+  { label: "עולה בשרשרת", key: C, ...part, voices: ["4 r G4 | G4 A4 | A4 B4 | B4 C5 | C5", "cf B3 C4 D4 E4 F4"], mark: [[0, 3], [0, 5], [0, 7]], note: "חמש–שש, חמש–שש. קשתות קונסוננטיות הן הדרך לעלות בסוג הרביעי." },
 ];
 
 export const CHAINS: Example[] = [

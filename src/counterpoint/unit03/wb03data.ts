@@ -3,7 +3,7 @@ import { CpWorkbook } from "../workbook/lineLogic";
 /** Counterpoint, unit 3: first species in three voices. All original. */
 export const CP03: CpWorkbook = {
   unit: 3,
-  title: "מין ראשון בשלושה קולות",
+  title: "סוג ראשון בשלושה קולות",
   lede: "שלושה קווים, ובכל תיבה אקורד. כל פתרון חוקי מתקבל, גם אם הוא שונה מהפתרון לדוגמה.",
   exercises: [
     {

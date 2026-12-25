@@ -3,7 +3,7 @@ import { CpWorkbook } from "../workbook/lineLogic";
 /** Counterpoint, unit 11: fifth species in three voices. All original. */
 export const CP11: CpWorkbook = {
   unit: 11,
-  title: "מין חמישי בשלושה קולות",
+  title: "סוג חמישי בשלושה קולות",
   lede: "קו פורח אחד ושני קולות שקטים. כל פתרון חוקי מתקבל.",
   exercises: [
     {
