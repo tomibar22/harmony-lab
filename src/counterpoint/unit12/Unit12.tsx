@@ -1,5 +1,6 @@
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Callout, Section } from "../../components/ui";
+import { RichDrill } from "../drill";
 import { Examples, Layers } from "../lesson";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { CHAINS, FIRST, RHYTHM, SPECIES } from "./examples";
@@ -72,8 +73,8 @@ export function Unit12() {
       </Section>
 
       <Section id="drills" num="12.7" title="תרגול מהיר">
-        <Drill title="עיקרי או קישוט" generate={() => pick(MAIN)} />
-        <Drill title="מה רואים בקטע" generate={() => pick(SEE)} />
+        <RichDrill title="עיקרי או קישוט" list={MAIN} />
+        <RichDrill title="מה רואים בקטע" list={SEE} />
       </Section>
 
       <CpWorkbookCta unitId="12" blurb="מזהים מינים באוזן, מוצאים את השלד של קטע, כותבים אותו, ואז מקשטים שלד משלכם." />

@@ -11,6 +11,8 @@ export type Question = {
   answer: string;
   answerLabel?: ReactNode;   // shown in feedback instead of the raw answer value
   explain?: ReactNode;
+  /** keep the options as listed: a yes and a no stay in their places */
+  inOrder?: boolean;
 };
 
 const valueOf = (o: Option) => (typeof o === "string" ? o : o.value);
@@ -35,7 +37,7 @@ export function Drill({ title, generate }: Props) {
   // first and no positional pattern ever leaks to the learner
   const q = useMemo(() => {
     const gen = generate();
-    return { ...gen, options: shuffle(gen.options) };
+    return gen.inOrder ? gen : { ...gen, options: shuffle(gen.options) };
   }, [seed, generate]);
 
   const answer = (opt: string) => {

@@ -749,6 +749,9 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 /* ---------- counterpoint: the voices as lines in space, and notes to try out ---------- */
 .cp-roll { margin-top: 0.9rem; }
 .cp-roll svg { width: 100%; height: auto; display: block; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+.cp-roll .cp-roll-fit { min-height: 9.5rem; }
+.cp-roll-fit path { vector-effect: non-scaling-stroke; }
+@media (max-width: 640px) { .cp-roll-fit .cp-roll-line { stroke-width: 2.6; } .cp-roll-fit .cp-roll-line.thin { stroke-width: 1.6; } .cp-roll-fit .cp-roll-bone { stroke-width: 7; } }
 .cp-roll-bar { stroke: var(--line); stroke-width: 1; }
 .cp-roll-gap { opacity: 0.2; transition: opacity 0.12s; }
 .cp-roll-gap.on { opacity: 0.55; }

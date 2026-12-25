@@ -1,5 +1,6 @@
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Callout, Deg, Section } from "../../components/ui";
+import { RichDrill } from "../drill";
 import { Examples, WhatFits } from "../lesson";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { BASS, ENDINGS, FITS, MAIN, PERFECTS, STARTS, WEAK } from "./examples";
@@ -94,8 +95,8 @@ export function Unit05() {
       </Section>
 
       <Section id="drills" num="5.9" title="תרגול מהיר">
-        <Drill title="מה קרה לאקורד?" generate={() => pick(CHORD_Q)} />
-        <Drill title="נסבל או אסור?" generate={() => pick(PAIRS_Q)} />
+        <RichDrill title="מה קרה לאקורד?" list={CHORD_Q} />
+        <RichDrill title="נסבל או אסור?" list={PAIRS_Q} />
       </Section>
 
       <CpWorkbookCta unitId="05" blurb="מקשיבים מי זז, מסמנים מה קורה לאקורד, כותבים קול זז וקול מחזיק, ומוצאים שגיאות." />

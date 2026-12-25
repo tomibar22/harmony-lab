@@ -29,7 +29,9 @@ export const paintPiece = (piece: Piece, remarks: Remark[]): (CellTone | null)[]
 };
 
 export type Span = [from: number, to: number, text: string];
+/** "{5}" is a scale degree, anything else a word. */
 export type Tag = [at: number, text: string];
+const DEGREE = /^\{\d\}$/;
 
 export type Numbers = "intervals" | "figures" | "roles" | false;
 
@@ -97,10 +99,14 @@ export function PieceView({
   const clefs = useMemo(() => clefsOf(piece.parts), [piece]);
   const above = useMemo(() => {
     const { onsets } = gridOf(voices, barsOf(piece));
+    const degrees = (tags ?? []).filter(([, x]) => DEGREE.test(x));
+    const words = (tags ?? []).filter(([, x]) => !DEGREE.test(x));
+    const at = (l: Tag[]) => onsets.map((o) => l.find(([t]) => Math.abs(t - o) < 1e-6)?.[1] ?? null);
     const first = (t: number) => onsets.findIndex((o) => o >= t - 1e-6);
     return {
       ...(spans && { brackets: spans.map(([from, to, text]) => ({ from: first(from), to: onsets.filter((o) => o < to - 1e-6).length - 1, text })) }),
-      ...(tags && { marks: onsets.map((o) => tags.find(([at]) => Math.abs(at - o) < 1e-6)?.[1] ?? null) }),
+      ...(words.length && { marks: at(words) }),
+      ...(degrees.length && { degrees: at(degrees).map((x) => x && x.slice(1, -1)) }),
     };
   }, [voices, piece, spans, tags]);
   return (
@@ -193,7 +199,7 @@ export function Roll({ piece, player, bones, pair }: { piece: Piece; player: Pla
   });
   return (
     <div className="cp-roll" dir="ltr">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${parts.length === 1 ? "הקו" : "הקולות"} במרחב: גובה הוא צליל, רוחב הוא זמן`}>
+      <svg className="cp-roll-fit" preserveAspectRatio="none" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${parts.length === 1 ? "הקו" : "הקולות"} במרחב: גובה הוא צליל, רוחב הוא זמן`}>
         {walls.map((t) => (
           <line key={t} x1={x(t)} x2={x(t)} y1={4} y2={H - 4} className="cp-roll-bar" />
         ))}

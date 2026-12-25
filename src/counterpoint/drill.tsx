@@ -10,6 +10,7 @@ export function RichDrill({ title, list }: { title: string; list: Question[] }) 
 }
 
 // the drill draws a new question whenever its generator changes, so each list keeps one
+const VERDICTS = new Set(["מותר", "נסבל"]);
 const LISTS = new Map<Question[], () => Question>();
 function remember(list: Question[]) {
   let deck: Question[] = [];
@@ -21,7 +22,7 @@ function remember(list: Question[]) {
       if (deck[deck.length - 1] === last && deck.length > 1) deck.unshift(deck.pop()!);
     }
     const q = (last = deck.pop()!);
-    return { ...q, prompt: rich(q.prompt), explain: rich(q.explain), options: q.options.map(option), answerLabel: q.answerLabel ?? (q.answer.includes("{") ? <Rich text={q.answer} /> : undefined) };
+    return { ...q, inOrder: VERDICTS.has(String(q.options[0])), prompt: rich(q.prompt), explain: rich(q.explain), options: q.options.map(option), answerLabel: q.answerLabel ?? (q.answer.includes("{") ? <Rich text={q.answer} /> : undefined) };
   };
   LISTS.set(list, generate);
   return generate;

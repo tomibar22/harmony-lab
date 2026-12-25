@@ -69,7 +69,7 @@ export const PLANS: PlanItem[] = [
 ];
 
 export const SEAMS: Example[] = [
-  { label: "הדומיננטה נמשכת", key: G, ...four, halts: [7, 15], ends: false, voices: join(A1, A2), mark: [[3, 7], [3, 8], [3, 9]], tags: [[7, "{5}"], [8, "{5}"], [9, "{1}"]], note: "הפרזה הראשונה נעצרת על {5}, והשנייה מתחילה עליו. הפתרון בא רק בתחילת התיבה הבאה. הנשימה באמצע, האקורד לא." },
+  { label: "הדומיננטה נמשכת", key: G, ...four, halts: [7, 15], ends: false, voices: join(A1, A2), mark: [[3, 7], [3, 8], [3, 9]], note: "הבס של הפרזה הראשונה נעצר על {5}, והשנייה מתחילה עליו. הפתרון בא רק בתחילת התיבה הבאה. הנשימה באמצע, האקורד לא." },
   {
     label: "דומיננטה משנית", key: C, ...four, halts: [7, 15],
     voices: ["x G4q | C5 B4 C5 D5 | C5 A4 B4 C5 | D5 C5 B4 C5 | D5 B4 C5", "x G4q | G4 G4 G4 F4 | G4 A4 G#4 A4 | G4 G4 F4 G4 | A4 G4 G4", "x E4q | E4 D4 C4 B3 | C4 C4 E4 E4 | D4 E4 F4 E4 | D4 D4 E4", "x C3q | E3 F3 E3 D3 | E3 F3 E3 A2 | B2 C3 D3 E3 | F3 G3 C3"],

@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Callout, Deg, Section, Term } from "../../components/ui";
+import { RichDrill } from "../drill";
 import { Examples, WhatFits } from "../lesson";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { ABOVE, BELOW, CHAINS, ENDINGS, FITS, FREE, MAIN, PERFECTS, STAGES } from "./examples";
@@ -119,8 +120,8 @@ export function Unit08() {
       </Section>
 
       <Section id="drills" num="8.12" title="תרגול מהיר">
-        <Drill title="איזו השהיה?" generate={() => pick(KIND)} />
-        <Drill title="מותר או אסור?" generate={() => pick(OK)} />
+        <RichDrill title="איזו השהיה?" list={KIND} />
+        <RichDrill title="מותר או אסור?" list={OK} />
       </Section>
 
       <CpWorkbookCta unitId="08" blurb="מזהים כל קשת, משלימים הכנות ופתרונות, מחליטים איפה לשבור, מוצאים שגיאות, וכותבים קולות שלמים." />

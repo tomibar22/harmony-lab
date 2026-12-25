@@ -1,5 +1,6 @@
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Callout, Deg, Section } from "../../components/ui";
+import { RichDrill } from "../drill";
 import { Examples, Layers } from "../lesson";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { COLOUR, CUT, FREER, LAMENT, LEADING, PASSING, SIXTH } from "./examples";
@@ -95,8 +96,8 @@ export function Unit15() {
       </Section>
 
       <Section id="drills" num="15.9" title="תרגול מהיר">
-        <Drill title="מאיפה הצליל" generate={() => pick(SOURCE)} />
-        <Drill title="לאן הוא הולך" generate={() => pick(DIRECTION)} />
+        <RichDrill title="מאיפה הצליל" list={SOURCE} />
+        <RichDrill title="לאן הוא הולך" list={DIRECTION} />
       </Section>
 
       <CpWorkbookCta unitId="15" blurb="מזהים מאיפה הגיע כל דיסוננס, מוסיפים כרומטיקה לקו, וכותבים אקורדים שמובילים בחצי טון." />

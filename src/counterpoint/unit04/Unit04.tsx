@@ -1,5 +1,6 @@
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Callout, Deg, Section, Term } from "../../components/ui";
+import { RichDrill } from "../drill";
 import { Examples, WhatFits } from "../lesson";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { ENDINGS, FITS, GROW, JOBS, MAIN, PASSING, PERFECTS, STARTS, UNISON } from "./examples";
@@ -113,9 +114,9 @@ export function Unit04() {
       </Section>
 
       <Section id="drills" num="4.10" title="תרגול מהיר">
-        <Drill title="מה התפקיד?" generate={() => pick(JOB_Q)} />
-        <Drill title="דיסוננס: מותר או אסור?" generate={() => pick(DISS)} />
-        <Drill title="מרווח זך: מותר או אסור?" generate={() => pick(PERF_Q)} />
+        <RichDrill title="מה התפקיד?" list={JOB_Q} />
+        <RichDrill title="דיסוננס: מותר או אסור?" list={DISS} />
+        <RichDrill title="מרווח זך: מותר או אסור?" list={PERF_Q} />
       </Section>
 
       <CpWorkbookCta unitId="04" blurb="מזהים מה עושה כל תו חלש, משלימים קווים מתוך הפעמות החזקות, מוצאים שגיאות, וכותבים קולות שלמים." />

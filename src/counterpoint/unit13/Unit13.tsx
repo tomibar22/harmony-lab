@@ -1,5 +1,6 @@
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Callout, Section } from "../../components/ui";
+import { RichDrill } from "../drill";
 import { Examples, Layers } from "../lesson";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { CHAIN, HIDDEN, INNER, JUMPS, OCTAVE, UNFOLD } from "./examples";
@@ -80,8 +81,8 @@ export function Unit13() {
       </Section>
 
       <Section id="drills" num="13.8" title="תרגול מהיר">
-        <Drill title="איזה קול" generate={() => pick(VOICES)} />
-        <Drill title="אוקטבות ודיסוננסים" generate={() => pick(OCT)} />
+        <RichDrill title="איזה קול" list={VOICES} />
+        <RichDrill title="אוקטבות ודיסוננסים" list={OCT} />
       </Section>
 
       <CpWorkbookCta unitId="13" blurb="שומעים כמה קולות יש בקו, מפרקים אותו, מחזירים צלילים לאוקטבה שלהם, ומאחדים שני קולות לקו אחד." />

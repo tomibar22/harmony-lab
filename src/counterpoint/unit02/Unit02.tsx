@@ -1,5 +1,6 @@
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Deg, Section, Term } from "../../components/ui";
+import { RichDrill } from "../drill";
 import { Examples, WhatFits } from "../lesson";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { CONSONANCES, ENDINGS, FITS, MAIN, MOTIONS, PEAKS, PERFECTS, RUNS, SPACE, TWO_WAYS } from "./examples";
@@ -117,9 +118,9 @@ export function Unit02() {
       </Section>
 
       <Section id="drills" num="2.12" title="תרגול מהיר">
-        <Drill title="איזה מרווח זה?" generate={() => pick(INTERVALS)} />
-        <Drill title="מותר או אסור?" generate={() => pick(APPROACH)} />
-        <Drill title="פותחים וסוגרים" generate={() => pick(CLOSE)} />
+        <RichDrill title="איזה מרווח זה?" list={INTERVALS} />
+        <RichDrill title="מותר או אסור?" list={APPROACH} />
+        <RichDrill title="פותחים וסוגרים" list={CLOSE} />
       </Section>
 
       <CpWorkbookCta unitId="02" blurb="שומעים, מזהים מרווחים ותנועה, מוצאים שגיאות, ואז כותבים קולות שלמים מעל הקאנטוס ומתחתיו." />

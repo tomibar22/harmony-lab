@@ -1,5 +1,6 @@
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Callout, Deg, Section, Term } from "../../components/ui";
+import { RichDrill } from "../drill";
 import { Examples, WhatFits } from "../lesson";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { BASS, CHORD, ENDINGS, FITS, MAIN, THREE } from "./examples";
@@ -90,8 +91,8 @@ export function Unit07() {
       </Section>
 
       <Section id="drills" num="7.9" title="תרגול מהיר">
-        <Drill title="שלושה קולות" generate={() => pick(RULES)} />
-        <Drill title="שלושה מול אחד" generate={() => pick(THREE_Q)} />
+        <RichDrill title="שלושה קולות" list={RULES} />
+        <RichDrill title="שלושה מול אחד" list={THREE_Q} />
       </Section>
 
       <CpWorkbookCta unitId="07" blurb="מזהים את הקול הזז ואת הדיסוננסים שלו, משלימים תיבות, עוברים לשלושה מול אחד, וכותבים שני קולות מול קאנטוס." />

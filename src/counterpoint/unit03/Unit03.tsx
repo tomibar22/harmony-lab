@@ -1,5 +1,6 @@
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Callout, Deg, Section, Term } from "../../components/ui";
+import { RichDrill } from "../drill";
 import { Examples } from "../lesson";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { CHORDS, DOUBLE, ENDINGS, HIDDEN, MAIN, PAIRS, SIXTHS, THIN } from "./examples";
@@ -121,9 +122,9 @@ export function Unit03() {
       </Section>
 
       <Section id="drills" num="3.11" title="תרגול מהיר">
-        <Drill title="איזה אקורד?" generate={() => pick(KINDS)} />
-        <Drill title="מכפילים ומשמיטים" generate={() => pick(DOUBLES)} />
-        <Drill title="מותר או אסור?" generate={() => pick(FIFTHS)} />
+        <RichDrill title="איזה אקורד?" list={KINDS} />
+        <RichDrill title="מכפילים ומשמיטים" list={DOUBLES} />
+        <RichDrill title="מותר או אסור?" list={FIFTHS} />
       </Section>
 
       <CpWorkbookCta unitId="03" blurb="מזהים אקורדים, משלימים קול שלישי, מוצאים שגיאות, וכותבים שני קולות לקאנטוס בכל עמדה." />

@@ -279,7 +279,7 @@ export function Passage(props: Props) {
       if (barred) for (let k = c + 1; k < onsets.length && !props.numerals?.[k]; k++) need -= colWidth(durOf(k));
       // two voices ending on one note stand side by side, clear of the double bar
       const twin = props.tight && barred && c === onsets.length - 1 && voices.some((v, i) => voices.some((u, j) => j < i && u.staff === v.staff && samePlace(u.notes[u.notes.length - 1]?.p, v.notes[v.notes.length - 1]?.p)));
-      return Math.max(props.tight ? (barred ? 28 : 23) : colWidth(durOf(c)), need) + (twin ? 12 : 0);
+      return Math.max(props.tight ? (barred ? 28 : 23) : colWidth(durOf(c)), need) + (twin ? (durOf(c) >= 4 ? 24 : 12) : 0);
     };
     // a grace note on the first beat stands between the barline and its note
     const padOf = (m: Grid["measures"][number]) =>

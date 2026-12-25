@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { CellTone } from "../../components/Passage";
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Score, ScoreNote } from "../../components/Score";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { words } from "../../workbook/notes";
+import { RichDrill } from "../drill";
 import { Levels, Tabs } from "../Choice";
 import { LineView } from "../LineView";
 import { CpNextUnit, CpWorkbookCta } from "../links";
@@ -85,10 +86,7 @@ function Intervals() {
 
 /* ---------------- drills ---------------- */
 
-const intervalQuestion = (): Question => {
-  const s = pick(STEPS);
-  return { prompt: `${s.he} בין שני צלילים סמוכים בקו:`, options: ["מותר", "אסור"], answer: s.ok ? "מותר" : "אסור", explain: s.why };
-};
+const STEP_QS: Question[] = STEPS.map((s) => ({ prompt: `${s.he} בין שני צלילים סמוכים בקו:`, options: ["מותר", "אסור"], answer: s.ok ? "מותר" : "אסור", explain: s.why }));
 
 const NEXT_MOVES: Question[] = [
   { prompt: "הקו קפץ קווינטה למעלה. מה הכי טוב עכשיו?", options: ["צעד למטה", "צעד למעלה", "טרצה למעלה"], answer: "צעד למטה", explain: "תנועה הפוכה, בצעד, מתחילה למלא את החלל." },
@@ -97,7 +95,6 @@ const NEXT_MOVES: Question[] = [
   { prompt: "הקו כבר הגיע לשיא פעם אחת. מה עושים בהמשך?", options: ["נשארים מתחתיו", "מגיעים אליו שוב", "עוברים אותו"], answer: "נשארים מתחתיו", explain: "השיא מופיע פעם אחת. אם עוברים אותו, הוא כבר לא השיא." },
   { prompt: "הקו קפץ פעמיים ברצף, למעלה ואז למטה. מה עכשיו?", options: ["צעד", "עוד קפיצה למעלה", "עוד קפיצה למטה"], answer: "צעד", explain: "שלוש קפיצות ברצף מפרקות את הקו." },
 ];
-const nextQuestion = (): Question => pick(NEXT_MOVES);
 
 const ENDING_QS: Question[] = [
   { prompt: "דו מז'ור. איזה צליל לפני דו האחרון?", options: ["רה", "מי", "סול"], answer: "רה", explain: "ירידה בצעד. גם סי, שעולה בחצי טון, היה מתאים." },
@@ -105,7 +102,6 @@ const ENDING_QS: Question[] = [
   { prompt: "רה מינור, והקו מסתיים סי, דו♯, רה. איזה סי?", options: ["סי טבעי", "סי♭"], answer: "סי טבעי", explain: "מסי♭ לדו♯ יש סקונדה מוגדלת. לכן מגביהים גם את הצליל שלפני." },
   { prompt: "סול מינור, והקו יורד לסיום. איזה צליל לפני סול?", options: ["לה", "פה♯", "סי♭"], answer: "לה", explain: "ירידה בצעד, מהסופרטוניקה." },
 ];
-const endingQuestion = (): Question => pick(ENDING_QS);
 
 /* ---------------- the lesson ---------------- */
 
@@ -225,9 +221,9 @@ export function Unit01() {
       </Section>
 
       <Section id="drills" num="1.10" title="תרגול מהיר">
-        <Drill title="מותר בקו?" generate={intervalQuestion} />
-        <Drill title="מה הצעד הבא?" generate={nextQuestion} />
-        <Drill title="סוגרים את הקו" generate={endingQuestion} />
+        <RichDrill title="מותר בקו?" list={STEP_QS} />
+        <RichDrill title="מה הצעד הבא?" list={NEXT_MOVES} />
+        <RichDrill title="סוגרים את הקו" list={ENDING_QS} />
       </Section>
 
       <CpWorkbookCta unitId="01" blurb="מקשיבים לקווים, מוצאים מה מפריע, ואז כותבים קאנטוסים שלמים משלכם. כל קו חוקי מתקבל." />
