@@ -111,15 +111,31 @@ button { font-family: var(--font-body); }
 
 /* ---------- home ---------- */
 .home { max-width: 860px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
-.home .kicker {
-  color: var(--accent); font-weight: 700; font-size: 0.85rem;
-  letter-spacing: 0.12em; margin-bottom: 1rem;
-}
 .home h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); margin: 0 0 1rem; }
-.home .lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 58ch; margin: 0 0 2.5rem; }
 .units-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
-.home-books { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
-.home-books .unit-card h3 { font-size: 1.35rem; }
+/* the hub: covers and tools, and nothing else */
+.hub { padding-top: 3rem; }
+.home.hub h1 { font-size: clamp(1.9rem, 5vw, 2.5rem); margin: 0 0 2.25rem; }
+.hub h2 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; color: var(--ink-soft); margin: 0 0 0.9rem; }
+.covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 1.1rem; margin-bottom: 2.75rem; }
+.cover {
+  display: flex; flex-direction: column; justify-content: space-between; min-height: 200px; padding: 1.4rem 1.5rem;
+  border-radius: 6px 14px 14px 6px; color: #fdf8ee; text-decoration: none; background: var(--cover);
+  box-shadow: inset -7px 0 0 rgba(0, 0, 0, 0.16), var(--shadow); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.cover:hover { transform: translateY(-4px); box-shadow: inset -7px 0 0 rgba(0, 0, 0, 0.16), var(--shadow-lift); }
+.cover-harmony { --cover: linear-gradient(150deg, #a9484b, #7f3040); }
+.cover-counterpoint { --cover: linear-gradient(150deg, #37877a, #22594f); }
+.cover-title { font-family: var(--font-display); font-size: 1.55rem; line-height: 1.25; }
+.cover-notes { width: 100%; direction: ltr; }
+.cover-notes line { stroke: #fdf8ee; stroke-opacity: 0.3; }
+.cover-notes ellipse { fill: #f2cf82; }
+.hub-tool {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.15rem 1.35rem; border-radius: var(--radius);
+  background: var(--gold-soft); color: var(--ink); text-decoration: none; font-family: var(--font-display); font-size: 1.15rem;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.hub-tool:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
 .home-part { margin-bottom: 3rem; }
 .home-part .part-title {
   font-size: 1.35rem; margin: 0 0 0.2rem;
@@ -357,7 +373,6 @@ section.lesson-section { margin-bottom: 4rem; scroll-margin-top: 5rem; }
   transition: transform .15s, opacity .15s, box-shadow .15s;
 }
 .next-unit .next-link:hover { transform: translateY(-1px); opacity: 0.95; box-shadow: var(--shadow-lift); }
-footer.site { text-align: center; color: var(--ink-soft); font-size: 0.8rem; padding: 2rem 1rem 3rem; border-top: 1px solid var(--line); }
 
 /* ---------- workbook ---------- */
 .workbook-wrap { max-width: 780px; margin: 0 auto; padding: 2.5rem 1.5rem 7rem; display: block; }
@@ -603,7 +618,6 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .tool-wrap .kicker { color: var(--accent); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.12em; margin: 0.8rem 0 0.4rem; }
 .tool-wrap h1 { margin: 0 0 0.8rem; font-size: clamp(1.9rem, 4.5vw, 2.6rem); }
 .tool-wrap .lede { color: var(--ink-soft); max-width: 64ch; margin: 0 0 1.8rem; }
-.tool-card .u-num { font-size: 1.1rem; }
 
 .hz-panel {
   background: var(--card); border: 1px solid var(--card-line); border-radius: var(--radius);
