@@ -49,6 +49,15 @@ export type Request = {
   strictness?: "book" | "bach";
   /** chords that must stay, by index */
   locks?: (Lock | null)[];
+  /** how the line sits in the bar; without it every note counts alike */
+  time?: {
+    /** 3 downbeat, 2 middle of the bar, 1 another beat, 0 between beats */
+    weights: number[];
+    /** the note is held over from the one before */
+    held: boolean[];
+    /** quick notes of the line that come before the next chord */
+    inside: SpelledPitch[][];
+  };
 };
 
 export type Cadence = { at: number; kind: CadenceKind; key: number };
@@ -61,6 +70,8 @@ export type Setting = {
   opts: Opt[];
   specs: ChordSpec[];
   keys: LocalKey[];
+  /** the key each chord is left in, chord by chord */
+  inKey: Key[];
   /** key of every chord on its way out (differs from opts[i].key at a pivot) */
   leaves: Opt[];
   cadences: Cadence[];
@@ -265,12 +276,25 @@ const RARE: Record<string, number> = {
 
 const holds = (pc: number, m: number) => mod12(m) === pc;
 
+/** Sound of the last quick note the given line plays over chord i, if any. */
+const tailOf = (net: Net, i: number): number | null => {
+  const run = net.req.time?.inside[i];
+  return run?.length ? midiOf(run[run.length - 1]) : null;
+};
+
 /** What the outer voices owe each other and the next chord. null = forbidden. */
-function frame(net: Net, x: St, y: St, boundary: boolean): number | null {
+function frame(net: Net, x: St, y: St, boundary: boolean, i: number): number | null {
   const [sa, sb] = [leaving(x.o.spec), y.o.spec];
   const ds = y.s - x.s;
   const db = y.b - x.b;
   let c = 0;
+  // a quick note of the line is the last thing heard before the next chord
+  const tail = tailOf(net, i - 1);
+  if (tail != null && (net.given.has("s") || net.given.has("b"))) {
+    const [p, q] = net.given.has("s") ? [tail, x.b] : [x.s, tail];
+    const v = mod12(p - q);
+    if ((v === 0 || v === 7) && mod12(y.s - y.b) === v && p !== y.s && q !== y.b) return null;
+  }
   const v1 = mod12(x.s - x.b);
   const v2 = mod12(y.s - y.b);
   if (ds !== 0 && db !== 0) {
@@ -448,6 +472,25 @@ function voicings(o: Opt, s: SpelledPitch, b: SpelledPitch, last: boolean): Voic
 
 /* ---- building the net ---- */
 
+const stepwise = (p: SpelledPitch, q: SpelledPitch) => Math.abs(diaOf(p) - diaOf(q)) === 1;
+
+/** What the quick notes of the line ask of the chord beneath them: a step on
+ *  both sides excuses anything, a leap wants a chord tone. null = impossible. */
+function bears(o: Opt, line: SpelledPitch[], inside: SpelledPitch[], i: number): number | null {
+  if (!inside.length) return 0;
+  let cost = 0;
+  const run = [line[i], ...inside, ...(line[i + 1] ? [line[i + 1]] : [])];
+  for (let k = 1; k <= inside.length; k++) {
+    const [a, x, b] = [run[k - 1], run[k], run[k + 1]];
+    if (o.pcs & (1 << chroma(x))) continue;
+    if (o.spec.tones.some((t) => t.letter === x.letter && t.alter !== x.alter)) return null;
+    const [into, out] = [stepwise(a, x), !!b && (stepwise(x, b) || midiOf(x) === midiOf(b))];
+    if (!into && !out) return null;
+    if (!into || !out) cost += 1.4;
+  }
+  return cost;
+}
+
 const pure = (o: Opt) => !o.passing && !o.picardy && o.spec.kind !== "cad64" && !(o.spec.kind === "triad" && o.spec.bassIdx === 2) && ["primary", "diatonic", "seventh"].includes(o.family);
 
 export function buildNet(req: Request): { net: Net | null; stuck: number[] } {
@@ -479,6 +522,7 @@ export function buildNet(req: Request): { net: Net | null; stuck: number[] } {
     let col: St[] = [];
     const last = i === n - 1;
     const fromEnd = endOf[i] - i;
+    const weights = req.time?.weights;
     for (const o of opts) {
       if (!(o.pcs & (1 << mod12(gm)))) continue;
       if (req.given === "b" && o.bassPc !== mod12(gm)) continue;
@@ -488,11 +532,16 @@ export function buildNet(req: Request): { net: Net | null; stuck: number[] } {
       if (last && o.mode === "major" && o.id === "i") continue;
       if (net.isStart[i] && o.spec.kind === "triad" && o.spec.bassIdx === 2) continue;
       if (i === 0 && (o.passing || o.spec.kind === "cad64" || o.spec.kind === "ct")) continue;
+      // the cadential six-four leans on a beat stronger than its resolution
+      if (weights && o.spec.kind === "cad64" && !(weights[i] > (weights[i + 1] ?? 9) || (weights[i] === weights[i + 1] && weights[i] === 1))) continue;
+      const load = bears(o, req.line, req.time?.inside[i] ?? [], i);
+      if (load == null) continue;
       const tone = o.spec.tones.find((t) => chroma(t) === mod12(gm))!;
       const written = respell(g, o.spec);
       let own = o.mode === "major" && o.id === "i" ? 0.4 : (RARE[o.id] ?? 0);
+      own += load;
       if (tone.letter !== g.letter) own += 1.6;
-      if (o.spec.kind === "cad64") own += fromEnd % 2 === 0 && fromEnd > 0 ? 0 : 2;
+      if (o.spec.kind === "cad64" && !weights) own += fromEnd % 2 === 0 && fromEnd > 0 ? 0 : 2;
       if (o.spec.bassIdx !== 0 && i === 0) own += 1.5;
       if (net.isStart[i]) {
         if (isTonic(o)) own += 0;
@@ -534,11 +583,16 @@ export function buildNet(req: Request): { net: Net | null; stuck: number[] } {
         const y = ys[j];
         const g = grammar(x.o, y.o, net.strict);
         if (g.error && !boundary) continue;
-        const f = frame(net, x, y, boundary);
+        const f = frame(net, x, y, boundary, i);
         if (f == null) continue;
         let c = f + y.own + (boundary ? (sameChord(x.o.spec, y.o.spec) ? 0.2 : 0) : g.cost);
         // the same chord sitting still into the stronger beat
-        if (!boundary && x.o.id === y.o.id && x.b === y.b && (endOf[i] - i) % 2 === 0) c += 0.7;
+        const w = req.time?.weights;
+        const still = !boundary && x.o.id === y.o.id && x.b === y.b;
+        if (still && !w && (endOf[i] - i) % 2 === 0) c += 0.7;
+        if (w && !boundary && sameChord(x.o.spec, y.o.spec) && w[i] > w[i - 1]) c += (w[i] === 3 ? 1.1 : 0.4) + (still ? 0.6 : 0);
+        // under a held note the harmony may simply go on
+        if (req.time?.held[i] && still) c -= w && w[i] > w[i - 1] ? 0.5 : 1.3;
         let b = 0;
         const db = y.b - x.b;
         const ds = y.s - x.s;
@@ -733,6 +787,8 @@ function fill(net: Net, path: Path): { chords: SatbChord[]; cost: number } | { f
     const next = cols[i].map(() => BIG);
     const back = cols[i].map(() => -1);
     const [sx, bx, sy, by] = [st[i - 1].s, st[i - 1].b, st[i].s, st[i].b];
+    const tail = tailOf(net, i - 1);
+    const mine = net.req.given;
     cols[i].forEach((y, j) => {
       // the cheapest predecessors first: usually one check is enough
       const order = cols[i - 1]
@@ -747,6 +803,14 @@ function fill(net: Net, path: Path): { chords: SatbChord[]; cost: number } | { f
             if (p === p2 || q === q2) continue;
             const v = mod12(p - q);
             if ((v === 0 || v === 7) && mod12(p2 - q2) === v) return null;
+          }
+          if (tail != null) {
+            const [now, then] = [{ s: sx, a: x.a, t: x.t, b: bx }, { s: sy, a: y.a, t: y.t, b: by }];
+            for (const o of VOICES) {
+              if (o === mine || now[o] === then[o] || tail === then[mine]) continue;
+              const v = mod12(tail - now[o]);
+              if ((v === 0 || v === 7) && mod12(then[mine] - then[o]) === v) return null;
+            }
           }
           return { k, c };
         })
@@ -796,7 +860,8 @@ function toSetting(net: Net, path: Path, chords: SatbChord[], cost: number): Set
   const cadences = net.endOf
     .map((e, i) => (e === i && i > 0 ? { at: i, kind: cadenceKind(leaves[i - 1], opts[i], midiOf(chords[i].s)), key: opts[i].key } : null))
     .filter((c): c is Cadence => !!c);
-  return { chords, labels, opts, leaves, specs, keys, cadences, remarks: review(net, chords, opts, leaves), cost };
+  const inKey = leaves.map((o) => net.keys[o.key].key);
+  return { chords, labels, opts, leaves, specs, keys, inKey, cadences, remarks: review(net, chords, opts, leaves), cost };
 }
 
 /** The finished page, read by the workbooks' own checker. */

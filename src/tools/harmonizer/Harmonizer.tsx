@@ -6,14 +6,17 @@ import { VOICES, VOICE_HE, VoiceName } from "../../engine/voiceLeading";
 import { NumeralText, Rich } from "../../workbook/Rich";
 import { EditorVoice, PassageEditor } from "../../workbook/PassageEditor";
 import { line as readNotes, noteText, note as readNote } from "../../workbook/notes";
-import { gridFromChords, passageSeq, satbVoices } from "../../workbook/passage";
+import { passageSeq } from "../../workbook/passage";
 import { Key, MAJOR_KEYS_WB, MINOR_KEYS_WB, Mode, SpelledPitch, degreePitch, diaOf, keyOf, midiOf, nameHeOf, sigLabel, spellScale } from "../../workbook/pitch";
 import { UNITS } from "../../units/registry";
 import { Alternative, Answer, Character, Family, Level, Lock, Proposal, Refusal, Request, Setting, alternatives, propose } from "./engine";
 import { CADENCE_HE, captions, flavour, storyOf } from "./explain";
-import { EXAMPLES, Example } from "./examples";
+import { EXAMPLES, Example, rhythmOf } from "./examples";
 import { toMusicXml } from "./musicxml";
+import { Choice, Figure, Kind, KINDS, Motion, Taste, choicesAt, decorate, pinKey, tell } from "./ornament";
+import { Page, layOut, writeLine } from "./page";
 import { readLine } from "./reading";
+import { Meter, Timed, barsOf, requestTime, timeLine } from "./time";
 
 const MOST = 40;
 const BPM = 76;
@@ -53,6 +56,26 @@ const FINISHES: { id: NonNullable<Request["finish"]>; label: string }[] = [
   { id: "deceptive", label: "נמנעת" },
 ];
 
+const METERS: Meter[] = [[4, 4], [3, 4], [2, 4]];
+const UPBEATS = ["בלי קדמה", "קדמה: רבע", "קדמה: חצי", "קדמה: חצי ונקודה"];
+const DURS: { dur: number; label: string }[] = [
+  { dur: 0.5, label: "שמינית" },
+  { dur: 1, label: "רבע" },
+  { dur: 1.5, label: "רבע ונקודה" },
+  { dur: 2, label: "חצי" },
+  { dur: 3, label: "חצי ונקודה" },
+  { dur: 4, label: "שלם" },
+];
+
+const MOTIONS: { id: Motion; label: string }[] = [
+  { id: "none", label: "שלד" },
+  { id: "gentle", label: "עדין" },
+  { id: "flowing", label: "זורם" },
+];
+const KIND_HE: Record<Kind, string> = {
+  suspension: "השהיות", passing: "צלילים עוברים", neighbor: "צלילי שכן", skip: "דילוגים אקורדיים", anticipation: "אנטיציפציות",
+};
+
 const SPAN: Record<VoiceName, [number, number]> = { s: [28, 39], a: [25, 36], t: [21, 32], b: [16, 28] };
 const GIVEN: VoiceName[] = ["s", "b", "a", "t"];
 
@@ -64,6 +87,13 @@ type Entry = {
   mode: Mode;
   cells: Cells;
   ends: boolean[];
+  /** length of every cell, in quarters */
+  durs: number[];
+  meter: Meter;
+  /** quarters before the first barline */
+  upbeat: number;
+  /** a chord for every beat of a long note, not only for the note */
+  perBeat: boolean;
   level: Level;
   character: Character;
 };
@@ -71,11 +101,15 @@ type Entry = {
 /** Always one empty place after the last note, so the line grows by itself. */
 const open = (cells: Cells): Cells => (cells.length < MOST && (!cells.length || cells[cells.length - 1]) ? [...cells, null] : cells);
 
+/** A new note goes on in the pace of a quick one, and starts afresh after a long one. */
+const following = (dur?: number) => (dur && dur < 1 ? dur : 1);
+
 const fromExample = (e: Example): Entry => {
   const cells = readNotes(e.notes);
   return {
     given: e.given, sharps: e.key[0], mode: e.key[1], cells: open(cells),
     ends: cells.map((_, i) => e.ends.includes(i)), level: e.level, character: "free",
+    durs: rhythmOf(e), meter: e.meter ?? [4, 4], upbeat: e.upbeat ?? 0, perBeat: false,
   };
 };
 
@@ -84,8 +118,11 @@ function restore(): Entry {
     const s = JSON.parse(localStorage.getItem(STORE) ?? "null");
     if (s) {
       const cells = (s.cells as (string | null)[]).map((t) => (t ? readNote(t) : null));
+      const ends: boolean[] = s.ends ?? [];
+      const meter = METERS.find((m) => m[0] === s.meter?.[0]) ?? METERS[0];
+      const durs = cells.map((_, i) => (DURS.some((d) => d.dur === s.durs?.[i]) ? s.durs[i] : !s.durs && ends[i] ? 2 : 1));
       if (cells.some(Boolean) && GIVEN.includes(s.given) && LEVELS.some((l) => l.id === s.level) && Math.abs(s.sharps) <= 6)
-        return { ...s, mode: s.mode === "minor" ? "minor" : "major", cells: open(cells), ends: s.ends ?? [], character: s.character ?? "free" };
+        return { ...s, mode: s.mode === "minor" ? "minor" : "major", cells: open(cells), ends, durs, meter, upbeat: Math.min(Number(s.upbeat) || 0, meter[0] - 1), perBeat: !!s.perBeat, character: s.character ?? "free" };
     }
   } catch {
     /* a line saved by an older version, or no storage at all */
@@ -93,7 +130,7 @@ function restore(): Entry {
   return fromExample(EXAMPLES[0]);
 }
 
-type Round = { req: Request; net: NonNullable<Answer["net"]>; proposals: Proposal[]; dry: boolean };
+type Round = { time: Timed; req: Request; net: NonNullable<Answer["net"]>; proposals: Proposal[]; dry: boolean };
 
 export function Harmonizer() {
   const [entry, setEntry] = useState<Entry>(restore);
@@ -104,11 +141,12 @@ export function Harmonizer() {
   const [strictness, setStrictness] = useState<"book" | "bach">("book");
   const [busy, setBusy] = useState(false);
   const [round, setRound] = useState<Round | null>(null);
+  const [taste, setTaste] = useState<Taste>({ motion: "gentle" });
   const [trouble, setTrouble] = useState<{ text: string; level?: Level } | null>(null);
   const player = usePlayer();
   const outRef = useRef<HTMLElement>(null);
 
-  const { given, sharps, mode, cells, ends, level, character } = entry;
+  const { given, sharps, mode, cells, ends, durs, meter, upbeat, perBeat, level, character } = entry;
   const key = keyOf(sharps, mode);
 
   useEffect(() => {
@@ -135,6 +173,10 @@ export function Harmonizer() {
   const line = hole < 0 ? (filled as SpelledPitch[]) : [];
   const stops = useMemo(() => filled.flatMap((_, i) => (ends[i] && i < filled.length - 1 ? [i] : [])), [filled, ends]);
   const ready = line.length >= 3;
+  const time = useMemo(
+    () => (ready ? timeLine(line.map((p, i) => ({ p, dur: durs[i] ?? 1 })), stops, meter, upbeat, perBeat) : null),
+    [ready, line, durs, stops, meter, upbeat, perBeat]
+  );
   const remarks = useMemo(() => (ready ? readLine(key, given, line, stops) : []), [ready, key, given, line, stops]);
 
   const setKey = (nextSharps: number, nextMode: Mode) => {
@@ -156,21 +198,21 @@ export function Harmonizer() {
   };
 
   const run = (at: Level = level, locks?: (Lock | null)[]) => {
-    if (!ready) return;
+    if (!time) return;
     player.stop();
     setBusy(true);
     setTrouble(null);
     // let the button repaint before the search runs
     setTimeout(() => {
-      const req: Request = { key, given, line, ends: stops, level: at, character, without, finish, strictness, locks };
+      const req: Request = { key, given, line: time.slots.map((s) => s.p), ends: time.ends, level: at, character, without, finish, strictness, locks, time: requestTime(time) };
       const answer = propose(req);
       if (answer.net && answer.proposals.length) {
-        setRound({ req, net: answer.net, proposals: answer.proposals, dry: false });
+        setRound({ time, req, net: answer.net, proposals: answer.proposals, dry: false });
         requestAnimationFrame(() => outRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
       } else {
         setRound(null);
         const higher = LEVELS.map((l) => l.id).filter((l) => l > at).find((l) => propose({ ...req, level: l }, 1).proposals.length);
-        setTrouble({ text: explain(answer, line), level: higher });
+        setTrouble({ text: explain(answer, line, time), level: higher });
       }
       setBusy(false);
     }, 30);
@@ -198,7 +240,7 @@ export function Harmonizer() {
       </div>
       <div className="kicker">כלי · הרמוניזציה בארבעה קולות</div>
       <h1>סדנת ההרמוניזציה</h1>
-      <p className="lede">כתבו קו, והסדנה תציע כמה דרכים שונות להרמן אותו. בכל הצעה אפשר להחליף אקורד, לנעול אותו ולשאול למה הוא שם.</p>
+      <p className="lede">כתבו קו, והסדנה תציע כמה דרכים שונות להרמן אותו ולקשט אותו. בכל הצעה אפשר להחליף אקורד, לנעול אותו ולשאול למה הוא שם.</p>
 
       <section className="hz-panel">
         <div className="hz-row">
@@ -217,6 +259,29 @@ export function Harmonizer() {
             {keys.map((k) => (
               <option key={k.sharps} value={k.sharps}>
                 {k.nameHe} ({sigLabel(k.sharps)})
+              </option>
+            ))}
+          </select>
+          <select
+            className="hz-select"
+            dir="ltr"
+            value={meter[0]}
+            onChange={(e) => {
+              const m = METERS.find((x) => x[0] === Number(e.target.value))!;
+              change({ meter: m, upbeat: Math.min(upbeat, m[0] - 1) }, true);
+            }}
+            aria-label="משקל"
+          >
+            {METERS.map((m) => (
+              <option key={m[0]} value={m[0]}>
+                {m.join("/")}
+              </option>
+            ))}
+          </select>
+          <select className="hz-select" value={upbeat} onChange={(e) => change({ upbeat: Number(e.target.value) }, true)} aria-label="קדמה">
+            {UPBEATS.slice(0, meter[0]).map((label, i) => (
+              <option key={i} value={i}>
+                {label}
               </option>
             ))}
           </select>
@@ -245,7 +310,7 @@ export function Harmonizer() {
           remarks={remarks.map((r) => [r.from, r.to])}
           player={player}
           onChange={(p) => change(p)}
-          onClear={() => change({ cells: [null], ends: [] }, true)}
+          onClear={() => change({ cells: [null], ends: [], durs: [1] }, true)}
         />
       </section>
 
@@ -293,6 +358,17 @@ export function Harmonizer() {
         </div>
         <details className="hz-more">
           <summary>עוד</summary>
+          <div className="hz-row">
+            <span className="wb-chips-label">קצב הרמוני</span>
+            <div className="wb-chips compact">
+              <button className={"wb-chip" + (!perBeat ? " sel" : "")} aria-pressed={!perBeat} onClick={() => change({ perBeat: false })}>
+                אקורד לכל צליל
+              </button>
+              <button className={"wb-chip" + (perBeat ? " sel" : "")} aria-pressed={perBeat} onClick={() => change({ perBeat: true })}>
+                אקורד לכל פעמה
+              </button>
+            </div>
+          </div>
           <div className="hz-row">
             <span className="wb-chips-label">הסיום</span>
             <div className="wb-chips compact">
@@ -357,14 +433,15 @@ export function Harmonizer() {
       )}
 
       <section ref={outRef} className="hz-results" aria-live="polite">
-        {round && <Workbench key={`${round.proposals[0].setting.labels.join()}${round.req.level}`} round={round} busy={busy} player={player} onMore={more} onAround={(locks) => run(level, locks)} />}
+        {round && <Workbench key={`${round.proposals[0].setting.labels.join()}${round.req.level}`} round={round} taste={taste} onTaste={setTaste} busy={busy} player={player} onMore={more} onAround={(locks) => run(level, locks)} />}
       </section>
 
       <details className="hz-details">
         <summary>איך זה עובד</summary>
         <ul>
-          <li>לכל צליל אקורד אחד, בלי צלילים עוברים. ההצעות הן שלד שאפשר לקשט.</li>
-          <li>הסדנה מתכננת קודם את הקדנצות, אחר כך את הבס והסופרן יחד, ורק בסוף את הקולות הפנימיים.</li>
+          <li>אקורד נכנס עם כל צליל שנופל על פעמה. צלילים מהירים בין הפעמות נשארים בתוך האקורד.</li>
+          <li>הסדנה מתכננת קודם את הקדנצות, אחר כך את הבס והסופרן יחד, אז את הקולות הפנימיים, ורק בסוף את הקישוטים.</li>
+          <li>הקישוטים נבדקים שוב בכל רגע, גם בין הפעמות, ולכן הם לא יוצרים מקבילות או צלילים בלי פתרון. הקו שכתבתם נשאר כמו שהוא.</li>
           <li>כל הצעה עוברת את אותה בדיקה של חוברות התרגול: טווחים, הכפלות, מקבילות, צליל מוביל, ספטימות והצלבות כרומטיות.</li>
           <li>האחוזים מבאך באים מניתוח אוטומטי של כ־370 כורלים, ולכן הם בקירוב.</li>
         </ul>
@@ -373,12 +450,13 @@ export function Harmonizer() {
   );
 }
 
-function explain(a: Answer, line: SpelledPitch[]): string {
+function explain(a: Answer, line: SpelledPitch[], time: Timed): string {
+  const noteOf = (slot: number) => time.slots[slot].note;
   if (a.stuck.length) {
-    const names = a.stuck.slice(0, 4).map((i) => `צליל ${i + 1} (${nameHeOf(line[i])})`);
+    const names = [...new Set(a.stuck.map(noteOf))].slice(0, 4).map((i) => `צליל ${i + 1} (${nameHeOf(line[i])})`);
     return `אין אקורד מתאים מתחת ל${names.length > 1 ? "צלילים" : ""}${names.length > 1 ? ": " : ""}${names.join(", ")} עם ההגדרות האלה.`;
   }
-  if (a.blocked != null) return `אין דרך נקייה להגיע אל צליל ${a.blocked + 1} (${nameHeOf(line[a.blocked])}) עם ההגדרות האלה.`;
+  if (a.blocked != null) return `אין דרך נקייה להגיע אל צליל ${noteOf(a.blocked) + 1} (${nameHeOf(line[noteOf(a.blocked)])}) עם ההגדרות האלה.`;
   return "לא נמצאה הרמוניזציה נקייה עם ההגדרות האלה.";
 }
 
@@ -392,46 +470,70 @@ function LineEditor({ entry, musicKey, remarks, player, onChange, onClear }: {
   onChange: (patch: Partial<Entry>) => void;
   onClear: () => void;
 }) {
-  const { given, cells, ends } = entry;
+  const { given, cells, ends, meter, upbeat } = entry;
   const last = cells.reduce((at, p, i) => (p ? i : at), -1);
-  const durs = useMemo(() => cells.map((_, i) => (ends[i] && i < last ? 2 : 1)), [cells, ends, last]);
+  const durs = useMemo(() => cells.map((_, i) => entry.durs[i] ?? following(entry.durs[i - 1])), [cells, entry.durs]);
+  // long notes are cut at the barlines: what the editor sees is pieces
+  const page = useMemo(() => writeLine(cells, durs, meter, upbeat, (total) => barsOf(total, meter, upbeat)), [cells, durs, meter, upbeat]);
   const voices = useMemo<EditorVoice[]>(
     () => [{
       name: VOICE_HE[given],
       staff: given === "s" || given === "a" ? 0 : 1,
-      durs,
+      durs: page.durs,
+      ties: page.ties,
       span: SPAN[given],
       home: degreePitch(musicKey, given === "b" ? 1 : 3, given === "b" ? 3 : given === "t" ? 3 : 4),
     }],
-    [given, durs, musicKey]
+    [given, page, musicKey]
   );
+  const starts = page.owner.map((i, k) => page.first[i] === k);
   const events: SeqEvent[] = [];
   let t = 0;
-  cells.forEach((p, i) => {
-    if (p) events.push({ midi: midiOf(p), time: t, dur: durs[i], idx: i });
-    t += durs[i];
+  page.notes.forEach((p, k) => {
+    const i = page.owner[k];
+    if (p) events.push(starts[k] ? { midi: midiOf(p), time: t, dur: durs[i], idx: k } : { midi: [], time: t, dur: 0.1, idx: k });
+    t += page.durs[k];
   });
-  const marks = cells.map((_, i) => remarks.flatMap(([from], n) => (from === i ? [String(n + 1)] : [])).join(",") || null);
+  const marks = page.owner.map((i, k) => (starts[k] && remarks.flatMap(([from], n) => (from === i ? [String(n + 1)] : [])).join(",")) || null);
+  const setDur = (i: number, dur: number) => onChange({ durs: cells.map((p, k) => (k === i ? dur : k === i + 1 && !p ? following(dur) : durs[k])) });
 
   return (
     <>
       <PassageEditor
         flow
         voices={voices}
-        notes={[cells]}
-        locked={[cells.map(() => false)]}
+        notes={[page.notes]}
+        locked={[starts.map((x) => !x)]}
         keySig={musicKey.vex}
+        meter={meter}
+        bars={page.bars}
         marks={marks}
-        fermatas={cells.map((_, i) => !!ends[i] && i < last)}
-        palette={["end"]}
-        paletteText={() => "𝄐 סוף משפט"}
-        chosen={cells.map((p, i) => (p && ends[i] ? "end" : null))}
-        numeralLocked={cells.map((p, i) => !p || i >= last)}
-        onNumeral={(col, label) => onChange({ ends: cells.map((_, i) => (i === col ? !!label : !!ends[i])) })}
-        onChange={(next) => onChange({ cells: open(next[0]), ends: next[0].map((_, i) => !!ends[i]) })}
+        fermatas={page.owner.map((i, k) => starts[k] && !!ends[i] && i < last)}
+        extra={(col) => {
+          const i = page.owner[col] ?? 0;
+          return (
+            <div className="hz-durs">
+              <div className="pe-group" dir="ltr" role="group" aria-label="אורך הצליל">
+                {DURS.map((d) => (
+                  <button key={d.dur} className={"pe-key" + (durs[i] === d.dur ? " on" : "")} aria-pressed={durs[i] === d.dur} aria-label={d.label} title={d.label} onClick={() => setDur(i, d.dur)}>
+                    <NoteIcon dur={d.dur} />
+                  </button>
+                ))}
+              </div>
+              <button className={"pe-rn word" + (cells[i] && ends[i] ? " on" : "")} aria-pressed={!!ends[i]} disabled={!cells[i] || i >= last} onClick={() => onChange({ ends: cells.map((_, k) => (k === i ? !ends[k] : !!ends[k])) })}>
+                𝄐 סוף משפט
+              </button>
+              <PlayButton label="נגנו" events={events} bpm={BPM + 14} player={player} />
+            </div>
+          );
+        }}
+        onChange={(next, touched) => {
+          const i = page.owner[touched.note];
+          const now = open(cells.map((p, k) => (k === i ? next[0][touched.note] : p)));
+          onChange({ cells: now, ends: now.map((_, k) => !!ends[k]), durs: now.map((_, k) => durs[k] ?? following(durs[k - 1])) });
+        }}
         highlight={player.index}
         label={`קו ה${VOICE_HE[given]}`}
-        playSlot={<PlayButton label="נגנו" events={events} bpm={BPM + 14} player={player} />}
       />
       <div className="hz-row hz-foot">
         <span className="hz-note">לחצו על החמשה כדי לכתוב, או הקלידו שמות צלילים (C, D, E…). אחרי כל צליל נפתח מקום לבא אחריו.</span>
@@ -443,24 +545,49 @@ function LineEditor({ entry, musicKey, remarks, player, onChange, onClear }: {
   );
 }
 
+/** A note value, drawn: the musical characters of fonts cannot be relied on. */
+function NoteIcon({ dur }: { dur: number }) {
+  const dotted = dur === 1.5 || dur === 3;
+  const hollow = dur >= 2;
+  return (
+    <svg className="hz-noteicon" viewBox="0 0 22 26" width="20" height="24" aria-hidden>
+      <ellipse cx="8.5" cy="20" rx="4.6" ry="3.3" transform="rotate(-20 8.5 20)" fill={hollow ? "none" : "currentColor"} stroke="currentColor" strokeWidth={hollow ? 1.8 : 0.6} />
+      {dur < 4 && <path d="M12.7 18.8V3.5" stroke="currentColor" strokeWidth="1.5" />}
+      {dur < 1 && <path d="M12.7 3.5c.6 4 6 4.6 4.2 10.3 0-3.4-2.4-4.6-4.2-5.2z" fill="currentColor" />}
+      {dotted && <circle cx="17.5" cy="19.2" r="1.7" fill="currentColor" />}
+    </svg>
+  );
+}
+
 /* ================= working on the proposals ================= */
 
 const NO_LOCKS: (Lock | null)[] = [];
 
-function Workbench({ round, busy, player, onMore, onAround }: {
+const figureName = (f: Figure): string => {
+  if (f.kind === "suspension") return `השהיה ${f.figure}`;
+  if (f.kind === "neighbor") return f.id.startsWith("n+") ? "שכן עליון" : "שכן תחתון";
+  if (f.kind === "skip") return f.id.includes("-") ? "דילוג אקורדי למטה" : "דילוג אקורדי למעלה";
+  return f.kind === "passing" ? (f.id === "pp" ? "שני צלילים עוברים" : "צליל עובר") : "אנטיציפציה";
+};
+
+function Workbench({ round, taste, onTaste, busy, player, onMore, onAround }: {
   round: Round;
+  taste: Taste;
+  onTaste: (t: Taste) => void;
   busy: boolean;
   player: ReturnType<typeof usePlayer>;
   onMore: () => void;
   onAround: (locks: (Lock | null)[]) => void;
 }) {
-  const { proposals, net, req } = round;
+  const { proposals, net, req, time } = round;
   const [at, setAt] = useState(0);
   /** every version of every proposal: the last one is on the page */
   const [versions, setVersions] = useState<Record<number, Setting[]>>({});
   const [locks, setLocks] = useState<Record<number, (Lock | null)[]>>({});
   const [col, setCol] = useState<number | null>(null);
   const [heard, setHeard] = useState<VoiceName[]>([...VOICES]);
+  /** ornaments chosen or refused by hand, proposal by proposal */
+  const [pins, setPins] = useState<Record<number, Record<string, string>>>({});
   const [around, setAround] = useState<{ of: Setting; at: number; options: Alternative[]; refused: Refusal[] } | null>(null);
   const idle = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -471,9 +598,14 @@ function Workbench({ round, busy, player, onMore, onAround }: {
   const held = locks[at] ?? NO_LOCKS;
   const n = setting.chords.length;
   const ends = useMemo(() => new Set([...(req.ends ?? []), n - 1]), [req, n]);
-  const durs = useMemo(() => setting.chords.map((_, i) => (ends.has(i) ? 2 : 1)), [setting, ends]);
-  const voices = useMemo(() => satbVoices(gridFromChords(setting.chords), durs), [setting, durs]);
-  const onsets = useMemo(() => durs.map((_, i) => durs.slice(0, i).reduce((s, d) => s + d, 0)), [durs]);
+  const mine = useMemo<Taste>(() => ({ ...taste, pins: pins[at] }), [taste, pins, at]);
+  const dress = (s: Setting) => decorate(s, time, req.given, mine);
+  const dressed = useMemo(() => decorate(setting, time, req.given, mine), [setting, time, req.given, mine]);
+  const page = useMemo(() => layOut(dressed, time, req.given), [dressed, time, req.given]);
+  const choices = useMemo(
+    () => (col == null ? [] : choicesAt(setting, time, req.given, mine, dressed, col)),
+    [setting, time, req.given, mine, dressed, col]
+  );
 
   useEffect(() => {
     setAround(null);
@@ -484,12 +616,15 @@ function Workbench({ round, busy, player, onMore, onAround }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [setting, col, held, net]);
 
-  const events = (s: Setting, from = 0, to = n - 1): SeqEvent[] => {
-    const vs = satbVoices(gridFromChords(s.chords), durs).filter((_, i) => heard.includes(VOICES[i]));
-    return passageSeq(vs, onsets)
-      .filter((e) => e.time >= onsets[from] - 1e-6 && e.time <= onsets[to] + 1e-6)
-      .map((e) => ({ ...e, time: e.time - onsets[from] }));
+  const events = (p: Page, from = 0, to = n - 1): SeqEvent[] => {
+    const start = time.slots[from].start;
+    const stop = time.slots[to].start + time.slots[to].dur;
+    return passageSeq(p.voices.filter((_, i) => heard.includes(VOICES[i])), p.onsets)
+      .filter((e) => e.time >= start - 1e-6 && e.time < stop - 1e-6)
+      .map((e) => ({ ...e, time: e.time - start }));
   };
+  /** the chord and its neighbours, as they sound now */
+  const taste3 = (p: Page, i: number) => void player.play(events(p, Math.max(0, i - 1), Math.min(n - 1, i + 1)), BPM);
 
   const pick = (i: number) => {
     player.stop();
@@ -499,7 +634,12 @@ function Workbench({ round, busy, player, onMore, onAround }: {
   const swap = (a: Alternative) => {
     if (col == null) return;
     setVersions({ ...versions, [at]: [...history, a.setting] });
-    void player.play(events(a.setting, Math.max(0, col - 1), Math.min(n - 1, col + 1)), BPM);
+    taste3(layOut(dress(a.setting), time, req.given), col);
+  };
+  const toggleFigure = (c: Choice) => {
+    const next = { ...pins[at], [pinKey(c.figure.slot, c.figure.voice)]: c.on ? "-" : c.figure.id };
+    setPins({ ...pins, [at]: next });
+    taste3(layOut(decorate(setting, time, req.given, { ...taste, pins: next }), time, req.given), c.figure.slot);
   };
   const toggleLock = (i: number) => {
     const o = setting.opts[i];
@@ -507,9 +647,12 @@ function Workbench({ round, busy, player, onMore, onAround }: {
   };
   const anyLock = held.some(Boolean);
 
-  const tones = setting.opts.map((o, i): CellTone | null => (o.sound !== base.opts[i].sound ? "active" : null));
+  /** something said once per chord, laid out over the columns */
+  const perCol = <T,>(xs: (T | null)[]): (T | null)[] => page.slotOf.map((i, c) => (page.colOf[i] === c ? xs[i] : null));
+  const tones = perCol(setting.opts.map((o, i): CellTone | null => (o.sound !== base.opts[i].sound ? "active" : null)));
+  const off = KINDS.filter((k) => taste.kinds && !taste.kinds.includes(k));
   const save = () => {
-    const file = toMusicXml({ key: req.key, chords: setting.chords, labels: setting.labels, ends, title: names[at].title });
+    const file = toMusicXml({ key: req.key, meter: time.meter, page, labels: setting.labels, ends, title: names[at].title });
     const url = URL.createObjectURL(new Blob([file], { type: "application/vnd.recordare.musicxml+xml" }));
     const a = document.createElement("a");
     a.href = url;
@@ -547,23 +690,59 @@ function Workbench({ round, busy, player, onMore, onAround }: {
 
       <div className="hz-stage">
         <Passage
-          voices={voices}
+          voices={page.voices}
           keySig={req.key.vex}
-          numerals={setting.labels}
+          meter={time.meter}
+          bars={page.bars}
+          roomy
+          tones={page.tones}
+          figures={page.figures}
+          numerals={perCol(setting.labels)}
           numeralKeys={setting.keys.length > 1 ? setting.keys.map((k) => k.key.nameHe.replace(/ מז'ור$/, "")) : undefined}
           numeralTones={tones}
-          fermatas={setting.chords.map((_, i) => ends.has(i) && i < n - 1)}
-          marks={anyLock ? held.map((l) => (l ? "נעול" : null)) : undefined}
+          fermatas={page.slotOf.map((i, c) => page.colOf[i] === c && ends.has(i) && i < n - 1)}
+          marks={anyLock ? perCol(setting.chords.map((_, i) => (held[i] ? "נעול" : null))) : undefined}
           highlight={player.index}
-          activeCol={col}
+          activeCol={col == null ? null : page.colOf[col]}
           onTap={({ col: c }) => {
-            setCol(c);
-            if (!player.playing) void playNote(VOICES.map((v) => midiOf(setting.chords[c][v])));
+            const i = page.slotOf[c];
+            setCol(i);
+            if (!player.playing) void playNote(VOICES.map((v) => midiOf(setting.chords[i][v])));
           }}
           label={`${names[at].title}: ארבעה קולות`}
         />
+        <div className="hz-row hz-dress">
+          <span className="wb-chips-label">קישוט</span>
+          <div className="wb-chips" role="group" aria-label="כמה קישוט">
+            {MOTIONS.map((m) => (
+              <button key={m.id} className={"wb-chip" + (taste.motion === m.id ? " sel" : "")} aria-pressed={taste.motion === m.id} onClick={() => { player.stop(); onTaste({ ...taste, motion: m.id }); }}>
+                {m.label}
+              </button>
+            ))}
+          </div>
+          {taste.motion !== "none" && (
+            <>
+              <button className="wb-chip" onClick={() => { player.stop(); onTaste({ ...taste, variant: (taste.variant ?? 0) + 1 }); }}>
+                גרסה אחרת
+              </button>
+              <details className="hz-kinds">
+                <summary>סוגים{off.length > 0 && ` (${KINDS.length - off.length} מתוך ${KINDS.length})`}</summary>
+                <div className="wb-chips compact">
+                  {(Object.keys(KIND_HE) as Kind[]).map((k) => {
+                    const on = !off.includes(k);
+                    return (
+                      <button key={k} className={"wb-chip" + (on ? " sel" : "")} aria-pressed={on} onClick={() => { player.stop(); onTaste({ ...taste, kinds: KINDS.filter((x) => (x === k ? !on : !off.includes(x))) }); }}>
+                        {KIND_HE[k]}
+                      </button>
+                    );
+                  })}
+                </div>
+              </details>
+            </>
+          )}
+        </div>
         <div className="wb-actions">
-          <PlayButton label="נגנו" events={events(setting)} bpm={BPM} player={player} />
+          <PlayButton label="נגנו" events={events(page)} bpm={BPM} player={player} />
           <div className="wb-chips compact" role="group" aria-label="הקולות שנשמעים">
             {VOICES.map((v) => (
               <button key={v} className={"wb-chip" + (heard.includes(v) ? " sel" : "")} aria-pressed={heard.includes(v)}
@@ -588,13 +767,16 @@ function Workbench({ round, busy, player, onMore, onAround }: {
         </div>
 
         {col == null ? (
-          <p className="hz-note hz-tip">לחצו על אקורד כדי לראות מה תפקידו ובמה אפשר להחליף אותו.</p>
+          <p className="hz-note hz-tip">לחצו על אקורד כדי לראות מה תפקידו, במה אפשר להחליף אותו ואילו קישוטים אפשריים בו.{dressed.figures.length > 0 && " הצלילים הצבועים הם קישוטים."}</p>
         ) : (
           <ChordPanel
             net={net}
             setting={setting}
             at={col}
             locked={!!held[col]}
+            choices={choices}
+            told={dressed.figures.filter((f) => f.slot === col).map((f) => tell(f, dressed))}
+            onFigure={toggleFigure}
             around={around && around.of === setting && around.at === col ? around : null}
             onLock={() => toggleLock(col)}
             onSwap={swap}
@@ -622,11 +804,14 @@ function Workbench({ round, busy, player, onMore, onAround }: {
   );
 }
 
-function ChordPanel({ net, setting, at, locked, around, onLock, onSwap, onClose }: {
+function ChordPanel({ net, setting, at, locked, choices, told, around, onLock, onFigure, onSwap, onClose }: {
   net: Round["net"];
   setting: Setting;
   at: number;
   locked: boolean;
+  choices: Choice[];
+  told: { text: string; unit: string }[];
+  onFigure: (c: Choice) => void;
   around: { options: Alternative[]; refused: Refusal[] } | null;
   onLock: () => void;
   onSwap: (a: Alternative) => void;
@@ -658,6 +843,26 @@ function ChordPanel({ net, setting, at, locked, around, onLock, onSwap, onClose 
           </a>
         )}
       </p>
+      {choices.length > 0 && (
+        <div className="hz-row">
+          <span className="wb-chips-label">קישוטים</span>
+          <div className="wb-chips compact" role="group" aria-label="קישוטים באקורד הזה">
+            {choices.map((c) => (
+              <button key={c.figure.voice + c.figure.id} className={"wb-chip" + (c.on ? " sel" : "")} aria-pressed={c.on} onClick={() => onFigure(c)}>
+                {VOICE_HE[c.figure.voice]}: {figureName(c.figure)}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      {told.length > 0 && (
+        <p>
+          {told.map((x) => x.text).join(" ")}{" "}
+          <a className="hz-link" href={`#/unit/${told[0].unit}`}>
+            יחידה {Number(told[0].unit)}
+          </a>
+        </p>
+      )}
       {!around ? (
         <p className="hz-note">בודק מה עוד אפשר כאן…</p>
       ) : (

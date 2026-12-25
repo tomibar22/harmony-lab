@@ -69,6 +69,8 @@ type Props = {
   tones?: (CellTone | null)[][];
   /** a fermata over these columns, on the first voice: the end of a phrase */
   fermatas?: boolean[];
+  /** let long numerals push the columns apart in barred music too */
+  roomy?: boolean;
   highlight?: number | null;
   activeCol?: number | null;
   /** per voice: where to draw the dashed placeholder in the active column */
@@ -204,7 +206,7 @@ export function Passage(props: Props) {
 
   const sig = JSON.stringify([
     voices, keySig, meter, bars, props.numerals, props.numeralTones, props.numeralKeys, props.figures, props.degrees,
-    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas,
+    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas, props.roomy,
   ]);
 
   useEffect(() => {
@@ -268,9 +270,12 @@ export function Passage(props: Props) {
     const X0 = staves.length > 1 ? 15 : 4;
     /** a column is never narrower than its numeral: "vii°65/III" needs room */
     const wide = (c: number) => {
-      const text = barred ? "" : (props.numerals?.[c] ?? "").split("=")[0];
+      const text = barred && !props.roomy ? "" : (props.numerals?.[c] ?? "").split("=")[0];
       const slash = text.indexOf("/");
-      return Math.max(colWidth(durOf(c)), slash < 0 ? 0 : 20 + text.replace(/\d+/, "0").length * 5.4);
+      let need = slash < 0 ? 0 : 20 + text.replace(/\d+/, "0").length * 5.4;
+      // columns without a numeral of their own lend it their room
+      if (barred) for (let k = c + 1; k < onsets.length && !props.numerals?.[k]; k++) need -= colWidth(durOf(k));
+      return Math.max(colWidth(durOf(c)), need);
     };
     const natural = (m: Grid["measures"][number]) => {
       let w = barred ? PAD_L : 6;
