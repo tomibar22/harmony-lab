@@ -1,5 +1,6 @@
 import * as Tone from "tone";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { loadPiano, pianoRoom, pianoVoice } from "./piano";
 
 /** A scheduled event: midi note(s) at `time` beats lasting `dur` beats.
  *  `idx` links the event to a rendered note for highlight sync (omit for accompaniment).
@@ -14,34 +15,42 @@ export type SeqEvent = {
   perc?: boolean;
 };
 
-let synth: Tone.PolySynth<Tone.Synth> | null = null;
-let reverb: Tone.Reverb | null = null;
+type Voice = Tone.Sampler | Tone.PolySynth<Tone.Synth>;
+
+let voice: Voice | null = null;
+let room: Tone.Gain | null = null;
 let click: Tone.NoiseSynth | null = null;
 let clickFilter: Tone.Filter | null = null;
 
-async function ensureAudio(): Promise<Tone.PolySynth<Tone.Synth>> {
+/** The voice every example plays on: a soft upright piano (see engine/piano). */
+async function ensureAudio(): Promise<Voice> {
   await Tone.start();
-  if (!reverb) reverb = new Tone.Reverb({ decay: 1.7, wet: 0.16 }).toDestination();
-  if (!synth) {
-    synth = new Tone.PolySynth(Tone.Synth, {
-      volume: -9,
-      oscillator: { type: "triangle" },
-      envelope: { attack: 0.004, decay: 0.28, sustain: 0.18, release: 1.3 },
-    }).connect(reverb);
+  const keys = await loadPiano();
+  if (!room) room = pianoRoom();
+  if (!voice) {
+    voice = keys
+      ? pianoVoice(keys)
+      : // the recordings did not arrive: a plain soft tone, and another try next time
+        new Tone.PolySynth(Tone.Synth, {
+          volume: -9,
+          oscillator: { type: "triangle" },
+          envelope: { attack: 0.01, decay: 0.28, sustain: 0.18, release: 1 },
+        });
+    voice.connect(room);
   }
-  return synth;
+  return voice;
 }
 
-/** Non-pitched metronome click: a short filtered noise burst - a "tick",
+/** Non-pitched metronome click: a short, dull tap that sits beside the piano,
  *  with accent carried by velocity, no sense of pitch. */
 async function ensureClick(): Promise<Tone.NoiseSynth> {
   await Tone.start();
-  if (!clickFilter) clickFilter = new Tone.Filter(1500, "highpass").toDestination();
+  if (!clickFilter) clickFilter = new Tone.Filter({ type: "bandpass", frequency: 1300, Q: 0.9 }).toDestination();
   if (!click) {
     click = new Tone.NoiseSynth({
-      volume: -8,
-      noise: { type: "white" },
-      envelope: { attack: 0.001, decay: 0.035, sustain: 0, release: 0.02 },
+      volume: 7,
+      noise: { type: "pink" },
+      envelope: { attack: 0.002, decay: 0.045, sustain: 0, release: 0.02 },
     }).connect(clickFilter);
   }
   return click;
@@ -65,9 +74,9 @@ function fadeDispose(node: { volume: Tone.Param<"decibels">; dispose: () => void
  *  frees notes already sounding - disposing the voices is what cancels the rest.
  *  The next play lazily rebuilds them. */
 function cancelScheduled() {
-  fadeDispose(synth);
+  fadeDispose(voice);
   fadeDispose(click);
-  synth = null;
+  voice = null;
   click = null;
 }
 
@@ -85,8 +94,10 @@ export function useSequencePlayer() {
   const [playing, setPlaying] = useState(false);
   const [index, setIndex] = useState<number | null>(null);
   const timeouts = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const turn = useRef(0); // a stop while the piano is still loading cancels the start
 
   const stop = useCallback(() => {
+    turn.current++;
     timeouts.current.forEach(clearTimeout);
     timeouts.current = [];
     cancelScheduled();
@@ -99,8 +110,11 @@ export function useSequencePlayer() {
   const play = useCallback(
     async (events: SeqEvent[], bpm = 100) => {
       stop();
+      const mine = turn.current;
+      setPlaying(true);
       const s = await ensureAudio();
       const c = events.some((e) => e.perc) ? await ensureClick() : null;
+      if (mine !== turn.current) return;
       const spb = 60 / bpm;
       const now = Tone.now() + 0.08;
       let end = 0;
@@ -127,7 +141,6 @@ export function useSequencePlayer() {
           timeouts.current.push(setTimeout(() => setIndex(i), ev.time * spb * 1000 + 80));
         }
       }
-      setPlaying(true);
       timeouts.current.push(
         setTimeout(() => {
           setPlaying(false);
