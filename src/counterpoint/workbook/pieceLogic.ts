@@ -31,7 +31,7 @@ export type WriteItem = PieceText & {
   remark?: string;
 };
 
-export type LabelAsk = "interval" | "role" | "motion" | "chord" | "function";
+export type LabelAsk = "interval" | "role" | "motion" | "chord" | "function" | "harmony";
 export type LabelItem = PieceText & {
   kind: "label";
   prompt: string;
@@ -185,13 +185,18 @@ export function functionOf(a: SpelledPitch, b: SpelledPitch, c: SpelledPitch): (
   return m === 1 && n === 1 ? "שכן" : "עיקוף";
 }
 
+const HARMONY_HE = ["דיסוננס", "אותו אקורד", "אקורד אחר"] as const;
+
+/** Do these letters fit into one triad? */
+const oneTriad = (letters: Set<number>): boolean => [...letters].some((r) => [...letters].every((x) => [0, 2, 4].includes((x - r + 7) % 7)));
+
 /** The right label under each note of the voice; null where nothing is asked. */
 export function labelAnswer(item: LabelItem): (string | null)[] {
   const piece = readPiece(item);
   const at = soundingAt(piece);
   const cols = colsOf(piece)[item.voice];
   const notes = piece.parts[item.voice].notes;
-  const roles = item.ask === "role" ? analyse(piece).roles[item.voice] : [];
+  const roles = item.ask === "role" || item.ask === "harmony" ? analyse(piece).roles[item.voice] : [];
   return notes.map((p, i) => {
     if (!p) return null;
     const c = cols[i];
@@ -206,6 +211,13 @@ export function labelAnswer(item: LabelItem): (string | null)[] {
       const t = piece.parts[item.voice].durs.slice(0, i).reduce((a, b) => a + b, 0) % piece.bar;
       return t > 0 && notes[i - 1] && notes[i + 1] ? functionOf(notes[i - 1]!, p, notes[i + 1]!) : null;
     }
+    if (item.ask === "harmony") {
+      const t = piece.parts[item.voice].durs.slice(0, i).reduce((a, b) => a + b, 0) % piece.bar;
+      if (!t || !notes[i - 1]) return null;
+      if (roles[i] !== "free") return "דיסוננס";
+      const both = [cols[i - 1], c].flatMap((k) => at[k].flatMap((n, v) => (n === null ? [] : [piece.parts[v].notes[n]!.letter])));
+      return oneTriad(new Set(both)) ? "אותו אקורד" : "אקורד אחר";
+    }
     const other = item.voice === 0 ? piece.parts.length - 1 : 0;
     if (!i || !notes[i - 1]) return null;
     const [a, b] = [piece.parts[other].notes[at[cols[i - 1]][other]!], piece.parts[other].notes[at[c][other]!]];
@@ -216,6 +228,7 @@ export function labelAnswer(item: LabelItem): (string | null)[] {
 export function labelPalette(item: LabelItem): string[] {
   if (item.ask === "motion") return Object.values(MOTION_HE);
   if (item.ask === "chord") return ["5/3", "6/3", "חסר"];
+  if (item.ask === "harmony") return [...HARMONY_HE];
   if (item.ask === "function") return [...FUNCTIONS_HE];
   const used = new Set(labelAnswer(item).filter((x): x is string => !!x));
   if (item.ask === "role") return Object.values(ROLE_HE).filter((x) => used.has(x) || x === ROLE_HE.free || x === ROLE_HE.passing);

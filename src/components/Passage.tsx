@@ -228,6 +228,22 @@ export function Passage(props: Props) {
       return { up, down };
     };
 
+    const samePlace = (p?: SpelledPitch | null, q?: SpelledPitch | null) => !!p && !!q && diaOf(p) === diaOf(q);
+    /** A rest stands on the middle line, or clear of the other voice on its staff. */
+    const restKey = (v: PVoice, vi: number, c: number): string => {
+      const middle = clefs[v.staff] === "treble" ? 34 : 22;
+      let at = middle;
+      if (v.stem && props.tight && barred)
+        voices.forEach((u, ui) => {
+          if (ui === vi || u.staff !== v.staff) return;
+          const k = cols[ui].findIndex((x, i) => x <= c && (cols[ui][i + 1] ?? Infinity) > c);
+          const p = u.notes[k]?.p;
+          if (p) at = v.stem === 1 ? Math.max(at, diaOf(p) + 4) : Math.min(at, diaOf(p) - 4);
+        });
+      if ((at - middle) % 2) at += v.stem ?? 1;
+      return `${"cdefgab"[at % 7]}/${Math.floor(at / 7)}`;
+    };
+
     /* ---- break measures into systems ---- */
     const probe = (first: boolean) => {
       const st = new Stave(0, 0, 400);
@@ -247,7 +263,9 @@ export function Passage(props: Props) {
       let need = slash < 0 ? 0 : 20 + text.replace(/\d+/, "0").length * 5.4;
       // columns without a numeral of their own lend it their room
       if (barred) for (let k = c + 1; k < onsets.length && !props.numerals?.[k]; k++) need -= colWidth(durOf(k));
-      return Math.max(props.tight ? (barred ? 28 : 23) : colWidth(durOf(c)), need);
+      // two voices ending on one note stand side by side, clear of the double bar
+      const twin = props.tight && barred && c === onsets.length - 1 && voices.some((v, i) => voices.some((u, j) => j < i && u.staff === v.staff && samePlace(u.notes[u.notes.length - 1]?.p, v.notes[v.notes.length - 1]?.p)));
+      return Math.max(props.tight ? (barred ? 28 : 23) : colWidth(durOf(c)), need) + (twin ? 12 : 0);
     };
     const natural = (m: Grid["measures"][number]) => {
       let w = pad;
@@ -367,7 +385,7 @@ export function Passage(props: Props) {
               return;
             }
             const sn = n.rest
-              ? new StaveNote({ keys: [clefs[v.staff] === "treble" ? "b/4" : "d/3"], duration: `${vd}r`, dots, clef: clefs[v.staff] })
+              ? new StaveNote({ keys: [restKey(v, vi, c)], duration: `${vd}r`, dots, clef: clefs[v.staff] })
               : new StaveNote({
                   keys: [vexKeyOf(n.p!)],
                   duration: vd,
