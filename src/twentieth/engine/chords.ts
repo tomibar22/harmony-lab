@@ -44,17 +44,18 @@ const places = (chord: SpelledPitch[]) =>
     })
   ).filter((v) => midiOf(v[0]) >= 58 && midiOf(v[v.length - 1]) <= 79);
 
-/** Triads on the given roots, each reached by the smallest movement. */
-export function walkAlong(roots: number[], qs: Q[]): Music {
+/** Triads on the given roots, each reached by the smallest movement. Major roots may be named anew for a key. */
+export function walkAlong(roots: number[], qs: Q[], named: Record<number, string> = {}): Music {
+  const chordOn = (i: number) => { const [r, q] = [mod12(roots[i]), qs[i % qs.length]]; return q === "M" && named[r] ? stackOn(note(named[r]), [4, 3], 2) : triadAt(r, q); };
   let prev: number[] | null = null;
-  const upper = roots.map((r, i) => {
+  const upper = roots.map((_, i) => {
     const cost = (v: SpelledPitch[]) => v.reduce((a, p, k) => a + Math.abs(midiOf(p) - (prev ? prev[k] : 64 + k * 4)), 0);
-    const best = places(triadAt(r, qs[i % qs.length])).reduce((a, b) => (cost(b) < cost(a) ? b : a));
+    const best = places(chordOn(i)).reduce((a, b) => (cost(b) < cost(a) ? b : a));
     prev = best.map(midiOf);
     return best;
   });
   const bass = upper.map((_, i) => {
-    const p = triadAt(roots[i], qs[i % qs.length])[0];
+    const p = chordOn(i)[0];
     return [2, 3].map((octave) => ({ ...p, octave })).find((x) => midiOf(x) >= 40)!;
   });
   return { s: `h ${upper.map((v) => v.map(noteText).join("+")).join(" ")}`, b: `h ${bass.map(noteText).join(" ")}`, bpm: 88, tight: true };

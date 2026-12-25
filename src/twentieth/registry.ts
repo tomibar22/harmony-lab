@@ -133,9 +133,11 @@ export const TC_UNITS: TcUnitMeta[] = [
     workbook: lazy(() => import("./unit16/Workbook16").then((m) => ({ default: m.Workbook16 }))),
   },
   {
-    id: "17", num: 17, part: 3, ready: false,
+    id: "17", num: 17, part: 3, ready: true,
     title: "מרכז ומודולציה",
     blurb: "איך מרגישים בית בלי סולם אחד, ואיך עוברים למרכז אחר.",
+    component: lazy(() => import("./unit17/Unit17").then((m) => ({ default: m.Unit17 }))),
+    workbook: lazy(() => import("./unit17/Workbook17").then((m) => ({ default: m.Workbook17 }))),
   },
   {
     id: "18", num: 18, part: 3, ready: false,
