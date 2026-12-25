@@ -104,7 +104,7 @@ export function checkCounterpoint(cp: Counterpoint): Violation[] {
     else if (v.size > 10) say("spacing", "warning", k, both, "הקולות מתרחקים יותר מדצימה, ומאבדים קשר");
     if (!v.consonant) {
       const name = verticalHe(...pair(k));
-      if (species === 1) say("dissonance", "error", k, both, `${name} בין הקולות. במין הראשון מותרים רק קונסוננסים`);
+      if (species === 1) say("dissonance", "error", k, both, `${name} בין הקולות. בסוג הראשון מותרים רק קונסוננסים`);
       else if (strong(k)) say("dissonance", "error", k, both, `${name} על הפעמה החזקה. שם חייב לעמוד קונסוננס`);
       else {
         const [a, c] = [line[k - 1], line[k + 1]];
@@ -185,7 +185,7 @@ export function checkCounterpoint(cp: Counterpoint): Violation[] {
     const p = real[i - 1].p;
     const size = Math.abs(steps(p, q)) + 1;
     if (midiOf(p) === midiOf(q)) {
-      if (species === 2) say("line", "error", k, [mine], "במין השני לא חוזרים מיד על אותו צליל");
+      if (species === 2) say("line", "error", k, [mine], "בסוג השני לא חוזרים מיד על אותו צליל");
       else if (i > 1 && midiOf(real[i - 2].p) === midiOf(q)) say("line", "warning", k, [mine], "שלוש פעמים אותו צליל: הקו עומד במקום");
       return;
     }

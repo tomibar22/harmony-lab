@@ -26,7 +26,7 @@ export const SPECIES_2: LessonExample = {
   b: "C3 | E3",
   words: ["3", "P", "3"],
   bpm: 92,
-  label: "מין שני: שני חצאים מול תו שלם",
+  label: "סוג שני: שני חצאים מול תו שלם",
 };
 export const SPECIES_3: LessonExample = {
   key: ["דו", "major"],
@@ -35,7 +35,7 @@ export const SPECIES_3: LessonExample = {
   b: "C3 | E3",
   words: ["3", "P", "5", "6", "3"],
   bpm: 92,
-  label: "מין שלישי: ארבעה רבעים מול תו שלם",
+  label: "סוג שלישי: ארבעה רבעים מול תו שלם",
 };
 export const SPECIES_4: LessonExample = {
   key: ["דו", "major"],
@@ -49,5 +49,5 @@ export const SPECIES_4: LessonExample = {
     { from: 3, to: 3, text: "פתרון" },
   ],
   bpm: 92,
-  label: "מין רביעי: דו מוכן, מושהה מעל סול ונפתר אל סי",
+  label: "סוג רביעי: דו מוכן, מושהה מעל סול ונפתר אל סי",
 };

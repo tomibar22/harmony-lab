@@ -92,7 +92,7 @@ export const UNITS: UnitMeta[] = [
     num: 5,
     part: 1,
     title: "מבוא לקונטרפונקט",
-    blurb: "קאנטוס פירמוס, סוגי תנועה, חמשת המינים וההשהיה.",
+    blurb: "קאנטוס פירמוס, תנועה בין הקולות, חמשת הסוגים וההשהיה.",
     ready: true,
     component: lazy(() => import("./unit05/Unit05").then((m) => ({ default: m.Unit05 }))),
     workbook: lazy(() => import("./unit05/Workbook05").then((m) => ({ default: m.Workbook05 }))),
