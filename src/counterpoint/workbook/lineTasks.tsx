@@ -3,9 +3,10 @@ import { CellTone } from "../../components/Passage";
 import { PlayButton, usePlayer } from "../../components/ui";
 import { Violation } from "../../engine/voiceLeading";
 import { EditorVoice, PassageEditor } from "../../workbook/PassageEditor";
-import { SpelledPitch, degreePitch } from "../../workbook/pitch";
+import { SpelledPitch, degreePitch, nameHeOf } from "../../workbook/pitch";
 import { Rich } from "../../workbook/Rich";
 import { HuntShell, ItemProps, Options, Remarks, Task, useChoice } from "../../workbook/writing";
+import { TapKeys } from "../Choice";
 import { LINE_BPM, LineView, lineSeq } from "../LineView";
 import { LineRemark } from "../engine/melody";
 import { Line, LineEarItem, LineHuntItem, LineMarkItem, LineWriteItem, checkLine, markAnswer, readLine, startLine } from "./lineLogic";
@@ -202,7 +203,11 @@ export function LineHunt({ item, options, ...rest }: ItemProps & { item: LineHun
       why={item.why}
       miss="עוד לא. האזינו שוב, ושירו את הקו צליל אחר צליל."
       hint={answer ? `סביב ${place(answer)}` : ""}
-      view={({ found, ...v }) => <LineView line={item} {...v} tones={found && answer ? paint(notes.length, [answer]) : undefined} />}
+      view={({ found, ...v }) => (
+        <TapKeys count={notes.length} onTap={v.onTap} say={(c) => nameHeOf(notes[c])}>
+          {(cursor) => <LineView line={item} {...v} activeCol={cursor ?? v.activeCol} tones={found && answer ? paint(notes.length, [answer]) : undefined} />}
+        </TapKeys>
+      )}
       fixed={item.fix && <LineView line={{ ...item, line: item.fix }} caption="תיקון אפשרי" />}
       {...rest}
     />
@@ -240,7 +245,9 @@ export function LineMark({ item, solved, markSolved }: ItemProps & { item: LineM
   return (
     <div>
       <Task keyName={key.nameHe} prompt={item.prompt} solved={solved} />
-      <LineView line={item} tones={tones} onTap={toggle} />
+      <TapKeys count={notes.length} onTap={toggle} say={(c) => nameHeOf(notes[c])}>
+        {(cursor) => <LineView line={item} tones={tones} activeCol={cursor} onTap={toggle} />}
+      </TapKeys>
       <div className="wb-actions">
         <button
           className="play-btn"

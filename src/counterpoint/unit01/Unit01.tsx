@@ -4,6 +4,7 @@ import { Drill, Question, pick } from "../../components/Drill";
 import { Score, ScoreNote } from "../../components/Score";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { words } from "../../workbook/notes";
+import { Levels, Tabs } from "../Choice";
 import { LineView } from "../LineView";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { BALANCE, CLIMAX, ENDINGS, Example, FLOW, LEAPS, MAIN, STAGES } from "./examples";
@@ -19,16 +20,8 @@ function Versions({ title, items }: { title: string; items: Example[] }) {
   return (
     <Widget
       title={title}
-      foot={
-        <div className="tabs" role="tablist" style={{ direction: "rtl" }}>
-          {items.map((x, i) => (
-            <button key={x.label} role="tab" aria-selected={at === i} onClick={() => setAt(i)}>
-              {x.label}
-            </button>
-          ))}
-        </div>
-      }
     >
+      <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} />
       <LineView key={at} line={e} tones={tonesOf(e)} label={e.label} />
       <p className="cp-note">{e.note}</p>
     </Widget>
@@ -41,16 +34,8 @@ function Stages() {
   return (
     <Widget
       title="קו אחד נבנה בארבעה שלבים (פה מז'ור)"
-      foot={
-        <div className="tabs" role="tablist" style={{ direction: "rtl" }}>
-          {STAGES.map((x, i) => (
-            <button key={x.label} role="tab" aria-selected={at === i} onClick={() => setAt(i)}>
-              {i + 1}. {x.label}
-            </button>
-          ))}
-        </div>
-      }
     >
+      <Levels name="שלבים" labels={STAGES.map((x, i) => `${i + 1}. ${x.label}`)} at={at} onPick={setAt} />
       <LineView key={at} line={{ key: ["פה", "major"], line: s.line }} label={s.label} />
       <p className="cp-note">{s.note}</p>
     </Widget>
@@ -85,18 +70,10 @@ function Intervals() {
     <Widget
       title="המרווחים שקו יכול להשתמש בהם"
       foot={
-        <>
-          <div className="tabs" role="tablist" style={{ direction: "rtl" }}>
-            {STEPS.map((x, i) => (
-              <button key={x.he} role="tab" aria-selected={at === i} onClick={() => setAt(i)}>
-                {x.he}
-              </button>
-            ))}
-          </div>
-          <PlayButton label="השמעה" player={player} bpm={72} events={s.notes.map((n, i) => ({ midi: n.midi, time: i, dur: 1, idx: i }))} />
-        </>
+        <PlayButton label="השמעה" player={player} bpm={72} events={s.notes.map((n, i) => ({ midi: n.midi, time: i, dur: 1, idx: i }))} />
       }
     >
+      <Tabs labels={STEPS.map((x) => x.he)} at={at} onPick={setAt} />
       <Score notes={s.notes} width={260} highlightIndex={player.index} ariaLabel={s.he} />
       <p className="cp-note">
         <b style={{ color: s.ok ? "var(--stable)" : "var(--accent)" }}>{s.ok ? "מותר. " : "אסור. "}</b>

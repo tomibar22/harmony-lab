@@ -5,7 +5,7 @@ import { noteText } from "../workbook/notes";
 import { Rich } from "../workbook/Rich";
 import { PieceText, excerpt, readPiece } from "./engine/piece";
 import { PieceView, pieceSeq } from "./PieceView";
-import { Tabs } from "./lesson";
+import { Tabs, walk } from "./Choice";
 import { barsOf, bpmOf, pieceVoices, soundingAt } from "./workbook/pieceLogic";
 
 /** A whole chorale, and where each of its phrases comes to rest. */
@@ -47,7 +47,8 @@ export function goalsOnly(p: PieceText): PieceText {
 export function Plan({ title, items }: { title: string; items: PlanItem[] }) {
   const [at, setAt] = useState(0);
   return (
-    <Widget title={title} foot={items.length > 1 ? <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} /> : undefined}>
+    <Widget title={title}>
+      <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} />
       <OnePlan key={at} s={items[at]} />
     </Widget>
   );
@@ -78,7 +79,7 @@ function OnePlan({ s }: { s: PlanItem }) {
   };
   return (
     <>
-      <div className="cp-plan" dir="ltr" role="radiogroup" aria-label="הפרזות והיעדים שלהן">
+      <div className="cp-plan" dir="ltr" role="radiogroup" aria-label="הפרזות והיעדים שלהן" onKeyDown={walk}>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
           {points.slice(1).map(([px, py], i) => {
             const [qx, qy] = points[i];
@@ -88,7 +89,7 @@ function OnePlan({ s }: { s: PlanItem }) {
         </svg>
         <span className="cp-plan-start" style={{ left: `${points[0][0]}%`, top: `${points[0][1]}%` }} />
         {s.goals.map((g, i) => (
-          <button key={i} role="radio" aria-checked={shown === i} aria-label={`פרזה ${i + 1}: ${g.name}`} className={(shown === i ? "on" : "") + (lit === i ? " lit" : "")} style={{ left: `${x(i)}%`, top: `${y(g.d)}%` }} onClick={() => pick(i)}>
+          <button key={i} role="radio" tabIndex={shown === i ? 0 : -1} aria-checked={shown === i} aria-label={`פרזה ${i + 1}: ${g.name}`} className={(shown === i ? "on" : "") + (lit === i ? " lit" : "")} style={{ left: `${x(i)}%`, top: `${y(g.d)}%` }} onClick={() => pick(i)}>
             <Deg n={g.d} />
             <small>{g.name}</small>
           </button>

@@ -8,6 +8,7 @@ import { note } from "../workbook/notes";
 import { PieceText, readPiece } from "./engine/piece";
 import { checkPiece } from "./engine/species";
 import { Reduction, boneNotes } from "./engine/surface";
+import { Levels, Tabs } from "./Choice";
 import { Numbers, PieceView, Roll, Span, Tag, paintPiece } from "./PieceView";
 
 /** A short passage shown in a lesson, with what to notice in it. */
@@ -24,22 +25,13 @@ export type Example = PieceText & {
   tags?: Tag[];
 };
 
-export const Tabs = ({ labels, at, onPick }: { labels: string[]; at: number; onPick: (i: number) => void }) => (
-  <div className="tabs" role="tablist" style={{ direction: "rtl" }}>
-    {labels.map((x, i) => (
-      <button key={x} role="tab" aria-selected={at === i} onClick={() => onPick(i)}>
-        <Rich text={x} />
-      </button>
-    ))}
-  </div>
-);
-
 /** One idea in several versions, side by side under tabs. */
 export function Examples({ title, items, numbers = "intervals", roll }: { title: string; items: Example[]; numbers?: Numbers; roll?: boolean }) {
   const [at, setAt] = useState(0);
   const e = items[at];
   return (
-    <Widget title={title} foot={items.length > 1 ? <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} /> : undefined}>
+    <Widget title={title}>
+      <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} />
       <One key={at} e={e} numbers={numbers} roll={roll} />
       <p className="cp-note">
         <Rich text={e.note} />
@@ -110,7 +102,8 @@ export function WhatFits({ title, items }: { title: string; items: Fit[] }) {
   const [at, setAt] = useState(0);
   const f = items[at];
   return (
-    <Widget title={title} foot={items.length > 1 ? <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} /> : undefined}>
+    <Widget title={title}>
+      <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} />
       <OneFit key={at} f={f} />
     </Widget>
   );
@@ -169,7 +162,8 @@ export type Story = {
 export function Layers({ title, items }: { title: string; items: Story[] }) {
   const [at, setAt] = useState(0);
   return (
-    <Widget title={title} foot={items.length > 1 ? <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} /> : undefined}>
+    <Widget title={title}>
+      <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} />
       <OneStory key={at} s={items[at]} />
     </Widget>
   );
@@ -192,17 +186,11 @@ export function OneStory({ s }: { s: Story }) {
   };
   return (
     <>
-      <div className="cp-levels" dir="rtl" role="radiogroup" aria-label="שכבות">
-        {["המוזיקה", ...s.steps.map((x) => x.label)].map((x, i) => (
-          <button key={x} role="radio" aria-checked={level === i} className={"wb-chip" + (level === i ? " sel" : "")} onClick={() => pick(i)}>
-            {x}
-          </button>
-        ))}
-      </div>
+      <Levels name="שכבות" labels={["המוזיקה", ...s.steps.map((x) => x.label)]} at={level} onPick={pick} />
       {step ? (
         <PieceView key={level} piece={steps[level - 1]} numbers={step.numbers ?? "intervals"} spans={step.spans} tags={step.tags} player={player} label={step.label} />
       ) : (
-        <PieceView key="music" piece={music} tones={music.parts.map((p, v) => p.notes.map((_, i): CellTone | null => (kept[v].has(i) ? "mark" : null)))} spans={s.spans} tags={s.tags} player={player} label="המוזיקה" caption={s.credit} />
+        <PieceView key="music" piece={music} tones={music.parts.map((p, v) => p.notes.map((_, i): CellTone | null => (kept[v].has(i) ? "warn" : null)))} spans={s.spans} tags={s.tags} player={player} label="המוזיקה" caption={s.credit} />
       )}
       <Roll key={`r${level}`} piece={step ? steps[level - 1] : music} bones={step?.loose || !drawn ? undefined : steps[last]} player={player} />
       <p className="cp-note">

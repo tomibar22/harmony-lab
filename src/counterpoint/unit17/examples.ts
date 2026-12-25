@@ -69,7 +69,7 @@ export const PLANS: PlanItem[] = [
 ];
 
 export const SEAMS: Example[] = [
-  { label: "הדומיננטה נמשכת", key: G, ...four, halts: [7, 15], ends: false, voices: join(A1, A2), mark: [[3, 7], [3, 8], [3, 9]], tags: [[7, "5"], [8, "5"], [9, "1"]], note: "הפרזה הראשונה נעצרת על {5}, והשנייה מתחילה עליו. הפתרון בא רק בתחילת התיבה הבאה. הנשימה באמצע, האקורד לא." },
+  { label: "הדומיננטה נמשכת", key: G, ...four, halts: [7, 15], ends: false, voices: join(A1, A2), mark: [[3, 7], [3, 8], [3, 9]], tags: [[7, "{5}"], [8, "{5}"], [9, "{1}"]], note: "הפרזה הראשונה נעצרת על {5}, והשנייה מתחילה עליו. הפתרון בא רק בתחילת התיבה הבאה. הנשימה באמצע, האקורד לא." },
   {
     label: "דומיננטה משנית", key: C, ...four, halts: [7, 15],
     voices: ["x G4q | C5 B4 C5 D5 | C5 A4 B4 C5 | D5 C5 B4 C5 | D5 B4 C5", "x G4q | G4 G4 G4 F4 | G4 A4 G#4 A4 | G4 G4 F4 G4 | A4 G4 G4", "x E4q | E4 D4 C4 B3 | C4 C4 E4 E4 | D4 E4 F4 E4 | D4 D4 E4", "x C3q | E3 F3 E3 D3 | E3 F3 E3 A2 | B2 C3 D3 E3 | F3 G3 C3"],
@@ -83,7 +83,7 @@ export const AGAIN: Story[] = [
     label: "עצירה והתחלה מחדש", credit: "פרזה 1 ופרזה 4 מהכורל הראשון",
     note: "שתי הפרזות מתחילות כמעט אותו דבר. הראשונה נעצרת רגע לפני הסוף, השנייה משלימה.",
     music: { key: G, ...four, halts: [7, 15], voices: join(A1, A4) },
-    spans: [[0, 8, "3 – 2"], [8, 16, "3 – 2 – 1"]],
+    spans: [[0, 8, "נעצרת"], [8, 16, "מגיעה לסוף"]],
     steps: [
       { label: "השלד", key: G, of: [0, 3], starts: false, ends: false, light: true, voices: ["x B4w | A4h. B4q~ | B4w | A4h G4h", "x G3w | D3w | B2w | D3h G2h"], tags: [[1, "עצירה"], [2, "מהתחלה"]], note: "{3-2} ונעצרים. אחר כך {3-2-1}. ההפסקה באמצע היא מה שמחזיק את שתי הפרזות יחד." },
     ],

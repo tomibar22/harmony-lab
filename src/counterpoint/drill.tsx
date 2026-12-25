@@ -1,4 +1,4 @@
-import { Drill, Option, Question, pick } from "../components/Drill";
+import { Drill, Option, Question, shuffle } from "../components/Drill";
 import { Rich } from "../workbook/Rich";
 
 const rich = (x: unknown) => (typeof x === "string" ? <Rich text={x} /> : (x as Question["prompt"]));
@@ -12,8 +12,15 @@ export function RichDrill({ title, list }: { title: string; list: Question[] }) 
 // the drill draws a new question whenever its generator changes, so each list keeps one
 const LISTS = new Map<Question[], () => Question>();
 function remember(list: Question[]) {
+  let deck: Question[] = [];
+  let last: Question | null = null;
   const generate = (): Question => {
-    const q = pick(list);
+    // a round through all of them before any comes back
+    if (!deck.length) {
+      deck = shuffle(list);
+      if (deck[deck.length - 1] === last && deck.length > 1) deck.unshift(deck.pop()!);
+    }
+    const q = (last = deck.pop()!);
     return { ...q, prompt: rich(q.prompt), explain: rich(q.explain), options: q.options.map(option), answerLabel: q.answerLabel ?? (q.answer.includes("{") ? <Rich text={q.answer} /> : undefined) };
   };
   LISTS.set(list, generate);

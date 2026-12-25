@@ -193,7 +193,7 @@ export function Roll({ piece, player, bones, pair }: { piece: Piece; player: Pla
   });
   return (
     <div className="cp-roll" dir="ltr">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="שני הקווים במרחב: גובה הוא צליל, רוחב הוא זמן">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${parts.length === 1 ? "הקו" : "הקולות"} במרחב: גובה הוא צליל, רוחב הוא זמן`}>
         {walls.map((t) => (
           <line key={t} x1={x(t)} x2={x(t)} y1={4} y2={H - 4} className="cp-roll-bar" />
         ))}
