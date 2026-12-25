@@ -15,7 +15,7 @@ import { EXAMPLES, Example, rhythmOf } from "./examples";
 import { toMusicXml } from "./musicxml";
 import { Choice, Figure, Kind, KINDS, Motion, Taste, choicesAt, decorate, pinKey, tell } from "./ornament";
 import { Page, layOut, writeLine } from "./page";
-import { readLine } from "./reading";
+import { Remark, readLine } from "./reading";
 import { Meter, Timed, barsOf, requestTime, timeLine } from "./time";
 
 const MOST = 40;
@@ -307,7 +307,7 @@ export function Harmonizer() {
           key={stamp}
           entry={entry}
           musicKey={key}
-          remarks={remarks.map((r) => [r.from, r.to])}
+          remarks={remarks}
           player={player}
           onChange={(p) => change(p)}
           onClear={() => change({ cells: [null], ends: [], durs: [1] }, true)}
@@ -465,7 +465,7 @@ function explain(a: Answer, line: SpelledPitch[], time: Timed): string {
 function LineEditor({ entry, musicKey, remarks, player, onChange, onClear }: {
   entry: Entry;
   musicKey: Key;
-  remarks: [number, number][];
+  remarks: Remark[];
   player: ReturnType<typeof usePlayer>;
   onChange: (patch: Partial<Entry>) => void;
   onClear: () => void;
@@ -494,7 +494,7 @@ function LineEditor({ entry, musicKey, remarks, player, onChange, onClear }: {
     if (p) events.push(starts[k] ? { midi: midiOf(p), time: t, dur: durs[i], idx: k } : { midi: [], time: t, dur: 0.1, idx: k });
     t += page.durs[k];
   });
-  const marks = page.owner.map((i, k) => (starts[k] && remarks.flatMap(([from], n) => (from === i ? [String(n + 1)] : [])).join(",")) || null);
+  const marks = page.owner.map((i, k) => (starts[k] && remarks.flatMap((r, n) => (r.from === i ? [String(n + 1)] : [])).join(",")) || null);
   const setDur = (i: number, dur: number) => onChange({ durs: cells.map((p, k) => (k === i ? dur : k === i + 1 && !p ? following(dur) : durs[k])) });
 
   return (
@@ -511,20 +511,40 @@ function LineEditor({ entry, musicKey, remarks, player, onChange, onClear }: {
         fermatas={page.owner.map((i, k) => starts[k] && !!ends[i] && i < last)}
         extra={(col) => {
           const i = page.owner[col] ?? 0;
+          const said = remarks.flatMap((r, n) => (r.from === i ? [{ n: n + 1, text: r.text }] : []));
           return (
-            <div className="hz-durs">
-              <div className="pe-group" dir="ltr" role="group" aria-label="אורך הצליל">
-                {DURS.map((d) => (
-                  <button key={d.dur} className={"pe-key" + (durs[i] === d.dur ? " on" : "")} aria-pressed={durs[i] === d.dur} aria-label={d.label} title={d.label} onClick={() => setDur(i, d.dur)}>
-                    <NoteIcon dur={d.dur} />
-                  </button>
-                ))}
+            <>
+              {said.map((r) => (
+                <p key={r.n} className="hz-said" aria-live="polite">
+                  <b>{r.n}</b>
+                  <span>
+                    <Rich text={r.text} />
+                  </span>
+                </p>
+              ))}
+              <div className="hz-durs">
+                <div className="pe-group" dir="ltr" role="group" aria-label="אורך הצליל">
+                  {DURS.map((d) => (
+                    <button key={d.dur} className={"pe-key" + (durs[i] === d.dur ? " on" : "")} aria-pressed={durs[i] === d.dur} aria-label={d.label} title={d.label} onClick={() => setDur(i, d.dur)}>
+                      <NoteIcon dur={d.dur} />
+                    </button>
+                  ))}
+                </div>
+                <button className={"pe-rn word" + (cells[i] && ends[i] ? " on" : "")} aria-pressed={!!ends[i]} disabled={!cells[i] || i >= last} onClick={() => onChange({ ends: cells.map((_, k) => (k === i ? !ends[k] : !!ends[k])) })}>
+                  𝄐 קדנצה כאן
+                </button>
+                <PlayButton label="נגנו" events={events} bpm={BPM + 14} player={player} />
               </div>
-              <button className={"pe-rn word" + (cells[i] && ends[i] ? " on" : "")} aria-pressed={!!ends[i]} disabled={!cells[i] || i >= last} onClick={() => onChange({ ends: cells.map((_, k) => (k === i ? !ends[k] : !!ends[k])) })}>
-                𝄐 סוף משפט
-              </button>
-              <PlayButton label="נגנו" events={events} bpm={BPM + 14} player={player} />
-            </div>
+            </>
+          );
+        }}
+        playSlot={(col) => {
+          const i = page.owner[col] ?? 0;
+          if (!cells[i]) return null;
+          return (
+            <span className="hz-note">
+              {i === last ? "הצליל האחרון תמיד סוגר משפט." : ends[i] ? "המשפט נח כאן, והצליל הבא פותח משפט חדש." : "המשפט נח על הצליל הזה? סמנו קדנצה."}
+            </span>
           );
         }}
         onChange={(next, touched) => {

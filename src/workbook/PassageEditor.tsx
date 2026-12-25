@@ -103,7 +103,7 @@ export function PassageEditor({
   /** see `Passage` */
   tight?: boolean;
   label: string;
-  playSlot?: ReactNode;
+  playSlot?: ReactNode | ((col: number) => ReactNode);
   /** a row of the caller's own under the staff, for the active column */
   extra?: (col: number) => ReactNode;
 }) {
@@ -166,6 +166,19 @@ export function PassageEditor({
     if (by) window.scrollBy({ top: by });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reveal]);
+
+  /* the caller's row may grow with the note just tapped: keep the note in view */
+  const varies = !!extra;
+  const shown = useRef(col);
+  useEffect(() => {
+    if (!varies || shown.current === col || !barRef.current) return;
+    shown.current = col;
+    const band = hostRef.current?.querySelector(`[data-col="${col}"]`)?.getBoundingClientRect();
+    const bar = barRef.current.getBoundingClientRect();
+    if (!band || band.top < 0 || band.top > innerHeight) return;
+    const by = Math.min(band.bottom + 8 - bar.top, band.top - 72);
+    if (by > 0) window.scrollBy({ top: by, behavior: "smooth" });
+  }, [col, varies]);
 
   /* ---- what a new note looks like ---- */
   const alters = useMemo(() => signatureAlters(keySig), [keySig]);
@@ -314,6 +327,7 @@ export function PassageEditor({
         .filter((f) => isOpen(f) && !notes[f.voice][f.note] && grid.cols[f.voice][f.note] === col)
         .map((f) => ({ voice: f.voice, at: anchor(f), active: f.voice === focus.voice }));
 
+  const slot = typeof playSlot === "function" ? playSlot(col) : playSlot;
   const accidentals = [
     ...(doubles ? [{ a: -2, g: "𝄫", he: "במול כפול" }] : []),
     { a: -1, g: "♭", he: "במול" },
@@ -392,7 +406,7 @@ export function PassageEditor({
               <span className="pe-name" aria-live="polite">
                 {cur ? nameHeOf(cur) : ""}
               </span>
-              {playSlot}
+              {slot}
             </div>
           )}
           <div className="pe-row pe-keys" dir="ltr">
@@ -437,7 +451,7 @@ export function PassageEditor({
                 </div>
               </>
             ) : (
-              playSlot
+              slot
             )}
           </div>
         </div>
