@@ -67,8 +67,12 @@ export function ExampleWidget({
           marks={x.words}
           brackets={x.brackets}
           tones={read.tones}
+          fermatas={x.fermatas && gridOf(read.voices).onsets.map((_, c) => x.fermatas!.includes(c))}
           highlight={player.index}
           roomy
+          tight={x.tight}
+          clefs={x.clefs}
+          excerpt={x.excerpt}
           label={x.label}
         />
       </div>

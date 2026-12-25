@@ -6,7 +6,10 @@ import {
   Dot,
   Formatter,
   GhostNote,
+  GraceNote,
+  GraceNoteGroup,
   Modifier,
+  Ornament,
   Renderer,
   Stave,
   StaveConnector,
@@ -37,6 +40,10 @@ export type PNote = {
   rest?: boolean;
   /** tied to the next note of the voice */
   tie?: boolean;
+  /** a small note before this one */
+  grace?: SpelledPitch;
+  /** a trill with this upper note */
+  trill?: SpelledPitch;
 };
 export type PVoice = { staff: 0 | 1; stem?: 1 | -1; notes: PNote[] };
 
@@ -81,6 +88,8 @@ type Props = {
   steady?: boolean;
   /** unbarred notes close together, so that the shape of a line stays in view */
   tight?: boolean;
+  /** an excerpt: the music goes on after the last bar */
+  excerpt?: boolean;
   /** the clefs of the upper and the lower staff, when they are not the usual two */
   clefs?: Clefs;
   label: string;
@@ -174,7 +183,7 @@ export function Passage(props: Props) {
 
   const sig = JSON.stringify([
     voices, keySig, meter, bars, props.numerals, props.numeralTones, props.numeralKeys, props.figures, props.degrees,
-    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas, props.roomy, props.tight, props.clefs,
+    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas, props.roomy, props.tight, props.clefs, props.excerpt,
   ]);
 
   useEffect(() => {
@@ -195,8 +204,7 @@ export function Passage(props: Props) {
       mark: cssVar("--accent"),
       band: cssVar("--gold-soft"),
     };
-    const scale = cssWidth < 480 ? 1.14 : 1.24;
-    const W = cssWidth / scale;
+    let scale = cssWidth < 480 ? (props.tight && props.roomy ? 1 : 1.14) : 1.24;
 
     const grid = gridOf(voices, bars);
     const { onsets, cols, measures, total } = grid;
@@ -208,6 +216,8 @@ export function Passage(props: Props) {
     const durOf = (c: number) => (onsets[c + 1] ?? total) - onsets[c];
     const alters = signatureAlters(keySig);
     const staves = [...new Set(voices.map((v) => v.staff))].sort() as (0 | 1)[];
+    // three, six, nine or twelve eighths are felt in dotted quarters
+    const beatLength = meter && meter[1] === 8 && meter[0] % 3 === 0 ? 1.5 : 1;
 
     /* ---- how much room the notes need above and below each staff ---- */
     const reach = (staff: 0 | 1, m0: number, m1: number) => {
@@ -221,7 +231,8 @@ export function Passage(props: Props) {
           const stem = n.dur >= 4 ? 0 : 33;
           const dir = v.stem ?? (d >= (BOTTOM[staff] + TOP[staff]) / 2 ? -1 : 1);
           const reach = (d - TOP[staff]) * 5 + (dir === 1 ? stem : 0) + 6;
-          up = Math.max(up, vi === 0 && props.fermatas?.[cols[vi][ni]] ? Math.max(reach, 6) + 20 : reach);
+          const above = n.trill || (vi === 0 && props.fermatas?.[cols[vi][ni]]);
+          up = Math.max(up, above ? Math.max(reach, 6) + 20 : reach);
           down = Math.max(down, (BOTTOM[staff] - d) * 5 + (dir === -1 ? stem : 0) + 6);
         });
       });
@@ -233,12 +244,12 @@ export function Passage(props: Props) {
     const restKey = (v: PVoice, vi: number, c: number): string => {
       const middle = clefs[v.staff] === "treble" ? 34 : 22;
       let at = middle;
-      if (v.stem && props.tight && barred)
+      if (v.stem && (props.tight || props.roomy) && barred)
         voices.forEach((u, ui) => {
           if (ui === vi || u.staff !== v.staff) return;
           const k = cols[ui].findIndex((x, i) => x <= c && (cols[ui][i + 1] ?? Infinity) > c);
           const p = u.notes[k]?.p;
-          if (p) at = v.stem === 1 ? Math.max(at, diaOf(p) + 4) : Math.min(at, diaOf(p) - 4);
+          if (p) at = v.stem === 1 ? Math.max(at, diaOf(p) + (props.roomy ? 6 : 4)) : Math.min(at, diaOf(p) - (props.roomy ? 6 : 4));
         });
       if ((at - middle) % 2) at += v.stem ?? 1;
       return `${"cdefgab"[at % 7]}/${Math.floor(at / 7)}`;
@@ -267,17 +278,26 @@ export function Passage(props: Props) {
       const twin = props.tight && barred && c === onsets.length - 1 && voices.some((v, i) => voices.some((u, j) => j < i && u.staff === v.staff && samePlace(u.notes[u.notes.length - 1]?.p, v.notes[v.notes.length - 1]?.p)));
       return Math.max(props.tight ? (barred ? 28 : 23) : colWidth(durOf(c)), need) + (twin ? 12 : 0);
     };
+    // a grace note on the first beat stands between the barline and its note
+    const padOf = (m: Grid["measures"][number]) =>
+      pad + (voices.some((v, vi) => v.notes.some((n, ni) => n.grace && cols[vi][ni] === m.first)) ? 16 : 0);
     const natural = (m: Grid["measures"][number]) => {
-      let w = pad;
+      let w = padOf(m);
       for (let c = m.first; c <= m.last; c++) w += wide(c);
       return w;
     };
     const systems: Grid["measures"][] = [];
     let row: Grid["measures"] = [];
     let used = X0 + begFirst;
-    const limit = W - 5;
     // measures may be squeezed a little before a line is broken
     const SQUEEZE = 0.86;
+    // an upbeat stays on one line with its bar, even if the notes get a little smaller
+    if (props.roomy && measures.length > 1 && measures[0].len < measures[1].len) {
+      const need = used + (natural(measures[0]) + natural(measures[1])) * SQUEEZE + 6;
+      scale = Math.max(0.9, Math.min(scale, cssWidth / need));
+    }
+    const W = cssWidth / scale;
+    const limit = W - 5;
     for (const m of measures) {
       const w = natural(m) * SQUEEZE;
       if (row.length && used + w > limit) {
@@ -342,7 +362,7 @@ export function Passage(props: Props) {
             st.addKeySignature(keySig);
             if (si === 0 && meter && barred) st.addTimeSignature(`${meter[0]}/${meter[1]}`);
           }
-          const final = isLast && mi === sys.length - 1;
+          const final = isLast && mi === sys.length - 1 && !props.excerpt;
           st.setBegBarType(1 + 6); // NONE: the previous measure drew the line
           st.setEndBarType(!barred && !final ? 7 : final ? 3 : 1);
           return st;
@@ -352,7 +372,7 @@ export function Passage(props: Props) {
         pair.forEach((st) => st.setContext(ctx).draw());
 
         // column positions, ours and not the formatter's
-        let cx = x + lead + pad * stretch;
+        let cx = x + lead + padOf(m) * stretch;
         for (let c = m.first; c <= m.last; c++) {
           colX.set(c, cx);
           systemOfCol.set(c, si);
@@ -395,6 +415,11 @@ export function Passage(props: Props) {
                 });
             if (dots) Dot.buildAndAttach([sn]);
             if (vi === 0 && props.fermatas?.[c] && n.p) sn.addModifier(new Articulation("a@a").setPosition(Modifier.Position.ABOVE), 0);
+            if (n.trill) sn.addModifier(new Ornament("tr"), 0);
+            if (n.grace) {
+              const small = new GraceNote({ keys: [vexKeyOf(n.grace)], duration: "8", slash: true, clef: clefs[v.staff] });
+              sn.addModifier(new GraceNoteGroup([small], true), 0);
+            }
             ticks.push(sn);
             if (n.rest) {
               flush();
@@ -402,7 +427,7 @@ export function Passage(props: Props) {
             }
             noteOf[vi][ni] = sn;
             fresh.push({ col: c, staffIdx, sn, p: n.p! });
-            const beat = Math.floor((onsets[c] - m.start) / 1 + 1e-6);
+            const beat = Math.floor((onsets[c] - m.start) / beatLength + 1e-6);
             if (n.dur < 1) {
               if (beat !== groupBeat) flush();
               groupBeat = beat;
@@ -530,7 +555,9 @@ export function Passage(props: Props) {
     });
 
     /* ---- ties, also across the end of a line ---- */
-    voices.forEach((v, vi) =>
+    voices.forEach((v, vi) => {
+      // two voices on a staff: the ties of the upper one arch up, of the lower one down
+      const shared = !!v.stem && voices.some((u) => u !== v && u.staff === v.staff);
       v.notes.forEach((n, ni) => {
         const next = v.notes[ni + 1];
         if (!n.tie || !n.p || !next?.p) return;
@@ -538,6 +565,7 @@ export function Passage(props: Props) {
         const same = systemOfCol.get(cols[vi][ni]) === systemOfCol.get(cols[vi][ni + 1]);
         const draw = (firstNote: StaveNote | null, lastNote: StaveNote | null) =>
           new StaveTie({ firstNote: firstNote ?? undefined, lastNote: lastNote ?? undefined, firstIndexes: [0], lastIndexes: [0] } as never)
+            .setDirection(shared ? -v.stem! : (firstNote ?? lastNote)!.getStemDirection())
             .setContext(ctx)
             .draw();
         if (same) draw(a, b);
@@ -545,8 +573,8 @@ export function Passage(props: Props) {
           draw(a, null);
           draw(null, b);
         }
-      })
-    );
+      });
+    });
 
     /* ---- theme colours ---- */
     svg.setAttribute("role", "img");

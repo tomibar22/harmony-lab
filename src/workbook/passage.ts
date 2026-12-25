@@ -90,7 +90,14 @@ export function passageSeq(voices: PVoice[], onsets: number[]): SeqEvent[] {
         dur += v.notes[i].dur;
         t += v.notes[i].dur;
       }
-      out.push({ midi: midiOf(n.p), time: start, dur, vel });
+      if (n.trill) {
+        const each = dur / 4;
+        for (let k = 0; k < 4; k++) out.push({ midi: midiOf(k % 2 ? n.p : n.trill), time: start + k * each, dur: each, vel });
+      } else if (n.grace) {
+        const small = Math.min(0.25, dur / 3);
+        out.push({ midi: midiOf(n.grace), time: start, dur: small, vel });
+        out.push({ midi: midiOf(n.p), time: start + small, dur: dur - small, vel });
+      } else out.push({ midi: midiOf(n.p), time: start, dur, vel });
     }
   }
   return out;

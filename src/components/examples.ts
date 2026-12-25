@@ -1,7 +1,7 @@
 /** Notated examples for lessons: rhythm, ties and four voices, written as text.
  *  No UI here, so that a test can check every example of every unit. */
 
-import type { CellTone, PNote, PVoice } from "./Passage";
+import type { CellTone, Clefs, PNote, PVoice } from "./Passage";
 import { VOICES, VoiceName } from "../engine/voiceLeading";
 import { VOICE_STAFF } from "../workbook/passage";
 import { note } from "../workbook/notes";
@@ -13,7 +13,8 @@ export type LessonExample = {
   to?: [string, Mode][];
   meter?: [number, number];
   /** "h E5 C5~ | C5! q B4 A4 | w -": a value holds until the next one,
-   *  "~" ties to the next note, "!" marks a dissonance, "-" is a rest */
+   *  "~" ties to the next note, "!" marks a dissonance, "-" is a rest,
+   *  "(C5)B4" has a grace note, "F5^G5" is a trill */
   s?: string;
   a?: string;
   t?: string;
@@ -26,6 +27,12 @@ export type LessonExample = {
   brackets?: { from: number; to: number; text: string }[];
   /** plain chords under the ornaments, for the checker: voice → notes, one per numeral */
   plain?: Partial<Record<VoiceName, string>>;
+  /** from the repertoire, and the music goes on after it */
+  excerpt?: boolean;
+  tight?: boolean;
+  clefs?: Clefs;
+  /** columns that end a phrase under a fermata */
+  fermatas?: number[];
   /** columns of a sequence, where the pattern outweighs some of the rules */
   sequence?: [number, number];
   bpm?: number;
@@ -51,10 +58,15 @@ export function readVoice(text: string): VoiceLine {
       dur = UNIT[value[1]] * (value[2] ? 1.5 : 1);
       continue;
     }
-    const m = /^(-|[A-G](?:##?|bb?)?\d)(!?)(~?)$/.exec(w);
+    const m = /^(?:\(([^)]+)\))?(-|[A-G](?:##?|bb?)?\d)(?:\^([A-G](?:##?|bb?)?\d))?(!?)(~?)$/.exec(w);
     if (!m) throw new Error(`unreadable note: "${w}"`);
-    notes.push(m[1] === "-" ? { p: null, dur, rest: true } : { p: note(m[1]), dur, ...(m[3] ? { tie: true } : {}) });
-    tones.push(m[2] ? "mark" : null);
+    const [, grace, name, trill, mark, tie] = m;
+    notes.push(
+      name === "-"
+        ? { p: null, dur, rest: true }
+        : { p: note(name), dur, ...(tie && { tie: true }), ...(grace && { grace: note(grace) }), ...(trill && { trill: note(trill) }) }
+    );
+    tones.push(mark ? "mark" : null);
     bars[bars.length - 1] += dur;
   }
   return { notes, tones, bars };
