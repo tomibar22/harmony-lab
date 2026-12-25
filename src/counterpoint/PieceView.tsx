@@ -22,6 +22,9 @@ export const paintPiece = (piece: Piece, remarks: Remark[]): (CellTone | null)[]
   return out;
 };
 
+export type Span = [from: number, to: number, text: string];
+export type Tag = [at: number, text: string];
+
 export type Numbers = "intervals" | "figures" | "roles" | false;
 
 /** What stands under (or over) the notes. */
@@ -48,6 +51,8 @@ export function PieceView({
   caption,
   extra,
   fermatas,
+  spans,
+  tags,
   onTap,
   activeCol,
   silent,
@@ -61,6 +66,10 @@ export function PieceView({
   caption?: ReactNode;
   extra?: ReactNode;
   fermatas?: boolean[];
+  /** brackets over the music, [from, to, text] in quarters */
+  spans?: Span[];
+  /** words over single moments, [at, text] in quarters */
+  tags?: Tag[];
   onTap?: (col: number) => void;
   activeCol?: number | null;
   silent?: boolean;
@@ -73,6 +82,14 @@ export function PieceView({
   const seq = useMemo(() => pieceSeq(piece), [piece]);
   const under = useNumbers(piece, numbers);
   const clefs = useMemo(() => clefsOf(piece.parts), [piece]);
+  const above = useMemo(() => {
+    const { onsets } = gridOf(voices, barsOf(piece));
+    const first = (t: number) => onsets.findIndex((o) => o >= t - 1e-6);
+    return {
+      ...(spans && { brackets: spans.map(([from, to, text]) => ({ from: first(from), to: onsets.filter((o) => o < to - 1e-6).length - 1, text })) }),
+      ...(tags && { marks: onsets.map((o) => tags.find(([at]) => Math.abs(at - o) < 1e-6)?.[1] ?? null) }),
+    };
+  }, [voices, piece, spans, tags]);
   return (
     <div className="pv">
       {caption && <div className="wb-solution-label" dir="rtl">{caption}</div>}
@@ -81,11 +98,12 @@ export function PieceView({
         keySig={piece.key.vex}
         meter={meterOf(piece)}
         clefs={clefs}
-        tight={!("marks" in under) && !marks}
+        tight={!("marks" in under) && !marks && !tags}
         bars={barsOf(piece)}
         tones={tones}
         {...under}
         {...(marks ? { marks } : {})}
+        {...above}
         fermatas={fermatas}
         levelBeams={piece.parts.some((p) => p.durs.includes(0.25))}
         highlight={player.index}

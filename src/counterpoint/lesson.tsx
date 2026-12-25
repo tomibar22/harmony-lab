@@ -8,7 +8,7 @@ import { note } from "../workbook/notes";
 import { PieceText, readPiece } from "./engine/piece";
 import { checkPiece } from "./engine/species";
 import { Reduction, boneNotes } from "./engine/surface";
-import { Numbers, PieceView, Roll, paintPiece } from "./PieceView";
+import { Numbers, PieceView, Roll, Span, Tag, paintPiece } from "./PieceView";
 
 /** A short passage shown in a lesson, with what to notice in it. */
 export type Example = PieceText & {
@@ -20,6 +20,8 @@ export type Example = PieceText & {
   breaks?: RuleId;
   /** remarks a fragment may have though nobody speaks of them */
   allow?: RuleId[];
+  spans?: Span[];
+  tags?: Tag[];
 };
 
 export const Tabs = ({ labels, at, onPick }: { labels: string[]; at: number; onPick: (i: number) => void }) => (
@@ -63,6 +65,8 @@ function One({ e, numbers, roll }: { e: Example; numbers: Numbers; roll?: boolea
         numbers={numbers}
         tones={tones}
         player={player}
+        spans={e.spans}
+        tags={e.tags}
         label={e.label}
         extra={
           <button className="wb-quiet" aria-pressed={lines} onClick={() => setLines((x) => !x)}>
@@ -156,8 +160,10 @@ export type Story = {
   music: PieceText;
   /** letters of the chord in each equal stretch, e.g. "GBD CEG": the tests hold the ornaments to them */
   chords?: string;
+  spans?: Span[];
+  tags?: Tag[];
   /** simpler and simpler versions, down to the skeleton */
-  steps: (Reduction & { label: string; note: string; numbers?: Numbers; allow?: RuleId[]; /** a version with notes of its own, not drawn from the music */ loose?: true })[];
+  steps: (Reduction & { label: string; note: string; spans?: Span[]; tags?: Tag[]; numbers?: Numbers; allow?: RuleId[]; /** a version with notes of its own, not drawn from the music */ loose?: true })[];
 };
 
 export function Layers({ title, items }: { title: string; items: Story[] }) {
@@ -174,7 +180,9 @@ function OneStory({ s }: { s: Story }) {
   const player = usePlayer();
   const music = useMemo(() => readPiece(s.music), [s]);
   const steps = useMemo(() => s.steps.map((x) => readPiece(x)), [s]);
-  const bones = s.steps[s.steps.length - 1];
+  // the simplest version that still goes bar by bar with the music
+  const last = s.steps.reduce((k, x, i) => (x.loose ? k : i), 0);
+  const bones = s.steps[last];
   const kept = useMemo(() => boneNotes(s.music, bones), [s, bones]);
   const step = level ? s.steps[level - 1] : null;
   const pick = (i: number) => {
@@ -191,11 +199,11 @@ function OneStory({ s }: { s: Story }) {
         ))}
       </div>
       {step ? (
-        <PieceView key={level} piece={steps[level - 1]} numbers={step.numbers ?? "intervals"} player={player} label={step.label} />
+        <PieceView key={level} piece={steps[level - 1]} numbers={step.numbers ?? "intervals"} spans={step.spans} tags={step.tags} player={player} label={step.label} />
       ) : (
-        <PieceView key="music" piece={music} tones={music.parts.map((p, v) => p.notes.map((_, i): CellTone | null => (kept[v].has(i) ? "mark" : null)))} player={player} label="המוזיקה" caption={s.credit} />
+        <PieceView key="music" piece={music} tones={music.parts.map((p, v) => p.notes.map((_, i): CellTone | null => (kept[v].has(i) ? "mark" : null)))} spans={s.spans} tags={s.tags} player={player} label="המוזיקה" caption={s.credit} />
       )}
-      <Roll key={`r${level}`} piece={step ? steps[level - 1] : music} bones={steps[steps.length - 1]} player={player} />
+      <Roll key={`r${level}`} piece={step ? steps[level - 1] : music} bones={step?.loose ? undefined : steps[last]} player={player} />
       <p className="cp-note">
         <Rich text={step ? step.note : s.note} />
       </p>

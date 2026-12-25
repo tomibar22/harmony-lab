@@ -299,6 +299,8 @@ export function Passage(props: Props) {
       const need = used + (natural(measures[0]) + natural(measures[1])) * SQUEEZE + 6;
       scale = Math.max(0.9, Math.min(scale, cssWidth / need));
     }
+    // a busy bar that would not fit the page is drawn smaller
+    if (props.levelBeams) scale = Math.max(0.7, Math.min(scale, (cssWidth - 6) / Math.max(...measures.map((m, i) => X0 + (i ? begRest : begFirst) + natural(m) * SQUEEZE))));
     const W = cssWidth / scale;
     const limit = W - 5;
     for (const m of measures) {

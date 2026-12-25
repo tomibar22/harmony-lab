@@ -17,6 +17,8 @@ export type Ask = Partial<Record<Exclude<Role, "free">, number>> & {
   /** two voices to be heard inside the one line that is written, and the letters
    *  of the chord in each equal stretch: every other note must belong, or move on by step */
   unfold?: { voices: string[]; chords: string };
+  /** names the first open voice must have in these bars (from 1), e.g. { 1: "E", 3: "C" } */
+  must?: Record<number, string>;
   /** the largest melodic step allowed, e.g. 3 for a third */
   narrow?: number;
   /** suspensions whose resolution is decorated (fifth species) */
@@ -101,6 +103,8 @@ export type QuizItem = {
   marks?: [number, number][];
   numbers?: boolean;
   piece?: PieceText;
+  spans?: [number, number, string][];
+  tags?: [number, string][];
   /** passages to choose from, one per option */
   scores?: PieceText[];
 };
@@ -417,6 +421,16 @@ export function checkWriting(item: PieceText & { ask?: Ask; open?: number[]; ove
         from = to;
       });
     });
+  }
+  if (ask.must) {
+    const v = open[0];
+    const l = piece.parts[v].notes;
+    for (const [b, name] of Object.entries(ask.must).reverse()) {
+      const i = l.findIndex((p, k) => p && barAt(piece, v, k) === Number(b));
+      const want = note(`${name}4`);
+      if (i >= 0 && !(l[i]!.letter === want.letter && l[i]!.alter === want.alter))
+        remarks.unshift({ rule: "task", severity: "error", chordIndex: colsOf(piece)[v][i], voices: [], at: [{ voice: v, note: i }], message: `כאן צריך לעמוד ${nameHeOf(want)}` });
+    }
   }
   if (ask.narrow) {
     const v = open[0];
