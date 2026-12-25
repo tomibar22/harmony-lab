@@ -184,3 +184,19 @@ describe("three voices", () => {
     expect(errors(["cf E5 | D5 | C5", "4 G4 A4 | A4 G4 | G4 F4", "1 C4 | B3 | A3"])).toEqual([]);
   });
 });
+
+describe("chromatic lines", () => {
+  const X = { light: true, chromatic: true } as const;
+  it("lets a semitone on one letter pass", () => {
+    expect(errors(["2 F4 F#4 | G4", "cf D4 | B3"], C, { ends: false, starts: false, ...X })).toEqual([]);
+    expect(errors(["2 F4 F#4 | G4", "cf D4 | B3"])).toContain("melodic");
+  });
+  it("wants an altered note to go where it leans", () => {
+    expect(errors(["1 F4 F#4 F4", "cf D4 D4 D4"], C, { ends: false, starts: false, ...X })).toEqual(["chromatic-tone"]);
+    expect(errors(["1 C5 A4 A4", "cf A3 C#4 F3"], C, { ends: false, starts: false, ...X })).toContain("chromatic-tone");
+  });
+  it("keeps the change in one voice", () => {
+    expect(errors(["1 C5 A4 A4", "1 E4 E4 F4", "cf A3 C#4 D4"], C, { ends: false, starts: false, ...X })).toContain("cross-relation");
+    expect(errors(["1 G4 A4 A4", "1 E4 E4 F4", "cf C4 C#4 D4"], C, { ends: false, starts: false, ...X })).toEqual([]);
+  });
+});
