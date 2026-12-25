@@ -69,15 +69,21 @@ const book = Object.values(mod).find((x) => x && x.exercises);
       const saved = () => p.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? "null"), `hl-wb-cp${unit}-work-${ex.id}-${i}`);
       const ACC = { "": 0, "#": 1, b: -1 };
       const LETTER = "CDEFGAB";
+      /** the page has drawn, and saved, what was just typed */
+      const settle = () => p.evaluate(() => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))));
       /** types one note at the cursor and corrects its octave and accidental */
       const typeNote = async (want, read) => {
+        await settle();
         await p.keyboard.press(LETTER[want.letter].toLowerCase());
+        await settle();
         let got = await read();
         for (let g = 0; g < 4 && got.octave !== want.octave; g++) {
           await p.keyboard.press(got.octave < want.octave ? "Shift+ArrowUp" : "Shift+ArrowDown");
+          await settle();
           got = await read();
         }
         if (got.alter !== want.alter) await p.keyboard.press(want.alter === 0 ? "0" : want.alter > got.alter ? "#" : "-");
+        await settle();
         got = await read();
         if (got.octave !== want.octave || got.alter !== want.alter) throw new Error(`${name}: could not enter ${JSON.stringify(want)}, got ${JSON.stringify(got)}`);
       };
