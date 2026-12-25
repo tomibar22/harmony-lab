@@ -990,6 +990,12 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .bb-row .high { border-bottom-color: var(--stable); }
 .bb-row .off { opacity: 0.4; }
 .bb-row .on { background: var(--gold-soft); }
+.bb-partials { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.3rem; margin: 1.1rem 0 0.3rem; direction: ltr; }
+.bb-partials button { display: grid; gap: 0.1rem; justify-items: center; padding: 0.45rem 0; border: 1.5px solid var(--line); border-radius: 9px; background: var(--card); color: var(--ink); font: inherit; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+.bb-partials b { font-size: 1.02rem; font-weight: 700; }
+.bb-partials small { font-size: 0.78rem; color: var(--ink-soft); }
+.bb-partials .in { border-color: var(--stable); }
+.bb-partials .on { background: var(--gold-soft); border-color: var(--gold); }
 .bb-slide { display: flex; align-items: center; gap: 0.9rem; direction: rtl; margin-top: 0.9rem; font-size: 0.92rem; color: var(--ink-soft); }
 .bb-slide input { flex: 1; accent-color: var(--accent); min-width: 0; }
 .bb-seeds { display: block; width: min(100%, 17rem); margin: 0 auto; }
