@@ -497,7 +497,9 @@ export function checkWriting(
   });
 
   for (let i = 1; i < clean.length; i++) {
-    const a = clean[i - 1];
+    // an enharmonic pivot leaves with the spelling of the key it leads to
+    const reread = specs[i - 1]?.as;
+    const a = reread ? mapVoices(clean[i - 1], (p) => respell(p, reread)) : clean[i - 1];
     const b = clean[i];
     const ending = closes && i === clean.length - 1;
     for (const v of checkParallels(a, b, i)) {

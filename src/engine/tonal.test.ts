@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { findKey, Key } from "../workbook/pitch";
 import { chordsOf, Lines, words } from "../workbook/notes";
-import { parseChord } from "./chords";
+import { parseChord, parseProgression } from "./chords";
 import { checkSyntax } from "./syntax";
 import { checkWriting, errorsOf, rulesFor, RULE_UNIT } from "./tonal";
 
@@ -251,5 +251,26 @@ describe("chromatic voice leading", () => {
     expect(syn(rn)).toEqual([]);
     const v = run(C, rn, { s: "G4 G#4 A4 B4 B4 C5", a: "F4 F4 F4 F4 F4 E4", t: "D4 D4 D4 D4 D4 C4", b: "B3 Bb3 A3 Ab3 G3 C3" });
     expect(errorsOf(v)).toEqual([]);
+  });
+});
+
+describe("enharmonic pivots", () => {
+  const through = (keys: Key[], rn: string, lines: Lines) => {
+    const specs = parseProgression(words(rn), keys);
+    expect(checkSyntax(specs)).toEqual([]);
+    return errorsOf(checkWriting(chordsOf(lines), specs, { rules: rulesFor(28), closes: false }));
+  };
+  it("a dominant seventh re-read as an augmented sixth opens instead of closing", () => {
+    const keys = [C, findKey("סי", "minor")];
+    expect(through(keys, "V7=Ger65 Cad64", { s: "F4 F#4", a: "D4 D4", t: "B3 B3", b: "G3 F#3" })).toEqual([]);
+    const shut = through(keys, "V7=Ger65 Cad64", { s: "F4 D4", a: "D4 B3", t: "B3 F#3", b: "G3 F#3" });
+    expect(rules(shut)).toContain("leading-tone");
+  });
+  it("one diminished seventh leads wherever its new spelling points", () => {
+    const am = { s: "F4 E4", a: "D4 C4", t: "Ab3 A3", b: "B2 C3" };
+    expect(through([Cm, Am], "vii°7=vii°65 i6", am)).toEqual([]);
+    const ebm = { s: "Ab4 F4", a: "D4 D4", t: "F3 Bb3", b: "B2 Bb2" };
+    expect(rules(through([Cm, findKey("מי♭", "minor")], "vii°7=vii°42 V7", ebm))).not.toContain("seventh-resolution");
+    expect(() => parseProgression(words("vii°7=vii°7 i"), [Cm, Am])).toThrow();
   });
 });

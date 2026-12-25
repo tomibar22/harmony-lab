@@ -310,7 +310,7 @@ export function parseProgression(labels: (string | null)[], keys: KeyLike[]): (C
     const old = parseChord(pivot[0], at(path[i]));
     if (path[i] + 1 >= keys.length) return old;
     const fresh = parseChord(pivot[1], keys[path[i] + 1]);
-    const sound = (s: ChordSpec) => [chroma(bassTone(s)), ...new Set(s.tones.map(chroma))].join();
+    const sound = (s: ChordSpec) => [chroma(bassTone(s)), ...[...new Set(s.tones.map(chroma))].sort()].join();
     if (sound(old) !== sound(fresh)) throw new Error(`${l} is not one chord`);
     return { ...old, as: fresh };
   });

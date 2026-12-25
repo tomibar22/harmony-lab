@@ -2,6 +2,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick } from "../../components/Drill";
 import { Callout, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 
 /* ---------------- modulation by chromatic inflection: C major → A major ---------------- */
@@ -353,6 +354,11 @@ export function Unit28() {
         <Drill title="שערים אנהרמוניים" generate={enhQuestion} />
         <Drill title="אזורים ותוכניות" generate={areaQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="28"
+        blurb="אותם קלידים, שם חדש: מוקטן עם ארבעה יעדים, דומיננטה שנפתחת כסקסטה מוגדלת, ומסע אל דרגה שאולה ובחזרה."
+      />
 
       <NextUnit current={28}>
         <b>סוף הספר - ותחילת הדרך.</b> עשרים ושמונה יחידות: מסולם וטוניקה ועד תוכניות־על כרומטיות.

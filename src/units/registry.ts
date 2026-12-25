@@ -325,5 +325,6 @@ export const UNITS: UnitMeta[] = [
     blurb: "חותמת הספר: מודולציות בהטיה כרומטית ובצליל משותף, שערי האנהרמוניה של °7 והגרמנית, אזורים טונאליים כרומטיים - והמוטיב שנהיה מפה.",
     ready: true,
     component: lazy(() => import("./unit28/Unit28").then((m) => ({ default: m.Unit28 }))),
+    workbook: lazy(() => import("./unit28/Workbook28").then((m) => ({ default: m.Workbook28 }))),
   },
 ];
