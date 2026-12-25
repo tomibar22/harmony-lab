@@ -22,4 +22,11 @@ export const TOOLS: ToolMeta[] = [
       import("./harmonizer/Harmonizer").then((m) => ({ default: m.Harmonizer }))
     ),
   },
+  {
+    id: "counterpoint",
+    title: "סדנת הקונטרפונקט",
+    blurb: "כותבים מנגינה, והסדנה מלחינה לה קול נוסף או שלושה. בוחרים סוג, סגנון וכמה תנועה, ואפשר לשנות כל צליל.",
+    ready: true,
+    component: lazy(() => import("./counterpoint/Composer").then((m) => ({ default: m.Composer }))),
+  },
 ];

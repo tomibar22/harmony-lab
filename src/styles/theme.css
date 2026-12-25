@@ -737,6 +737,20 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .hz-details summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 .hz-details ul { margin: 0.6rem 0 0; padding-inline-start: 1.2rem; display: grid; gap: 0.25rem; }
 
+/* the counterpoint workshop */
+.ct-mode { margin: 0; }
+.ct-file { position: relative; overflow: hidden; cursor: pointer; }
+.ct-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
+.ct-file:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ct-views { justify-content: space-between; margin-bottom: 0.4rem; }
+.ct-views .cp-levels { margin: 0; }
+.ct-tempo { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.86rem; font-weight: 600; color: var(--ink-soft); }
+.ct-tempo input { width: 7.5rem; accent-color: var(--gold); }
+.ct-work { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--card-line); }
+.ct-nudge { display: inline-flex; gap: 0.3rem; flex: none; }
+.ct-nudge .pe-key { flex: 0 0 2.5rem; min-width: 2.5rem; }
+.ct-files { display: inline-flex; gap: 0.45rem; margin-inline-start: auto; }
+
 .prose .cp-note { direction: rtl; color: var(--ink-soft); font-size: 0.95rem; margin: 0.9rem 0 0; }
 .callout a { color: inherit; font-weight: 600; }
 /* ---------- counterpoint: a line of free length, and lines to choose from ---------- */
