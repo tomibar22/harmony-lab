@@ -154,8 +154,10 @@ export const TC_UNITS: TcUnitMeta[] = [
     workbook: lazy(() => import("./unit19/Workbook19").then((m) => ({ default: m.Workbook19 }))),
   },
   {
-    id: "20", num: 20, part: 3, ready: false,
+    id: "20", num: 20, part: 3, ready: true,
     title: "סינתזה",
     blurb: "איך עוברים ממרקם למרקם בלי תפר, ואיך הרמוניה בונה צורה.",
+    component: lazy(() => import("./unit20/Unit20").then((m) => ({ default: m.Unit20 }))),
+    workbook: lazy(() => import("./unit20/Workbook20").then((m) => ({ default: m.Workbook20 }))),
   },
 ];

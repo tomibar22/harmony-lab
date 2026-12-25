@@ -8,6 +8,8 @@ import { crossings, ornaments } from "./engine/ornament";
 import { MODES, SCALES, ScaleId, primaries, scaleTriads, signatureOf, spell } from "./engine/scales";
 import { formOf, isRow, reflectSpelled, rowPcs, shapeOf } from "./engine/rows";
 import { commonTriads } from "./engine/homes";
+import { DOORS, World, WORLDS, dress, seam, worldsMusic } from "./engine/worlds";
+import { readMusic } from "./engine/music";
 import { describe as say } from "./engine/describe";
 
 const m = (t: string) => t.split(" ").map((x) => midiOf(note(x)));
@@ -139,5 +141,31 @@ describe("cells and homes", () => {
   it("finds the chords two keys share", () => {
     expect([1, 2, 3, 6].map((fifths) => commonTriads(0, (fifths * 7) % 12).length)).toEqual([4, 2, 0, 0]);
     expect(commonTriads(0, 2)).toEqual([{ root: 4, q: "m", from: 3, to: 2 }, { root: 7, q: "M", from: 5, to: 4 }]);
+  });
+});
+
+describe("from world to world", () => {
+  const chords = (x: Parameters<typeof readMusic>[0]) => readMusic(x).chords.map((c) => c.map(midiOf));
+  it("opens every door on the right kind of chord", () => {
+    expect(DOORS).toHaveLength(6);
+    for (const d of DOORS) {
+      const [a, , c, e] = chords(d.music);
+      expect(isKind(a, d.from === "משולש" ? "M" : d.from === "ספטאקורד" ? "m7" : "ninth"), d.from).toBe(true);
+      for (const x of [c, e]) expect(isKind(x, d.to === "קוורטות" ? "P4" : "seconds"), `${d.from} ${d.to}`).toBe(true);
+    }
+  });
+  it("dresses every note of the tune as it says, with the tune on top", () => {
+    const kinds = ["Mm", "P4", "seconds", "poly", "fifth"] as const;
+    for (const w of [0, 1, 2, 3, 4] as World[]) for (const n of ["C5", "D5", "E5", "G5", "A5"]) {
+      const x = dress(n, w).join("+").split("+").map((t) => midiOf(note(t))).sort((a, b) => a - b);
+      expect(isKind(x, kinds[w]), `${n} ${WORLDS[w]} ${dress(n, w)}`).toBe(true);
+      expect(x[x.length - 1]).toBe(midiOf(note(n)));
+    }
+  });
+  it("names what stays across a seam", () => {
+    expect(seam(0, [0, 4, 1])).toEqual([]);
+    expect(seam(0, [0, 0, 0])).toEqual([]);
+    expect(seam(1, [0, 4, 1])).toEqual([4]);
+    expect(chords(worldsMusic([0, 4, 1]))).toHaveLength(11);
   });
 });

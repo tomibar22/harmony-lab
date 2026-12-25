@@ -19,6 +19,8 @@ export type Example = Music & {
   mark?: number[];
   /** only in this voice */
   markIn?: VoiceName;
+  /** no line of tension under this one, when its story is another */
+  level?: false;
   /** what is true of it: the tests hold it to that */
   is?: Want[];
   /** and what it breaks on purpose */
@@ -36,7 +38,7 @@ export function Examples({ title, items, curve }: { title: string; items: Exampl
   return (
     <Widget title={title}>
       <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} />
-      <MusicView key={at} music={e} tones={tones} caption={e.credit} about={!e.beat} curve={curve} label={e.label} />
+      <MusicView key={at} music={e} tones={tones} caption={e.credit} about={!e.beat} curve={curve && e.level !== false} label={e.label} />
       <p className="cp-note"><Rich text={e.note} /></p>
     </Widget>
   );
