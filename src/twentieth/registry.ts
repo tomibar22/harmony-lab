@@ -140,9 +140,11 @@ export const TC_UNITS: TcUnitMeta[] = [
     workbook: lazy(() => import("./unit17/Workbook17").then((m) => ({ default: m.Workbook17 }))),
   },
   {
-    id: "18", num: 18, part: 3, ready: false,
+    id: "18", num: 18, part: 3, ready: true,
     title: "פוליטונליות",
     blurb: "שני מרכזים בבת אחת: מרווח ביניהם, הפרדה והתכנסות.",
+    component: lazy(() => import("./unit18/Unit18").then((m) => ({ default: m.Unit18 }))),
+    workbook: lazy(() => import("./unit18/Workbook18").then((m) => ({ default: m.Workbook18 }))),
   },
   {
     id: "19", num: 19, part: 3, ready: false,
