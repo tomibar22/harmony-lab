@@ -134,6 +134,18 @@ export const BB_UNITS: BbUnitMeta[] = [
     component: lazy(() => import("./unit16/Unit16").then((m) => ({ default: m.Unit16 }))),
     workbook: lazy(() => import("./unit16/Workbook16").then((m) => ({ default: m.Workbook16 }))),
   },
-  { id: "17", num: 17, part: 5, ready: false, title: "זוגי ואי־זוגי", blurb: "אותה מנגינה בשני משקלים, וסיום חזק מול סיום חלש." },
-  { id: "18", num: 18, part: 5, ready: false, title: "סינתזה", blurb: "קטע אחד, שני עולמות, וכל הכלים ביחד." },
+  {
+    id: "17", num: 17, part: 5, ready: true,
+    title: "זוגי ואי־זוגי",
+    blurb: "אותה מנגינה בשני משקלים, וסיום חזק מול סיום חלש.",
+    component: lazy(() => import("./unit17/Unit17").then((m) => ({ default: m.Unit17 }))),
+    workbook: lazy(() => import("./unit17/Workbook17").then((m) => ({ default: m.Workbook17 }))),
+  },
+  {
+    id: "18", num: 18, part: 5, ready: true,
+    title: "סינתזה",
+    blurb: "קטע אחד, שני עולמות, וכל הכלים ביחד.",
+    component: lazy(() => import("./unit18/Unit18").then((m) => ({ default: m.Unit18 }))),
+    workbook: lazy(() => import("./unit18/Workbook18").then((m) => ({ default: m.Workbook18 }))),
+  },
 ];

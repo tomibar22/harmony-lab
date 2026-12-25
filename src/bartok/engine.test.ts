@@ -5,8 +5,10 @@ import { midiOf } from "../workbook/pitch";
 import { axisOf, fnOf, tieOf } from "../twentieth/engine/axis";
 import { acousticOf, greekNotes, greekOf, stepsOf } from "../twentieth/engine/greek";
 import { centreOf, isKind } from "../twentieth/engine/kinds";
-import { checkRule } from "../twentieth/engine/rules";
+import { readMusic } from "../twentieth/engine/music";
+import { checkMusic, checkRule } from "../twentieth/engine/rules";
 import { describe as say } from "./engine/describe";
+import { PIECE, READINGS } from "./unit18/piece";
 
 const m = (t: string) => t.split(" ").map((x) => midiOf(note(x)));
 const n = (t: string) => t.split(" ").map((x) => note(x));
@@ -91,5 +93,25 @@ describe("the golden section", () => {
   });
   it("finds the events of the real works within a bar of the section", () => {
     for (const f of SECTIONS) expect(Math.abs(f.event!.at - f.part.len * PHI), f.label).toBeLessThan(1);
+  });
+
+  it("the piece of the last unit is what its five readings say", () => {
+    const cols = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+    const r = readMusic(PIECE);
+    expect(r.onsets.length).toBe(34);
+    expect(r.onsets[19]).toBe(21);
+    const tops = r.chords.map((c) => midiOf(c[c.length - 1]));
+    expect(tops.filter((x) => x === Math.max(...tops))).toEqual([tops[19]]);
+    expect(checkMusic(PIECE, [
+      { rule: "golden", sign: "+", within: 0.5 },
+      { rule: "scale", tonic: "F#", scale: "octatonic", cols: cols(0, 18) },
+      { rule: "scale", tonic: "C", scale: "overtone", cols: cols(19, 33) },
+      { rule: "fn", tonic: "C", are: ["T", "T", "T", "T", "S", "T"], voices: ["b"], cols: [0, 10, 13, 19, 26, 30] },
+    ])).toEqual([]);
+    for (const x of READINGS) {
+      expect(x.brackets[0].from).toBe(0);
+      expect(x.brackets[x.brackets.length - 1].to).toBe(33);
+      x.brackets.slice(1).forEach((b, i) => expect(b.from).toBe(x.brackets[i].to + 1));
+    }
   });
 });
