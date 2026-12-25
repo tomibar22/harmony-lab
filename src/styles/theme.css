@@ -983,7 +983,7 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .bb-ruler .seg.none { visibility: hidden; padding: 0; }
 .bb-ruler .pin { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--accent); transition: left 0.35s var(--ease); }
 .bb-ruler .pin.soft { background: var(--ink-soft); opacity: 0.45; }
-.bb-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 4.2rem); gap: 0.3rem; margin: 1.1rem 0 0.3rem; direction: ltr; }
+.bb-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 4.2rem); gap: 0.3rem; margin: 1.1rem 0 0.8rem; direction: ltr; }
 .bb-row button { padding: 0.55rem 0; border: 1.5px solid var(--line); border-bottom-width: 4px; border-radius: 9px; background: var(--card); color: var(--ink); font: inherit; font-weight: 600; font-size: 0.92rem; cursor: pointer; transition: opacity 0.15s, background 0.15s; }
 @media (max-width: 480px) { .bb-row button { font-size: 0.82rem; } }
 .bb-row .low { border-bottom-color: var(--accent); }
