@@ -52,6 +52,8 @@ export function useNumbers(piece: Piece, numbers: Numbers) {
 }
 const SHORT: Record<Role, string> = { ...ROLE_HE, double: "שכן" };
 
+export const isClose = (piece: { parts: { durs: number[] }[] }) => piece.parts.some((p) => p.durs.includes(1));
+
 export function PieceView({
   piece,
   numbers = false,
@@ -97,6 +99,8 @@ export function PieceView({
   const counted = useNumbers(piece, numbers);
   const under = given ?? counted;
   const clefs = useMemo(() => clefsOf(piece.parts), [piece]);
+  // quick notes stand a little smaller on a phone, so that two bars share a line
+  const close = isClose(piece);
   const above = useMemo(() => {
     const { onsets } = gridOf(voices, barsOf(piece));
     const degrees = (tags ?? []).filter(([, x]) => DEGREE.test(x));
@@ -118,6 +122,7 @@ export function PieceView({
         meter={meterOf(piece)}
         clefs={clefs}
         tight={!("marks" in under) && !marks && !tags}
+        roomy={close}
         bars={barsOf(piece)}
         tones={tones}
         {...under}

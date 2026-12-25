@@ -7,7 +7,7 @@ import { SpelledPitch, diaOf, nameHeOf } from "../../workbook/pitch";
 import { Rich } from "../../workbook/Rich";
 import { HuntShell, ItemProps, Options, Remarks, Task, useChoice } from "../../workbook/writing";
 import { TapKeys } from "../Choice";
-import { PieceView, haltCols, paintPiece, pieceSeq, useNumbers } from "../PieceView";
+import { PieceView, haltCols, isClose, paintPiece, pieceSeq, useNumbers } from "../PieceView";
 import { Piece, readPiece, tieAfter, withNotes } from "../engine/piece";
 import { Remark } from "../engine/species";
 import {
@@ -216,6 +216,7 @@ export function PieceWrite({ item, saveKey, solved, markSolved }: ItemProps & { 
         meter={meterOf(piece)}
         clefs={clefs}
         tight
+        roomy={isClose(model)}
         bars={barsOf(piece)}
         fermatas={haltCols(piece)}
         tones={tones}
@@ -384,6 +385,7 @@ export function PieceLabel({ item, saveKey, solved, markSolved }: ItemProps & { 
         meter={meterOf(piece)}
         clefs={clefs}
         tight={!inWords || once}
+        roomy={isClose(piece)}
         bars={barsOf(piece)}
         fermatas={haltCols(piece)}
         {...(inWords ? { marks: shown, markTones: tone, chosen: open ? byCol : labels } : { numerals: shown, numeralTones: tone })}
