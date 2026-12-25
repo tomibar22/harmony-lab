@@ -234,7 +234,7 @@ export function Unit15() {
           <Score notes={ASC_SKEL} clef="bass" width={380} highlightIndex={ascSkelPlayer.index} ariaLabel="שלד 5-6 עולה" />
         </Widget>
         <Widget
-          title="‏5–6 יורד: הבס גולש מתחת לקול עליון מחכה"
+          title="‏5–6 יורד: הבס גולש מתחת לקול עליון שמחכה"
           foot={
             <PlayButton
               label="נגנו את השלד"

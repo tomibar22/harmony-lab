@@ -285,6 +285,7 @@ section.lesson-section { margin-bottom: 4rem; scroll-margin-top: 5rem; }
 .rn { white-space: nowrap; unicode-bidi: isolate; }
 .rn-long { white-space: normal; }
 .rn .fig { margin: 0 0.06em; }
+.rn-pair { white-space: nowrap; }
 
 /* term / glossary */
 .term {

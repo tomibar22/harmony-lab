@@ -262,7 +262,7 @@ export function Unit06() {
 
       <Section id="doubling" num="6.3" title="הכפלה: ארבעה קולות, שלושה צלילים">
         <p>
-          במשולש שלושה צלילים ובמקהלה ארבעה קולות – מישהו חייב להישיר פעמיים. ברירת המחדל:{" "}
+          במשולש שלושה צלילים ובמקהלה ארבעה קולות – מישהו חייב להכפיל צליל. ברירת המחדל:{" "}
           <b>מכפילים את היסוד</b>, שמחזק את זהות האקורד. ואיסור אחד חד:{" "}
           <em className="hl">לעולם לא מכפילים את הצליל המוביל</em> – יש לו כתובת אחת (הטוניקה), ושני
           עותקים שלו ייצרו בהכרח אוקטבות מקבילות או פתרון שבור.
@@ -290,13 +290,13 @@ export function Unit06() {
           foot={
             <>
               <PlayButton
-                label="השגיאה: 5→5"
+                label="השגיאה: 5 ← 5"
                 events={PARALLEL_BAD.map((n, i) => ({ midi: n.midi, time: i * 1.1, dur: 1.15, idx: i }))}
                 bpm={76}
                 player={parallelPlayer}
               />
               <PlayButton
-                label="התיקון: 5→3 בתנועה נגדית"
+                label="התיקון: 5 ← 3 בתנועה נגדית"
                 ghost
                 events={PARALLEL_GOOD.map((n, i) => ({ midi: n.midi, time: i * 1.1, dur: 1.15, idx: i }))}
                 bpm={76}

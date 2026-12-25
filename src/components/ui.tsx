@@ -65,7 +65,7 @@ function groupArrows(parts: ReactNode[]): ReactNode[] {
         j += 2;
       }
       out.push(
-        <span key={`flow-${i}`} className="rn-flow" dir="ltr">
+        <span key={`flow-${i}`} className={run.length <= 3 ? "rn-flow rn-pair" : "rn-flow"} dir="ltr">
           {run.map((r, ri) => (isValidElement(r) ? cloneElement(r, { key: r.key ?? `f-${ri}` }) : r))}
         </span>
       );

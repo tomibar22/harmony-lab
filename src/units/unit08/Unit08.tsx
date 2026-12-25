@@ -306,7 +306,7 @@ export function Unit08() {
           </p>
         </Widget>
         <Callout label="דקות חשובה">
-          בתוך vii°6 מסתתר הטריטון פה–סי. בפתרון רגיל פה יורדת אל מי – אבל כשהאקורד משמש מעבר צעדי,
+          בתוך vii°6 מסתתר הטריטון פה–סי. בפתרון רגיל פה יורד אל מי – אבל כשהאקורד משמש מעבר צעדי,
           הדין מוקל: <Deg n="4" kind="active" /> רשאית להמשיך מעלה אל <Deg n="5" kind="stable" /> עם כיוון הקו. תנועת
           המעבר, כמו בקונטרפונקט, מרככת את חובות הדיסוננס.
         </Callout>
@@ -338,7 +338,7 @@ export function Unit08() {
           – מגשר בין לה לדו של i6:
         </p>
         <Widget
-          title="‏i–vii°6–i6 בלה מינור – שימו לב לסול הדיאז"
+          title="‏i–vii°6–i6 בלה מינור – שימו לב לסול♯"
           foot={<PlayButton label="נגנו את המהלך" events={chordSeq(MINOR_PASSING, 1.5)} bpm={72} player={minorPlayer} />}
         >
           <SatbScores
