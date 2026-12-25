@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
+import { ExampleWidget } from "../../components/Example";
+import { K331, K331_VAR } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { SeqEvent } from "../../engine/audio";
@@ -278,6 +280,19 @@ export function Unit18() {
           השלד</em> – אילו צלילים שייכים לאקורדים – וכל השאר יסתדר כקישוט. לא כל צליל הוא הרמוניה;
           מי שמבין זאת קורא דף שלם של באך כמו משפט אחד.
         </Callout>
+        <p>
+          מוצרט עושה בדיוק את זה: קודם נושא, ואחריו וריאציה על אותו שלד. עברו בין השתיים והקשיבו למה
+          שנשאר:
+        </p>
+        <ExampleWidget
+          title="מוצרט, סונטה לפסנתר ק. 331, פרק ראשון, ארבע התיבות הראשונות"
+          play="נגנו את הקטע"
+          legend={<span><span className="dot active" />צליל זר לאקורד</span>}
+          tabs={[
+            { he: "הנושא", example: K331, note: "כמעט כל צליל צבוע כאן הוא שכן: הוא יוצא צעד אחד מהצליל שלו וחוזר אליו." },
+            { he: "וריאציה 1", example: K331_VAR, note: "השלד עדיין שם: דו♯–מי, סי–רה, לה–סי. כל צליל שלו עטוף עכשיו בשכנים, וחלקם כרומטיים." },
+          ]}
+        />
       </Section>
 
       <Section id="calm" num="18.2" title="המשפחה השקטה: מעבר, שכן, דילוג">

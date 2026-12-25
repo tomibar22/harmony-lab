@@ -115,3 +115,21 @@ export const MINOR_SIGH: LessonExample = {
   bpm: 72,
   label: "השהיית 4–3 בלה מינור: לה נפתר אל סול♯",
 };
+
+/* from the repertoire */
+/** Bach, BWV 378, "dieweil der müde Leib"; as in the 389 Choralgesänge, no. 240 (the alto repeats its notes for the text). */
+export const BWV378: LessonExample = {
+  key: ["סול", "major"],
+  meter: [4, 4],
+  s: "q D5 | C5 B4 A4 G4 | h A4",
+  a: "q G4 | e G4! F#4 q G4 e G4! F#4 G4 G3 | h D4",
+  t: "q B3 | C4 D4 q. D4 e C#4 | h F#4",
+  b: "q G2 | A2 e B2 C3 q D3 E3 | h D3",
+  rn: "I | . vii°6 I6 . . V . vii°6/V | V",
+  figs: ". | 7 6 . . 4 3 7 6 | .",
+  fermatas: [9],
+  excerpt: true,
+  tight: true,
+  bpm: 72,
+  label: "באך, כורל 378, פסוק אחד",
+};

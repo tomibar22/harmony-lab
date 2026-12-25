@@ -1,6 +1,8 @@
 import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick } from "../../components/Drill";
 import { Callout, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
+import { ExampleWidget } from "../../components/Example";
+import { OP28_4 } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -272,6 +274,15 @@ export function Unit27() {
           האהוב על באך ברגעי צער. וחשוב לקרוא נכון: הספטימות שם הן <em className="hl">השהיות</em> שמקשטות
           סקסט־אקורדים, לא ספטאקורדים – לצליל התחתון אין שום תפקיד של יסוד.
         </p>
+        <p>
+          אצל שופן הקולות לא יורדים יחד. אקורד אחד, i6, מתחיל להחליק מטה, ובכל פעם זזים רק קול אחד או
+          שניים, רובם בחצי טון:
+        </p>
+        <ExampleWidget
+          title="שופן, פרלוד אופ. 28 מס׳ 4, תיבות 1–4"
+          play="נגנו את הקטע"
+          tabs={[{ example: OP28_4, note: "רק האקורד הראשון מסומן. את השאר יוצרת התנועה של הקולות, ולכן הם נשמעים כמו דרך ולא כמו תחנות." }]}
+        />
       </Section>
 
       <Section id="rise" num="27.2" title="‏5–6 עולה – והמשולש המוגדל בתפקיד ראשי">

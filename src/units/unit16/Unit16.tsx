@@ -1,6 +1,8 @@
 import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick } from "../../components/Drill";
 import { Callout, Fig, FigText, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
+import { ExampleWidget } from "../../components/Example";
+import { OP2_1 } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -186,6 +188,14 @@ export function Unit16() {
           הוכחה שהכללים אינם שרירותיים: הם מפרידים בין מקביל שמוחק קולות (מושלמים) למקביל שמעשיר
           אותם (לא־מושלמים).
         </Callout>
+        <p>
+          בטריו של בטהובן השרשרת רצה כמעט ארבע תיבות בלי לעצור. כל 6 מתחת לתווים הוא עוד סקסט־אקורד:
+        </p>
+        <ExampleWidget
+          title="בטהובן, סונטה אופ. 2 מס׳ 1, פרק שלישי, הטריו, תיבות 59–63"
+          play="נגנו את הקטע"
+          tabs={[{ example: OP2_1, note: "שני קולות יוצאים לדרך, והשלישי מצטרף מלמעלה, סקסטה מעל הבס. מכאן כולם זזים יחד עד התו הארוך. שתי הידיים כתובות במפתח סול." }]}
+        />
       </Section>
 
       <Section id="chain" num="16.2" title="הקול הרביעי – אמנות הזיגזג">

@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
+import { ExampleWidget } from "../../components/Example";
+import { OP48_7 } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -251,6 +253,15 @@ export function Unit22() {
             {subForm.note}
           </p>
         </Widget>
+        <p>
+          לה♭ יכול להיכנס גם דרך iiø7. שומאן עושה את זה ב״Ich grolle nicht״, בדיוק על המילה ״לב״:
+          אחרי IV רגיל, לה יורד אל לה♭:
+        </p>
+        <ExampleWidget
+          title="שומאן, ״Ich grolle nicht״, אופ. 48 מס׳ 7, תפקיד הפסנתר, תיבות 1–4"
+          play="נגנו את הקטע"
+          tabs={[{ example: OP48_7, note: "עקבו אחרי הצליל הנמוך ביד ימין: לה, לה♭, סול. קו המנגינה של הזמר לא כתוב כאן." }]}
+        />
       </Section>
 
       <Section id="bvi" num="22.3" title="‏♭VI – הנמנעת שנפתחת לעולם אחר">

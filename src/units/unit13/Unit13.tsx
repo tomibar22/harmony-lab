@@ -1,6 +1,8 @@
 import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick } from "../../components/Drill";
 import { Callout, Deg, FigText, PlayButton, Rn, Section, Term, Widget, usePlayer } from "../../components/ui";
+import { ExampleWidget } from "../../components/Example";
+import { BWV281 } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -231,6 +233,15 @@ export function Unit13() {
         >
           <SatbScores chords={II65_MOVE} marks={II65_MARKS} highlight={ii65Player.index} width={340} label="קדנצה עם ii65" />
         </Widget>
+        <p>
+          בסוף הכורל הזה של באך הספטימה של ii מופיעה פעמיים, ושתיהן באלט: פה מחכה במקומו ויורד אל מי.
+          בפעם השנייה האקורד הוא ii65, רגע לפני הקדנצה:
+        </p>
+        <ExampleWidget
+          title="באך, ״Christus, der ist mein Leben״, כורל BWV 281, הפסוק האחרון"
+          play="נגנו את הקטע"
+          tabs={[{ example: BWV281, note: "הבס מטפס בצעדים מסול עד דו, ו־ii65 הוא המדרגה האחרונה לפני הדומיננטה." }]}
+        />
       </Section>
 
       <Section id="ii7" num="13.3" title="‏ii7 במצב יסודי: שרשרת הקווינטות">

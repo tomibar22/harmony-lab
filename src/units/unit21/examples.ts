@@ -25,3 +25,21 @@ export const TO_IV: LessonExample = {
   bpm: 84,
   label: "מודולציה מדו מז'ור אל פה מז'ור",
 };
+
+/* from the repertoire */
+/** Bach, BWV 302 (Ein feste Burg), two phrases; as in the 389 Choralgesänge, no. 74. */
+export const BWV302: LessonExample = {
+  key: ["רה", "major"],
+  to: [["לה", "major"]],
+  meter: [4, 4],
+  s: "q D4 A4 | B4 C#5 D5 C#5 | e D5 C#5 q B4 A4",
+  a: "e D4 E4 q F#4 | e G4 F#4 q E4 F#4 F#4 | s F#4 G#4 e A4 A4 G#4 q E4",
+  t: "q A3 D4 | D4 A3 A3 A3 | e B3 E4 F#4 E4 q C#4",
+  b: "q F#3 e E3 D3 | q G3 A3 D3 F#3 | e B2 C#3 D3 E3 q A2",
+  rn: "I6 . . I | IV . V I iii=vi | ii vii°6 I6 ii65 V I",
+  fermatas: [7, 14],
+  excerpt: true,
+  tight: true,
+  bpm: 80,
+  label: "באך, אל מצודה בטוחה, כורל 302, שני פסוקים",
+};

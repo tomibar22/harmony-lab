@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick } from "../../components/Drill";
 import { Callout, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
+import { ExampleWidget } from "../../components/Example";
+import { D957_12 } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -371,6 +373,14 @@ export function Unit26() {
           שכל תפקידם קישוט צליל־משותף. הצליל דומיננטי, ההיגיון שכני; האוזן מופתעת, הובלת הקולות
           מיושבת להפליא.
         </p>
+        <p>
+          שוברט פותח כך את ״Am Meer״. לפני שהזמר שר מילה אחת, האקורד המוגדל נפתח פעמיים אל הטוניקה:
+        </p>
+        <ExampleWidget
+          title="שוברט, ״Am Meer״, ד. 957 מס׳ 12, שתי התיבות הראשונות"
+          play="נגנו את הקטע"
+          tabs={[{ example: D957_12, note: "לה♭ יורד אל סול, פה♯ עולה אל סול, ורה♯ עולה אל מי. דו נשאר במקומו למעלה ולמטה." }]}
+        />
       </Section>
 
       <Section id="review" num="26.7" title="נקודות לחזרה">

@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
+import { ExampleWidget } from "../../components/Example";
+import { K331_TURCA } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -378,6 +380,15 @@ export function Unit25() {
           חלק מצלילי הגרמנית עצמה. והמרווח המוגדל רשאי גם לנוע היישר אל הספטימה של V7 במקום אל
           האוקטבה – הפתרון מרומז, והאוזן משלימה.
         </Callout>
+        <p>
+          ברונדו הטורקי מוצרט עושה בדיוק מה שהכלל מבקש. אחרי הגרמנית בא קוורט־סקסט קדנציאלי: פה יורד
+          אל מי בבס, ורה♯ עולה אל מי מעליו:
+        </p>
+        <ExampleWidget
+          title="מוצרט, סונטה לפסנתר ק. 331, ״הרונדו הטורקי״, תיבות 20–24"
+          play="נגנו את הקטע"
+          tabs={[{ example: K331_TURCA, note: "הקוורט־סקסט הראשון עוד לא מגיע אל V. השני, תיבה לפני הסוף, כבר נפתר אל V ואל הבית." }]}
+        />
       </Section>
 
       <Section id="approach" num="25.5" title="הדרכים אל המשפחה – ובס הקינה">

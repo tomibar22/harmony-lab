@@ -59,6 +59,7 @@ export function ExampleWidget({
           key={at}
           voices={read.voices}
           keySig={findKey(...x.key).vex}
+          keyChange={x.turn && { at: x.turn.at, keySig: findKey(...x.turn.key).vex }}
           meter={x.meter}
           bars={read.bars}
           numerals={tokens(x.rn)}

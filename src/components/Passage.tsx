@@ -17,6 +17,7 @@ import {
   StaveTie,
   StemmableNote,
   TickContext,
+  Tuplet,
   Voice,
 } from "vexflow";
 import { playNote } from "../engine/audio";
@@ -57,6 +58,8 @@ export type PassageTap = { col: number; staff: 0 | 1 | null; dia: number };
 type Props = {
   voices: PVoice[];
   keySig: string;
+  /** a new signature from this measure on (counted from 0), which opens a line */
+  keyChange?: { at: number; keySig: string };
   meter?: [number, number];
   /** measure lengths in quarters; omit for unbarred notes */
   bars?: number[];
@@ -114,8 +117,19 @@ const DUR: [number, string, number][] = [
   [0.5, "8", 0],
   [0.375, "16", 1],
   [0.25, "16", 0],
+  [0.125, "32", 0],
 ];
-const vexDur = (d: number) => DUR.find(([q]) => Math.abs(q - d) < 1e-6) ?? DUR[5];
+const plainDur = (d: number) => DUR.find(([q]) => Math.abs(q - d) < 1e-4);
+/** three in the time of two: a third or two thirds of a quarter */
+const isTriplet = (d: number) => !plainDur(d) && !!plainDur(d * 1.5);
+const vexDur = (d: number) => plainDur(d) ?? plainDur(d * 1.5) ?? DUR[5];
+/** an unwritten place in time, of any length */
+const ghost = (d: number) => {
+  const [, vd, dots] = vexDur(d);
+  const g = new GhostNote({ duration: vd, dots });
+  if (isTriplet(d)) g.applyTickMultiplier(2, 3);
+  return g;
+};
 const ACC: Record<number, string> = { [-2]: "bb", [-1]: "b", 0: "n", 1: "#", 2: "##" };
 
 export type Grid = {
@@ -128,7 +142,7 @@ export type Grid = {
   total: number;
 };
 
-const near = (a: number, b: number) => Math.abs(a - b) < 1e-6;
+const near = (a: number, b: number) => Math.abs(a - b) < 1e-5;
 
 /** Where every note stands in time. Shared by the engraver and the editor. */
 export function gridOf(voices: PVoice[], bars?: number[]): Grid {
@@ -140,7 +154,7 @@ export function gridOf(voices: PVoice[], bars?: number[]): Grid {
       return at;
     });
   });
-  const onsets = [...new Set(starts.flat().map((x) => Math.round(x * 1e4) / 1e4))].sort((a, b) => a - b);
+  const onsets = [...new Set(starts.flat().map((x) => Math.round(x * 1e6) / 1e6))].sort((a, b) => a - b);
   const cols = starts.map((v) => v.map((t) => onsets.findIndex((o) => near(o, t))));
   const total = Math.max(...voices.map((v) => v.notes.reduce((s, n) => s + n.dur, 0)));
   const measures: Grid["measures"] = [];
@@ -166,7 +180,7 @@ type SystemBox = {
 };
 
 export function Passage(props: Props) {
-  const { voices, keySig, meter, bars, highlight, label } = props;
+  const { voices, keySig, keyChange, meter, bars, highlight, label } = props;
   const hostRef = useRef<HTMLDivElement>(null);
   const [cssWidth, setCssWidth] = useState(0);
   const theme = useThemeVersion();
@@ -186,7 +200,7 @@ export function Passage(props: Props) {
   }, []);
 
   const sig = JSON.stringify([
-    voices, keySig, meter, bars, props.numerals, props.numeralTones, props.numeralKeys, props.figures, props.degrees,
+    voices, keySig, keyChange, meter, bars, props.numerals, props.numeralTones, props.numeralKeys, props.figures, props.degrees,
     props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas, props.roomy, props.tight, props.clefs, props.levelBeams, props.excerpt,
   ]);
 
@@ -218,7 +232,8 @@ export function Passage(props: Props) {
     const TOP = BOTTOM.map((b) => b + 8);
     const pad = barred ? PAD_L : props.tight ? 13 : 6;
     const durOf = (c: number) => (onsets[c + 1] ?? total) - onsets[c];
-    const alters = signatureAlters(keySig);
+    const turn = keyChange && measures[keyChange.at];
+    const sigOf = (m: Grid["measures"][number]) => (turn && m.start >= turn.start ? keyChange!.keySig : keySig);
     const staves = [...new Set(voices.map((v) => v.staff))].sort() as (0 | 1)[];
     // three, six, nine or twelve eighths are felt in dotted quarters
     const beatLength = meter && meter[1] === 8 && meter[0] % 3 === 0 ? 1.5 : 1;
@@ -237,9 +252,9 @@ export function Passage(props: Props) {
           const dir = v.stem ?? (d >= (BOTTOM[staff] + TOP[staff]) / 2 ? -1 : 1);
           const arc = props.tight && props.marks && n.tie && dir === -1 ? 9 : 0; // words stand clear of a tie
           const reach = (d - TOP[staff]) * 5 + (dir === 1 ? stem : 0) + 6 + arc;
-          const above = n.trill || (vi === 0 && props.fermatas?.[cols[vi][ni]]);
+          const above = n.trill || isTriplet(n.dur) || (vi === 0 && props.fermatas?.[cols[vi][ni]]);
           up = Math.max(up, above ? Math.max(reach, 6) + 20 : reach);
-          down = Math.max(down, (BOTTOM[staff] - low) * 5 + (dir === -1 || props.levelBeams ? stem + (props.levelBeams ? 8 : 0) : 0) + 6);
+          down = Math.max(down, (BOTTOM[staff] - low) * 5 + (dir === -1 || props.levelBeams ? stem + (props.levelBeams ? 8 : 0) : 0) + (n.more ? 11 : 6));
         });
       });
       return { up, down };
@@ -273,6 +288,33 @@ export function Passage(props: Props) {
     const begFirst = probe(true);
     const begRest = probe(false);
     const X0 = staves.length > 1 ? 15 : 4;
+    /** two chords on one staff that touch: the lower one stands beside the upper */
+    const BESIDE = 14;
+    const beside = (c: number, staff: 0 | 1) => {
+      const [upper, lower] = ([1, -1] as const).map((stem) => {
+        const vi = voices.findIndex((v) => v.staff === staff && v.stem === stem);
+        const n = vi < 0 ? undefined : voices[vi].notes[cols[vi].indexOf(c)];
+        return n?.p && n.more ? [n.p, ...n.more].map(diaOf) : [];
+      });
+      return upper.some((u) => lower.some((l) => Math.abs(u - l) === 1));
+    };
+    /** how far the signs before a chord, or its grace note, reach to the left */
+    const before = (c: number) => {
+      let need = 0;
+      voices.forEach((v, vi) => {
+        const n = v.notes[cols[vi].indexOf(c)];
+        if (!n?.p || !barred || !props.tight) return;
+        if (n.grace) need = Math.max(need, 16);
+        const all = [n.p, ...(n.more ?? [])];
+        const m = measures.find((x) => c >= x.first && c <= x.last)!;
+        const dense = m.last - m.first >= 11;
+        if (!n.more && !dense) return;
+        const signs = all.filter((p) => p.alter !== signatureAlters(sigOf(m))[p.letter]).length;
+        const second = all.some((p) => all.some((q) => diaOf(q) === diaOf(p) + 1));
+        need = Math.max(need, signs > 1 ? signs * 9 : signs && second ? 12 : signs && dense ? 9 : 0);
+      });
+      return need;
+    };
     /** a column is never narrower than its numeral: "vii°65/III" needs room */
     const wide = (c: number) => {
       const text = barred && !props.roomy ? "" : (props.numerals?.[c] ?? "").split("=")[0];
@@ -282,11 +324,12 @@ export function Passage(props: Props) {
       if (barred) for (let k = c + 1; k < onsets.length && !props.numerals?.[k]; k++) need -= colWidth(durOf(k));
       // two voices ending on one note stand side by side, clear of the double bar
       const twin = props.tight && barred && c === onsets.length - 1 && voices.some((v, i) => voices.some((u, j) => j < i && u.staff === v.staff && samePlace(u.notes[u.notes.length - 1]?.p, v.notes[v.notes.length - 1]?.p)));
-      return Math.max(props.tight ? (barred ? 28 : 23) : colWidth(durOf(c)), need) + (twin ? (durOf(c) >= 4 ? 24 : 12) : 0);
+      const next = barred && measures.some((m) => m.first === c + 1) ? 0 : before(c + 1);
+      return Math.max(props.tight ? (barred ? 28 : 23) : colWidth(durOf(c)), need) + next + (staves.some((st) => beside(c, st)) ? BESIDE + 6 : 0) + (twin ? (durOf(c) >= 4 ? 24 : 12) : 0);
     };
     // a grace note on the first beat stands between the barline and its note
     const padOf = (m: Grid["measures"][number]) =>
-      pad + (voices.some((v, vi) => v.notes.some((n, ni) => n.grace && cols[vi][ni] === m.first)) ? 16 : 0);
+      pad + Math.max(voices.some((v, vi) => v.notes.some((n, ni) => n.grace && cols[vi][ni] === m.first)) ? 16 : 0, before(m.first));
     const natural = (m: Grid["measures"][number]) => {
       let w = padOf(m);
       for (let c = m.first; c <= m.last; c++) w += wide(c);
@@ -300,15 +343,16 @@ export function Passage(props: Props) {
     // an upbeat stays on one line with its bar, even if the notes get a little smaller
     if (props.roomy && measures.length > 1 && measures[0].len < measures[1].len) {
       const need = used + (natural(measures[0]) + natural(measures[1])) * SQUEEZE + 6;
-      scale = Math.max(0.9, Math.min(scale, cssWidth / need));
+      scale = Math.max(props.tight ? 0.85 : 0.9, Math.min(scale, cssWidth / need));
     }
     // a busy bar that would not fit the page is drawn smaller
-    if (props.levelBeams) scale = Math.max(0.7, Math.min(scale, (cssWidth - 6) / Math.max(...measures.map((m, i) => X0 + (i ? begRest : begFirst) + natural(m) * SQUEEZE))));
+    const busy = props.tight && barred && measures.some((m) => m.last - m.first >= 11);
+    if (props.levelBeams || busy) scale = Math.max(busy ? 0.85 : 0.7, Math.min(scale, (cssWidth - 6) / Math.max(...measures.map((m, i) => X0 + (i ? begRest : begFirst) + natural(m) * SQUEEZE))));
     const W = cssWidth / scale;
     const limit = W - 5;
     for (const m of measures) {
       const w = natural(m) * SQUEEZE;
-      if (row.length && used + w > limit) {
+      if (row.length && (used + w > limit || m === turn)) {
         systems.push(row);
         row = [];
         used = X0 + begRest;
@@ -334,6 +378,7 @@ export function Passage(props: Props) {
     const boxes: SystemBox[] = [];
     const noteOf: (StaveNote | null)[][] = voices.map((v) => v.notes.map(() => null));
     const systemOfCol = new Map<number, number>();
+    let tripletBar: number | null = null;
 
     let y = 2;
     systems.forEach((sys, si) => {
@@ -367,7 +412,7 @@ export function Passage(props: Props) {
           const st = new Stave(x, top - 40, w);
           if (mi === 0) {
             st.addClef(clefs[staff]);
-            st.addKeySignature(keySig);
+            st.addKeySignature(sigOf(m));
             if (si === 0 && meter && barred) st.addTimeSignature(`${meter[0]}/${meter[1]}`);
           }
           const final = isLast && mi === sys.length - 1 && !props.excerpt;
@@ -391,6 +436,8 @@ export function Passage(props: Props) {
         const all: Voice[] = [];
         const byStaff: { stave: Stave; voices: Voice[] }[] = pair.map((stave) => ({ stave, voices: [] }));
         const beams: Beam[] = [];
+        const tuplets: Tuplet[] = [];
+        const alters = signatureAlters(sigOf(m));
         const state = pair.map(() => new Map<number, number>()); // accidentals in force
         const fresh: { col: number; staffIdx: number; sn: StaveNote; p: SpelledPitch; at: number }[] = [];
 
@@ -398,10 +445,11 @@ export function Passage(props: Props) {
           const staffIdx = staves.indexOf(v.staff);
           const ticks: StemmableNote[] = [];
           let group: StaveNote[] = [];
+          let triplet: StaveNote[] = [];
           let groupBeat = -1;
           const flush = () => {
             if (group.length > 1) {
-              const beam = new Beam(group, !!props.levelBeams && !v.stem);
+              const beam = new Beam(group, (!!props.levelBeams || group.some((g) => g.getKeys().length > 1 || g.getStemDirection() !== group[0].getStemDirection())) && !v.stem);
               if (props.levelBeams) beam.renderOptions.flatBeams = true;
               beams.push(beam);
             }
@@ -413,7 +461,7 @@ export function Passage(props: Props) {
             const [, vd, dots] = vexDur(n.dur);
             if (!n.p && !n.rest) {
               flush();
-              ticks.push(new GhostNote({ duration: vd, dots }));
+              ticks.push(ghost(n.dur));
               return;
             }
             const sn = n.rest
@@ -425,6 +473,7 @@ export function Passage(props: Props) {
                   clef: clefs[v.staff],
                   ...(v.stem ? { stemDirection: v.stem } : { autoStem: true }),
                 });
+            if (v.stem === -1 && beside(c, v.staff)) sn.setXShift(BESIDE);
             if (dots) Dot.buildAndAttach([sn], { all: true });
             if (vi === 0 && props.fermatas?.[c] && n.p) sn.addModifier(new Articulation("a@a").setPosition(Modifier.Position.ABOVE), 0);
             if (n.trill) sn.addModifier(new Ornament("tr"), 0);
@@ -433,6 +482,16 @@ export function Passage(props: Props) {
               sn.addModifier(new GraceNoteGroup([small], true), 0);
             }
             ticks.push(sn);
+            if (isTriplet(n.dur)) {
+              triplet.push(sn);
+              if (triplet.length === 3) {
+                // the number stands in the first bar of the figure only
+                const t = new Tuplet(triplet, { numNotes: 3, notesOccupied: 2, bracketed: false });
+                if (tripletBar === null) tripletBar = m.first;
+                if (tripletBar === m.first) tuplets.push(t);
+                triplet = [];
+              }
+            }
             if (n.rest) {
               flush();
               return;
@@ -442,7 +501,7 @@ export function Passage(props: Props) {
               .sort((p, q) => diaOf(p) - diaOf(q))
               .forEach((p, at) => fresh.push({ col: c, staffIdx, sn, p, at }));
             const beat = Math.floor((onsets[c] - m.start) / beatLength + 1e-6);
-            if (n.dur < 1) {
+            if (vexDur(n.dur)[0] < 1) {
               if (beat !== groupBeat) flush();
               groupBeat = beat;
               group.push(sn);
@@ -476,8 +535,7 @@ export function Passage(props: Props) {
         const spine = new Voice({ numBeats: 4, beatValue: 4 }).setMode(Voice.Mode.SOFT);
         const spineTicks: GhostNote[] = [];
         for (let c = m.first; c <= m.last; c++) {
-          const [, vd, dots] = vexDur(durOf(c));
-          spineTicks.push(new GhostNote({ duration: vd, dots }));
+          spineTicks.push(ghost(durOf(c)));
         }
         spine.addTickables(spineTicks);
 
@@ -492,6 +550,7 @@ export function Passage(props: Props) {
         });
         byStaff.forEach(({ stave, voices: vs }) => vs.forEach((voice) => voice.draw(ctx, stave)));
         beams.forEach((b) => b.setContext(ctx).draw());
+        tuplets.forEach((t) => t.setTupletLocation(t.getNotes()[0].getStemDirection()).setContext(ctx).draw());
         x += w;
       });
 

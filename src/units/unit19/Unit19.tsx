@@ -1,7 +1,7 @@
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Fig, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { ExampleWidget } from "../../components/Example";
-import { ANATOMY, ANTICIPATION, CHAIN_76, MINOR_SIGH, SUS_43, SUS_76, SUS_98, SUS_BASS } from "./examples";
+import { ANATOMY, ANTICIPATION, BWV378, CHAIN_76, MINOR_SIGH, SUS_43, SUS_76, SUS_98, SUS_BASS } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -184,6 +184,15 @@ export function Unit19() {
           play="נגנו את השרשרת"
           legend={<span><span className="dot active" />דיסוננס</span>}
           tabs={[{ example: CHAIN_76 }]}
+        />
+        <p>
+          באך מכניס את שתי המשפחות לפסוק אחד: 7–6, אחר כך 4–3, ושוב 7–6. קראו את הספרות מתחת לתווים
+          והקשיבו לכל מתח ופתרון:
+        </p>
+        <ExampleWidget
+          title="באך, ״Mein Augen schließ ich jetzt״, כורל BWV 378, פסוק אחד"
+          play="נגנו את הקטע"
+          tabs={[{ example: BWV378, note: "האלט שר את הצליל המושהה פעם נוספת, בגלל הברה חדשה בטקסט. זו אותה השהיה, רק בלי קשת." }]}
         />
       </Section>
 

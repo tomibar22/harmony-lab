@@ -34,3 +34,18 @@ export const RISING_FIFTHS: LessonExample = {
   bpm: 88,
   label: "סקוונצה של קווינטות עולות: I–V, ii–vi, iii, ויציאה אל IV–V–I",
 };
+
+/* from the repertoire */
+/** Mozart, Sonata K. 545, first movement, bars 18-21. */
+export const K545: LessonExample = {
+  key: ["סול", "major"],
+  meter: [4, 4],
+  s: "q D6 s - D6 B5 G5 q E5 s - E5 G5 E5 | q C6 s - C6 A5 F#5 q D5 s - D5 F#5 D5 | q B5 s - B5 G5 E5 q C5 s - C5 E5 C5 | q A5 s - A5 F#5 D5 q B4 s - G5 D5 B4",
+  b: "s - B3 D4 G4 q B4 s - C4 E4 G4 q C5 | s - A3 C4 F#4 q A4 s - B3 D4 F#4 q B4 | s - G3 B3 E4 q G4 s - A3 C4 E4 q A4 | s - F#3 A3 D4 q F#4 s - G3 B3 D4 q G4",
+  rn: "I6 . . . . . . . IV . . . . . . . | vii°6 . . . . . . . iii . . . . . . . | vi6 . . . . . . . ii . . . . . . . | V6 . . . . . . . I . . . . . . .",
+  clefs: ["treble", "treble"],
+  excerpt: true,
+  tight: true,
+  bpm: 96,
+  label: "מוצרט, סונטה בדו מז'ור, פרק ראשון, תיבות 18 עד 21",
+};

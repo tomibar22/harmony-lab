@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
+import { ExampleWidget } from "../../components/Example";
+import { OP27_2 } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -368,6 +370,15 @@ export function Unit24() {
           מהטוניקה היישר אליו – ואף מותר <em className="hl">לטוניקז</em> אותו: לתת לו דומיננטה
           משלו, להשתהות בו – ואז להמשיך, כרגיל, אל V.
         </p>
+        <p>
+          את הדרך השנייה שומעים כבר בתיבה השלישית של ״אור הירח״. הבס יורד מלה אל פה♯, ו־VI מוביל אל
+          ♭II6 ומשם אל V7:
+        </p>
+        <ExampleWidget
+          title="בטהובן, סונטה אופ. 27 מס׳ 2, ״אור הירח״, פרק ראשון, תיבות 1–5"
+          play="נגנו את הקטע"
+          tabs={[{ example: OP27_2, note: "עקבו אחרי הצליל האמצעי בטריולות: רה יורד אל סי♯, טרצה מוקטנת, וממנו עולה אל דו♯." }]}
+        />
       </Section>
 
       <Section id="positions" num="24.4" title="שלושת המצבים – ואחד ששולט">

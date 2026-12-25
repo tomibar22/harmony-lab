@@ -2,7 +2,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Fig, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { ExampleWidget } from "../../components/Example";
-import { FALLING_THIRDS, RISING_FIFTHS } from "./examples";
+import { FALLING_THIRDS, K545, RISING_FIFTHS } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -212,6 +212,15 @@ export function Unit15() {
           אבל בתוך סקוונצה האוזן שומעת את התבנית, לא את האקורד הבודד: המודל החוזר מכשיר את מה
           שבמשפט רגיל היה צורם. הרישיון תקף בתחומי הסקוונצה – ופג ברגע שהיא נגמרת.
         </Callout>
+        <p>
+          אצל מוצרט המעגל רץ בשש־עשריות. כל תיבה פותחת בהיפוך ראשון וממשיכה למצב יסודי, ולכן הבס כמעט
+          לא קופץ: סי–דו, לה–סי, סול–לה, פה♯–סול:
+        </p>
+        <ExampleWidget
+          title="מוצרט, סונטה לפסנתר ק. 545, פרק ראשון, תיבות 18–21"
+          play="נגנו את הקטע"
+          tabs={[{ example: K545, note: "הסונטה בדו מז'ור, אבל בנקודה הזאת המוזיקה כבר בסול מז'ור. שתי הידיים כתובות במפתח סול." }]}
+        />
       </Section>
 
       <Section id="skeleton" num="15.2" title="הסוד ההנדסי: תבנית 5–6">

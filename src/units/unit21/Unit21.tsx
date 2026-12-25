@@ -2,7 +2,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick } from "../../components/Drill";
 import { Callout, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { ExampleWidget } from "../../components/Example";
-import { TO_IV, TO_VI } from "./examples";
+import { BWV302, TO_IV, TO_VI } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -228,6 +228,15 @@ export function Unit21() {
           שימו לב מה קורה באקורד הציר: שום דבר. אין סימן, אין צליל חדש – לה מינור רגיל לגמרי. זה
           כל היופי: הדלת נראית כמו קיר עד שעוברים בה. רק הפה♯ שאחריה מגלה, בדיעבד, שכבר יצאנו.
         </Callout>
+        <p>
+          אותו מסע אצל באך, מרה מז'ור אל לה מז'ור. הפסוק הראשון נסגר ברה. האקורד הבא הוא iii של רה
+          ו־vi של לה, וממנו הדרך כבר מובילה אל הבית החדש:
+        </p>
+        <ExampleWidget
+          title="באך, ״Ein feste Burg ist unser Gott״, כורל BWV 302, שני פסוקים"
+          play="נגנו את הקטע"
+          tabs={[{ example: BWV302, note: "הצליל שמגלה את המעבר הוא סול♯. חפשו אותו באלט, בתחילת התיבה האחרונה." }]}
+        />
       </Section>
 
       <Section id="return" num="21.4" title="הדרך הביתה – פה♮ אחד">

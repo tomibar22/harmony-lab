@@ -2,7 +2,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { ExampleWidget } from "../../components/Example";
-import { DIM_MAJOR, DIM_MINOR } from "./examples";
+import { BWV153, DIM_MAJOR, DIM_MINOR } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -225,6 +225,15 @@ export function Unit20() {
         >
           <SatbScores chords={VofV_MOVE} marks={VofV_MARKS} highlight={vvPlayer.index} width={340} label="דומיננטה משנית של V" />
         </Widget>
+        <p>
+          באך שומר את השגריר לסוף הפסוק. קודם הבס שר פה טבעי, ובתיבה שאחריה פה♯ שעולה אל סול. בסופרן,
+          דו הוא הספטימה, והוא יורד אל סי:
+        </p>
+        <ExampleWidget
+          title="באך, ״Ach Gott, wie manches Herzeleid״, הכורל מקנטטה 153, הפסוק האחרון"
+          play="נגנו את הקטע"
+          tabs={[{ example: BWV153, note: "הדומיננטה הראשונה פונה אל vi, וזה עוד לא הסוף. את הדרך אל הקדנצה האמיתית פותח V65/V." }]}
+        />
       </Section>
 
       <Section id="viv" num="20.3" title="‏V7/IV – הטוניקה מחליפה כובע">

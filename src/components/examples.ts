@@ -11,10 +11,13 @@ export type LessonExample = {
   key: [string, Mode];
   /** keys the pivot chords lead to */
   to?: [string, Mode][];
+  /** a new key signature from this measure on (counted from 0), on a new line */
+  turn?: { at: number; key: [string, Mode] };
   meter?: [number, number];
   /** "h E5 C5~ | C5! q B4 A4 | w -": a value holds until the next one,
    *  "~" ties to the next note, "!" marks a dissonance, "-" is a rest,
    *  "(C5)B4" has a grace note, "F5^G5" is a trill,
+   *  "3e" is an eighth of a triplet,
    *  "D5+B4+F4" is a chord on one stem, "_" is an unwritten silence of a voice */
   s?: string;
   a?: string;
@@ -40,7 +43,7 @@ export type LessonExample = {
   label: string;
 };
 
-const UNIT: Record<string, number> = { w: 4, h: 2, q: 1, e: 0.5, s: 0.25 };
+const UNIT: Record<string, number> = { w: 4, h: 2, q: 1, e: 0.5, s: 0.25, t: 0.125 };
 
 type VoiceLine = { notes: PNote[]; tones: (CellTone | null)[]; bars: number[] };
 
@@ -54,9 +57,9 @@ export function readVoice(text: string): VoiceLine {
       bars.push(0);
       continue;
     }
-    const value = /^([whqes])(\.?)$/.exec(w);
+    const value = /^(3?)([whqest])(\.?)$/.exec(w);
     if (value) {
-      dur = UNIT[value[1]] * (value[2] ? 1.5 : 1);
+      dur = (UNIT[value[2]] * (value[3] ? 1.5 : 1) * (value[1] ? 2 : 3)) / 3;
       continue;
     }
     const m = /^(?:\(([^)]+)\))?(-|_|[A-G](?:##?|bb?)?\d)((?:\+[A-G](?:##?|bb?)?\d)*)(?:\^([A-G](?:##?|bb?)?\d))?(!?)(~?)$/.exec(w);
@@ -72,7 +75,7 @@ export function readVoice(text: string): VoiceLine {
     tones.push(mark ? "mark" : null);
     bars[bars.length - 1] += dur;
   }
-  return { notes, tones, bars };
+  return { notes, tones, bars: bars.map((b) => Math.round(b * 1e6) / 1e6) };
 }
 
 export type ReadExample = {

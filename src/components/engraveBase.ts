@@ -7,7 +7,8 @@ export function cssVar(name: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 
-/** Bumps whenever the theme changes, so engraved colours get refreshed. */
+/** Bumps whenever the theme changes, so engraved colours get refreshed,
+ *  and when a font arrives late, so numerals are measured again. */
 export function useThemeVersion(): number {
   const [v, setV] = useState(0);
   useEffect(() => {
@@ -16,9 +17,11 @@ export function useThemeVersion(): number {
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     mq.addEventListener("change", bump);
+    document.fonts?.addEventListener("loadingdone", bump);
     return () => {
       mo.disconnect();
       mq.removeEventListener("change", bump);
+      document.fonts?.removeEventListener("loadingdone", bump);
     };
   }, []);
   return v;

@@ -1,6 +1,8 @@
 import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick } from "../../components/Drill";
 import { Callout, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
+import { ExampleWidget } from "../../components/Example";
+import { OP25_1 } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -265,6 +267,15 @@ export function Unit28() {
           <em className="hl">תפקיד</em> שהאוזן שומעת גם אם הכתיב מסתיר אותו. המודולציות הבאות בנויות
           על האמיתית.
         </Callout>
+        <p>
+          והנה שומאן עצמו, ב״Widmung״. לה♭ מרחף למעלה מעל לה♭ מז'ור. בתיבה הבאה הוא כתוב סול♯,
+          ומתחתיו כבר מי מז'ור:
+        </p>
+        <ExampleWidget
+          title="שומאן, ״Widmung״, אופ. 25 מס׳ 1, תפקיד הפסנתר, תיבות 13–15"
+          play="נגנו את הקטע"
+          tabs={[{ example: OP25_1, note: "מי מז'ור הוא ♭VI של לה♭ מז'ור בכתיב נוח לקריאה. מי נשאר בבס לאורך שתי התיבות החדשות." }]}
+        />
       </Section>
 
       <Section id="chameleon" num="28.3" title="הזיקית: °7 אחד, ארבעה עולמות">

@@ -1,5 +1,7 @@
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Fig, FigText, PlayButton, Section, Widget, usePlayer } from "../../components/ui";
+import { ExampleWidget } from "../../components/Example";
+import { D531 } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -206,6 +208,15 @@ export function Unit17() {
         >
           <SatbScores chords={NEIGHBOR} marks={NEIGHBOR_MARKS} highlight={nbrPlayer.index} width={320} label="6/4 שכן מעל בס טוניקה" />
         </Widget>
+        <p>
+          בפתיחה של ״העלמה והמוות״ שוברט עושה את זה במינור. רה מוחזק בבס, ומעליו לה עולה אל סי♭ ופה
+          אל סול, וחוזרים:
+        </p>
+        <ExampleWidget
+          title="שוברט, ״Der Tod und das Mädchen״, ד. 531, הפתיחה, תיבות 5–8"
+          play="נגנו את הקטע"
+          tabs={[{ example: D531, note: "תיבה לפני הסוף מופיע גם הקוורט־סקסט הקדנציאלי, בדרך אל V. אקורד בלי סימון נולד מצלילים עוברים. שתי הידיים כתובות במפתח פה." }]}
+        />
       </Section>
 
       <Section id="arpeggio" num="17.4" title="ה־6/4 המפורק – והמפגש עם הקדנציאלי">

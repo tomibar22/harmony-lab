@@ -1,6 +1,8 @@
 import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, FigText, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
+import { ExampleWidget } from "../../components/Example";
+import { BWV184 } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -262,6 +264,15 @@ export function Unit14() {
           דומיננטי</em>. אותו סי, בתוך V – מתח שחייב פתרון; בתוך iii – קומה שלישית של אקורד, שמותר
           לה לרדת עם המלודיה. הצליל לא השתנה; ההקשר כן.
         </Callout>
+        <p>
+          באך פותח כורל שלם בירידה הזאת. הסופרן יורד מרה אל לה, ו־iii מחכה לו בדיוק ברגע שהצליל
+          המוביל דו♯ יורד במקום לעלות:
+        </p>
+        <ExampleWidget
+          title="באך, ״O Herre Gott, dein göttlich Wort״, הכורל מקנטטה 184, הפסוק הראשון"
+          play="נגנו את הקטע"
+          tabs={[{ example: BWV184, note: "הדומיננטה הראשונה פונה אל vi, סיום נמנע קטן. רק הדומיננטה השנייה מגיעה הביתה." }]}
+        />
       </Section>
 
       <Section id="minor" num="14.3" title="‏III במינור – שער הסולם הרלטיבי">

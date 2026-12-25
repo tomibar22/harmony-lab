@@ -3,7 +3,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { ExampleWidget } from "../../components/Example";
-import { VII_MAJOR, VII_MINOR } from "./examples";
+import { OP28_7, VII_MAJOR, VII_MINOR } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -318,6 +318,15 @@ export function Unit23() {
           ההרמוניה – ולכן מותר להן, לא פעם, להישאר תלויות באוויר בלי פתרון כלל, כש<Deg n="5" /> ממילא
           נשמעת מתחתן.
         </Callout>
+        <p>
+          בסוף הפרלוד הקטן של שופן הנונה פה♯ כבר נמצאת בקול העליון שני אקורדים קודם. ואז הבס מתחלף
+          תחתיה, והיא נעשית נונה:
+        </p>
+        <ExampleWidget
+          title="שופן, פרלוד אופ. 28 מס׳ 7, תיבות 13–16"
+          play="נגנו את הקטע"
+          tabs={[{ example: OP28_7, note: "הנונה לא יורדת אל מי. המנגינה עוזבת אותה, ו־V7 ממשיך לבדו אל הטוניקה." }]}
+        />
       </Section>
 
       <Section id="colors" num="23.3" title="נונה גדולה, נונה קטנה – ולה♭ שחוזר">

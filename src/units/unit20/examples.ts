@@ -23,3 +23,20 @@ export const DIM_MINOR: LessonExample = {
   bpm: 84,
   label: "ספטאקורד מוקטן משני אל V בלה מינור",
 };
+
+/* from the repertoire */
+/** Bach, BWV 153/9, last phrase; as in the 389 Choralgesänge, no. 9. */
+export const BWV153: LessonExample = {
+  key: ["דו", "major"],
+  meter: [3, 4],
+  s: "q C5 D5 E5 | h D5 q C5 | C5 h B4 | h. C5",
+  a: "q G4 B4 C5 | C5 B4 E4 | A4 h G4 | h. G4",
+  t: "q C4 F3 G3 | A3 B3 C4 | D4 h D4 | h. E4",
+  b: "q E3 D3 C3 | F3 G3 A3 | F#3 G3 G2 | h. C3",
+  rn: "I6 vii°6 I | ii65 V vi | V65/V V . | I",
+  fermatas: [9],
+  excerpt: true,
+  tight: true,
+  bpm: 92,
+  label: "באך, הכורל מקנטטה 153, הפסוק האחרון",
+};
