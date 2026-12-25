@@ -458,7 +458,7 @@ function checkCrossRelation({ a, b, sa, sb, i }: Step): Violation[] {
       severity: outer(from) || outer(to) ? "error" : "warning",
       chordIndex: i,
       voices: [from, to],
-      message: `יחס צולב: ${nameHeOf(a[from])} ${inHe(from)} ואחריו ${nameHeOf(b[to])} ${inHe(to)} - עדיף חצי הטון באותו קול`,
+      message: `הצלבה כרומטית: ${nameHeOf(a[from])} ${inHe(from)} ואחריו ${nameHeOf(b[to])} ${inHe(to)} - עדיף חצי הטון באותו קול`,
     });
   }
   return out;

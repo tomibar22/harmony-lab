@@ -301,11 +301,34 @@ export function Callout({ label, children, insight }: { label: string; children:
 
 /* ---------- glossary term: Hebrew + inline English gloss, hover for the definition ---------- */
 export function Term({ he, en, def }: { he: string; en: string; def: string }) {
+  const tip = useRef<HTMLSpanElement>(null);
+
+  // keep the bubble inside the screen: near an edge it slides sideways
+  useEffect(() => {
+    const place = () => {
+      const el = tip.current;
+      if (!el) return;
+      el.style.transition = "none"; // measure the resting place, not a frame of the animation
+      el.style.setProperty("--shift", "0px");
+      const r = el.getBoundingClientRect();
+      const room = document.documentElement.clientWidth - 8;
+      const shift = r.left < 8 ? 8 - r.left : r.right > room ? room - r.right : 0;
+      el.style.setProperty("--shift", `${Math.round(shift)}px`);
+      el.getBoundingClientRect();
+      el.style.transition = "";
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(document.documentElement);
+    void document.fonts?.ready.then(place);
+    return () => ro.disconnect();
+  }, []);
+
   return (
     <span className="term" tabIndex={0}>
       <span className="term-he">{he}</span>
       <span className="term-en" dir="ltr">{en}</span>
-      <span className="tip" role="tooltip"><FigText text={def} /></span>
+      <span className="tip" role="tooltip" ref={tip}><FigText text={def} /></span>
     </span>
   );
 }

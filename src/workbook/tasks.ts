@@ -421,7 +421,7 @@ export const RULE_HE: Record<RuleId, string> = {
   melodic: "מרווח מלודי אסור",
   "melodic-leap": "קפיצה בקול פנימי",
   "unequal-fifths": "קווינטה מוקטנת אל זכה",
-  "cross-relation": "יחס צולב",
+  "cross-relation": "הצלבה כרומטית",
   borrowed: "הצליל השאול לא נפתר",
   "six-four": "6/4 שלא נפתר נכון",
   "chromatic-tone": "צליל כרומטי לא מטופל",
