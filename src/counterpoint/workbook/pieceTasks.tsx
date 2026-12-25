@@ -71,7 +71,7 @@ function useWork(key: string, item: WriteItem): [Piece, (p: Piece) => void, () =
   const [piece, setPiece] = useState<Piece>(() => {
     try {
       const old = JSON.parse(localStorage.getItem(key) ?? "null") as { notes: (SpelledPitch | null)[]; durs: number[] }[] | null;
-      const total = fresh.bars * fresh.bar;
+      const total = fresh.parts[0].durs.reduce((a, b) => a + b, 0);
       const fits =
         Array.isArray(old) &&
         old.length === fresh.parts.length &&

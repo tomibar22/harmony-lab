@@ -4,6 +4,8 @@ import { Player, PlayButton, usePlayer } from "../components/ui";
 import { passageSeq } from "../workbook/passage";
 import { midiOf } from "../workbook/pitch";
 import { vertical } from "../engine/counterpoint";
+import { displayLabel } from "../engine/chords";
+import { chordsIn } from "./engine/chorale";
 import { Piece } from "./engine/piece";
 import { lengthOf } from "./engine/surface";
 import { Remark, Role, analyse } from "./engine/species";
@@ -30,6 +32,7 @@ export type Numbers = "intervals" | "figures" | "roles" | false;
 /** What stands under (or over) the notes. */
 export function useNumbers(piece: Piece, numbers: Numbers) {
   return useMemo(() => {
+    if (numbers && piece.chorale && piece.parts.length === 4) return { numerals: chordsIn(piece).map((s) => (s ? displayLabel(s.id) : null)) };
     if (numbers === "intervals") return piece.parts.length === 2 ? { numerals: intervalRow(piece) } : { figures: figureRow(piece) };
     if (numbers === "figures") return { figures: figureRow(piece) };
     if (numbers === "roles") {
@@ -165,8 +168,9 @@ export function Roll({ piece, player, bones }: { piece: Piece; player: Player; b
   const now = player.index;
   // the skeleton, stretched to the length of the music
   const under = (bones?.parts ?? []).map((p) => {
-    const k = (total - (piece.pickup ?? 0)) / lengthOf(bones!);
-    let t = piece.pickup ?? 0;
+    // a plain chorale already keeps the time of its music
+    const k = bones!.chorale ? 1 : (total - (piece.pickup ?? 0)) / lengthOf(bones!);
+    let t = bones!.chorale ? 0 : (piece.pickup ?? 0);
     let d = "";
     p.notes.forEach((n, i) => {
       const end = t + p.durs[i] * k;

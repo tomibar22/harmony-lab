@@ -11,6 +11,7 @@
 import { RuleId, Violation, melodicFault } from "../../engine/voiceLeading";
 import { Vertical, vertical } from "../../engine/counterpoint";
 import { IV_NUMBER_HE, SpelledPitch, degreePitch, diaOf, intervalBetween, ivNameHe, midiOf, nameHeOf } from "../../workbook/pitch";
+import { choraleRemarks } from "./chorale";
 import { Part, Piece, tieAfter } from "./piece";
 
 export type Spot = { voice: number; note: number };
@@ -83,7 +84,7 @@ export function analyse(piece: Piece): Analysis {
   const { key, parts, bar, bars, starts, ends } = piece;
   // free music is read, not judged
   if (parts.some((p) => p.sp === "x"))
-    return { roles: parts.map((p) => p.notes.map((n) => (n ? "free" : null))), dissonant: parts.map((p) => p.notes.map(() => false)), remarks: [] };
+    return { roles: parts.map((p) => p.notes.map((n) => (n ? "free" : null))), dissonant: parts.map((p) => p.notes.map(() => false)), remarks: piece.chorale ? choraleRemarks(piece) : [] };
   const out: Remark[] = [];
 
   /* ---- everything on one time line ---- */

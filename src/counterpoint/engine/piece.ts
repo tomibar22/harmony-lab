@@ -30,6 +30,8 @@ export type PieceText = {
   light?: true;
   /** semitones on one letter and notes from outside the key are welcome, and held to rules of their own */
   chromatic?: true;
+  /** free music in chorale texture, to be judged: four voices, or soprano and bass */
+  chorale?: true;
   /** free music only: its meter, the length of an upbeat in quarters, its tempo */
   meter?: [number, number];
   pickup?: number;
@@ -45,7 +47,7 @@ export type Part = {
   ties?: boolean[];
 };
 
-export type Piece = { key: Key; parts: Part[]; bar: number; bars: number; starts: boolean; ends: boolean; light?: true; chromatic?: true; meter?: [number, number]; pickup?: number; bpm?: number };
+export type Piece = { key: Key; parts: Part[]; bar: number; bars: number; starts: boolean; ends: boolean; light?: true; chromatic?: true; chorale?: true; meter?: [number, number]; pickup?: number; bpm?: number };
 
 const LEN: Record<string, number> = { w: 4, h: 2, q: 1, e: 0.5, s: 0.25 };
 const TOKEN = /^(r|[A-G](?:##|#|bb|b)?\d)(?:([whqes])(\.)?)?(~)?$/;
@@ -94,7 +96,7 @@ function readFree(p: PieceText): Piece {
       if (Math.abs(len - full) > 1e-6 && !(i === cells.length - 1 && len < full)) throw new Error(`bar ${i + 1} is ${len} quarters long, not ${full} (${v})`);
     });
   });
-  return { key: findKey(...p.key), parts, bar, bars: Math.ceil((long[0] - (p.pickup ?? 0)) / bar - 1e-6), starts: p.starts !== false, ends: p.ends !== false, light: p.light, chromatic: p.chromatic, meter: [n, d], pickup: p.pickup, bpm: p.bpm };
+  return { key: findKey(...p.key), parts, bar, bars: Math.ceil((long[0] - (p.pickup ?? 0)) / bar - 1e-6), starts: p.starts !== false, ends: p.ends !== false, light: p.light, chromatic: p.chromatic, chorale: p.chorale, meter: [n, d], pickup: p.pickup, bpm: p.bpm };
 }
 
 function readPart(text: string, bar: number, bars: number): Part {

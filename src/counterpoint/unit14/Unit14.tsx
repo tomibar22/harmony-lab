@@ -1,6 +1,7 @@
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Callout, Deg, Section } from "../../components/ui";
 import { Examples, Layers } from "../lesson";
+import { RichDrill } from "../drill";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { EXCHANGE, FIFTHS, LONG, ONE, TENTHS, TYPES } from "./examples";
 
@@ -87,8 +88,8 @@ export function Unit14() {
       </Section>
 
       <Section id="drills" num="14.8" title="תרגול מהיר">
-        <Drill title="תחנה או דרך" generate={() => pick(ROLE)} />
-        <Drill title="חילופים ומקבילות" generate={() => pick(SWAP)} />
+        <RichDrill title="תחנה או דרך" list={ROLE} />
+        <RichDrill title="חילופים ומקבילות" list={SWAP} />
       </Section>
 
       <CpWorkbookCta unitId="14" blurb="מזהים אקורדים עוברים ושכנים, כותבים חילופי קולות ובס שמאריך אקורד, ובודקים אם קווינטות הן בעיה." />

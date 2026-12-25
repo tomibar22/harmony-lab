@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Mode } from "../../workbook/pitch";
+import { chordsIn } from "./chorale";
 import { readPiece } from "./piece";
 import { Role, analyse } from "./species";
 
@@ -198,5 +199,23 @@ describe("chromatic lines", () => {
   it("keeps the change in one voice", () => {
     expect(errors(["1 C5 A4 A4", "1 E4 E4 F4", "cf A3 C#4 D4"], C, { ends: false, starts: false, ...X })).toContain("cross-relation");
     expect(errors(["1 G4 A4 A4", "1 E4 E4 F4", "cf C4 C#4 D4"], C, { ends: false, starts: false, ...X })).toEqual([]);
+  });
+});
+
+describe("chorale texture", () => {
+  const C = ["דו", "major"] as [string, "major"];
+  const four = (...voices: string[]) => readPiece({ key: C, chorale: true, pickup: 1, voices });
+  const good = ["x E5q | D5 C5 D5 E5 | F5 D5 C5h", "x G4q | G4 A4 G4 G4 | A4 B4 C5h", "x C4q | D4 E4 F4 E4 | D4 D4 E4h", "x C3q | B2 A2 B2 C3 | F3 G3 C3h"];
+  it("reads the chords off the notes", () => expect(chordsIn(four(...good)).map((c) => c?.id)).toEqual(["I", "V6", "vi", "V65", "I", "ii6", "V", "I"]));
+  it("has nothing to say about four good lines", () => expect(analyse(four(...good)).remarks).toEqual([]));
+  it("hears parallel octaves between bass and soprano", () => {
+    const p = readPiece({ key: C, chorale: true, starts: false, voices: ["x E5h F5h", "x G4h A4h", "x C4h C4h", "x E3h F3h"] });
+    expect(analyse(p).remarks.map((r) => r.rule)).toEqual(["parallel-octaves"]);
+  });
+  it("judges soprano and bass as two lines", () => {
+    const two = (s: string, b: string) => analyse(readPiece({ key: C, chorale: true, starts: false, voices: [`x ${s}`, `x ${b}`] })).remarks.map((r) => r.rule);
+    expect(two("E5q D5 C5h", "C3q G3 C3h")).toEqual([]);
+    expect(two("E5q D5 C5h", "C3q E3 C3h")).toEqual(["dissonance"]);
+    expect(two("C5q D5 E5h", "C3q D3 E3h")).toEqual(["parallel-octaves", "parallel-octaves"]);
   });
 });

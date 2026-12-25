@@ -8,7 +8,7 @@ import { note } from "../../workbook/notes";
 import { SpelledPitch, degreePitch, diaOf, midiOf, nameHeOf } from "../../workbook/pitch";
 import { Part, Piece, PieceText, readPiece, tieAfter } from "../engine/piece";
 import { Analysis, Remark, Role, analyse, motionOf } from "../engine/species";
-import { Reduction, boneNotes, soundsIn, strayNotes } from "../engine/surface";
+import { Reduction, boneNotes, soundsIn, strangers, strayNotes } from "../engine/surface";
 
 /** What a writing task asks for beyond the rules: at least so many of each. */
 export type Ask = Partial<Record<Exclude<Role, "free">, number>> & {
@@ -19,6 +19,10 @@ export type Ask = Partial<Record<Exclude<Role, "free">, number>> & {
   unfold?: { voices: string[]; chords: string };
   /** at least so many notes from outside the key */
   chromatic?: number;
+  /** how the bass should close: on {1} from {5}, on {5}, or on {6} */
+  cadence?: "full" | "half" | "deceptive";
+  /** the bass moves by step at least so many times */
+  flow?: number;
   /** names the first open voice must have in these bars (from 1), e.g. { 1: "E", 3: "C" } */
   must?: Record<number, string>;
   /** the largest melodic step allowed, e.g. 3 for a third */
@@ -122,6 +126,7 @@ export function layout(parts: Part[]): { staff: 0 | 1; stem?: 1 | -1 }[] {
     return l.length ? l.reduce((a, b) => a + b, 0) / l.length : 28;
   };
   const last = parts.length - 1;
+  if (parts.length === 4) return [{ staff: 0, stem: 1 }, { staff: 0, stem: -1 }, { staff: 1, stem: 1 }, { staff: 1, stem: -1 }];
   const staff = parts.map((p, v): 0 | 1 => (v === 0 ? 0 : v === last ? 1 : mean(p) >= 26.5 ? 0 : 1));
   return staff.map((s, v) => {
     const mates = staff.flatMap((x, i) => (x === s ? [i] : []));
@@ -180,7 +185,10 @@ const lowHigh = (a: SpelledPitch, b: SpelledPitch): [SpelledPitch, SpelledPitch]
 export function intervalRow(piece: Piece): (string | null)[] {
   return soundingAt(piece).map(([i, j]) => {
     const [p, q] = [i === null ? null : piece.parts[0].notes[i], j === null ? null : piece.parts[1].notes[j]];
-    return p && q ? String(Math.abs(vertical(...lowHigh(p, q)).size)) : null;
+    let size = p && q ? Math.abs(vertical(...lowHigh(p, q)).size) : 0;
+    // soprano and bass stand octaves apart: only the kind of interval matters
+    while (piece.chorale && size > 10) size -= 7;
+    return size ? String(size) : null;
   });
 }
 
@@ -392,7 +400,7 @@ export function checkWriting(item: PieceText & { ask?: Ask; open?: number[]; ove
     const music = readPiece(item.over);
     for (const v of item.open ?? piece.parts.map((_, k) => k))
       piece.parts[v].notes.forEach((p, i) => {
-        if (p && !soundsIn(music, piece, item.over!.of?.[v] ?? v, barAt(piece, v, i) - 1, p))
+        if (p && (piece.chorale ? strangers(music, piece, v, item.over!.of).includes(i) : !soundsIn(music, piece, item.over!.of?.[v] ?? v, barAt(piece, v, i) - 1, p)))
           remarks.unshift({ rule: "stranger", severity: "error", chordIndex: colsOf(piece)[v][i], voices: [], at: [{ voice: v, note: i }], message: `${nameHeOf(p)} לא נשמע בקטע במקום הזה` });
       });
   }
@@ -438,6 +446,17 @@ export function checkWriting(item: PieceText & { ask?: Ask; open?: number[]; ove
       if (i >= 0 && !(l[i]!.letter === want.letter && l[i]!.alter === want.alter))
         remarks.unshift({ rule: "task", severity: "error", chordIndex: colsOf(piece)[v][i], voices: [], at: [{ voice: v, note: i }], message: `כאן צריך לעמוד ${nameHeOf(want)}` });
     }
+  }
+  if (ask.cadence || ask.flow) {
+    const v = piece.parts.length - 1;
+    const l = piece.parts[v].notes.flatMap((p, i) => (p ? [{ p, i }] : []));
+    const deg = (p: SpelledPitch) => [1, 2, 3, 4, 5, 6, 7].find((d) => { const q = degreePitch(piece.key, d, 4, "natural"); return q.letter === p.letter && q.alter === p.alter; });
+    const [x, y] = l.slice(-2);
+    const want = { full: [5, 1], half: [null, 5], deceptive: [5, 6] }[ask.cadence ?? "full"];
+    if (ask.cadence && ((want[0] && deg(x.p) !== want[0]) || deg(y.p) !== want[1]))
+      remarks.unshift({ rule: "task", severity: "error", chordIndex: colsOf(piece)[v][y.i], voices: [], at: [{ voice: v, note: y.i }], message: { full: "הפרזה צריכה להסתיים ב{5}–{1} בבס", half: "הפרזה צריכה להיעצר על {5} בבס", deceptive: "הפרזה צריכה להסתיים ב{5}–{6} בבס" }[ask.cadence] });
+    const steps = l.filter(({ p }, k) => k && Math.abs(diaOf(p) - diaOf(l[k - 1].p)) === 1).length;
+    if (ask.flow && steps < ask.flow) add(`הבס קופץ יותר מדי. צריך לפחות ${ask.flow} צעדים, ויש כאן ${steps || "אפס"}`);
   }
   if (ask.narrow) {
     const v = open[0];

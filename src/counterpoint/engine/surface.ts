@@ -19,10 +19,23 @@ const onsetsOf = (part: Part): number[] => part.durs.reduce<number[]>((l, d) => 
 
 export const lengthOf = (piece: Piece): number => piece.parts[0].durs.reduce((a, b) => a + b, 0);
 
+/** A chorale and its plain version keep the same time: each note is looked up under itself. */
+const sameTime = (music: Piece, bones: Piece, of?: number[]) =>
+  bones.parts.map((part, v) => {
+    const source = music.parts[of?.[v] ?? v];
+    const [at, from] = [onsetsOf(source), onsetsOf(part)];
+    return part.notes.map((p, i) => {
+      if (!p) return -1;
+      const k = source.notes.findIndex((q, j) => q && at[j + 1] > from[i] + 1e-6 && at[j] < from[i + 1] - 1e-6 && alike(p, q) && midiOf(p) === midiOf(q));
+      return k < 0 ? null : k;
+    });
+  });
+
 /** For every note of the skeleton, the number of the note it stands for: the
  *  first one of its name in the same stretch of music, best in the same octave.
  *  null where there is none; -1 for a note that is only held on. */
 export function linksOf(music: Piece, bones: Piece, of?: number[]): (number | null)[][] {
+  if (bones.chorale) return sameTime(music, bones, of);
   const scale = (lengthOf(music) - (music.pickup ?? 0)) / lengthOf(bones);
   const shift = music.pickup ?? 0;
   return bones.parts.map((part, v) => {
@@ -52,6 +65,10 @@ export function soundsIn(music: Piece, bones: Piece, voice: number, bar: number,
   const [lo, hi] = [bar * bones.bar * scale + (bar ? shift : 0), (bar + 1) * bones.bar * scale + shift];
   return source.notes.some((q, k) => q && at[k + 1] > lo + 1e-6 && at[k] < hi - 1e-6 && alike(p, q));
 }
+
+/** Notes of a plain chorale that do not sound in the music at their own moment. */
+export const strangers = (music: Piece, bones: Piece, voice: number, of?: number[]): number[] =>
+  sameTime(music, bones, of)[voice].flatMap((k, i) => (k === null ? [i] : []));
 
 /** Notes of the music, voice by voice, that belong to the skeleton. */
 export function boneNotes(music: PieceText, bones: Reduction): Set<number>[] {
