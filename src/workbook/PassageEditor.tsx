@@ -160,7 +160,7 @@ export function PassageEditor({
     if (!reveal) return;
     const band = hostRef.current?.querySelector(`[data-col="${col}"]`)?.getBoundingClientRect();
     if (!band) return;
-    const top = 72;
+    const top = marks?.[col] ? 100 : 72;
     const bottom = Math.min(barRef.current?.getBoundingClientRect().top ?? innerHeight, innerHeight) - 26;
     const by = band.top < top ? band.top - top : band.bottom > bottom ? Math.min(band.bottom - bottom, band.top - top) : 0;
     if (by) window.scrollBy({ top: by });
@@ -176,8 +176,9 @@ export function PassageEditor({
     const band = hostRef.current?.querySelector(`[data-col="${col}"]`)?.getBoundingClientRect();
     const bar = barRef.current.getBoundingClientRect();
     if (!band || band.top < 0 || band.top > innerHeight) return;
-    const by = Math.min(band.bottom + 8 - bar.top, band.top - 72);
+    const by = Math.min(band.bottom + 8 - bar.top, band.top - (marks?.[col] ? 100 : 72));
     if (by > 0) window.scrollBy({ top: by, behavior: "smooth" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [col, varies]);
 
   /* ---- what a new note looks like ---- */

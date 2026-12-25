@@ -637,8 +637,10 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 
 .hz-reading { margin-top: 1.2rem; }
 .hz-reading summary, .hz-more summary, .hz-remarks summary { cursor: pointer; font-weight: 700; width: fit-content; }
-.hz-reading ol { margin: 0.6rem 0 0; padding-inline-start: 1.5rem; display: grid; gap: 0.4rem; max-width: 68ch; font-size: 0.95rem; line-height: 1.6; }
-.hz-reading li::marker { color: var(--gold); font-weight: 700; }
+.hz-reading ul { list-style-type: "✱"; margin: 0.6rem 0 0; padding-inline-start: 1.3rem; display: grid; gap: 0.4rem; max-width: 68ch; font-size: 0.95rem; line-height: 1.6; }
+.hz-reading li { padding-inline-start: 0.5rem; }
+.hz-reading li .hz-link + .hz-link { margin-inline-start: 0.6rem; }
+.hz-reading li::marker { color: var(--gold); font-size: 0.8em; }
 
 .hz-settings { margin-top: 1.6rem; display: grid; gap: 0.8rem; }
 .hz-settings .wb-chips-label { min-width: 4.2rem; }
@@ -682,7 +684,7 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 @media (max-width: 480px) { .hz-durs .pe-group { flex: 1 1 100%; } }
 .hz-noteicon { display: block; }
 .hz-said { display: flex; gap: 0.55rem; margin: 0; font-size: 0.9rem; line-height: 1.55; }
-.hz-said b { color: var(--gold); }
+.hz-said b { color: var(--gold); font-size: 0.8em; line-height: 1.9; }
 .hz-dress { margin: 0.7rem 0 0.2rem; }
 .hz-kinds summary { cursor: pointer; font-size: 0.86rem; font-weight: 600; color: var(--ink-soft); width: fit-content; }
 .hz-kinds[open] { flex: 1 1 100%; }

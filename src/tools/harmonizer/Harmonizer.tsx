@@ -19,6 +19,8 @@ import { Remark, readLine } from "./reading";
 import { Meter, Timed, barsOf, requestTime, timeLine } from "./time";
 
 const MOST = 40;
+/** over a note that has a remark: a digit there would read as a fingering or a figure */
+const STAR = "✱";
 const BPM = 76;
 const STORE = "hl-harmonizer";
 
@@ -136,6 +138,8 @@ export function Harmonizer() {
   const [entry, setEntry] = useState<Entry>(restore);
   /** changes when the line is replaced as a whole, to start the editor afresh */
   const [stamp, setStamp] = useState(0);
+  /** the note a remark points at, asked for from the list under the line */
+  const [jump, setJump] = useState<{ note: number; line: number; stamp: number } | null>(null);
   const [without, setWithout] = useState<Family[]>([]);
   const [finish, setFinish] = useState<NonNullable<Request["finish"]>>("auto");
   const [strictness, setStrictness] = useState<"book" | "bach">("book");
@@ -308,6 +312,7 @@ export function Harmonizer() {
           entry={entry}
           musicKey={key}
           remarks={remarks}
+          jump={jump?.line === stamp ? jump : null}
           player={player}
           onChange={(p) => change(p)}
           onClear={() => change({ cells: [null], ends: [], durs: [1] }, true)}
@@ -317,10 +322,13 @@ export function Harmonizer() {
       {remarks.length > 0 && (
         <details className="hz-reading" open>
           <summary>מה הקו מבקש</summary>
-          <ol>
+          <ul>
             {remarks.map((r, i) => (
               <li key={i}>
                 <Rich text={r.text} />{" "}
+                <button className="hz-link" onClick={() => setJump({ note: r.from, line: stamp, stamp: (jump?.stamp ?? 0) + 1 })}>
+                  לצליל
+                </button>{" "}
                 {r.unit && (
                   <a className="hz-link" href={`#/unit/${r.unit}`}>
                     יחידה {Number(r.unit)}
@@ -328,7 +336,7 @@ export function Harmonizer() {
                 )}
               </li>
             ))}
-          </ol>
+          </ul>
         </details>
       )}
 
@@ -462,10 +470,11 @@ function explain(a: Answer, line: SpelledPitch[], time: Timed): string {
 
 /* ================= writing the line ================= */
 
-function LineEditor({ entry, musicKey, remarks, player, onChange, onClear }: {
+function LineEditor({ entry, musicKey, remarks, jump, player, onChange, onClear }: {
   entry: Entry;
   musicKey: Key;
   remarks: Remark[];
+  jump: { note: number; stamp: number } | null;
   player: ReturnType<typeof usePlayer>;
   onChange: (patch: Partial<Entry>) => void;
   onClear: () => void;
@@ -494,7 +503,7 @@ function LineEditor({ entry, musicKey, remarks, player, onChange, onClear }: {
     if (p) events.push(starts[k] ? { midi: midiOf(p), time: t, dur: durs[i], idx: k } : { midi: [], time: t, dur: 0.1, idx: k });
     t += page.durs[k];
   });
-  const marks = page.owner.map((i, k) => (starts[k] && remarks.flatMap((r, n) => (r.from === i ? [String(n + 1)] : [])).join(",")) || null);
+  const marks = page.owner.map((i, k) => (starts[k] && remarks.some((r) => r.from === i) ? STAR : null));
   const setDur = (i: number, dur: number) => onChange({ durs: cells.map((p, k) => (k === i ? dur : k === i + 1 && !p ? following(dur) : durs[k])) });
 
   return (
@@ -508,15 +517,17 @@ function LineEditor({ entry, musicKey, remarks, player, onChange, onClear }: {
         meter={meter}
         bars={page.bars}
         marks={marks}
+        markTones={marks.map((m) => m && "active")}
+        focusRequest={jump && { voice: null, col: page.first[jump.note], stamp: jump.stamp }}
         fermatas={page.owner.map((i, k) => starts[k] && !!ends[i] && i < last)}
         extra={(col) => {
           const i = page.owner[col] ?? 0;
-          const said = remarks.flatMap((r, n) => (r.from === i ? [{ n: n + 1, text: r.text }] : []));
+          const said = remarks.filter((r) => r.from === i);
           return (
             <>
               {said.map((r) => (
-                <p key={r.n} className="hz-said" aria-live="polite">
-                  <b>{r.n}</b>
+                <p key={`${r.kind}-${r.to}`} className="hz-said" aria-live="polite">
+                  <b aria-hidden="true">{STAR}</b>
                   <span>
                     <Rich text={r.text} />
                   </span>
