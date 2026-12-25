@@ -59,6 +59,8 @@ describe("the major-minor family", () => {
 describe("the new rules", () => {
   it("hold a line to its cells", () => {
     expect(checkRule({ s: "q C4 D4 F4 C5" }, { rule: "moves", semis: [2, 3, 5] }).map((r) => r.cols)).toEqual([[3]]);
+    expect(checkRule({ s: "q G4 B4 D5 F#5" }, { rule: "has", notes: "G B D F#", only: true })).toEqual([]);
+    expect(checkRule({ s: "q G4 B4 E5 F#5" }, { rule: "has", notes: "G B D F#", only: true }).map((r) => r.cols)).toEqual([[2]]);
     expect(checkRule({ s: "q E4 F4 G4 Bb4" }, { rule: "widen", how: "wider" })).toEqual([]);
     expect(checkRule({ s: "q E4 F4 G4 A4" }, { rule: "widen", how: "wider" }).length).toBe(1);
   });

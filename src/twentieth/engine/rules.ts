@@ -38,7 +38,7 @@ export type Want = Where &
     | { rule: "low"; min: number }
     | { rule: "without"; tension: Tension[] }
     | { rule: "count"; n: number }
-    | { rule: "has"; notes: string }
+    | { rule: "has"; notes: string; only?: boolean }
     | { rule: "bass"; notes: string }
     | { rule: "top"; notes: string }
     | { rule: "row"; notes: string }
@@ -254,6 +254,11 @@ export function checkRule(m: Music, w: Want): Remark[] {
       });
     case "has": {
       const want = w.notes.split(/\s+/);
+      if (w.only) {
+        const pcs = want.map((t) => pcsOfText(t)[0]);
+        const out = s.lines.flatMap((l) => l.notes.filter((n) => !pcs.includes(mod12(midiOf(n.p)))));
+        if (out.length) return out.map((n) => say(n.col, `${he(n.p)} לא שייך לצלילים שנבחרו`));
+      }
       const missing = want.filter((t) => !s.cols.some((c) => midis(c).map(mod12).includes(pcsOfText(t)[0])));
       return missing.length ? [say(s.cols.length === 1 ? s.cols[0] : [], `חסר ${missing.map(namesHe).join(", ")}`)] : [];
     }

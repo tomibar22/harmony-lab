@@ -120,8 +120,20 @@ export const BB_UNITS: BbUnitMeta[] = [
     component: lazy(() => import("./unit14/Unit14").then((m) => ({ default: m.Unit14 }))),
     workbook: lazy(() => import("./unit14/Workbook14").then((m) => ({ default: m.Workbook14 }))),
   },
-  { id: "15", num: 15, part: 4, ready: false, title: "מתח והשלמה", blurb: "פלגלי מול אותנטי, ושתי טונליות שמשלימות זו את זו." },
-  { id: "16", num: 16, part: 4, ready: false, title: "אקורדים פתוחים", blurb: "ספטימה גדולה, קווינטות וערימות של טרצות." },
+  {
+    id: "15", num: 15, part: 4, ready: true,
+    title: "מתח והשלמה",
+    blurb: "פלגלי מול אותנטי, ושתי טונליות שמשלימות זו את זו.",
+    component: lazy(() => import("./unit15/Unit15").then((m) => ({ default: m.Unit15 }))),
+    workbook: lazy(() => import("./unit15/Workbook15").then((m) => ({ default: m.Workbook15 }))),
+  },
+  {
+    id: "16", num: 16, part: 4, ready: true,
+    title: "אקורדים פתוחים",
+    blurb: "ספטימה גדולה, קווינטות וערימות של טרצות.",
+    component: lazy(() => import("./unit16/Unit16").then((m) => ({ default: m.Unit16 }))),
+    workbook: lazy(() => import("./unit16/Workbook16").then((m) => ({ default: m.Workbook16 }))),
+  },
   { id: "17", num: 17, part: 5, ready: false, title: "זוגי ואי־זוגי", blurb: "אותה מנגינה בשני משקלים, וסיום חזק מול סיום חלש." },
   { id: "18", num: 18, part: 5, ready: false, title: "סינתזה", blurb: "קטע אחד, שני עולמות, וכל הכלים ביחד." },
 ];
