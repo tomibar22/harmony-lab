@@ -31,27 +31,31 @@ async function readKeys(): Promise<Keys> {
 
 /** Browsers leave different amounts of silence before a decoded mp3: cut it, so notes start on time. */
 function fromOnset(sound: AudioBuffer): AudioBuffer {
-  const data = sound.getChannelData(0);
+  const sides = Array.from({ length: sound.numberOfChannels }, (_, c) => sound.getChannelData(c));
   let peak = 0;
-  for (const v of data) peak = Math.max(peak, Math.abs(v));
-  let start = data.findIndex((v) => Math.abs(v) > peak * 0.02);
+  for (const side of sides) for (const v of side) peak = Math.max(peak, Math.abs(v));
+  let start = Math.min(...sides.map((side) => side.findIndex((v) => Math.abs(v) > peak * 0.02)).filter((i) => i >= 0));
   start = Math.max(0, start - Math.round(sound.sampleRate * 0.002));
-  const cut = new AudioBuffer({ length: data.length - start, numberOfChannels: 1, sampleRate: sound.sampleRate });
-  cut.copyToChannel(data.subarray(start), 0);
+  const cut = new AudioBuffer({
+    length: sound.length - start,
+    numberOfChannels: sound.numberOfChannels,
+    sampleRate: sound.sampleRate,
+  });
+  sides.forEach((side, c) => cut.copyToChannel(side.subarray(start), c));
   return cut;
 }
 
 export function pianoVoice(keys: Keys): Tone.Sampler {
-  return new Tone.Sampler({ urls: keys, release: 0.7, curve: "exponential", volume: 0 });
+  return new Tone.Sampler({ urls: keys, release: 0.9, curve: "exponential", volume: -2 });
 }
 
-/** A small, warm living room around the piano. */
+/** A small, dark room around the piano. */
 export function pianoRoom(): Tone.Gain {
   const input = new Tone.Gain(1);
   const out = new Tone.Limiter(-1.5).toDestination();
   input.connect(out);
-  const walls = new Tone.Reverb({ decay: 1.3, preDelay: 0.012, wet: 1 });
-  input.chain(new Tone.Filter(1800, "lowpass"), walls, new Tone.Gain(0.3), out);
+  const walls = new Tone.Reverb({ decay: 1.8, preDelay: 0.015, wet: 1 });
+  input.chain(new Tone.Filter(1100, "lowpass"), walls, new Tone.Gain(0.3), out);
   return input;
 }
 

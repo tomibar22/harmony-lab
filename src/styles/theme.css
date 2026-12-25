@@ -776,3 +776,5 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .cp-levels { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
 .cp-above { border-bottom: 1px solid var(--line); margin-bottom: 0.9rem; padding-bottom: 0.4rem; }
 .cp-above .wb-actions { margin-bottom: 0.8rem; }
+
+.disclaimer a { color: inherit; }

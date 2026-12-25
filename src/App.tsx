@@ -187,10 +187,11 @@ function BookPage({ book }: { book: Book }) {
         </section>
       ))}
       <div className="disclaimer">
-        התוכן כאן הוא עיבוד פדגוגי מקורי בעברית של מושגי היסוד {book.subject}, בהשראת סדר ההוראה בספר
-        <span dir="ltr"> {book.source} </span>
+        התוכן כאן הוא עיבוד פדגוגי מקורי בעברית של מושגי היסוד {book.subject}, בהשראת סדר ההוראה בספר{" "}
+        <span dir="ltr">{book.source}</span>
         {book.edition}. לשון הספר אינה מתורגמת ואינה משוכפלת; הדוגמאות המוזיקליות הן יצירות בנחלת הכלל,
-        משורטטות ומנוגנות מחדש, או קטעים מקוריים שנכתבו לשיעור.
+        משורטטות ומנוגנות מחדש, או קטעים מקוריים שנכתבו לשיעור. צליל הפסנתר הוא עיבוד של{" "}
+        <span dir="ltr"><a href="https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html">Salamander Grand Piano</a>, Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></span>.
       </div>
     </div>
   );

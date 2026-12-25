@@ -94,7 +94,7 @@
 
 ## הצליל
 
-כל הנגינה באפליקציה עוברת דרך `src/engine/audio.ts`, בפסנתר עומד רך (`src/engine/piano`). ההקלטות בנחלת הכלל, והעיבוד שלהן ב־`scripts/piano.py`.
+כל הנגינה באפליקציה עוברת דרך `src/engine/audio.ts`, בכנף עם צליל של לבד (`src/engine/piano`). ההקלטות הן Salamander Grand Piano ברישיון CC BY 3.0, עם קרדיט בתחתית מפת הספר. העיבוד שלהן ב־`scripts/piano.py`, ושם גם קובעים כמה הצליל כהה.
 
 ## הצעה פתוחה
 

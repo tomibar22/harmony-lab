@@ -22,7 +22,7 @@ let room: Tone.Gain | null = null;
 let click: Tone.NoiseSynth | null = null;
 let clickFilter: Tone.Filter | null = null;
 
-/** The voice every example plays on: a soft upright piano (see engine/piano). */
+/** The voice every example plays on: a grand piano with felt on its hammers (see engine/piano). */
 async function ensureAudio(): Promise<Voice> {
   await Tone.start();
   const keys = await loadPiano();
@@ -48,7 +48,7 @@ async function ensureClick(): Promise<Tone.NoiseSynth> {
   if (!clickFilter) clickFilter = new Tone.Filter({ type: "bandpass", frequency: 1300, Q: 0.9 }).toDestination();
   if (!click) {
     click = new Tone.NoiseSynth({
-      volume: 7,
+      volume: 4,
       noise: { type: "pink" },
       envelope: { attack: 0.002, decay: 0.045, sustain: 0, release: 0.02 },
     }).connect(clickFilter);
