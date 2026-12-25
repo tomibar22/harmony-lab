@@ -309,8 +309,9 @@ export function Passage(props: Props) {
         const n = v.notes[cols[vi].indexOf(c)];
         if (n?.p && props.spaced && c === 0) {
           // the first signs of all stand clear of the clef
-          const signs = [n.p, ...(n.more ?? [])].filter((p) => p.alter !== signatureAlters(keySig)[p.letter]).length;
-          need = Math.max(need, signs ? 4 + signs * 7 : 0);
+          const own = [n.p, ...(n.more ?? [])];
+          const signs = own.filter((p) => p.alter !== signatureAlters(keySig)[p.letter] || own.some((q) => diaOf(q) === diaOf(p) && q.alter !== p.alter)).length;
+          need = Math.max(need, signs > 2 ? 8 + signs * 13 : signs ? 4 + signs * 7 : 0);
         }
         if (!n?.p || !barred || !props.tight) return;
         if (n.grace) need = Math.max(need, 16);
@@ -337,7 +338,10 @@ export function Passage(props: Props) {
       const twin = props.tight && barred && c === onsets.length - 1 && voices.some((v, i) => voices.some((u, j) => j < i && u.staff === v.staff && samePlace(u.notes[u.notes.length - 1]?.p, v.notes[v.notes.length - 1]?.p)));
       const next = barred && measures.some((m) => m.first === c + 1) ? 0 : before(c + 1);
       // heads a step apart: one of them stands on the right, clear of the double bar
-      const leans = props.spaced && c === onsets.length - 1 && voices.some((v) => { const n = v.notes[v.notes.length - 1]; const d = n?.p ? [n.p, ...(n.more ?? [])].map(diaOf) : []; return d.some((x) => d.includes(x + 1)); });
+      const leans = props.spaced && c === onsets.length - 1 && staves.some((staff) => {
+        const d = voices.filter((v) => v.staff === staff).flatMap((v) => { const n = v.notes[v.notes.length - 1]; return n?.p ? [n.p, ...(n.more ?? [])].map(diaOf) : []; });
+        return d.some((x) => d.includes(x + 1));
+      });
       return Math.max(props.tight ? (barred ? 28 : 23) : colWidth(durOf(c)), need) + next + (staves.some((st) => beside(c, st)) ? BESIDE + 6 : 0) + (twin ? (durOf(c) >= 4 ? 24 : 12) : 0) + (leans ? 18 : 0);
     };
     // a grace note on the first beat stands between the barline and its note
@@ -538,16 +542,18 @@ export function Passage(props: Props) {
         for (const col of new Set(fresh.map((f) => f.col))) {
           const now = fresh.filter((f) => f.col === col);
           const written = new Set<string>();
+          // E and E flat in one chord: each carries its own sign, and so does whatever follows
+          const split = (f: (typeof now)[number]) => now.some((g) => g.staffIdx === f.staffIdx && diaOf(g.p) === diaOf(f.p) && g.p.alter !== f.p.alter);
           for (const f of now) {
             const dia = diaOf(f.p);
             const inForce = (barred ? state[f.staffIdx].get(dia) : undefined) ?? alters[f.p.letter];
             const id = `${f.staffIdx}:${dia}:${f.p.alter}`;
-            if (inForce !== f.p.alter && !written.has(id)) {
+            if ((inForce !== f.p.alter || split(f)) && !written.has(id)) {
               f.sn.addModifier(new Accidental(ACC[f.p.alter]), f.at);
               written.add(id);
             }
           }
-          now.forEach((f) => state[f.staffIdx].set(diaOf(f.p), f.p.alter));
+          now.forEach((f) => state[f.staffIdx].set(diaOf(f.p), split(f) ? NaN : f.p.alter));
         }
 
         const spine = new Voice({ numBeats: 4, beatValue: 4 }).setMode(Voice.Mode.SOFT);

@@ -70,19 +70,25 @@ export const TC_UNITS: TcUnitMeta[] = [
     workbook: lazy(() => import("./unit07/Workbook07").then((m) => ({ default: m.Workbook07 }))),
   },
   {
-    id: "08", num: 8, part: 2, ready: false,
+    id: "08", num: 8, part: 2, ready: true,
     title: "אקורדים בקוורטות",
     blurb: "בלי שורש ובלי טרצה: צליל פתוח שיכול ללכת לכל מקום.",
+    component: lazy(() => import("./unit08/Unit08").then((m) => ({ default: m.Unit08 }))),
+    workbook: lazy(() => import("./unit08/Workbook08").then((m) => ({ default: m.Workbook08 }))),
   },
   {
-    id: "09", num: 9, part: 2, ready: false,
+    id: "09", num: 9, part: 2, ready: true,
     title: "אקורדים עם צלילים מוספים",
     blurb: "משולש מוכר, ולידו עוד צליל. התפקיד נשאר, הצבע משתנה.",
+    component: lazy(() => import("./unit09/Unit09").then((m) => ({ default: m.Unit09 }))),
+    workbook: lazy(() => import("./unit09/Workbook09").then((m) => ({ default: m.Workbook09 }))),
   },
   {
-    id: "10", num: 10, part: 2, ready: false,
+    id: "10", num: 10, part: 2, ready: true,
     title: "סקונדות וקלאסטרים",
     blurb: "אקורדים צפופים, פיזור שלהם, וגושי צליל שזזים כגוף אחד.",
+    component: lazy(() => import("./unit10/Unit10").then((m) => ({ default: m.Unit10 }))),
+    workbook: lazy(() => import("./unit10/Workbook10").then((m) => ({ default: m.Workbook10 }))),
   },
   {
     id: "11", num: 11, part: 2, ready: false,

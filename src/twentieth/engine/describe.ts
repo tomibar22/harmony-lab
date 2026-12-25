@@ -15,6 +15,9 @@ export function describe(notes: SpelledPitch[]): string | null {
     const s = Math.max(...m) - Math.min(...m);
     return `${semiHe(s)}: ${TENSION_HE[tensionOf(s)]}`;
   }
+  // notes that really stand side by side are heard as one surface
+  const row = [...new Set(m)].sort((x, y) => x - y);
+  if (row.length > 3 && row.every((x, i) => !i || x - row[i - 1] < 3)) return `קלאסטר של ${row.length} צלילים, מ${nameOf(mod12(row[0]))} עד ${nameOf(mod12(row[row.length - 1]))}`;
   const t = triadOf(m);
   const turned = (root: number) => (root === mod12(Math.min(...m)) ? "" : `, ${nameOf(mod12(Math.min(...m)))} בבס`);
   if (t) return t.q === "A" ? "משולש מוגדל" : `משולש ${TRIAD_HE[t.q]} על ${nameOf(t.root)}${turned(t.root)}`;

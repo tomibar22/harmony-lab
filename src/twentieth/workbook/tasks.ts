@@ -7,7 +7,7 @@ import { Kind, isKind, rootOf } from "../engine/kinds";
 import { Music, readMusic } from "../engine/music";
 import { spellMidi } from "../engine/rows";
 import { Remark, RuleId, Want, checkMusic } from "../engine/rules";
-import { CYCLE_HE, DRAWER_HE, FAMILY_HE, FOURTHS_HE, SEVENTH_WORD, TRIAD_HE, Cycle, Tension, cycleOf, drawerOf, familyOf, fourthsOf, mod12, pairsOf, secondsOf, seventhOf, tensionOf, thirdsOf, triadOf } from "../engine/sonority";
+import { CYCLE_HE, DRAWER_HE, addedOf, FAMILY_HE, FOURTHS_HE, SEVENTH_WORD, TRIAD_HE, Cycle, Tension, cycleOf, drawerOf, familyOf, fourthsOf, mod12, pairsOf, secondsOf, seventhOf, tensionOf, thirdsOf, triadOf } from "../engine/sonority";
 import { ScaleId, numeral, scaleOf, scalePcs, spell } from "../engine/scales";
 import { note } from "../../workbook/notes";
 
@@ -18,7 +18,7 @@ export type KeysItem = Named & { kind: "keys"; prompt: string; given?: string; r
 /** Write one or more lines of a passage. The music here is a model solution. */
 export type WriteItem = Music & Named & { kind: "write"; prompt: string; open: VoiceName[]; hints?: Partial<Record<VoiceName, number[]>>; want: Want[]; why: string };
 export type Ask =
-  | "tension" | "triad" | "seventh" | "family" | "fourths" | "seconds" | "drawer" | "cycle" | "root" | "size" | "height"
+  | "tension" | "triad" | "seventh" | "family" | "fourths" | "seconds" | "drawer" | "cycle" | "root" | "size" | "height" | "added"
   | { degree: [string, ScaleId] }
   | { given: (string | null)[] };
 /** Name every chord, or every step between two. */
@@ -55,6 +55,11 @@ export function labelAnswer(it: LabelItem): (string | null)[] {
   switch (ask) {
     case "tension": return each((x) => TENSION_WORD[tensionOf(x[x.length - 1] - x[0])]);
     case "size": return each((x) => String(x[x.length - 1] - x[0]));
+    // what was laid beside a triad that stands on the bass
+    case "added": return each((x) => {
+      const a = addedOf(x);
+      return a && a.root === mod12(Math.min(...x)) ? a.added.map((s) => ({ 2: "2", 5: "4", 6: "♯4", 9: "6" })[s] ?? "?").join("+") : triadOf(x) ? "נקי" : null;
+    });
     case "height": return each((x) => (thirdsOf(x) ? String(2 * new Set(x.map(mod12)).size - 1) : null));
     case "triad": return each((x) => (triadOf(x) ? TRIAD_HE[triadOf(x)!.q] : null));
     case "seventh": return each((x) => (seventhOf(x) ? SEVENTH_WORD[seventhOf(x)!.q] : null));

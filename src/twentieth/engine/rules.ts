@@ -44,6 +44,7 @@ export type Want = Where &
     | { rule: "span"; max: number }
     | { rule: "apart"; semis: number }
     | { rule: "peak" }
+    | { rule: "gaps"; min: number }
   );
 export type RuleId = Want["rule"];
 
@@ -68,6 +69,7 @@ export const RULE_HE: Record<RuleId, string> = {
   leap: "קפיצה גדולה מדי",
   still: "צליל שחוזר",
   low: "צפוף מדי למטה",
+  gaps: "שני קולות קרובים מדי",
   without: "מרווח שלא רצינו",
   count: "מספר צלילים לא נכון",
   has: "צליל חסר",
@@ -209,6 +211,11 @@ export function checkRule(m: Music, w: Want): Remark[] {
       return s.cols.flatMap((c) => {
         const x = midis(c);
         return x.length > 1 && x[1] - x[0] < w.min ? [say(c, `בין שני הצלילים הנמוכים צריכה להיות לפחות ${SEMI_HE[w.min]}`)] : [];
+      });
+    case "gaps":
+      return s.cols.flatMap((c) => {
+        const x = midis(c);
+        return x.slice(1).some((n, i) => n - x[i] < w.min) ? [say(c, `בין כל שני צלילים שכנים צריכה להיות לפחות ${SEMI_HE[w.min] ?? "נונה"}`)] : [];
       });
     case "without":
       return s.cols.flatMap((c) => {
