@@ -311,7 +311,9 @@ export function Passage(props: Props) {
         const m = measures.find((x) => c >= x.first && c <= x.last)!;
         const dense = m.last - m.first >= 11;
         if (!n.more && !dense) return;
-        const signs = all.filter((p) => p.alter !== signatureAlters(sigOf(m))[p.letter]).length;
+        // a sign, or the natural that takes back a sign heard earlier in the measure
+        const taken = (p: SpelledPitch) => voices.some((u, ui) => u.notes.some((x, k) => cols[ui][k] >= m.first && cols[ui][k] < c && !!x.p && [x.p, ...(x.more ?? [])].some((q) => diaOf(q) === diaOf(p) && q.alter !== p.alter)));
+        const signs = all.filter((p) => p.alter !== signatureAlters(sigOf(m))[p.letter] || (n.more && taken(p))).length;
         const second = all.some((p) => all.some((q) => diaOf(q) === diaOf(p) + 1));
         need = Math.max(need, signs > 1 ? signs * 9 : signs && second ? 12 : signs && dense ? 9 : 0);
       });
