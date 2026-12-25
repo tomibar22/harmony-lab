@@ -1,0 +1,48 @@
+import { ComponentType, lazy } from "react";
+
+/** The second book of the hub. It has its own units and addresses
+ *  (#/counterpoint/01), so nothing here touches the harmony book. */
+export type CpUnitMeta = {
+  id: string;
+  num: number;
+  part: number;
+  title: string;
+  blurb: string;
+  ready: boolean;
+  component?: ComponentType;
+  workbook?: ComponentType;
+};
+
+export const CP_PARTS: { num: number; title: string; desc: string }[] = [
+  { num: 1, title: "חלק ראשון · המינים", desc: "קו אחד, ואז קול שני ושלישי. בכל שלב נפתח חופש אחד נוסף." },
+  { num: 2, title: "חלק שני · מהתרגיל אל המוזיקה", desc: "איך אותם עקרונות פועלים בתוך יצירות: קישוט, הרחבת אקורד, כורל ומינים משולבים." },
+];
+
+export const CP_UNITS: CpUnitMeta[] = [
+  {
+    id: "01", num: 1, part: 1, ready: true,
+    title: "קאנטוס פירמוס: הקו היחיד",
+    blurb: "איך בונים קו שיש לו כיוון, רצף ואיזון, עוד לפני שנכנס קול שני.",
+    component: lazy(() => import("./unit01/Unit01").then((m) => ({ default: m.Unit01 }))),
+    workbook: lazy(() => import("./unit01/Workbook01").then((m) => ({ default: m.Workbook01 }))),
+  },
+  { id: "02", num: 2, part: 1, ready: false, title: "מין ראשון בשני קולות", blurb: "תו מול תו: בחירת קונסוננסים ועצמאות בין הקווים." },
+  { id: "03", num: 3, part: 1, ready: false, title: "מין ראשון בשלושה קולות", blurb: "קול שלישי מצטרף: אקורדים מלאים וחסרים, הכפלות וסיומים." },
+  { id: "04", num: 4, part: 1, ready: false, title: "מין שני בשני קולות", blurb: "שני תווים מול אחד, והדיסוננס הראשון: הצליל העובר." },
+  { id: "05", num: 5, part: 1, ready: false, title: "מין שני בשלושה קולות", blurb: "קול אחד זז מהר יותר, והשניים האחרים מחזיקים." },
+  { id: "06", num: 6, part: 1, ready: false, title: "מין שלישי בשני קולות", blurb: "ארבעה תווים מול אחד: צליל שכן, שכן כפול וקמביאטה." },
+  { id: "07", num: 7, part: 1, ready: false, title: "מין שלישי בשלושה קולות", blurb: "קו זורם מעל רקע שקט, וגם שלושה תווים מול אחד." },
+  { id: "08", num: 8, part: 1, ready: false, title: "מין רביעי בשני קולות", blurb: "השהיות: הכנה, דיסוננס על הפעמה החזקה ופתרון." },
+  { id: "09", num: 9, part: 1, ready: false, title: "מין רביעי בשלושה קולות", blurb: "השהיה בתוך אקורד, ומה עושה הקול הנוסף בזמן הפתרון." },
+  { id: "10", num: 10, part: 1, ready: false, title: "מין חמישי בשני קולות", blurb: "כל הערכים יחד: קו פורח שנשען על כל מה שנלמד." },
+  { id: "11", num: 11, part: 1, ready: false, title: "מין חמישי בשלושה קולות", blurb: "קו פורח אחד בתוך מרקם של שלושה קולות." },
+  { id: "12", num: 12, part: 2, ready: false, title: "המינים בתוך יצירה", blurb: "מזהים את השלד הפשוט מתחת למוזיקה מוכרת." },
+  { id: "13", num: 13, part: 2, ready: false, title: "קווים שמתרחבים", blurb: "פריסה, העברת אוקטבה ועיטור של קו פשוט." },
+  { id: "14", num: 14, part: 2, ready: false, title: "קונטרפונקט בתוך אקורד", blurb: "תנועה בין קולות שמאריכה הרמוניה אחת." },
+  { id: "15", num: 15, part: 2, ready: false, title: "כרומטיקה ואקורדי צליל מוביל", blurb: "דיסוננס שמשתחרר מהכללים של התרגיל, ועדיין נשען עליהם." },
+  { id: "16", num: 16, part: 2, ready: false, title: "הכורל: פרזה אחת", blurb: "סופרן ובס כשני קווים, ומה הקולות הפנימיים מוסיפים." },
+  { id: "17", num: 17, part: 2, ready: false, title: "הכורל השלם", blurb: "קדנצות שמתחברות למהלך אחד גדול." },
+  { id: "18", num: 18, part: 2, ready: false, title: "מינים משולבים", blurb: "שני קולות בתנועה מעל קאנטוס, כל אחד במין אחר." },
+  { id: "19", num: 19, part: 2, ready: false, title: "חיקוי בשני קווים פורחים", blurb: "שני קולות עצמאיים שעונים זה לזה." },
+  { id: "20", num: 20, part: 2, ready: false, title: "הובלת קולות לאורך הדורות", blurb: "ניתוחים קצרים, מהמאה ה־15 ועד סוף המאה ה־19." },
+];

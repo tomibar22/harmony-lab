@@ -58,6 +58,17 @@ export type RuleId =
   | "inflection"
   | "resolution"
   | "doubled-resolution"
+  // a single line, before any second voice (see counterpoint/engine/melody.ts)
+  | "scale"
+  | "repeat"
+  | "climax"
+  | "leap"
+  | "leaps"
+  | "outline"
+  | "run"
+  | "variety"
+  | "pattern"
+  | "static"
   // exercise constraints, phrased by the task itself
   | "task";
 

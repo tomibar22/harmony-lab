@@ -491,6 +491,7 @@ export function HuntShell({
   spots,
   why,
   hint,
+  miss = "עוד לא. האזינו שוב ועקבו אחרי כל קול לבדו.",
   view,
   fixed,
   solved,
@@ -505,6 +506,8 @@ export function HuntShell({
   why: string;
   /** where to look, after two misses */
   hint: string;
+  /** what to say when both the place and the kind are wrong */
+  miss?: string;
   view: (p: { activeCol: number | null; onTap: (col: number) => void; found: boolean }) => ReactNode;
   fixed: ReactNode;
 }) {
@@ -563,7 +566,7 @@ export function HuntShell({
         )}
         {state === "where" && <span className="wb-bad">השגיאה נכונה, המקום לא. חפשו במקום אחר.</span>}
         {state === "what" && <span className="wb-bad">המקום נכון. מה בדיוק קורה בו?</span>}
-        {state === "bad" && <span className="wb-bad">עוד לא. האזינו שוב ועקבו אחרי כל קול לבדו.</span>}
+        {state === "bad" && <span className="wb-bad">{miss}</span>}
         {state !== "ok" && fails >= 2 && (
           <div className="wb-hint">{clean ? "רמז: אולי אין כאן שגיאה בכלל?" : `רמז: ${RULE_HE[answer.rule]}, ${hint}.`}</div>
         )}

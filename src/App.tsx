@@ -1,5 +1,6 @@
-import { Suspense, useEffect, useState } from "react";
+import { ReactNode, Suspense, useEffect, useState } from "react";
 import { PARTS, UNITS } from "./units/registry";
+import { CP_PARTS, CP_UNITS } from "./counterpoint/registry";
 import { TOOLS } from "./tools/registry";
 import { FigText } from "./components/ui";
 
@@ -79,82 +80,125 @@ function Toc() {
   );
 }
 
+/** The two books of the hub. Each keeps its own list of units and addresses. */
+const BOOKS = {
+  harmony: {
+    href: "#/harmony",
+    unitHref: "#/unit/",
+    title: "הרמוניה והולכת קולות",
+    blurb: "אקורדים ומה שמחבר ביניהם: מסולמות ומרווחים ועד כרומטיקה מתקדמת.",
+    lede: "מסע אינטראקטיבי בהרמוניה טונאלית ובהובלת קולות, יחידה אחר יחידה, בעקבות המהלך הפדגוגי של אלדוול ושכטר - בעיבוד עברי מקורי שבו כל דוגמה נשמעת וכל מושג נבדק.",
+    parts: PARTS,
+    units: UNITS,
+    source: "Harmony & Voice Leading",
+    edition: " (מהד' 5)",
+    subject: "בהרמוניה",
+  },
+  counterpoint: {
+    href: "#/counterpoint",
+    unitHref: "#/counterpoint/",
+    title: "קונטרפונקט",
+    blurb: "קווים עצמאיים שנשמעים יחד: מקו אחד, דרך חמשת המינים, ועד המוזיקה עצמה.",
+    lede: "מתחילים מקו יחיד ומוסיפים קול אחר קול. בכל שלב נפתח חופש אחד נוסף, והמנוע בודק כל קו שאתם כותבים. סדר ההוראה בעקבות זלצר ושכטר.",
+    parts: CP_PARTS,
+    units: CP_UNITS,
+    source: "Counterpoint in Composition",
+    edition: "",
+    subject: "בקונטרפונקט",
+  },
+};
+type Book = (typeof BOOKS)[keyof typeof BOOKS];
+
+const readyLine = (units: { ready: boolean }[]) => {
+  const ready = units.filter((u) => u.ready).length;
+  if (ready === units.length) return `${ready} יחידות`;
+  return ready === 1 ? `יחידה אחת מוכנה מתוך ${units.length}` : `${ready} יחידות מוכנות מתוך ${units.length}`;
+};
+
+function Card({ href, mark, title, blurb, badge, className = "" }: { href?: string; mark: ReactNode; title: string; blurb: string; badge: string; className?: string }) {
+  const body = (
+    <>
+      <div className="u-num">{mark}</div>
+      <h3><FigText text={title} /></h3>
+      <p><FigText text={blurb} /></p>
+      <span className="badge">{badge}</span>
+    </>
+  );
+  return href ? (
+    <a className={`unit-card ready ${className}`} href={href}>{body}</a>
+  ) : (
+    <div className={`unit-card soon ${className}`} aria-disabled>{body}</div>
+  );
+}
+
 function Home() {
   return (
     <div className="home">
-      <div className="kicker">מעבדת הרמוניה · לימוד הרמוניה קלאסית בעברית</div>
-      <h1>שיעורי הרמוניה והולכת קולות</h1>
-      <p className="lede">
-        מסע אינטראקטיבי בהרמוניה טונאלית ובהובלת קולות, יחידה אחר יחידה, בעקבות המהלך הפדגוגי של
-        אלדוול ושכטר - בעיבוד עברי מקורי שבו כל דוגמה נשמעת וכל מושג נבדק.
-      </p>
+      <div className="kicker">מעבדת הרמוניה · לימוד בעברית, עם האוזן ועם העט</div>
+      <h1>שני ספרים, שולחן עבודה אחד</h1>
+      <p className="lede">כל דוגמה נשמעת, וכל תרגיל נבדק ומוסבר. בחרו ספר והמשיכו יחידה אחר יחידה.</p>
+      <section className="home-part">
+        <h2 className="part-title">הספרים</h2>
+        <p className="part-desc">שני מסלולי לימוד שמשלימים זה את זה.</p>
+        <div className="units-grid home-books">
+          {Object.values(BOOKS).map((b, i) => (
+            <Card key={b.href} href={b.href} mark={["א", "ב"][i]} title={b.title} blurb={b.blurb} badge={readyLine(b.units)} />
+          ))}
+        </div>
+      </section>
       <section className="home-part home-tools">
         <h2 className="part-title">כלים · שולחן העבודה</h2>
         <p className="part-desc">
           מעבדות עצמאיות שמפעילות את חוקי הספר על חומר שאתם מביאים - לצד מסלול הלימוד.
         </p>
         <div className="units-grid">
-          {TOOLS.map((t) =>
-            t.ready ? (
-              <a key={t.id} className="unit-card ready tool-card" href={`#/tool/${t.id}`}>
-                <div className="u-num" aria-hidden>
-                  ⚒
-                </div>
-                <h3>
-                  <FigText text={t.title} />
-                </h3>
-                <p>
-                  <FigText text={t.blurb} />
-                </p>
-                <span className="badge">מוכן לעבודה</span>
-              </a>
-            ) : (
-              <div key={t.id} className="unit-card soon" aria-disabled>
-                <div className="u-num" aria-hidden>
-                  ⚒
-                </div>
-                <h3>
-                  <FigText text={t.title} />
-                </h3>
-                <p>
-                  <FigText text={t.blurb} />
-                </p>
-                <span className="badge">בקרוב</span>
-              </div>
-            )
-          )}
+          {TOOLS.map((t) => (
+            <Card
+              key={t.id}
+              className="tool-card"
+              href={t.ready ? `#/tool/${t.id}` : undefined}
+              mark={<span aria-hidden>⚒</span>}
+              title={t.title}
+              blurb={t.blurb}
+              badge={t.ready ? "מוכן לעבודה" : "בקרוב"}
+            />
+          ))}
         </div>
       </section>
-      {PARTS.map((part) => (
+    </div>
+  );
+}
+
+/** The learning map of one book. */
+function BookPage({ book }: { book: Book }) {
+  return (
+    <div className="home">
+      <div className="kicker">מעבדת הרמוניה · ספר לימוד</div>
+      <h1>{book.title}</h1>
+      <p className="lede">{book.lede}</p>
+      {book.parts.map((part) => (
         <section key={part.num} className="home-part">
           <h2 className="part-title"><FigText text={part.title} /></h2>
           <p className="part-desc"><FigText text={part.desc} /></p>
           <div className="units-grid">
-            {UNITS.filter((u) => u.part === part.num).map((u) =>
-              u.ready ? (
-                <a key={u.id} className="unit-card ready" href={`#/unit/${u.id}`}>
-                  <div className="u-num">{u.num}</div>
-                  <h3><FigText text={u.title} /></h3>
-                  <p><FigText text={u.blurb} /></p>
-                  <span className="badge">מוכן ללמידה</span>
-                </a>
-              ) : (
-                <div key={u.id} className="unit-card soon" aria-disabled>
-                  <div className="u-num">{u.num}</div>
-                  <h3><FigText text={u.title} /></h3>
-                  <p><FigText text={u.blurb} /></p>
-                  <span className="badge">בקרוב</span>
-                </div>
-              )
-            )}
+            {book.units.filter((u) => u.part === part.num).map((u) => (
+              <Card
+                key={u.id}
+                href={u.ready ? `${book.unitHref}${u.id}` : undefined}
+                mark={u.num}
+                title={u.title}
+                blurb={u.blurb}
+                badge={u.ready ? "מוכן ללמידה" : "בקרוב"}
+              />
+            ))}
           </div>
         </section>
       ))}
       <div className="disclaimer">
-        התוכן כאן הוא עיבוד פדגוגי מקורי בעברית של מושגי היסוד בהרמוניה, בהשראת סדר ההוראה בספר
-        <span dir="ltr"> Harmony &amp; Voice Leading </span>
-        (מהד' 5). לשון הספר אינה מתורגמת ואינה משוכפלת; הדוגמאות המוזיקליות הן יצירות בנחלת הכלל,
-        משורטטות ומנוגנות מחדש.
+        התוכן כאן הוא עיבוד פדגוגי מקורי בעברית של מושגי היסוד {book.subject}, בהשראת סדר ההוראה בספר
+        <span dir="ltr"> {book.source} </span>
+        {book.edition}. לשון הספר אינה מתורגמת ואינה משוכפלת; הדוגמאות המוזיקליות הן יצירות בנחלת הכלל,
+        משורטטות ומנוגנות מחדש, או קטעים מקוריים שנכתבו לשיעור.
       </div>
     </div>
   );
@@ -163,12 +207,17 @@ function Home() {
 export default function App() {
   const route = useHashRoute();
   const { theme, cycle } = useTheme();
-  const unitMatch = route.match(/^#\/unit\/(\d+)(\/workbook)?/);
+  const unitMatch = route.match(/^#\/(unit|counterpoint)\/(\d+)(\/workbook)?/);
+  const book: Book | undefined = /^#\/(unit|harmony)\b/.test(route)
+    ? BOOKS.harmony
+    : /^#\/counterpoint\b/.test(route)
+      ? BOOKS.counterpoint
+      : undefined;
   // compare numerically so a typed "#/unit/8" matches the zero-padded id "08"
   const unit = unitMatch
-    ? UNITS.find((u) => Number(u.id) === Number(unitMatch[1]) && u.ready)
+    ? book?.units.find((u) => Number(u.id) === Number(unitMatch[2]) && u.ready)
     : undefined;
-  const wantsWorkbook = !!unitMatch?.[2];
+  const wantsWorkbook = !!unitMatch?.[3];
   const UnitComp = wantsWorkbook ? unit?.workbook : unit?.component;
   const toolMatch = route.match(/^#\/tool\/([\w-]+)/);
   const tool = toolMatch ? TOOLS.find((t) => t.id === toolMatch[1] && t.ready) : undefined;
@@ -184,6 +233,11 @@ export default function App() {
         <a className="brand" href="#/">
           מעבדת הרמוניה<small>Harmony Lab</small>
         </a>
+        {unit && book && (
+          <a className="book-link" href={book.href}>
+            {book === BOOKS.harmony ? "ספר ההרמוניה" : "ספר הקונטרפונקט"}
+          </a>
+        )}
         <span className="spacer" />
         <button
           className="icon-btn"
@@ -216,9 +270,7 @@ export default function App() {
           </main>
         </div>
       ) : (
-        <main>
-          <Home />
-        </main>
+        <main>{book ? <BookPage book={book} /> : <Home />}</main>
       )}
       <footer className="site">
         נבנה ב־React, VexFlow ו־Tone.js · הדוגמאות המוזיקליות בנחלת הכלל · עיבוד עברי מקורי, לא תרגום

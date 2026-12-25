@@ -72,6 +72,17 @@ export const RULE_UNIT: Record<RuleId, number> = {
   "cross-relation": 20,
   borrowed: 22,
   "chromatic-tone": 24,
+  // a single line: the counterpoint book checks these by itself
+  scale: 5,
+  repeat: 5,
+  climax: 5,
+  leap: 5,
+  leaps: 5,
+  outline: 5,
+  run: 5,
+  variety: 5,
+  pattern: 5,
+  static: 5,
   task: 1,
 };
 

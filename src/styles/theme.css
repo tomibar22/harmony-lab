@@ -98,6 +98,9 @@ button { font-family: var(--font-body); }
 }
 .topbar .brand small { color: var(--accent); font-family: var(--font-body); font-weight: 600; margin-inline-start: 0.5rem; font-size: 0.75rem; }
 .topbar .spacer { flex: 1; }
+.topbar .book-link { color: var(--ink-soft); font-size: 0.85rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.topbar .book-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 480px) { .topbar:has(.book-link) .brand small { display: none; } }
 .icon-btn {
   background: none; border: 1px solid var(--line); color: var(--ink);
   border-radius: 999px; width: 2.2rem; height: 2.2rem; cursor: pointer;
@@ -115,6 +118,8 @@ button { font-family: var(--font-body); }
 .home h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); margin: 0 0 1rem; }
 .home .lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 58ch; margin: 0 0 2.5rem; }
 .units-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.home-books { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.home-books .unit-card h3 { font-size: 1.35rem; }
 .home-part { margin-bottom: 3rem; }
 .home-part .part-title {
   font-size: 1.35rem; margin: 0 0 0.2rem;
@@ -696,3 +701,13 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .hz-details { margin-top: 2.2rem; color: var(--ink-soft); font-size: 0.92rem; }
 .hz-details summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 .hz-details ul { margin: 0.6rem 0 0; padding-inline-start: 1.2rem; display: grid; gap: 0.25rem; }
+
+.prose .cp-note { direction: rtl; color: var(--ink-soft); font-size: 0.95rem; margin: 0.9rem 0 0; }
+.callout a { color: inherit; font-weight: 600; }
+/* ---------- counterpoint: a line of free length, and lines to choose from ---------- */
+.cp-length { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--ink-soft); font-weight: 600; }
+.cp-length .pe-key { flex: 0 0 2.6rem; min-width: 2.6rem; }
+.cp-scores { display: grid; gap: 0.75rem; margin-top: 0.9rem; }
+.cp-score { border: 1.5px solid var(--line); border-radius: 10px; padding: 0.6rem 0.8rem; }
+.cp-score.ok { border-color: var(--stable); background: var(--stable-soft); }
+.cp-score.bad { border-color: var(--accent); background: var(--accent-soft); }

@@ -61,6 +61,7 @@ export function PassageEditor({
   focusRequest,
   disabled,
   flow,
+  tight,
   label,
   playSlot,
 }: {
@@ -98,6 +99,8 @@ export function PassageEditor({
   disabled?: boolean;
   /** typing letters runs along the line: the next letter writes the next note */
   flow?: boolean;
+  /** see `Passage` */
+  tight?: boolean;
   label: string;
   playSlot?: ReactNode;
 }) {
@@ -345,6 +348,7 @@ export function PassageEditor({
           placeholders={placeholders}
           onTap={tap}
           steady={openVoices.length > 0}
+          tight={tight}
           label={label}
         />
       </div>

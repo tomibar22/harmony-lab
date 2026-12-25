@@ -76,6 +76,8 @@ type Props = {
   onTap?: (tap: PassageTap) => void;
   /** keep the staves at a steady distance while notes are being written */
   steady?: boolean;
+  /** unbarred notes close together, so that the shape of a line stays in view */
+  tight?: boolean;
   label: string;
 };
 
@@ -204,7 +206,7 @@ export function Passage(props: Props) {
 
   const sig = JSON.stringify([
     voices, keySig, meter, bars, props.numerals, props.numeralTones, props.numeralKeys, props.figures, props.degrees,
-    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas,
+    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas, props.tight,
   ]);
 
   useEffect(() => {
@@ -231,6 +233,7 @@ export function Passage(props: Props) {
     const grid = gridOf(voices, bars);
     const { onsets, cols, measures, total } = grid;
     const barred = !!bars;
+    const pad = barred ? PAD_L : props.tight ? 13 : 6;
     const durOf = (c: number) => (onsets[c + 1] ?? total) - onsets[c];
     const alters = signatureAlters(keySig);
     const staves = [...new Set(voices.map((v) => v.staff))].sort() as (0 | 1)[];
@@ -270,10 +273,10 @@ export function Passage(props: Props) {
     const wide = (c: number) => {
       const text = barred ? "" : (props.numerals?.[c] ?? "").split("=")[0];
       const slash = text.indexOf("/");
-      return Math.max(colWidth(durOf(c)), slash < 0 ? 0 : 20 + text.replace(/\d+/, "0").length * 5.4);
+      return Math.max(props.tight ? 23 : colWidth(durOf(c)), slash < 0 ? 0 : 20 + text.replace(/\d+/, "0").length * 5.4);
     };
     const natural = (m: Grid["measures"][number]) => {
-      let w = barred ? PAD_L : 6;
+      let w = pad;
       for (let c = m.first; c <= m.last; c++) w += wide(c);
       return w;
     };
@@ -357,7 +360,7 @@ export function Passage(props: Props) {
         pair.forEach((st) => st.setContext(ctx).draw());
 
         // column positions, ours and not the formatter's
-        let cx = x + lead + (barred ? PAD_L : 6) * stretch;
+        let cx = x + lead + pad * stretch;
         for (let c = m.first; c <= m.last; c++) {
           colX.set(c, cx);
           systemOfCol.set(c, si);
