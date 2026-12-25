@@ -3,6 +3,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick } from "../../components/Drill";
 import { Callout, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 
 /* ---------------- three kinds of mixture, on the mediant and submediant ---------------- */
@@ -391,6 +392,11 @@ export function Unit26() {
         <Drill title="מוגדלים ומעוקמים" generate={augQuestion} />
         <Drill title="אקורדי הצליל המשותף" generate={ctQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="26"
+        blurb="דרגות שאולות, קווינטה מוגבהת, ומוקטן שלא הולך לשום מקום: לשמוע מי זז בחצי טון, ולתת לו להגיע."
+      />
 
       <NextUnit current={26}>
         אספנו את כל האקורדים הכרומטיים - ועכשיו נשאלת השאלה ההפוכה: מה קורה כשהכרומטיקה מפסיקה

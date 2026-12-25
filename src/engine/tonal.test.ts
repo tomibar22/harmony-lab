@@ -219,3 +219,17 @@ describe("around the augmented sixths", () => {
     expect(rules(clash)).toContain("cross-relation");
   });
 });
+
+describe("the common-tone diminished seventh", () => {
+  it("raises its two chromatic neighbours back to the chord", () => {
+    const good = run(C, "I CT°7 I", { s: "G4 A4 G4", a: "E4 D#4 E4", t: "G3 F#3 G3", b: "C3 C3 C3" });
+    expect(good).toEqual([]);
+    const bad = run(C, "I CT°7 I", { s: "G4 A4 G4", a: "E4 D#4 E4", t: "G3 F#3 E3", b: "C3 C3 C3" });
+    expect(errorsOf(bad).map((v) => [v.rule, v.voices.join("")])).toEqual([["chromatic-tone", "t"]]);
+  });
+  it("returns to a chord that shares its bass", () => {
+    const syn = (rn: string) => checkSyntax(words(rn).map((l) => parseChord(l, C)));
+    expect(syn("I CT°7 I V CT°7/V V7 I")).toEqual([]);
+    expect(syn("I CT°7 V I").map((v) => v.chordIndex)).toEqual([2]);
+  });
+});

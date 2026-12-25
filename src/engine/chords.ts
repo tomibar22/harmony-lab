@@ -75,12 +75,12 @@ export type ChordLabel = {
   quality: "" | "°" | "ø" | "⁺";
   /** figures top to bottom, e.g. ["6","5"]; [] for a root-position triad */
   figs: string[];
-  /** trailing alteration: "♯5", "♭9", … */
+  /** trailing alteration: "♯5", "♭9", …; a bare "♯" points at the raised third of III♯, VI♯ */
   alt: string;
   target?: string;
 };
 
-const LABEL = /^([♭♯]?)([IVX]+|[ivx]+|It|Ger|Fr|CT|Cad)([°ø⁺]?)(\d{0,2})((?:[♭♯]\d)?)(?:\/(.+))?$/;
+const LABEL = /^([♭♯]?)([IVX]+|[ivx]+|It|Ger|Fr|CT|Cad)([°ø⁺]?)(\d{0,2})((?:[♭♯]\d?)?)(?:\/(.+))?$/;
 
 /** Split a label into the pieces that get engraved separately. */
 export function parseLabel(label: string): ChordLabel | null {

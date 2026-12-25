@@ -35,6 +35,12 @@ export function successionVerdict(a: ChordSpec, b: ChordSpec, next?: ChordSpec):
       ? null
       : bad("הסקסטה המוגדלת מכוונת אל הדומיננטה");
 
+  // the common-tone chord goes nowhere: it gives back the chord it decorates
+  if (a.kind === "ct")
+    return b.kind === "ct" || b.tones.some((t) => chroma(t) === chroma(bassTone(a)))
+      ? null
+      : bad("האקורד המוקטן הזה רק מקשט: אחריו חוזר אקורד שמכיל את הצליל המשותף");
+
   // applied dominants go to their target, to another dominant, or deceive
   if (a.secondaryOf != null) {
     if (a.family === b.family || b.rootPc === a.resolvePc) return null;
@@ -43,7 +49,7 @@ export function successionVerdict(a: ChordSpec, b: ChordSpec, next?: ChordSpec):
       return weak("הדומיננטה המשנית נפתרה בהטעיה - ודאו שהתכוונתם");
     return bad("דומיננטה משנית נפתרת אל האקורד שלשמו הובאה");
   }
-  if (b.secondaryOf != null || b.kind === "aug6" || b.kind === "ct" || a.kind === "ct") return null;
+  if (b.secondaryOf != null || b.kind === "aug6" || b.kind === "ct") return null;
 
   if (b.kind === "cad64")
     return isDominant(a) ? weak("הקדנציאלי בא בדרך כלל אחרי אקורד הכנה, לא אחרי V") : null;

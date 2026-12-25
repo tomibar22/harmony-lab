@@ -261,7 +261,7 @@ function checkLeadingTone({ a, b, sa, sb, i }: Step): Violation[] {
 }
 
 function checkDissonance({ a, b, sa, sb, i }: Step): Violation[] {
-  if (sa.kind === "cad64" || sa.kind === "ct") return [];
+  if (sa.kind === "cad64") return [];
   const out: Violation[] = [];
   const duties: { pc: number; he: string; dir: -1 | 1 }[] = [];
   if (sa.seventhPc != null) duties.push({ pc: sa.seventhPc, he: "הספטימה", dir: -1 });
@@ -289,13 +289,13 @@ function checkDissonance({ a, b, sa, sb, i }: Step): Violation[] {
       }
       const vanished = sa.family === sb.family && pc === sa.seventhPc;
       out.push({
-        rule: "seventh-resolution",
+        rule: he === "הספטימה" || he === "הנונה" ? "seventh-resolution" : "chromatic-tone",
         severity: vanished ? "warning" : "error",
         chordIndex: i,
         voices: [v],
         message: vanished
           ? `הספטימה ${nameHeOf(p)} ${inHe(v)} נעלמה לפני שנפתרה`
-          : `${he} ${nameHeOf(p)} ${inHe(v)} צריכ${he === "הספטימה" || he === "הנונה" ? "ה לרדת" : dir === 1 ? " לעלות" : " לרדת"} בצעד`,
+          : `${he} ${nameHeOf(p)} ${inHe(v)} ${he === "הספטימה" || he === "הנונה" ? "צריכה לרדת בצעד" : dir === 1 ? "צריך לעלות בחצי טון" : "צריך לרדת בצעד"}`,
       });
     }
   }

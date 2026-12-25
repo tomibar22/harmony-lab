@@ -305,6 +305,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "מיקסטורה בשלוש דרגות עומק, המשולש המוגדל, ‏V7♯5 ו־V7♭5 - ואקורדי הצליל המשותף שמקשטים בלי להוביל.",
     ready: true,
     component: lazy(() => import("./unit26/Unit26").then((m) => ({ default: m.Unit26 }))),
+    workbook: lazy(() => import("./unit26/Workbook26").then((m) => ({ default: m.Workbook26 }))),
   },
   {
     id: "27",

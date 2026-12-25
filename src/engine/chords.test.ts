@@ -43,6 +43,12 @@ describe("parseChord", () => {
     expect(tones("VI", Cm)).toBe("לה♭ דו מי♭");
   });
 
+  it("accepts the lesson's sharp for a chord with a raised third", () => {
+    expect(tones("III♯")).toBe("מי סול♯ סי");
+    expect(tones("♭vi")).toBe("לה♭ דו♭ מי♭");
+    expect(parseChord("I♯5", C).upPcs).toEqual([8]);
+  });
+
   it("reads applied dominants in the key of their target", () => {
     expect(tones("V7/V")).toBe("רה פה♯ לה דו");
     expect(tones("V65/ii")).toBe("לה דו♯ מי סול");
