@@ -6,6 +6,7 @@ import { Rich } from "../workbook/Rich";
 import { note } from "../workbook/notes";
 import { chordMusic, Music, readMusic } from "./engine/music";
 import { RuleId, Want } from "./engine/rules";
+import type { VoiceName } from "../engine/voiceLeading";
 import { MusicView, Xray } from "./View";
 
 /** A passage shown in a lesson, with what to notice in it. */
@@ -16,6 +17,8 @@ export type Example = Music & {
   credit?: string;
   /** columns to point at */
   mark?: number[];
+  /** only in this voice */
+  markIn?: VoiceName;
   /** what is true of it: the tests hold it to that */
   is?: Want[];
   /** and what it breaks on purpose */
@@ -28,7 +31,7 @@ export function Examples({ title, items, curve }: { title: string; items: Exampl
   const e = items[at];
   const tones = useMemo(() => {
     const r = readMusic(e);
-    return e.mark ? r.voices.map((v, vi) => v.notes.map((_, i): CellTone | null => (e.mark!.includes(r.cols[vi][i]) ? (e.breaks ? "bad" : "ok") : null))) : undefined;
+    return e.mark ? r.voices.map((v, vi) => v.notes.map((_, i): CellTone | null => (e.mark!.includes(r.cols[vi][i]) && (!e.markIn || r.names[vi] === e.markIn) ? (e.breaks ? "bad" : "ok") : null))) : undefined;
   }, [e]);
   return (
     <Widget title={title}>

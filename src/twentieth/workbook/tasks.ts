@@ -6,6 +6,7 @@ import { SpelledPitch, midiOf, nameHeOf } from "../../workbook/pitch";
 import { Kind, handsOf, isKind, rootOf } from "../engine/kinds";
 import { Music, readMusic } from "../engine/music";
 import { reflectSpelled, spellMidi } from "../engine/rows";
+import { ORNAMENT_HE, crossings, ornaments } from "../engine/ornament";
 import { Remark, RuleId, Want, checkMusic } from "../engine/rules";
 import { CYCLE_HE, DRAWER_HE, addedOf, FAMILY_HE, FOURTHS_HE, SEVENTH_WORD, TRIAD_HE, Cycle, Tension, cycleOf, drawerOf, familyOf, fourthsOf, mod12, pairsOf, secondsOf, seventhOf, tensionOf, thirdsOf, triadOf } from "../engine/sonority";
 import { ScaleId, numeral, scaleOf, scalePcs, spell } from "../engine/scales";
@@ -18,13 +19,13 @@ export type KeysItem = Named & { kind: "keys"; prompt: string; given?: string; r
 /** Write one or more lines of a passage. The music here is a model solution. */
 export type WriteItem = Music & Named & { kind: "write"; prompt: string; open: VoiceName[]; hints?: Partial<Record<VoiceName, number[]>>; want: Want[]; why: string };
 export type Ask =
-  | "tension" | "triad" | "seventh" | "family" | "fourths" | "seconds" | "drawer" | "cycle" | "root" | "size" | "height" | "added" | "upper" | "lower"
+  | "tension" | "triad" | "seventh" | "family" | "fourths" | "seconds" | "drawer" | "cycle" | "root" | "size" | "height" | "added" | "upper" | "lower" | "ornament"
   | { mirror: string }
   | { degree: [string, ScaleId] }
   | { given: (string | null)[] };
 /** Name every chord, or every step between two. */
 export type LabelItem = Music & Named & { kind: "label"; prompt: string; ask: Ask; palette: string[]; fixed?: number[]; why: string };
-export type Find = { is: Kind } | { out: [string, ScaleId] } | { tell: [string, ScaleId] } | { cycle: Cycle } | { holds: Tension } | { cols: number[] };
+export type Find = { is: Kind } | { out: [string, ScaleId] } | { tell: [string, ScaleId] } | { cycle: Cycle } | { holds: Tension } | { ornament: true } | { cross: true } | { cols: number[] };
 export type TapItem = Music & Named & { kind: "tap"; prompt: string; find: Find; why: string };
 export type HuntItem = Music & Named & { kind: "hunt"; /** what the passage set out to do */ prompt: string; want: Want[]; plant: RuleId | null; fix?: Pick<Music, "s" | "a" | "t" | "b">; why: string };
 export type EarItem = Music & { kind: "ear"; prompt: string; options: string[]; answer: number; why: string; scores?: Music[]; is?: Want[] };
@@ -54,6 +55,7 @@ export function labelAnswer(it: LabelItem): (string | null)[] {
       return root === null ? null : numeral(pcs.indexOf(root) + 1, triadOf(x)?.q ?? null);
     });
   }
+  if (ask === "ornament") return ornaments(it).map((o) => (o && o !== "chord" ? ORNAMENT_HE[o] : null));
   switch (ask) {
     case "tension": return each((x) => TENSION_WORD[tensionOf(x[x.length - 1] - x[0])]);
     case "size": return each((x) => String(x[x.length - 1] - x[0]));
@@ -90,6 +92,8 @@ export function tapAnswer(it: TapItem): number[] {
   const r = readMusic(it);
   const f = it.find;
   if ("cols" in f) return f.cols;
+  if ("cross" in f) return crossings(it);
+  if ("ornament" in f) return ornaments(it).flatMap((o, c) => (o && o !== "chord" ? [c] : []));
   const m = r.chords.map((c) => c.map(midiOf));
   const at = (ok: (x: number[], c: number) => boolean) => m.flatMap((x, c) => (x.length && ok(x, c) ? [c] : []));
   if ("is" in f) return at((x) => isKind(x, f.is));

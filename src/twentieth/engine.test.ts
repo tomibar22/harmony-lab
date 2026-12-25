@@ -3,6 +3,8 @@ import { midiOf, nameHeOf } from "../workbook/pitch";
 import { note } from "../workbook/notes";
 import { familyOf, fourthsOf, secondsOf, seventhOf, stacksOf, tensionLevel, tensionOf, triadOf } from "./engine/sonority";
 import { isKind, rootOf } from "./engine/kinds";
+import { motifText, stretchMotif, turnMotif, widenMotif } from "./engine/motif";
+import { crossings, ornaments } from "./engine/ornament";
 import { MODES, SCALES, ScaleId, primaries, scaleTriads, signatureOf, spell } from "./engine/scales";
 import { formOf, isRow, reflectSpelled, rowPcs } from "./engine/rows";
 import { describe as say } from "./engine/describe";
@@ -96,4 +98,32 @@ describe("rows and mirrors", () => {
     expect(f("A4")).toBe("סול3");
   });
   it("piles whole-tone chords from any note", () => expect(stacksOf(m("C4 D4 E4"), [2]).length).toBe(1));
+});
+
+describe("ornaments and motifs", () => {
+  const under = { meter: [4, 4] as [number, number], b: "w C3+E3+G3 | w F3+A3+C4" };
+  it("tells every kind of ornament by how it comes and goes", () => {
+    const of = (s: string) => ornaments({ ...under, s }).filter((x) => x && x !== "chord");
+    expect(of("q C5 D5 E5 G5 | A5 B5 h C6")).toEqual(["passing", "passing"]);
+    expect(of("q E5 F5 E5 G5 | A5 G5 h A5")).toEqual(["neighbor", "neighbor"]);
+    expect(of("q E5 F5 C5 E5 | F5 G5 h C5")).toEqual(["escape", "escape"]);
+    expect(of("h F#5 G5 | q E5 F5 h A5")).toEqual(["appoggiatura", "appoggiatura"]);
+    expect(of("h C5 G5~ | G5 F5")).toEqual(["suspension"]);
+    expect(of("h. E5 q F5 | w F5")).toEqual(["anticipation"]);
+    expect(of("q G5 C#5 E5 C5 | w C5")).toEqual(["free"]);
+  });
+  it("hears a cross relation only between two voices", () => {
+    expect(crossings({ s: "h G4+C5+E5 Bb4+Eb5+G5", b: "h C3 Eb3" })).toEqual([1]);
+    expect(crossings({ s: "h E4+G4+C5 Eb4+G4+C5", b: "h C3 C3" })).toEqual([]);
+  });
+  it("turns, stretches and widens a motif", () => {
+    const x = [62, 64, 67, 62].map((midi, i) => ({ midi, dur: i ? 1 : 0.5 }));
+    const says = (y: typeof x) => y.map((n) => n.midi);
+    expect(says(turnMotif(x, "I"))).toEqual([62, 60, 57, 62]);
+    expect(says(turnMotif(x, "RI"))).toEqual([62, 57, 60, 62]);
+    expect(says(widenMotif(x, 1))).toEqual([62, 65, 69, 63]);
+    expect(says(widenMotif(x, -1))).toEqual([62, 63, 65, 61]);
+    expect(motifText(stretchMotif([62, 64].map((midi) => ({ midi, dur: 1 })), 2), 4)).toBe("h D4 h E4");
+    expect(motifText([{ midi: 62, dur: 1 }], 4, 1)).toBe("q - q D4 h -");
+  });
 });

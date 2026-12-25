@@ -6,6 +6,7 @@ import { note } from "../../workbook/notes";
 import { SpelledPitch, diaOf, midiOf, nameHeOf } from "../../workbook/pitch";
 import { KINDS, Kind, isKind, rootOf } from "./kinds";
 import { Music, readMusic } from "./music";
+import { ORNAMENT_HE, Ornament, ornaments } from "./ornament";
 import { isRow } from "./rows";
 import { CYCLE_HE, Cycle, SEMI_HE, TENSION_HE, Tension, cycleOf, mod12, tensionLevel, tensionOf } from "./sonority";
 import { ScaleId, scaleOf, scalePcs, spell } from "./scales";
@@ -39,6 +40,10 @@ export type Want = Where &
     | { rule: "bass"; notes: string }
     | { rule: "top"; notes: string }
     | { rule: "row"; notes: string }
+    /** the notes of one voice, one after the other */
+    | { rule: "line"; notes: string }
+    /** what the melody is in every column: a chord tone or an ornament */
+    | { rule: "ornaments"; are: (Ornament | "chord" | null)[] }
     | { rule: "once" }
     | { rule: "hold"; notes: string }
     | { rule: "span"; max: number }
@@ -76,6 +81,8 @@ export const RULE_HE: Record<RuleId, string> = {
   bass: "הבס לא נכון",
   top: "הקול העליון לא נכון",
   row: "צליל שלא במקומו בשורה",
+  line: "צליל אחר ממה שתוכנן",
+  ornaments: "קישוט מסוג אחר",
   once: "צליל שחזר מוקדם מדי",
   hold: "הצליל המוחזק נעלם",
   span: "רחב מדי",
@@ -247,6 +254,14 @@ export function checkRule(m: Music, w: Want): Remark[] {
       const want = pcsOfText(w.notes);
       const got = s.lines.flatMap((l) => l.notes);
       return got.flatMap((n, i) => (mod12(midiOf(n.p)) === want[i % want.length] ? [] : [say(n.col, `בשורה מגיע כאן ${namesHe(w.notes.split(/\s+/)[i % want.length])}`)]));
+    }
+    case "line": {
+      const want = w.notes.split(/\s+/);
+      return s.lines.flatMap((l) => l.notes).flatMap((n, i) => (want[i] && mod12(midiOf(n.p)) !== pcsOfText(want[i])[0] ? [say(n.col, `כאן צריך ${namesHe(want[i])}`)] : []));
+    }
+    case "ornaments": {
+      const got = ornaments(m, w.voices?.[0]);
+      return s.cols.flatMap((c, i) => (w.are[i] && got[c] !== w.are[i] ? [say(c, w.are[i] === "chord" ? "כאן צריך צליל של האקורד" : `כאן צריך קישוט מסוג ${ORNAMENT_HE[w.are[i] as Ornament]}`)] : []));
     }
     case "once": {
       const heard = new Set<number>();
