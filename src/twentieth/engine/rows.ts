@@ -37,3 +37,10 @@ export function reflectSpelled(p: SpelledPitch, axis: SpelledPitch): SpelledPitc
   const plain: SpelledPitch = { letter: ((dia % 7) + 7) % 7, alter: 0, octave: Math.floor(dia / 7) };
   return { ...plain, alter: reflect(midiOf(p), midiOf(axis)) - midiOf(plain) };
 }
+
+/** What a group of notes looks like when it may move and turn over: two groups of one shape come from one cell. */
+export function shapeOf(pcs: number[]): string {
+  const set = [...new Set(pcs.map(mod12))];
+  const seen = (xs: number[]) => xs.map((from) => xs.map((x) => mod12(x - from)).sort((a, b) => a - b).map((x) => String(x).padStart(2, "0")).join("-"));
+  return [...seen(set), ...seen(set.map((x) => mod12(-x)))].sort()[0];
+}

@@ -147,9 +147,11 @@ export const TC_UNITS: TcUnitMeta[] = [
     workbook: lazy(() => import("./unit18/Workbook18").then((m) => ({ default: m.Workbook18 }))),
   },
   {
-    id: "19", num: 19, part: 3, ready: false,
+    id: "19", num: 19, part: 3, ready: true,
     title: "אטונליות וסדרה",
     blurb: "שנים־עשר צלילים שווים, ארבע צורות של שורה, והרמוניה שנולדת ממנה.",
+    component: lazy(() => import("./unit19/Unit19").then((m) => ({ default: m.Unit19 }))),
+    workbook: lazy(() => import("./unit19/Workbook19").then((m) => ({ default: m.Workbook19 }))),
   },
   {
     id: "20", num: 20, part: 3, ready: false,

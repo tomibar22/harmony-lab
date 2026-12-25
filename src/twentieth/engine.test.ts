@@ -6,7 +6,8 @@ import { isKind, rootOf } from "./engine/kinds";
 import { motifText, stretchMotif, turnMotif, widenMotif } from "./engine/motif";
 import { crossings, ornaments } from "./engine/ornament";
 import { MODES, SCALES, ScaleId, primaries, scaleTriads, signatureOf, spell } from "./engine/scales";
-import { formOf, isRow, reflectSpelled, rowPcs } from "./engine/rows";
+import { formOf, isRow, reflectSpelled, rowPcs, shapeOf } from "./engine/rows";
+import { commonTriads } from "./engine/homes";
 import { describe as say } from "./engine/describe";
 
 const m = (t: string) => t.split(" ").map((x) => midiOf(note(x)));
@@ -125,5 +126,18 @@ describe("ornaments and motifs", () => {
     expect(says(widenMotif(x, -1))).toEqual([62, 63, 65, 61]);
     expect(motifText(stretchMotif([62, 64].map((midi) => ({ midi, dur: 1 })), 2), 4)).toBe("h D4 h E4");
     expect(motifText([{ midi: 62, dur: 1 }], 4, 1)).toBe("q - q D4 h -");
+  });
+});
+
+describe("cells and homes", () => {
+  it("knows one cell in every place and turned over", () => {
+    const cell = shapeOf([0, 3, 4]);
+    for (const x of [[1, 2, 5], [6, 9, 10], [11, 8, 7], [4, 0, 3]]) expect(shapeOf(x)).toBe(cell);
+    expect(shapeOf([0, 5, 10])).not.toBe(cell);
+    expect(shapeOf([0, 4, 7])).toBe(shapeOf([0, 3, 7])); // a minor triad is a major one turned over
+  });
+  it("finds the chords two keys share", () => {
+    expect([1, 2, 3, 6].map((fifths) => commonTriads(0, (fifths * 7) % 12).length)).toEqual([4, 2, 0, 0]);
+    expect(commonTriads(0, 2)).toEqual([{ root: 4, q: "m", from: 3, to: 2 }, { root: 7, q: "M", from: 5, to: 4 }]);
   });
 });
