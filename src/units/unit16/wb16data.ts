@@ -5,7 +5,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB16: WorkbookData = {
   unit: 16,
-  title: "טכניקות 6/3 — תרגול",
+  title: "טכניקות 6/3 – תרגול",
   lede: "סקסט־אקורדים יכולים לצעוד בשורה. שלושה קולות הולכים יחד, והרביעי מזגזג כדי שלא ייווצרו אוקטבות.",
   exercises: [
     {

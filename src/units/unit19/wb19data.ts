@@ -5,7 +5,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB19: WorkbookData = {
   unit: 19,
-  title: "פיגורציה ריתמית — תרגול",
+  title: "פיגורציה ריתמית – תרגול",
   lede: "אותם צלילים, זמן אחר: צליל שמאחר לעזוב, צליל שמקדים להגיע, ובס שמסרב לזוז.",
   exercises: [
     {

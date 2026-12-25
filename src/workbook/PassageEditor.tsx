@@ -1,5 +1,6 @@
 import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import { Passage, PassageTap, PVoice, CellTone, Bracket, gridOf, signatureAlters } from "../components/Passage";
+import { Passage, PassageTap, PVoice, CellTone, Bracket, gridOf } from "../components/Passage";
+import { signatureAlters } from "../components/engraveBase";
 import { NumeralText } from "./Rich";
 import { playNote } from "../engine/audio";
 import { nearestTo } from "../engine/tonal";

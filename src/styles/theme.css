@@ -83,7 +83,8 @@ button { font-family: var(--font-body); }
 ::selection { background: var(--gold-soft); }
 
 /* ---------- app shell ---------- */
-.shell { min-height: 100vh; }
+/* clip: a glossary bubble near the edge must not widen the page on a phone */
+.shell { min-height: 100vh; overflow-x: clip; }
 .topbar {
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; gap: 1rem;
@@ -225,6 +226,8 @@ section.lesson-section { margin-bottom: 4rem; scroll-margin-top: 5rem; }
 .widget .w-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
 .widget .w-title { font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.04em; }
 .widget .w-body { direction: ltr; overflow-x: auto; }
+.widget .w-note { direction: rtl; color: var(--ink-soft); font-size: 0.9rem; margin: 0.5rem 0 0; }
+.widget .w-body p { max-width: none; }
 .widget .w-foot { margin-top: 0.9rem; display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
 .legend { display: flex; gap: 1.2rem; font-size: 0.82rem; color: var(--ink-soft); flex-wrap: wrap; }
 .legend .dot { display: inline-block; width: 0.75em; height: 0.75em; border-radius: 50%; margin-inline-end: 0.35em; vertical-align: -0.03em; }
@@ -280,6 +283,7 @@ section.lesson-section { margin-bottom: 4rem; scroll-margin-top: 5rem; }
 
 /* roman numeral + stacked figure (e.g. V with 6 over 5) */
 .rn { white-space: nowrap; unicode-bidi: isolate; }
+.rn-long { white-space: normal; }
 .rn .fig { margin: 0 0.06em; }
 
 /* term / glossary */
@@ -289,7 +293,7 @@ section.lesson-section { margin-bottom: 4rem; scroll-margin-top: 5rem; }
 .term .term-he { border-bottom: 2px dotted var(--gold); font-weight: 600; }
 .term .term-en {
   font-size: 0.8em; font-weight: 500; color: var(--ink-soft);
-  margin-inline: 0.32em; unicode-bidi: isolate;
+  white-space: nowrap; unicode-bidi: isolate;
 }
 .term .term-en::before { content: "("; }
 .term .term-en::after { content: ")"; }
@@ -349,6 +353,9 @@ section.lesson-section { margin-bottom: 4rem; scroll-margin-top: 5rem; }
 .drill { }
 .drill .d-prompt { font-size: 1.05rem; font-weight: 600; margin-bottom: 1rem; direction: rtl; }
 .drill .d-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.6rem; direction: rtl; }
+/* answers that are whole phrases get room to be read as phrases */
+.drill .d-options.long { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.drill .d-options.long .d-opt { text-align: start; line-height: 1.5; }
 .drill .d-opt {
   border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
   border-radius: 8px; padding: 0.6rem 0.9rem; font-size: 0.95rem; font-weight: 600; cursor: pointer;
@@ -366,13 +373,14 @@ section.lesson-section { margin-bottom: 4rem; scroll-margin-top: 5rem; }
   margin-top: 4rem; padding: 1.5rem; text-align: center;
   border: 1px dashed var(--line); border-radius: var(--radius); color: var(--ink-soft);
 }
-.next-unit .next-link {
-  display: inline-block; margin-top: 1rem; padding: 0.6rem 1.4rem;
+.next-unit .next-link { margin-top: 1rem; }
+.next-unit .next-link, .wb-cta .next-link {
+  display: inline-block; padding: 0.6rem 1.4rem;
   background: var(--accent); color: var(--paper); border-radius: 999px;
   font-weight: 700; text-decoration: none; box-shadow: var(--shadow);
   transition: transform .15s, opacity .15s, box-shadow .15s;
 }
-.next-unit .next-link:hover { transform: translateY(-1px); opacity: 0.95; box-shadow: var(--shadow-lift); }
+.next-unit .next-link:hover, .wb-cta .next-link:hover { transform: translateY(-1px); opacity: 0.95; box-shadow: var(--shadow-lift); }
 
 /* ---------- workbook ---------- */
 .workbook-wrap { max-width: 780px; margin: 0 auto; padding: 2.5rem 1.5rem 7rem; display: block; }

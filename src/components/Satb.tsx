@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import { Accidental, Formatter, Renderer, Stave, StaveConnector, StaveNote, Voice } from "vexflow";
+import { useEffect, useRef } from "react";
+import { Formatter, Renderer, Stave, StaveConnector, StaveNote, Voice } from "vexflow";
 import { playNote, SeqEvent } from "../engine/audio";
+import { addAccidentals, cssVar, elementOf, useThemeVersion } from "./engraveBase";
+import { drawNumeral } from "./engraveText";
 
 /** One four-voice chord: [VexFlow key, midi] per voice. */
 export type Satb = { s: [string, number]; a: [string, number]; t: [string, number]; b: [string, number] };
@@ -12,37 +14,6 @@ export const chordSeq = (chords: Satb[], durBeats = 1.4): SeqEvent[] =>
     dur: durBeats * 1.04,
     idx: i,
   }));
-
-function cssVar(name: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-}
-
-const NOTE_FONT = "IBM Plex Sans Hebrew, sans-serif";
-
-/** Bumps whenever the theme changes so engraved colours refresh. */
-function useThemeVersion(): number {
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    const bump = () => setV((x) => x + 1);
-    const mo = new MutationObserver(bump);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    mq.addEventListener("change", bump);
-    return () => {
-      mo.disconnect();
-      mq.removeEventListener("change", bump);
-    };
-  }, []);
-  return v;
-}
-
-function elOf(vn: StaveNote): SVGGElement | null {
-  return (
-    (vn as unknown as { getSVGElement?: () => SVGGElement | undefined }).getSVGElement?.() ??
-    (vn as unknown as { attrs?: { el?: SVGGElement } }).attrs?.el ??
-    null
-  );
-}
 
 /** SATB on a joined grand staff: soprano+alto in treble, tenor+bass in bass,
  *  braced together and formatted as one system so the voices line up vertically -
@@ -89,6 +60,9 @@ export function SatbScores({
       const lower = new Stave(16, lowerY, w - 22);
       lower.addClef("bass");
       if (keySig) lower.addKeySignature(keySig);
+      const noteStart = Math.max(upper.getNoteStartX(), lower.getNoteStartX());
+      upper.setNoteStartX(noteStart);
+      lower.setNoteStartX(noteStart);
       upper.setContext(context).draw();
       lower.setContext(context).draw();
 
@@ -103,16 +77,16 @@ export function SatbScores({
         (c) => new StaveNote({ keys: [c.b[0], c.t[0]], duration: "w", clef: "bass" })
       );
 
-      const key = accidentalKey ?? keySig ?? "C";
+      const key = keySig ?? accidentalKey ?? "C";
       const upperVoice = new Voice({ numBeats: 4, beatValue: 4 }).setMode(Voice.Mode.SOFT);
       upperVoice.addTickables(upperNotes);
       const lowerVoice = new Voice({ numBeats: 4, beatValue: 4 }).setMode(Voice.Mode.SOFT);
       lowerVoice.addTickables(lowerNotes);
-      Accidental.applyAccidentals([upperVoice], key);
-      Accidental.applyAccidentals([lowerVoice], key);
+      addAccidentals(upperNotes, chords.map((c) => [c.a[0], c.s[0]]), key, false);
+      addAccidentals(lowerNotes, chords.map((c) => [c.b[0], c.t[0]]), key, false);
 
       // one formatter over both voices → identical x-positions, aligned chords
-      new Formatter().joinVoices([upperVoice]).joinVoices([lowerVoice]).format([upperVoice, lowerVoice], w - 100);
+      new Formatter().joinVoices([upperVoice]).joinVoices([lowerVoice]).format([upperVoice, lowerVoice], upper.getNoteEndX() - noteStart - 24);
       upperVoice.draw(context, upper);
       lowerVoice.draw(context, lower);
       return { renderer, upper, lower, upperNotes, lowerNotes };
@@ -153,7 +127,7 @@ export function SatbScores({
     svg.querySelectorAll('[fill="#444"]').forEach((el) => el.removeAttribute("fill"));
 
     const bind = (vn: StaveNote, midi: number[]) => {
-      const el = elOf(vn);
+      const el = elementOf(vn);
       if (el && midi.length) {
         el.style.pointerEvents = "auto";
         el.classList.add("clickable-note");
@@ -164,62 +138,19 @@ export function SatbScores({
     upperEls.current = upperNotes.map((vn, i) => bind(vn, [chords[i].a[1], chords[i].s[1]]));
     lowerEls.current = lowerNotes.map((vn, i) => bind(vn, [chords[i].b[1], chords[i].t[1]]));
 
-    // marks (roman numeral + stacked figure) above the upper stave
-    const NS = "http://www.w3.org/2000/svg";
-    const labelY = upper.getYForLine(0) - 2;
-    upperNotes.forEach((vn, i) => {
+    // Fit the drawing to what was engraved, by note boxes and not svg.getBBox(),
+    // whose font em-boxes overshoot. The numerals stand under the lower staff, as
+    // they do in the workbooks and the harmonizer.
+    const boxes = (notes: StaveNote[]) => notes.map((vn) => vn.getBoundingBox());
+    const noteTop = Math.min(upper.getYForLine(0) - 14, ...boxes(upperNotes).map((bb) => bb.getY() - 4));
+    const lowest = Math.max(lower.getYForLine(4), ...boxes(lowerNotes).map((bb) => bb.getY() + bb.getH()));
+    const labelY = lowest + 22;
+    const ink = cssVar("--ink");
+    lowerNotes.forEach((vn, i) => {
       const m = marks?.[i];
-      if (!m) return;
-      const x = vn.getAbsoluteX() + 6;
-      const rm = /^([IVXivx]+|It|Ger|Fr)(\d)(\d)$/.exec(m);
-      const roman = document.createElementNS(NS, "text");
-      roman.setAttribute("x", String(rm ? x - 2 : x));
-      roman.setAttribute("y", String(labelY - 2));
-      roman.setAttribute("text-anchor", rm ? "end" : "middle");
-      roman.setAttribute("font-size", "14.5");
-      roman.setAttribute("font-style", "italic");
-      roman.setAttribute("font-weight", "600");
-      roman.setAttribute("font-family", NOTE_FONT);
-      roman.setAttribute("fill", cssVar("--ink"));
-      roman.textContent = rm ? rm[1] : m;
-      svg.appendChild(roman);
-      if (rm) {
-        [rm[2], rm[3]].forEach((d, row) => {
-          const t = document.createElementNS(NS, "text");
-          t.setAttribute("x", String(x - 1));
-          t.setAttribute("y", String(labelY - 11 + row * 9.5));
-          t.setAttribute("text-anchor", "start");
-          t.setAttribute("font-size", "10.5");
-          t.setAttribute("font-weight", "600");
-          t.setAttribute("font-family", NOTE_FONT);
-          t.setAttribute("fill", cssVar("--ink"));
-          t.textContent = d;
-          svg.appendChild(t);
-        });
-      }
+      if (m) drawNumeral(svg, m, vn.getAbsoluteX() + 6, labelY, ink, 14.5);
     });
-
-    // fit the SVG to the engraved content: trim dead space above the system
-    // and make room for low bass notes below it. Note bounding boxes are used
-    // rather than svg.getBBox(), whose font em-boxes overshoot.
-    const hasMarks = !!marks?.some(Boolean);
-    const upperStaffTop = upper.getYForLine(0);
-    const noteTop = Math.min(
-      upperStaffTop - 14,
-      hasMarks ? labelY - 20 : Infinity,
-      ...upperNotes.map((vn) => {
-        const bb = vn.getBoundingBox();
-        return bb ? bb.getY() - 4 : Infinity;
-      })
-    );
-    const lowerStaffBottom = lower.getYForLine(4);
-    const noteBottom = Math.max(
-      lowerStaffBottom + 14,
-      ...lowerNotes.map((vn) => {
-        const bb = vn.getBoundingBox();
-        return bb ? bb.getY() + bb.getH() + 4 : lowerStaffBottom;
-      })
-    );
+    const noteBottom = marks?.some(Boolean) ? labelY + 7 : Math.max(lower.getYForLine(4) + 14, lowest + 4);
     const top = Math.floor(noteTop);
     const bottom = Math.ceil(noteBottom);
     renderer.resize(w, bottom - top);

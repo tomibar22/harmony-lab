@@ -126,7 +126,7 @@ const EXERCISES: Ex[] = [
     id: "iv-up",
     title: "ב · כתיבת מרווח מעל צליל נתון",
     instructions:
-      "כתבו את המרווח המבוקש מעל הצליל הנתון (האפור). ספרו קודם את שמות הצלילים — הגודל — ורק אחר כך כווננו את האיכות עם סימן היתק.",
+      "כתבו את המרווח המבוקש מעל הצליל הנתון (האפור). ספרו קודם את שמות הצלילים – הגודל – ורק אחר כך כווננו את האיכות עם סימן היתק.",
     count: IV_UP.length,
     render: (i, solved, mark) => <IntervalWriteItem spec={IV_UP[i]} solved={solved} markSolved={mark} />,
   },
@@ -134,7 +134,7 @@ const EXERCISES: Ex[] = [
     id: "iv-down",
     title: "ג · כתיבת מרווח מתחת לצליל נתון",
     instructions:
-      "עכשיו כלפי מטה: הצליל הנתון הוא העליון, וכותבים את התחתון. זה הכיוון שמתבלבלים בו — קחו את הזמן.",
+      "עכשיו כלפי מטה: הצליל הנתון הוא העליון, וכותבים את התחתון. זה הכיוון שמתבלבלים בו – קחו את הזמן.",
     count: IV_DOWN.length,
     render: (i, solved, mark) => <IntervalWriteItem spec={IV_DOWN[i]} solved={solved} markSolved={mark} />,
   },
@@ -142,7 +142,7 @@ const EXERCISES: Ex[] = [
     id: "iv-inv",
     title: "ד · היפוכי מרווחים",
     instructions:
-      "חוק ה־9: מספרי מרווח והיפוכו משלימים ל־9, והאיכות מתהפכת — גדולה ↔ קטנה, מוגדלת ↔ מוקטנת, וזכה נשארת זכה.",
+      "חוק ה־9: מספרי מרווח והיפוכו משלימים ל־9, והאיכות מתהפכת – גדולה ↔ קטנה, מוגדלת ↔ מוקטנת, וזכה נשארת זכה.",
     count: INVERSIONS.length,
     render: (i, solved, mark) => <InversionItem spec={INVERSIONS[i]} solved={solved} markSolved={mark} />,
   },
@@ -150,7 +150,7 @@ const EXERCISES: Ex[] = [
     id: "transpose",
     title: "ה · טרנספוזיציה",
     instructions:
-      "העבירו את המנגינה לסולם החדש. אפשר לחשוב בשתי דרכים — לפי דרגות (הצליל החמישי בסולם נשאר הצליל החמישי) או לפי מרווח קבוע מכל צליל — וכדאי לפתור באחת ולבדוק בשנייה.",
+      "העבירו את המנגינה לסולם החדש. אפשר לחשוב בשתי דרכים – לפי דרגות (הצליל החמישי בסולם נשאר הצליל החמישי) או לפי מרווח קבוע מכל צליל – וכדאי לפתור באחת ולבדוק בשנייה.",
     count: TRANSPOSE.length,
     render: (i, solved, mark) => <TransposeItem spec={TRANSPOSE[i]} solved={solved} markSolved={mark} />,
   },
@@ -168,7 +168,7 @@ export function Workbook02() {
       <WorkbookHero
         unitNum={2}
         unitId="02"
-        title="מרווחים — תרגול"
+        title="מרווחים – תרגול"
         lede={
           <>
             חמישה תרגילים במרווחים: זיהוי, בנייה מעל ומתחת לצליל נתון, היפוכים לפי חוק ה־9,

@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import { Accidental, BarNote, Barline, Beam, Dot, Formatter, Renderer, Stave, StaveNote, StaveTie, Voice } from "vexflow";
+import { useEffect, useRef } from "react";
+import { BarNote, Barline, Beam, Dot, Formatter, Renderer, Stave, StaveNote, StaveTie, Voice } from "vexflow";
 import { playNote } from "../engine/audio";
+import { addAccidentals, cssVar, elementOf, useThemeVersion } from "./engraveBase";
+import { drawDegree, drawFigures, drawNumeral, drawWord } from "./engraveText";
 
 export type ScoreNote = {
   keys: string[];            // VexFlow keys, e.g. ["c/4"] or ["g/3","b/3","d/4"]
@@ -30,28 +32,8 @@ type Props = {
   ariaLabel?: string;
 };
 
-function cssVar(name: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-}
-
-const NOTE_FONT = "IBM Plex Sans Hebrew, sans-serif";
-
-/** Bumps whenever the theme changes so engraved colours get refreshed. */
-function useThemeVersion(): number {
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    const bump = () => setV((x) => x + 1);
-    const mo = new MutationObserver(bump);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    mq.addEventListener("change", bump);
-    return () => {
-      mo.disconnect();
-      mq.removeEventListener("change", bump);
-    };
-  }, []);
-  return v;
-}
+/** marks that name a chord or a beat stand in one row; P, N, AP… hug their note */
+const ROW_MARK = /^([IVXivx♭♯°]|It|Ger|Fr|CT|A6)|[\u0590-\u05ff]/;
 
 export function Score({
   notes,
@@ -76,21 +58,21 @@ export function Score({
     host.innerHTML = "";
 
     const w = width ?? Math.max(300, 90 + notes.length * 58);
-    const hasBelow = notes.some((n) => n.sub);
-    const hasFig = notes.some((n) => n.fig);
-    const h = 150 + (hasFig ? 34 : 0) + (hasBelow ? 26 : 0);
 
     const renderer = new Renderer(host, Renderer.Backends.SVG);
-    renderer.resize(w, h);
+    renderer.resize(w, 240); // trimmed below, once the content is known
     const context = renderer.getContext();
 
     const stave = new Stave(4, 32, w - 10);
     stave.addClef(clef);
     if (keySig) stave.addKeySignature(keySig);
     if (timeSig) stave.addTimeSignature(timeSig);
-    // these staves are diagrams, not measures - no enclosing barlines
+    // a staff without a metre is a diagram, not a measure: no closing barline
     stave.setBegBarType(Barline.type.NONE);
-    stave.setEndBarType(Barline.type.NONE);
+    stave.setEndBarType(timeSig ? Barline.type.SINGLE : Barline.type.NONE);
+    // a long label under or over the first note must not run into the clef
+    const wide = Math.max((notes[0]?.sub?.length ?? 0) * 6, (notes[0]?.mark?.length ?? 0) * 7);
+    if (wide > 44) stave.setNoteStartX(stave.getNoteStartX() + Math.min(40, wide / 2 - 20));
     stave.setContext(context).draw();
 
     if (notes.length === 0) {
@@ -114,7 +96,12 @@ export function Score({
     const voice = new Voice({ numBeats: 4, beatValue: 4 });
     voice.setMode(Voice.Mode.SOFT);
     voice.addTickables(vexNotes);
-    Accidental.applyAccidentals([voice], accidentalKey ?? keySig ?? "C");
+    addAccidentals(
+      vexNotes.map((vn) => (vn instanceof StaveNote ? vn : null)),
+      notes.map((n) => (n.bar ? null : n.keys)),
+      keySig ?? accidentalKey ?? "C",
+      !!timeSig
+    );
 
     const beams: Beam[] = [];
     let group: StaveNote[] = [];
@@ -136,7 +123,7 @@ export function Score({
     });
     flushBeam();
 
-    new Formatter(even ? { softmaxFactor: 1 } : undefined).joinVoices([voice]).format([voice], w - 90);
+    new Formatter(even ? { softmaxFactor: 1 } : undefined).joinVoices([voice]).format([voice], stave.getNoteEndX() - stave.getNoteStartX() - 26);
     voice.draw(context, stave);
     beams.forEach((b) => b.setContext(context).draw());
     notes.forEach((n, i) => {
@@ -172,10 +159,7 @@ export function Score({
       kind === "stable" ? cssVar("--stable") : kind === "active" ? cssVar("--accent") : notation;
 
     noteEls.current = vexNotes.map((vn, i) => {
-      const el =
-        (vn as unknown as { getSVGElement?: () => SVGGElement | undefined }).getSVGElement?.() ??
-        (vn as unknown as { attrs?: { el?: SVGGElement } }).attrs?.el ??
-        null;
+      const el = elementOf(vn);
       const n = notes[i];
       if (el) {
         if (n.kind && n.kind !== "plain") {
@@ -203,122 +187,61 @@ export function Score({
     // not at a fixed height - a fixed y left them floating far above the staff.
     const staffTop = stave.getYForLine(0);
     const staffBottom = stave.getYForLine(4);
-    const boxes = vexNotes.map((vn) => vn.getBoundingBox());
+    const boxes = vexNotes.map((vn) => (vn instanceof StaveNote ? vn.getBoundingBox() : null));
     const noteTops = boxes.map((bb) => (bb ? bb.getY() : staffTop));
     const noteBottoms = boxes.map((bb) => (bb ? bb.getY() + bb.getH() : staffBottom));
-    const labelY = Math.max(20, Math.min(staffTop, ...noteTops) - 8);
-    // figured-bass digits stack right under the staff (or the lowest notehead)
-    const figY = Math.max(staffBottom, ...noteBottoms) + 16;
-    const NS = "http://www.w3.org/2000/svg";
+    // the clef's own curl reaches above the staff, so the row starts over it
+    const labelY = Math.min(staffTop - 14, ...noteTops.map((y) => y - 10));
+    const figY = Math.max(staffBottom, ...noteBottoms) + 18;
     // content extent tracking so the SVG can be trimmed to what was engraved -
     // the fixed canvas left a large blank band above and below the staff
     let extTop = Math.min(staffTop - 14, ...noteTops.map((y) => y - 4));
     let extBottom = Math.max(staffBottom + 14, ...noteBottoms.map((y) => y + 4));
-    const subEntries: { x: number; text: string }[] = [];
+    const subs: { x: number; text: string }[] = [];
+    const ink = cssVar("--ink");
+    const rows = Math.max(0, ...notes.map((n) => n.fig?.split("/").length ?? 0));
     vexNotes.forEach((vn, i) => {
       const n = notes[i];
+      if (n.bar) return;
       const x = vn.getAbsoluteX() + 6;
       if (n.degree) {
-        const y = labelY;
-        const t = document.createElementNS(NS, "text");
-        t.setAttribute("x", String(x));
-        t.setAttribute("y", String(y));
-        t.setAttribute("text-anchor", "middle");
-        t.setAttribute("font-size", "16.5");
-        t.setAttribute("font-weight", "600");
-        t.setAttribute("font-family", NOTE_FONT);
-        t.setAttribute("fill", colorOf(n.kind));
-        t.textContent = n.degree;
-        svg.appendChild(t);
-        // caret drawn as a path above the number - never a combining character
-        const c = document.createElementNS(NS, "path");
-        c.setAttribute("d", `M ${x - 4.5} ${y - 13} L ${x} ${y - 18.5} L ${x + 4.5} ${y - 13}`);
-        c.setAttribute("stroke", colorOf(n.kind));
-        c.setAttribute("stroke-width", "1.6");
-        c.setAttribute("fill", "none");
-        c.setAttribute("stroke-linecap", "round");
-        svg.appendChild(c);
-        extTop = Math.min(extTop, y - 24);
+        drawDegree(svg, n.degree, x, labelY, colorOf(n.kind), 15);
+        extTop = Math.min(extTop, labelY - 20);
       }
       if (n.mark) {
-        // Harmonic labels (roman numerals) align in a row above the staff;
-        // figuration marks (P, N, AP…) hug their own note so they don't float
-        // high above a mid-staff notehead.
-        const isRoman = /^([IVXivx♭♯]|It|Ger|Fr)/.test(n.mark);
-        const markBase = isRoman ? labelY : Math.max(16, noteTops[i] - 6);
-        // "V65"-style marks engrave as roman numeral + stacked figure
-        const rm = /^([IVXivx]+|It|Ger|Fr)(\d)(\d)$/.exec(n.mark);
-        const roman = document.createElementNS(NS, "text");
-        roman.setAttribute("x", String(rm ? x - 2 : x));
-        roman.setAttribute("y", String(markBase - 2));
-        roman.setAttribute("text-anchor", rm ? "end" : "middle");
-        roman.setAttribute("font-size", "14.5");
-        roman.setAttribute("font-style", "italic");
-        roman.setAttribute("font-weight", "600");
-        roman.setAttribute("font-family", NOTE_FONT);
-        roman.setAttribute("fill", colorOf(n.kind));
-        roman.textContent = rm ? rm[1] : n.mark;
-        svg.appendChild(roman);
-        extTop = Math.min(extTop, markBase - 18);
-        if (rm) {
-          [rm[2], rm[3]].forEach((d, row) => {
-            const t = document.createElementNS(NS, "text");
-            t.setAttribute("x", String(x - 1));
-            t.setAttribute("y", String(markBase - 11 + row * 9.5));
-            t.setAttribute("text-anchor", "start");
-            t.setAttribute("font-size", "10.5");
-            t.setAttribute("font-weight", "600");
-            t.setAttribute("font-family", NOTE_FONT);
-            t.setAttribute("fill", colorOf(n.kind));
-            t.textContent = d;
-            svg.appendChild(t);
-          });
-        }
+        const y = ROW_MARK.test(n.mark) ? labelY : Math.min(staffTop - 6, noteTops[i] - 6);
+        if (/[\u0590-\u05ff]/.test(n.mark)) drawWord(svg, n.mark, x, y, colorOf(n.kind), 12.5);
+        else drawNumeral(svg, n.mark, x, y, colorOf(n.kind), 14.5);
+        extTop = Math.min(extTop, y - 17);
       }
       if (n.fig) {
+        // a lone figure sits on the lower row, where the "3" of 5/3 would be
         const digits = n.fig.split("/");
-        digits.forEach((d, row) => {
-          const t = document.createElementNS(NS, "text");
-          t.setAttribute("x", String(x));
-          // single figures sit on the lower row, where the "3" of 5/3 would be
-          t.setAttribute("y", String(figY + (digits.length === 1 ? 15 : row * 15)));
-          t.setAttribute("text-anchor", "middle");
-          t.setAttribute("font-size", "15.5");
-          t.setAttribute("font-weight", "500");
-          t.setAttribute("font-family", NOTE_FONT);
-          t.setAttribute("fill", cssVar("--ink"));
-          t.textContent = d;
-          svg.appendChild(t);
-          extBottom = Math.max(extBottom, figY + (digits.length === 1 ? 15 : row * 15) + 5);
-        });
+        drawFigures(svg, digits, x, figY + (rows - digits.length) * 13.5, ink, 14);
+        extBottom = Math.max(extBottom, figY + (rows - 1) * 13.5 + 5);
       }
-      if (n.sub) subEntries.push({ x, text: n.sub });
+      if (n.sub) subs.push({ x, text: n.sub });
     });
 
-    // sub labels flow below everything else; when neighbours would overlap,
-    // alternate them onto a second row instead of letting them collide
-    if (subEntries.length) {
-      const subBase = extBottom + 12;
-      const rowEnds = [-Infinity, -Infinity];
-      let usedSecondRow = false;
-      [...subEntries]
-        .sort((a, b) => a.x - b.x)
-        .forEach(({ x, text }) => {
-          const t = document.createElementNS(NS, "text");
-          t.setAttribute("x", String(x));
-          t.setAttribute("text-anchor", "middle");
-          t.setAttribute("font-size", "12");
-          t.setAttribute("font-family", NOTE_FONT);
-          t.setAttribute("fill", cssVar("--ink-soft"));
-          t.textContent = text;
-          svg.appendChild(t);
-          const half = t.getComputedTextLength() / 2;
-          const row = x - half > rowEnds[0] + 8 ? 0 : 1;
-          if (row === 1) usedSecondRow = true;
-          t.setAttribute("y", String(subBase + row * 15));
-          rowEnds[row] = x + half;
-        });
-      extBottom = subBase + (usedSecondRow ? 15 : 0) + 4;
+    // words flow below everything else; when neighbours would overlap they
+    // alternate between two rows, and none may leave the page
+    if (subs.length) {
+      const soft = cssVar("--ink-soft");
+      const base = extBottom + 13;
+      const drawn = subs.map(({ x, text }) => ({ x, el: drawWord(svg, text, x, base, soft, 12.5) }));
+      const half = drawn.map(({ el }) => el.getComputedTextLength() / 2);
+      const xs = drawn.map(({ x }, i) => Math.min(w - 3 - half[i], Math.max(3 + half[i], x)));
+      const crowded = xs.some((x, i) => i > 0 && x - half[i] < xs[i - 1] + half[i - 1] + 7);
+      const ends = [-Infinity, -Infinity];
+      let low = false;
+      drawn.forEach(({ el }, i) => {
+        const row = crowded && xs[i] - half[i] < ends[0] + 7 ? 1 : 0;
+        low ||= row === 1;
+        ends[row] = xs[i] + half[i];
+        el.setAttribute("x", String(xs[i]));
+        el.setAttribute("y", String(base + row * 16));
+      });
+      extBottom = base + (low ? 16 : 0) + 5;
     }
 
     // trim the canvas to the engraved content - no dead space above or below

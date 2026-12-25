@@ -5,7 +5,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB10: WorkbookData = {
   unit: 10,
-  title: "בדרך אל V — תרגול",
+  title: "בדרך אל V – תרגול",
   lede: "המשפט מקבל צלע שלישית: טוניקה, הכנה, דומיננטה. שומעים את ההבדל בין IV ל־ii6, ולומדים לעבור מהם אל V בלי מקבילות.",
   exercises: [
     {

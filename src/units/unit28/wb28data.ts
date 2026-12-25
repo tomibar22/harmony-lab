@@ -6,7 +6,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB28: WorkbookData = {
   unit: 28,
-  title: "כרומטיקה בהקשרים רחבים — תרגול",
+  title: "כרומטיקה בהקשרים רחבים – תרגול",
   lede: "אותם קלידים, שם חדש, וסולם אחר לגמרי. בחוברת האחרונה כל אקורד יכול להיות דלת.",
   exercises: [
     {

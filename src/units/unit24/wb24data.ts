@@ -5,7 +5,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB24: WorkbookData = {
   unit: 24,
-  title: "הנפוליטני — תרגול",
+  title: "הנפוליטני – תרגול",
   lede: "דרגה שנייה שירדה בחצי טון והפכה לאקורד מז'ורי. שומעים אותה, מורידים אותה, ובסוף יוצאים דרכה לבית אחר.",
   exercises: [
     {

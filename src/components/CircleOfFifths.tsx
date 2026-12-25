@@ -52,7 +52,7 @@ export function CircleOfFifths() {
     <div className="cof">
       <svg viewBox="0 0 372 372" aria-label="מעגל הקווינטות">
         <circle cx={cx} cy={cy} r={R} fill="none" stroke="var(--line)" strokeWidth={1.5} />
-        <circle cx={cx} cy={cy} r={R - 52} fill="none" stroke="var(--line)" strokeDasharray="3 5" strokeWidth={1} />
+        <circle cx={cx} cy={cy} r={R - 76} fill="none" stroke="var(--line)" strokeDasharray="3 5" strokeWidth={1} />
         {POSITIONS.map((pos, i) => {
           const angle = (i / 12) * Math.PI * 2 - Math.PI / 2;
           const x = cx + R * Math.cos(angle);
@@ -111,7 +111,7 @@ export function CircleOfFifths() {
         <h4>
           {selected.name} מז'ור{" "}
           <small dir="ltr" style={{ color: "var(--ink-soft)", fontWeight: 600 }}>
-            · {engName(selected)} major
+            {engName(selected)} major
           </small>
         </h4>
         <div className="row">

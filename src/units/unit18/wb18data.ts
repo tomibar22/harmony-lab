@@ -5,7 +5,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB18: WorkbookData = {
   unit: 18,
-  title: "פיגורציה מלודית — תרגול",
+  title: "פיגורציה מלודית – תרגול",
   lede: "השלד כבר כתוב. עכשיו מלבישים עליו מלודיה: מעבר, שכן, דילוג, ומדי פעם משהו נועז יותר.",
   exercises: [
     {

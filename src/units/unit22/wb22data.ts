@@ -5,7 +5,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB22: WorkbookData = {
   unit: 22,
-  title: "מיקסטורה — תרגול",
+  title: "מיקסטורה – תרגול",
   lede: "אותו בית, אור אחר. שומעים איזה צליל התקדר, ואז כותבים אותו ומורידים אותו לאן שהוא רוצה.",
   exercises: [
     {

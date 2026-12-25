@@ -204,7 +204,7 @@ export function DuoWrite({ item, saveKey, solved, markSolved }: ItemProps & { it
         />
       )}
       {found && !ok && live.length === 0 && (
-        <div className="wb-feedback" aria-live="polite">תיקנתם את כל מה שסומן - בדקו שוב.</div>
+        <div className="wb-feedback" aria-live="polite">תיקנתם את כל מה שסומן – בדקו שוב.</div>
       )}
       {showModel && (
         <div className="wb-solution">
@@ -391,7 +391,7 @@ export function DuoQuiz({ item, solved, markSolved }: ItemProps & { item: DuoQui
             <span className="wb-ok">נכון!</span> <Rich text={item.why} />
           </>
         )}
-        {state === "bad" && <span className="wb-bad">לא מדויק - נסו שוב.</span>}
+        {state === "bad" && <span className="wb-bad">לא מדויק – נסו שוב.</span>}
       </div>
     </div>
   );

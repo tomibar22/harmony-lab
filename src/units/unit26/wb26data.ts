@@ -6,7 +6,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB26: WorkbookData = {
   unit: 26,
-  title: "אקורדים כרומטיים אחרים — תרגול",
+  title: "אקורדים כרומטיים אחרים – תרגול",
   lede: "אוסף של אורחים נדירים. את רובם מולידה תנועה אחת קטנה, ולכן מחפשים קודם איזה קול זז בחצי טון.",
   exercises: [
     {

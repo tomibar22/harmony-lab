@@ -5,7 +5,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB08: WorkbookData = {
   unit: 8,
-  title: "סקסט־אקורדים — תרגול",
+  title: "סקסט־אקורדים – תרגול",
   lede: "הבס לומד ללכת בצעדים. שומעים אותו, כותבים מעליו, ובסוף בוחרים לבד מתי לקפוץ ומתי ללכת.",
   exercises: [
     {

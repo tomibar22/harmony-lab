@@ -1,6 +1,7 @@
 /** Small SVG text helpers for engraving chord labels next to the notes. */
 
 import { ChordLabel, displayLabel, parseLabel } from "../engine/chords";
+import { isolateMusic } from "./musicText";
 
 const NS = "http://www.w3.org/2000/svg";
 export const LABEL_FONT = "IBM Plex Sans Hebrew, sans-serif";
@@ -80,7 +81,23 @@ export function drawNumeral(parent: SVGElement, label: string, x: number, y: num
     }
     return cx;
   };
-  const l = parseLabel(displayLabel(label));
+  // two names of one chord: "vi = ii"
+  const names = label.split(/\s*=\s*/);
+  const read = (n: string): ChordLabel | null => {
+    const bare = /^°(\d+)$/.exec(n); // a passing "°7" or "°43" with no root of its own
+    return bare ? { acc: "", roman: "", quality: "°", figs: bare[1].split(""), alt: "" } : parseLabel(displayLabel(n));
+  };
+  if (names.length === 2) {
+    const [a, b] = names.map(read);
+    if (a && b) {
+      const mid = put(a, 0) + 3.5;
+      const eq = text(g, "=", mid, y, size * 0.85, color);
+      const end = put(b, mid + width(eq) + 3.5);
+      g.setAttribute("transform", `translate(${x - end / 2} 0)`);
+      return g;
+    }
+  }
+  const l = read(label);
   if (!l) {
     text(g, label, x, y, size, color, { "text-anchor": "middle" });
     return g;
@@ -107,9 +124,13 @@ export function drawDegree(parent: SVGElement, n: string, x: number, y: number, 
   });
 }
 
-/** One short Hebrew word, centred. */
-export function drawWord(parent: SVGElement, word: string, x: number, y: number, color: string, size = 10.5) {
-  text(parent, word, x, y, size, color, { "text-anchor": "middle" }).setAttribute("direction", "rtl");
+/** A few Hebrew words, centred. */
+export function drawWord(parent: SVGElement, word: string, x: number, y: number, color: string, size = 10.5): SVGTextElement {
+  const hebrew = /[\u0590-\u05ff]/.test(word);
+  return text(parent, hebrew ? isolateMusic(word) : word, x, y, size, color, {
+    "text-anchor": "middle",
+    direction: hebrew ? "rtl" : "ltr",
+  });
 }
 
 /** Horizontal bracket with a centred Hebrew caption. */
@@ -120,6 +141,5 @@ export function drawBracket(parent: SVGElement, x1: number, x2: number, y: numbe
     stroke: color,
     "stroke-width": 1.2,
   });
-  const el = text(parent, caption, (x1 + x2) / 2, y - 4, 11.5, color, { "text-anchor": "middle" });
-  el.setAttribute("direction", "rtl");
+  text(parent, isolateMusic(caption), (x1 + x2) / 2, y - 4, 11.5, color, { "text-anchor": "middle", direction: "rtl" });
 }

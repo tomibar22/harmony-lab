@@ -5,7 +5,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB20: WorkbookData = {
   unit: 20,
-  title: "דומיננטות משניות — תרגול",
+  title: "דומיננטות משניות – תרגול",
   lede: "סימן היתק אחד, ודרגה מן השורה מרגישה לרגע כמו בית. שומעים מי קיבל שגריר, ואז כותבים אותו.",
   exercises: [
     {

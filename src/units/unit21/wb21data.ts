@@ -6,7 +6,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB21: WorkbookData = {
   unit: 21,
-  title: "מודולציה — תרגול",
+  title: "מודולציה – תרגול",
   lede: "יציאה, אות, אישור. שומעים מתי הבית התחלף, מוצאים את הדלת, ואז עוברים בה.",
   exercises: [
     {

@@ -5,7 +5,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB12: WorkbookData = {
   unit: 12,
-  title: "VI ו־IV6 — תרגול",
+  title: "VI ו־IV6 – תרגול",
   lede: "שני אקורדים על אותו בס, {6}. האחד קרוב לבית ויודע להתחפש אליו, השני כבר בדרך אל הדומיננטה.",
   exercises: [
     {

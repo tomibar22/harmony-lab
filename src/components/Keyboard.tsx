@@ -24,9 +24,16 @@ function whiteKeysBetween(from: number, to: number): number[] {
 export function Keyboard({ fromMidi = 60, toMidi = 72, highlight = {}, labels = {}, brackets = [], ariaLabel }: Props) {
   const whites = whiteKeysBetween(fromMidi, toMidi);
   const hasBrackets = brackets.length > 0;
-  // each bracket sits on its own row so overlapping spans never collide
+  // brackets share a row; one that would touch another moves to the next row
   const BRACKET_ROW = 30;
-  const height = KH + 22 + (hasBrackets ? brackets.length * BRACKET_ROW : 0);
+  const rows: number[] = [];
+  brackets.forEach((b, i) => {
+    let row = 0;
+    const clash = (o: (typeof brackets)[number]) => b.fromMidi <= o.toMidi + 2 && o.fromMidi <= b.toMidi + 2;
+    while (brackets.some((o, j) => j < i && rows[j] === row && clash(o))) row++;
+    rows.push(row);
+  });
+  const height = KH + 22 + (hasBrackets ? (Math.max(...rows) + 1) * BRACKET_ROW : 0);
   const width = whites.length * KW + 2;
 
   const xOfWhite = (midi: number) => whites.indexOf(midi) * KW + 1;
@@ -110,7 +117,7 @@ export function Keyboard({ fromMidi = 60, toMidi = 72, highlight = {}, labels = 
         {brackets.map((b, i) => {
           const x1 = xOfWhite(b.fromMidi) + (KW - 2) / 2;
           const x2 = xOfWhite(b.toMidi) + (KW - 2) / 2;
-          const y = KH + 12 + i * BRACKET_ROW;
+          const y = KH + 12 + rows[i] * BRACKET_ROW;
           return (
             <g key={i}>
               <path d={`M ${x1} ${y} v 6 H ${x2} v -6`} stroke="var(--accent)" strokeWidth={2} fill="none" />

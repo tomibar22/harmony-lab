@@ -124,20 +124,20 @@ const EXERCISES: Ex[] = [
     id: "maj-scale",
     title: "א · כתיבת סולם מז'ורי",
     instructions:
-      "נתון צליל אחד ודרגתו בסולם מז'ורי. מצאו את הטוניקה וכתבו את הסולם המלא על החמשה — כולל כל סימני ההיתק הדרושים. אין סימן היתק בתחילת החמשה, אז כל היתק נכתב ליד התו עצמו.",
+      "נתון צליל אחד ודרגתו בסולם מז'ורי. מצאו את הטוניקה וכתבו את הסולם המלא על החמשה – כולל כל סימני ההיתק הדרושים. אין סימן היתק בתחילת החמשה, אז כל היתק נכתב ליד התו עצמו.",
     count: SCALES_MAJOR.length,
     render: (i, solved, mark) => <ScaleWriteItem spec={SCALES_MAJOR[i]} solved={solved} markSolved={mark} />,
   },
   {
     id: "maj-pitch",
-    title: "ב · צליל מתוך סולם ודרגה — מז'ור",
+    title: "ב · צליל מתוך סולם ודרגה – מז'ור",
     instructions: "נתונים סולם מז'ורי ומספר דרגה. כתבו על החמשה את הצליל הנכון, באוקטבה כלשהי.",
     count: PITCHES_MAJOR.length,
     render: (i, solved, mark) => <PitchWriteItem spec={PITCHES_MAJOR[i]} solved={solved} markSolved={mark} />,
   },
   {
     id: "maj-sig-id",
-    title: "ג · זיהוי: סימן היתק וצליל — מז'ור",
+    title: "ג · זיהוי: סימן היתק וצליל – מז'ור",
     instructions:
       "נתונים סימן היתק מז'ורי וצליל מתוך הסולם. קבעו איזה סולם זה, ומה שם הדרגה של הצליל הנתון.",
     count: SIG_ID_MAJOR.length,
@@ -145,9 +145,9 @@ const EXERCISES: Ex[] = [
   },
   {
     id: "maj-sig-write",
-    title: "ד · כתיבת סימן היתק — מז'ור",
+    title: "ד · כתיבת סימן היתק – מז'ור",
     instructions:
-      "נתונים צליל ושם הדרגה שלו בסולם מז'ורי. מצאו את הסולם ובחרו את סימן ההיתק המתאים — התצוגה המקדימה מראה את הבחירה על חמשה.",
+      "נתונים צליל ושם הדרגה שלו בסולם מז'ורי. מצאו את הסולם ובחרו את סימן ההיתק המתאים – התצוגה המקדימה מראה את הבחירה על חמשה.",
     count: SIG_WRITE_MAJOR.length,
     render: (i, solved, mark) => <SigWriteItem spec={SIG_WRITE_MAJOR[i]} solved={solved} markSolved={mark} />,
   },
@@ -161,15 +161,15 @@ const EXERCISES: Ex[] = [
   },
   {
     id: "min-pitch",
-    title: "ו · צליל מתוך סולם ודרגה — מינור",
+    title: "ו · צליל מתוך סולם ודרגה – מינור",
     instructions:
-      "נתונים סולם מינורי ומספר דרגה (ולעיתים צורת מינור). כתבו את הצליל הנכון. כשלא מצוינת צורה — הכוונה למינור הטבעי.",
+      "נתונים סולם מינורי ומספר דרגה (ולעיתים צורת מינור). כתבו את הצליל הנכון. כשלא מצוינת צורה – הכוונה למינור הטבעי.",
     count: PITCHES_MINOR.length,
     render: (i, solved, mark) => <PitchWriteItem spec={PITCHES_MINOR[i]} solved={solved} markSolved={mark} />,
   },
   {
     id: "min-sig-id",
-    title: "ז · זיהוי: סימן היתק וצליל — מינור",
+    title: "ז · זיהוי: סימן היתק וצליל – מינור",
     instructions:
       "כמו תרגיל ג, אבל הסולם מינורי. שימו לב: הדרגה השביעית הדיאטונית (ללא הגבהה) נקראת סוּבּטוניקה, לא צליל מוביל.",
     count: SIG_ID_MINOR.length,
@@ -177,7 +177,7 @@ const EXERCISES: Ex[] = [
   },
   {
     id: "min-sig-write",
-    title: "ח · כתיבת סימן היתק — מינור",
+    title: "ח · כתיבת סימן היתק – מינור",
     instructions: "נתונים צליל ושם דרגתו בסולם מינורי. מצאו את הסולם ובחרו את סימן ההיתק שלו.",
     count: SIG_WRITE_MINOR.length,
     render: (i, solved, mark) => <SigWriteItem spec={SIG_WRITE_MINOR[i]} solved={solved} markSolved={mark} />,
@@ -196,10 +196,10 @@ export function Workbook01() {
       <WorkbookHero
         unitNum={1}
         unitId="01"
-        title="סולמות, דרגות ומודוסים — תרגול"
+        title="סולמות, דרגות ומודוסים – תרגול"
         lede={
           <>
-            שמונה תרגילים בכתיב סולמות, זיהוי דרגות וסימני היתק — במז'ור ובשלוש צורות המינור. כל
+            שמונה תרגילים בכתיב סולמות, זיהוי דרגות וסימני היתק – במז'ור ובשלוש צורות המינור. כל
             תשובה נבדקת מיד, וכל מה שנכתב גם נשמע. עד כה נפתרו {solved} מתוך {total} פריטים.
           </>
         }

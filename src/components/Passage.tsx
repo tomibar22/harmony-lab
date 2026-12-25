@@ -19,6 +19,7 @@ import {
 import { playNote } from "../engine/audio";
 import { keyPath, pivotOf } from "../engine/chords";
 import { SpelledPitch, diaOf, midiOf, vexKeyOf } from "../workbook/pitch";
+import { cssVar, signatureAlters, useThemeVersion } from "./engraveBase";
 import { drawBracket, drawDegree, drawFigures, drawNumeral, drawWord, svgEl } from "./engraveText";
 
 /* A multi-measure, multi-voice passage on a grand staff.
@@ -99,45 +100,6 @@ const DUR: [number, string, number][] = [
 ];
 const vexDur = (d: number) => DUR.find(([q]) => Math.abs(q - d) < 1e-6) ?? DUR[5];
 const ACC: Record<number, string> = { [-2]: "bb", [-1]: "b", 0: "n", 1: "#", 2: "##" };
-
-function cssVar(name: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-}
-
-export function useThemeVersion(): number {
-  const [v, setV] = useState(0);
-  useEffect(() => {
-    const bump = () => setV((x) => x + 1);
-    const mo = new MutationObserver(bump);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    mq.addEventListener("change", bump);
-    return () => {
-      mo.disconnect();
-      mq.removeEventListener("change", bump);
-    };
-  }, []);
-  return v;
-}
-
-const SHARP_ORDER = [3, 0, 4, 1, 5, 2, 6];
-const MAJOR_SHARPS: Record<string, number> = {
-  C: 0, G: 1, D: 2, A: 3, E: 4, B: 5, "F#": 6, "C#": 7,
-  F: -1, Bb: -2, Eb: -3, Ab: -4, Db: -5, Gb: -6, Cb: -7,
-};
-const MINOR_SHARPS: Record<string, number> = {
-  Am: 0, Em: 1, Bm: 2, "F#m": 3, "C#m": 4, "G#m": 5, "D#m": 6, "A#m": 7,
-  Dm: -1, Gm: -2, Cm: -3, Fm: -4, Bbm: -5, Ebm: -6, Abm: -7,
-};
-
-/** Alteration each letter gets from a key signature. */
-export function signatureAlters(keySig: string): number[] {
-  const n = MAJOR_SHARPS[keySig] ?? MINOR_SHARPS[keySig] ?? 0;
-  const out = [0, 0, 0, 0, 0, 0, 0];
-  if (n > 0) SHARP_ORDER.slice(0, n).forEach((l) => (out[l] = 1));
-  if (n < 0) [...SHARP_ORDER].reverse().slice(0, -n).forEach((l) => (out[l] = -1));
-  return out;
-}
 
 export type Grid = {
   /** onset of each column, in quarters */

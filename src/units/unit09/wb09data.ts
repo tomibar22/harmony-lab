@@ -5,7 +5,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB09: WorkbookData = {
   unit: 9,
-  title: "היפוכי V7 — תרגול",
+  title: "היפוכי V7 – תרגול",
   lede: "אותה דומיננטה, שלושה בסים. כל אחד מהם כבר יודע לאן הוא הולך, והעבודה היא להקשיב לו.",
   exercises: [
     {

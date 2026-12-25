@@ -6,7 +6,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB23: WorkbookData = {
   unit: 23,
-  title: "נונות — תרגול",
+  title: "נונות – תרגול",
   lede: "עוד צליל אחד מעל הדומיננטה. שומעים אותו צף, מורידים אותו בצעד, ומגלים את האקורד שהוא מסתיר.",
   exercises: [
     {

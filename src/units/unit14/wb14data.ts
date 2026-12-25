@@ -5,7 +5,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB14: WorkbookData = {
   unit: 14,
-  title: "טכניקות 5/3 ו־iii — תרגול",
+  title: "טכניקות 5/3 ו־iii – תרגול",
   lede: "קווינטה, טרצה או סקונדה: המרחק בין היסודות קובע כמה קולות נחים וכמה חייבים לזוז. ול־III יש תפקיד אחד מיוחד לו.",
   exercises: [
     {

@@ -367,7 +367,7 @@ export function SatbBuildItem({
       )}
       {reveal && (
         <div className="wb-solution">
-          <div className="wb-solution-label">פתרון לדוגמה — {spec.solutionLabel} (יש עוד פתרונות כשרים):</div>
+          <div className="wb-solution-label">פתרון לדוגמה – {spec.solutionLabel} (יש עוד פתרונות כשרים):</div>
           <SatbScores chords={[toSatbDisplay(spec.solutionChord)]} highlight={null} label="פתרון לדוגמה" width={190} />
         </div>
       )}

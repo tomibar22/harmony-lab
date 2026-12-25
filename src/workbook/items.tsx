@@ -174,7 +174,7 @@ export function ScaleWriteItem({
       <Feedback state={state} />
       {showSolution && (
         <div className="wb-solution">
-          <div className="wb-solution-label">הפתרון — {key.nameHe}{spec.mode === "minor" ? ` (${FORM_HE[spec.form ?? "natural"]})` : ""}:</div>
+          <div className="wb-solution-label">הפתרון – {key.nameHe}{spec.mode === "minor" ? ` (${FORM_HE[spec.form ?? "natural"]})` : ""}:</div>
           <Score notes={solutionNotes} clef={spec.clef} ariaLabel="הסולם הפתור" />
         </div>
       )}
@@ -222,14 +222,14 @@ export function PitchWriteItem({
   };
 
   const formNote =
-    spec.mode === "minor" && spec.form && spec.form !== "natural" ? ` — מינור ${FORM_HE[spec.form]}` : "";
+    spec.mode === "minor" && spec.form && spec.form !== "natural" ? ` – מינור ${FORM_HE[spec.form]}` : "";
 
   return (
     <div>
       <div className="wb-prompt">
         <div className="wb-prompt-text">
           כתבו על החמשה את דרגה <Deg n={spec.degree} /> של <b>{key.nameHe}</b>
-          {formNote}. הגובה (אוקטבה) לבחירתכם — האיות הוא שנבדק.
+          {formNote}. הגובה (אוקטבה) לבחירתכם – האיות הוא שנבדק.
           {solved && <span className="wb-solvedmark"> ✓ נפתר</span>}
         </div>
       </div>
@@ -371,7 +371,7 @@ export function SigIdItem({
         correct={
           reveal ? (
             <>
-              התשובה: <b>{key.nameHe}</b>, הדרגה — <b>{answerDegName}</b>.
+              התשובה: <b>{key.nameHe}</b>, הדרגה – <b>{answerDegName}</b>.
             </>
           ) : undefined
         }
@@ -475,7 +475,7 @@ export function SigWriteItem({
         correct={
           reveal ? (
             <>
-              התשובה: <b>{key.nameHe}</b> — {sigLabel(spec.sharps)}.
+              התשובה: <b>{key.nameHe}</b> – {sigLabel(spec.sharps)}.
             </>
           ) : undefined
         }
@@ -527,7 +527,7 @@ export function IntervalIdItem({
     <div>
       <div className="wb-prompt">
         <div className="wb-prompt-text">
-          זהו את המרווח הכתוב — גודל ואיכות. שימו לב לאיות: אותו מרחק על המקלדת יכול להיות מרווח
+          זהו את המרווח הכתוב – גודל ואיכות. שימו לב לאיות: אותו מרחק על המקלדת יכול להיות מרווח
           אחר לגמרי על הנייר. לחיצה על המרווח משמיעה אותו.
           {solved && <span className="wb-solvedmark"> ✓ נפתר</span>}
         </div>
@@ -634,7 +634,7 @@ export function IntervalWriteItem({
       <div className="wb-prompt">
         <div className="wb-prompt-text">
           כתבו <b>{ivNameHe(spec.size, spec.quality)}</b>{" "}
-          {spec.direction === 1 ? "מעל הצליל הנתון" : "מתחת לצליל הנתון"} — בתא הריק שלצידו.
+          {spec.direction === 1 ? "מעל הצליל הנתון" : "מתחת לצליל הנתון"} – בתא הריק שלצידו.
           {solved && <span className="wb-solvedmark"> ✓ נפתר</span>}
         </div>
       </div>
@@ -832,7 +832,7 @@ export function TransposeItem({
             {findKey(spec.targetKeyHe, "major").nameHe}
           </b>{" "}
           ({ivNameHe(spec.size, spec.quality)} {spec.direction === 1 ? "מעלה" : "מטה"}). הצליל הראשון
-          כבר נתון; בלי סימן היתק בחמשה — כתבו כל היתק ליד התו.
+          כבר נתון; בלי סימן היתק בחמשה – כתבו כל היתק ליד התו.
           {solved && <span className="wb-solvedmark"> ✓ נפתר</span>}
         </div>
       </div>

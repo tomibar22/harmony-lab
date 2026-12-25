@@ -5,7 +5,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB05: WorkbookData = {
   unit: 5,
-  title: "קונטרפונקט — תרגול",
+  title: "קונטרפונקט – תרגול",
   lede: "קאנטוס אחד נתון, ואתם כותבים לו בן זוג. שני קווים שטוב לשיר כל אחד מהם לבד.",
   exercises: [
     {

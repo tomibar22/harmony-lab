@@ -5,7 +5,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB15: WorkbookData = {
   unit: 15,
-  title: "סקוונצות דיאטוניות — תרגול",
+  title: "סקוונצות דיאטוניות – תרגול",
   lede: "מודל קצר, והעתקים שלו בגובה אחר. לומדים לזהות את התבנית, להמשיך אותה בדיוק, ולצאת ממנה בזמן.",
   exercises: [
     {

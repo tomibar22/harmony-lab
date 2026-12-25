@@ -17,6 +17,8 @@ const valueOf = (o: Option) => (typeof o === "string" ? o : o.value);
 // plain-string options pass through FigText so inversion figures render stacked
 const labelOf = (o: Option) => (typeof o === "string" ? <FigText text={o} /> : o.label);
 
+const isPhrase = (o: Option) => (typeof o === "string" ? o : o.value).length > 20;
+
 type Props = {
   title: string;
   generate: () => Question;
@@ -56,7 +58,7 @@ export function Drill({ title, generate }: Props) {
   return (
     <div className="widget drill">
       <div className="w-head">
-        <div className="w-title">{title}</div>
+        <div className="w-title"><FigText text={title} /></div>
         <div className="d-stats">
           {total > 0 && (
             <>
@@ -67,7 +69,7 @@ export function Drill({ title, generate }: Props) {
         </div>
       </div>
       <div className="d-prompt">{bidi(q.prompt)}</div>
-      <div className="d-options">
+      <div className={`d-options${q.options.some(isPhrase) ? " long" : ""}`}>
         {q.options.map((opt) => {
           const val = valueOf(opt);
           let cls = "d-opt";

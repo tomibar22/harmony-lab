@@ -1,5 +1,6 @@
 import { ReactNode, cloneElement, isValidElement, useEffect, useRef, useState } from "react";
 import { SeqEvent, useSequencePlayer } from "../engine/audio";
+import { piecesOf, splitMusic } from "./musicText";
 
 export type Player = ReturnType<typeof useSequencePlayer>;
 
@@ -40,59 +41,6 @@ export function Rn({ n }: { n: string }) {
   );
 }
 
-/* ---------- plain string → text with music tokens isolated and engraved ----------
-   Hebrew is RTL, but chord symbols are LTR material: in RTL flow "♭II6" renders
-   with the flat on the wrong side and "ii°" with the circle misplaced. This
-   catches every chord-symbol token - accidental + roman (or It/Ger/Fr) +
-   quality + figures (stacked when doubled) + trailing alteration - plus bare
-   "6/5" figures and lone "♭2"-style degrees, and wraps each in an LTR isolate.
-   Used by titles, blurbs, drill options and (via bidi()) all lesson prose. */
-const MUSIC_TOKEN =
-  /(?<![A-Za-z])([♭♯]?)(It|Ger|Fr|[IVX]+|[ivx]+)(°|ø)?(?:(\d)\/?(\d)|(\d))?([♭♯]\d?)?(?![A-Za-z])|(?<![\d/])(\d)\/(\d)(?![\d/])|[♭♯]\d/g;
-
-/* a progression/degree chain: tokens joined by dashes ("I–IV6–V–I", "5–6",
-   "T–S–D–T"). The whole chain must be one LTR unit - isolating only the
-   individual tokens leaves the chain itself reading right-to-left. */
-const CHAIN_TOKEN =
-  "(?:[♭♯]?(?:It|Ger|Fr|[IVX]+|[ivx]+)(?:°|ø)?(?:\\d\\/?\\d|\\d)?(?:[♭♯]\\d)?|[♭♯]\\d|\\d{1,2}(?:\\/\\d)?|[TSD])";
-const MUSIC_CHAIN = new RegExp(
-  `(?<![A-Za-z\\d])${CHAIN_TOKEN}(?:[–—-]${CHAIN_TOKEN})+(?![A-Za-z\\d])`,
-  "g"
-);
-
-/** single-token pass: isolate each music token and stack its figures */
-function renderMusicRuns(text: string, prefix: string): ReactNode[] {
-  const parts: ReactNode[] = [];
-  let last = 0;
-  let k = 0;
-  for (const m of text.matchAll(MUSIC_TOKEN)) {
-    if (m.index! > last) parts.push(text.slice(last, m.index));
-    k += 1;
-    if (m[2]) {
-      parts.push(
-        <span key={`${prefix}${k}`} className="rn" dir="ltr">
-          {m[1]}
-          {m[2]}
-          {m[3]}
-          {m[4] ? <Fig n={`${m[4]}/${m[5]}`} /> : m[6]}
-          {m[7]}
-        </span>
-      );
-    } else if (m[8]) {
-      parts.push(<Fig key={`${prefix}${k}`} n={`${m[8]}/${m[9]}`} />);
-    } else {
-      parts.push(
-        <span key={`${prefix}${k}`} dir="ltr">
-          {m[0]}
-        </span>
-      );
-    }
-    last = m.index! + m[0].length;
-  }
-  if (last < text.length) parts.push(text.slice(last));
-  return parts;
-}
-
 /* an arrow ("goes to") connector: a bare ← → ↔ with only spaces/bidi marks
    around it. Isolated LTR music tokens on either side of such an arrow scramble
    in RTL flow (each token is its own LTR run and the neutral arrow reorders
@@ -129,22 +77,19 @@ function groupArrows(parts: ReactNode[]): ReactNode[] {
   return out;
 }
 
+/** Text with its chord symbols, figures and chains kept left to right, and its
+ *  double figures stacked (see musicText.ts). Used by titles, blurbs, quiz
+ *  options and, through bidi(), by all lesson prose. */
 export function FigText({ text }: { text: string }) {
-  const parts: ReactNode[] = [];
-  let last = 0;
-  let k = 0;
-  for (const m of text.matchAll(MUSIC_CHAIN)) {
-    if (m.index! > last) parts.push(...renderMusicRuns(text.slice(last, m.index), `t${k}-`));
-    k += 1;
-    parts.push(
-      <span key={`chain${k}`} className="rn" dir="ltr">
-        {renderMusicRuns(m[0], `c${k}-`)}
+  const parts: ReactNode[] = splitMusic(text).map((t, i) => {
+    if (i % 2 === 0) return t;
+    return (
+      <span key={i} className={t.length > 14 ? "rn rn-long" : "rn"} dir="ltr">
+        {piecesOf(t).map((p, k) => ("figures" in p ? <Fig key={k} n={p.figures.join("/")} /> : p.text))}
       </span>
     );
-    last = m.index! + m[0].length;
-  }
-  if (last < text.length) parts.push(...renderMusicRuns(text.slice(last), `t${k + 1}-`));
-  return <>{groupArrows(parts)}</>;
+  });
+  return <>{groupArrows(parts.filter((p) => p !== ""))}</>;
 }
 
 /* ---------- recursive bidi fixer for lesson prose ----------
@@ -155,7 +100,7 @@ export function FigText({ text }: { text: string }) {
 export function bidi(node: ReactNode): ReactNode {
   if (node == null || typeof node === "boolean" || typeof node === "number") return node;
   if (typeof node === "string") {
-    return /[A-Za-z♭♯]|\d\/\d/.test(node) ? <FigText text={node} /> : node;
+    return /[A-Za-z♭♯♮°]|\d[/–—-]\d/.test(node) ? <FigText text={node} /> : node;
   }
   if (Array.isArray(node)) {
     // element chains: <Deg/>–<Deg/> (or <Fig/>–<Fig/>) sequences read
@@ -283,7 +228,7 @@ export function Section({
     <section id={id} ref={ref} className={`lesson-section reveal${visible ? " visible" : ""}`} data-toc={title}>
       <h2>
         <span className="secnum">{num}</span>
-        <FigText text={title} />
+        <span><FigText text={title} /></span>
       </h2>
       <div className="prose">{bidi(children)}</div>
     </section>
@@ -302,6 +247,7 @@ export function Callout({ label, children, insight }: { label: string; children:
 /* ---------- glossary term: Hebrew + inline English gloss, hover for the definition ---------- */
 export function Term({ he, en, def }: { he: string; en: string; def: string }) {
   const tip = useRef<HTMLSpanElement>(null);
+  const placeRef = useRef<() => void>(() => {});
 
   // keep the bubble inside the screen: near an edge it slides sideways
   useEffect(() => {
@@ -317,6 +263,7 @@ export function Term({ he, en, def }: { he: string; en: string; def: string }) {
       el.getBoundingClientRect();
       el.style.transition = "";
     };
+    placeRef.current = place;
     place();
     const ro = new ResizeObserver(place);
     ro.observe(document.documentElement);
@@ -325,8 +272,8 @@ export function Term({ he, en, def }: { he: string; en: string; def: string }) {
   }, []);
 
   return (
-    <span className="term" tabIndex={0}>
-      <span className="term-he">{he}</span>
+    <span className="term" tabIndex={0} onPointerEnter={() => placeRef.current()} onFocus={() => placeRef.current()}>
+      <span className="term-he">{he}</span>{" "}
       <span className="term-en" dir="ltr">{en}</span>
       <span className="tip" role="tooltip" ref={tip}><FigText text={def} /></span>
     </span>

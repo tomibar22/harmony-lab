@@ -6,7 +6,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB25: WorkbookData = {
   unit: 25,
-  title: "סקסטות מוגדלות — תרגול",
+  title: "סקסטות מוגדלות – תרגול",
   lede: "שני חצאי טון בכיוונים הפוכים, וביניהם הדומיננטה. שומעים את הצבת נפתחת, ואז בונים אותה.",
   exercises: [
     {

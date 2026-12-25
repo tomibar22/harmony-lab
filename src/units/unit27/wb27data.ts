@@ -7,7 +7,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB27: WorkbookData = {
   unit: 27,
-  title: "הובלת קולות כרומטית — תרגול",
+  title: "הובלת קולות כרומטית – תרגול",
   lede: "כאן קשה לשאול ״איזו דרגה זו״. שואלים מה כל קול עושה, ומאחורי הצבע מתגלה דרך פשוטה ומוכרת.",
   exercises: [
     {

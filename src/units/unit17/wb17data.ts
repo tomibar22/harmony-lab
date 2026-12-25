@@ -5,7 +5,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB17: WorkbookData = {
   unit: 17,
-  title: "טכניקות 6/4 — תרגול",
+  title: "טכניקות 6/4 – תרגול",
   lede: "אותם שלושה צלילים, ארבעה תפקידים. הסתכלו תמיד על הבס: הוא זז, עומד או מטייל?",
   exercises: [
     {

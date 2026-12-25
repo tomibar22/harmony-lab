@@ -5,7 +5,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB11: WorkbookData = {
   unit: 11,
-  title: "הקוורט־סקסט הקדנציאלי — תרגול",
+  title: "הקוורט־סקסט הקדנציאלי – תרגול",
   lede: "עיכוב אחד, במקום אחד, ברגע הנכון. לומדים לשמוע אותו, לפתור אותו, ולדעת מתי אין לו מקום.",
   exercises: [
     {
