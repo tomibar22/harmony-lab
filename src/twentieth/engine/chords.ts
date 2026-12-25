@@ -44,9 +44,8 @@ const places = (chord: SpelledPitch[]) =>
     })
   ).filter((v) => midiOf(v[0]) >= 58 && midiOf(v[v.length - 1]) <= 79);
 
-/** Triads whose roots move by one step again and again, each reached by the smallest movement. */
-export function walkRoots(start: number, step: number, qs: Q[], n: number): { roots: number[]; music: Music } {
-  const roots = Array.from({ length: n }, (_, i) => mod12(start + i * step));
+/** Triads on the given roots, each reached by the smallest movement. */
+export function walkAlong(roots: number[], qs: Q[]): Music {
   let prev: number[] | null = null;
   const upper = roots.map((r, i) => {
     const cost = (v: SpelledPitch[]) => v.reduce((a, p, k) => a + Math.abs(midiOf(p) - (prev ? prev[k] : 64 + k * 4)), 0);
@@ -58,7 +57,12 @@ export function walkRoots(start: number, step: number, qs: Q[], n: number): { ro
     const p = triadAt(roots[i], qs[i % qs.length])[0];
     return [2, 3].map((octave) => ({ ...p, octave })).find((x) => midiOf(x) >= 40)!;
   });
-  return { roots, music: { s: `h ${upper.map((v) => v.map(noteText).join("+")).join(" ")}`, b: `h ${bass.map(noteText).join(" ")}`, bpm: 88, tight: true } };
+  return { s: `h ${upper.map((v) => v.map(noteText).join("+")).join(" ")}`, b: `h ${bass.map(noteText).join(" ")}`, bpm: 88, tight: true };
+}
+/** Triads whose roots move by one step again and again. */
+export function walkRoots(start: number, step: number, qs: Q[], n: number): { roots: number[]; music: Music } {
+  const roots = Array.from({ length: n }, (_, i) => mod12(start + i * step));
+  return { roots, music: walkAlong(roots, qs) };
 }
 /** How many notes two triads share. */
 export const shared = (a: SpelledPitch[], b: SpelledPitch[]) => a.filter((p) => b.some((q) => mod12(midiOf(p)) === mod12(midiOf(q)))).length;

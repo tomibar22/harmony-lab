@@ -314,6 +314,10 @@ export function Passage(props: Props) {
           const step = own.some((p) => own.some((q) => diaOf(q) === diaOf(p) + 1));
           need = Math.max(need, signs > 2 ? (step ? 20 : 4) + signs * 13 : signs ? (step ? 16 : 8) + signs * 7 : 0);
         }
+        if (n?.p && props.spaced && c > 0) {
+          const signs = [n.p, ...(n.more ?? [])].filter((p) => p.alter !== signatureAlters(keySig)[p.letter]).length;
+          need = Math.max(need, signs > 2 ? 14 : signs ? 7 : 0);
+        }
         if (!n?.p || !barred || !props.tight) return;
         if (n.grace) need = Math.max(need, 16);
         const all = [n.p, ...(n.more ?? [])];

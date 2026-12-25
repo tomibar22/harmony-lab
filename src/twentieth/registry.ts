@@ -105,9 +105,11 @@ export const TC_UNITS: TcUnitMeta[] = [
     workbook: lazy(() => import("./unit12/Workbook12").then((m) => ({ default: m.Workbook12 }))),
   },
   {
-    id: "13", num: 13, part: 3, ready: false,
+    id: "13", num: 13, part: 3, ready: true,
     title: "כיוון הרמוני",
     blurb: "מה דוחף אקורד הלאה: שורשים, קולות חיצוניים ומתח יחסי.",
+    component: lazy(() => import("./unit13/Unit13").then((m) => ({ default: m.Unit13 }))),
+    workbook: lazy(() => import("./unit13/Workbook13").then((m) => ({ default: m.Workbook13 }))),
   },
   {
     id: "14", num: 14, part: 3, ready: false,

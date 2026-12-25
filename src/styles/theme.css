@@ -939,4 +939,5 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 @media (max-width: 40rem) { .tc-duo { grid-template-columns: minmax(0, 1fr); } }
 .tc-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 0.8rem; }
 .tc-steps-more { display: inline-flex; gap: 0.3rem; margin-inline-start: 0.5rem; }
-.tc-steps .wb-chip:disabled { opacity: 0.35; }
+.tc-steps .wb-chip:disabled, .tc-acts .wb-chip:disabled { opacity: 0.35; }
+.tc-acts { margin-top: 0.9rem; }
