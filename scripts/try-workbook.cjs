@@ -37,7 +37,7 @@ fs.writeFileSync(
   entry,
   `export * from ${JSON.stringify(path.join(dir, file))};\nexport { lockedCells, huntAnswer } from ${JSON.stringify(path.join(root, "src/workbook/tasks.ts"))};\nexport { duoAnswer, duoIntervals } from ${JSON.stringify(path.join(root, "src/workbook/duoLogic.ts"))};\nexport { figAnswer, figAnswers, figPalette, printedNotes, readFig } from ${JSON.stringify(path.join(root, "src/workbook/figLogic.ts"))};`
 );
-execFileSync(esbuild, [entry, "--bundle", "--platform=node", "--format=cjs", `--outfile=${tmp}/d.cjs`, "--log-level=error"]);
+execFileSync(esbuild, [entry, "--bundle", "--platform=node", "--format=cjs", `--outfile=${tmp}/d.cjs`, "--jsx=automatic", "--define:import.meta.glob=Object", "--log-level=error"]);
 const mod = require(`${tmp}/d.cjs`);
 const book = Object.values(mod).find((x) => x && x.exercises);
 
