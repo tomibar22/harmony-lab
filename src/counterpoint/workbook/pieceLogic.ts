@@ -5,7 +5,7 @@ import { gridOf } from "../../components/Passage";
 import { RuleId } from "../../engine/voiceLeading";
 import { vertical } from "../../engine/counterpoint";
 import { note } from "../../workbook/notes";
-import { SpelledPitch, diaOf, midiOf, nameHeOf } from "../../workbook/pitch";
+import { SpelledPitch, degreePitch, diaOf, midiOf, nameHeOf } from "../../workbook/pitch";
 import { Part, Piece, PieceText, readPiece, tieAfter } from "../engine/piece";
 import { Analysis, Remark, Role, analyse, motionOf } from "../engine/species";
 import { Reduction, boneNotes, soundsIn, strayNotes } from "../engine/surface";
@@ -17,6 +17,10 @@ export type Ask = Partial<Record<Exclude<Role, "free">, number>> & {
   /** two voices to be heard inside the one line that is written, and the letters
    *  of the chord in each equal stretch: every other note must belong, or move on by step */
   unfold?: { voices: string[]; chords: string };
+  /** at least so many notes from outside the key */
+  chromatic?: number;
+  /** names the first open voice must have in these bars (from 1), e.g. { 1: "E", 3: "C" } */
+  must?: Record<number, string>;
   /** the largest melodic step allowed, e.g. 3 for a third */
   narrow?: number;
   /** suspensions whose resolution is decorated (fifth species) */
@@ -101,6 +105,8 @@ export type QuizItem = {
   marks?: [number, number][];
   numbers?: boolean;
   piece?: PieceText;
+  spans?: [number, number, string][];
+  tags?: [number, string][];
   /** passages to choose from, one per option */
   scores?: PieceText[];
 };
@@ -377,6 +383,11 @@ export function checkWriting(item: PieceText & { ask?: Ask; open?: number[]; ove
     const got = r === "double" ? new Set(open.flatMap((v) => roles[v].flatMap((x, i) => (x === r ? [barAt(piece, v, i)] : [])))).size : open.reduce((s, v) => s + roles[v].filter((x) => x === r).length, 0);
     if (got < need) add(need === 1 ? `התרגיל מבקש לפחות ${r === "passing" ? "צליל עובר דיסוננטי אחד" : r === "neighbour" ? "שכן דיסוננטי אחד" : r === "suspension" ? "השהיה דיסוננטית אחת" : ROLE_MANY[r]}` : `התרגיל מבקש לפחות ${need} ${ROLE_MANY[r]}, ויש כאן ${got || "אפס"}`);
   }
+  if (ask.chromatic) {
+    const scale = [1, 2, 3, 4, 5, 6, 7].map((d) => degreePitch(piece.key, d, 4, "natural"));
+    const got = open.reduce((s, v) => s + piece.parts[v].notes.filter((p) => p && !scale.some((q) => q.letter === p.letter && q.alter === p.alter)).length, 0);
+    if (got < ask.chromatic) add(ask.chromatic === 1 ? "התרגיל מבקש לפחות צליל כרומטי אחד" : `התרגיל מבקש לפחות ${ask.chromatic} צלילים כרומטיים, ויש כאן ${got || "אפס"}`);
+  }
   if (item.over) {
     const music = readPiece(item.over);
     for (const v of item.open ?? piece.parts.map((_, k) => k))
@@ -417,6 +428,16 @@ export function checkWriting(item: PieceText & { ask?: Ask; open?: number[]; ove
         from = to;
       });
     });
+  }
+  if (ask.must) {
+    const v = open[0];
+    const l = piece.parts[v].notes;
+    for (const [b, name] of Object.entries(ask.must).reverse()) {
+      const i = l.findIndex((p, k) => p && barAt(piece, v, k) === Number(b));
+      const want = note(`${name}4`);
+      if (i >= 0 && !(l[i]!.letter === want.letter && l[i]!.alter === want.alter))
+        remarks.unshift({ rule: "task", severity: "error", chordIndex: colsOf(piece)[v][i], voices: [], at: [{ voice: v, note: i }], message: `כאן צריך לעמוד ${nameHeOf(want)}` });
+    }
   }
   if (ask.narrow) {
     const v = open[0];

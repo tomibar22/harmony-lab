@@ -579,7 +579,7 @@ export function PieceQuiz({ item, solved, markSolved }: ItemProps & { item: Quiz
         {piece && <span className="wb-key">{piece.key.nameHe}</span>} <Rich text={item.prompt} />
         {solved && <span className="wb-solvedmark"> ✓ נפתר</span>}
       </p>
-      {piece && <PieceView piece={piece} numbers={item.numbers && "intervals"} tones={tones} />}
+      {piece && <PieceView piece={piece} numbers={item.numbers && "intervals"} tones={tones} spans={item.spans} tags={item.tags} />}
       {item.scores ? (
         <div className="cp-scores" role="radiogroup" aria-label="הקטעים לבחירה">
           {item.scores.map((text, i) => (

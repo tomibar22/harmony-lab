@@ -40,6 +40,8 @@ const steps = (p: SpelledPitch, q: SpelledPitch) => diaOf(q) - diaOf(p);
 const dir = (p: SpelledPitch, q: SpelledPitch) => Math.sign(midiOf(q) - midiOf(p));
 const same = (p: SpelledPitch, q: SpelledPitch) => midiOf(p) === midiOf(q);
 const spelled = (p: { letter: number; alter: number }, q: { letter: number; alter: number }) => p.letter === q.letter && p.alter === q.alter;
+/** one semitone on the same letter */
+const inflects = (p: SpelledPitch, q: SpelledPitch) => diaOf(p) === diaOf(q) && Math.abs(midiOf(p) - midiOf(q)) === 1;
 const isWhole = (e: Ev) => e.part.sp === "cf" || e.part.sp === "1";
 const between = (a: SpelledPitch, b: SpelledPitch): Vertical => (midiOf(a) <= midiOf(b) ? vertical(a, b) : vertical(b, a));
 
@@ -143,7 +145,11 @@ export function analyse(piece: Piece): Analysis {
     const roles: Role[] = [];
     const len = e.end - e.t;
     if (e.ties) return [];
-    if (Math.abs(x) === 1 && !melodicFault(a.p, e.p) && (open || (y === x && !melodicFault(e.p, c!.p)))) roles.push("passing");
+    if (piece.chromatic) {
+      const close = (p: SpelledPitch, q: SpelledPitch) => Math.abs(midiOf(p) - midiOf(q)) <= 2 && Math.abs(steps(p, q)) <= 1;
+      if (close(a.p, e.p) && (open || (close(e.p, c!.p) && dir(a.p, e.p) === dir(e.p, c!.p)))) roles.push("passing");
+      if (len <= 2 && close(a.p, e.p) && Math.abs(x) === 1 && (open || same(a.p, c!.p))) roles.push("neighbour");
+    } else if (Math.abs(x) === 1 && !melodicFault(a.p, e.p) && (open || (y === x && !melodicFault(e.p, c!.p)))) roles.push("passing");
     if (len <= 1 && Math.abs(x) === 1 && (open || same(a.p, c!.p))) roles.push("neighbour");
     // decorating a pair of eighths: steps are enough
     if (len <= 0.5 && Math.abs(x) === 1 && (open || Math.abs(y) === 1) && !roles.length) roles.push("passing");
@@ -441,7 +447,7 @@ export function analyse(piece: Piece): Analysis {
       const down = sets[0];
       // two leading tones would both want to go to the same place
       for (const s of sets) {
-        const two = s.filter((e) => spelled(e.p, lt) && !role.has(e));
+        const two = s.filter((e) => spelled(e.p, lt) && !role.has(e) && !(piece.chromatic && key.mode === "minor"));
         if (two.length > 1) {
           say("doubled-leading-tone", "error", two, `${nameHeOf(lt)} מופיע בשני קולות. שניהם ירצו לעלות לטוניקה, וייווצרו אוקטבות`);
           break;
@@ -462,9 +468,33 @@ export function analyse(piece: Piece): Analysis {
     }
   }
 
+  /* ---- notes from outside the key: where they go, who else has them, and what stood there before ---- */
+  if (piece.chromatic) {
+    const scale = [1, 2, 3, 4, 5, 6, 7].map((d) => degreePitch(key, d, 4, "natural"));
+    for (const e of all) {
+      const plainOne = scale.find((q) => q.letter === e.p.letter)!;
+      const by = e.p.alter - plainOne.alter;
+      const [a, c] = [prevOf(e), nextOf(e)];
+      if (by && !e.tied) {
+        const twin = parts.map((_, v) => (v === e.v ? null : sounding(v, e.t))).find((x) => x && spelled(x.p, e.p) && x.v > e.v);
+        if (twin) say("doubled-leading-tone", "error", [e, twin], `${nameHeOf(e.p)} מוכפל. שני הקולות נמשכים לאותו צליל, וייווצרו אוקטבות`);
+      }
+      if (by && c && !same(e.p, c.p)) {
+        const turned = a && inflects(a.p, e.p) && dir(a.p, e.p) !== dir(e.p, c.p);
+        const slides = inflects(e.p, c.p) || Math.abs(steps(e.p, c.p)) === 0;
+        const astray = !slides && (Math.abs(steps(e.p, c.p)) > 1 || dir(e.p, c.p) !== Math.sign(by));
+        if (turned || astray) say("chromatic-tone", "error", [e, c], `${nameHeOf(e.p)} נמשך ${by > 0 ? "למעלה" : "למטה"}, וכאן הקו ${dir(e.p, c.p) === Math.sign(by) ? "קופץ ממנו" : "חוזר ממנו"}`);
+      }
+      // the same letter, one semitone away, in another voice a moment ago
+      if (e.tied || (a && a.p.letter === e.p.letter)) continue;
+      const other = parts.map((_, v) => (v === e.v ? null : before(v, e.t))).find((x) => x && x.p.letter === e.p.letter && x.p.alter !== e.p.alter);
+      if (other && (by || other.p.alter !== plainOne.alter)) say("cross-relation", "error", [e, other], `${nameHeOf(other.p)} ומיד אחריו ${nameHeOf(e.p)} בקול אחר. שינוי כרומטי צריך להישאר באותו קול`);
+    }
+  }
+
   /* ---- a natural seventh next to the raised one ---- */
   for (const e of all)
-    if (key.mode === "minor" && spelled(e.p, lt) && e.t >= bar)
+    if (!piece.chromatic && key.mode === "minor" && spelled(e.p, lt) && e.t >= bar)
       for (const o of all)
         if (o.v !== e.v && o.p.letter === e.p.letter && o.p.alter !== e.p.alter && o.t < e.t && o.end > e.t - bar - 1e-6 && o.bar >= e.bar - 1) {
           say("cross-relation", "error", [e, o], `${nameHeOf(o.p)} ומיד אחריו ${nameHeOf(e.p)} בקול אחר. שני הגבהים מתנגשים באוזן`);
@@ -557,8 +587,9 @@ export function analyse(piece: Piece): Analysis {
 }
 
 /** What still counts when the piece is the skeleton of real music. */
-const LAWS: ReadonlySet<RuleId> = new Set<RuleId>(["dissonance", "parallel-fifths", "parallel-octaves", "direct", "crossing", "preparation", "resolution", "doubled-resolution", "melodic"]);
-function lawful({ parts }: Piece, r: Remark): boolean {
+const LAWS: ReadonlySet<RuleId> = new Set<RuleId>(["dissonance", "parallel-fifths", "parallel-octaves", "direct", "crossing", "preparation", "resolution", "doubled-resolution", "melodic", "chromatic-tone", "cross-relation"]);
+function lawful({ parts, chromatic }: Piece, r: Remark): boolean {
+  if (chromatic && r.rule === "doubled-leading-tone") return true;
   if (!LAWS.has(r.rule) || r.severity !== "error") return false;
   if (r.rule !== "direct") return true;
   // a top voice that comes in by step makes the open interval harmless
@@ -608,6 +639,7 @@ function lineRemarks(piece: Piece, part: Part, l: LineEv[], v: number, say: (rul
       continue;
     }
     const iv = intervalBetween(a.p, b.p);
+    if (piece.chromatic && inflects(a.p, b.p)) continue;
     if (melodicFault(a.p, b.p) || !iv || iv.quality === "dim" || iv.quality === "aug") {
       bad.add(k);
       const name = diaOf(a.p) === diaOf(b.p) ? "חצי טון כרומטי" : iv ? ivNameHe(iv.size, iv.quality) : "קפיצה של יותר מאוקטבה";
