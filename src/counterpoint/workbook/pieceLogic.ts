@@ -8,12 +8,17 @@ import { note } from "../../workbook/notes";
 import { SpelledPitch, diaOf, midiOf, nameHeOf } from "../../workbook/pitch";
 import { Part, Piece, PieceText, readPiece, tieAfter } from "../engine/piece";
 import { Analysis, Remark, Role, analyse, motionOf } from "../engine/species";
-import { Reduction, boneNotes, soundsIn } from "../engine/surface";
+import { Reduction, boneNotes, soundsIn, strayNotes } from "../engine/surface";
 
 /** What a writing task asks for beyond the rules: at least so many of each. */
 export type Ask = Partial<Record<Exclude<Role, "free">, number>> & {
   /** one note for every bar of the first open voice, "-" for none: the skeleton that must stay */
   keep?: string[];
+  /** two voices to be heard inside the one line that is written, and the letters
+   *  of the chord in each equal stretch: every other note must belong, or move on by step */
+  unfold?: { voices: string[]; chords: string };
+  /** the largest melodic step allowed, e.g. 3 for a third */
+  narrow?: number;
   /** suspensions whose resolution is decorated (fifth species) */
   ornament?: number;
   /** the highest note of this voice, reached once */
@@ -24,10 +29,12 @@ export type Ask = Partial<Record<Exclude<Role, "free">, number>> & {
 
 /** The music an exercise is drawn from, printed above it. Every note written
  *  under it must sound there, in the same stretch and in the voice named by `of`. */
-export type Over = PieceText & { of?: number[]; caption?: string };
+export type Over = PieceText & { of?: number[]; caption?: string; under?: string };
 
 export type WriteItem = PieceText & {
   over?: Over;
+  /** something to look at above the page, without being held to it */
+  show?: Over;
   kind: "write";
   prompt: string;
   /** which voices are to be written; the model stands in `voices` */
@@ -387,6 +394,36 @@ export function checkWriting(item: PieceText & { ask?: Ask; open?: number[]; ove
       return here.some(({ p }) => midiOf(p) === midiOf(want)) ? [] : [{ at: here.map(({ i }) => ({ voice: v, note: i })), want, b }];
     });
     for (const { at, want } of bad.reverse()) remarks.unshift({ rule: "skeleton", severity: "error", chordIndex: colsOf(piece)[v][at[0].note], voices: [], at, message: `צליל השלד ${nameHeOf(want)} נעלם מהתיבה` });
+  }
+  if (ask.unfold) {
+    const v = open[0];
+    const cols = colsOf(piece)[v];
+    const inner = ask.unfold.voices.map((t) => readPiece({ key: item.key, voices: [t] }).parts[0]);
+    strayNotes(piece, ask.unfold.chords, [v]).forEach(({ note: i }) =>
+      remarks.unshift({ rule: "dissonance", severity: "error", chordIndex: cols[i], voices: [], at: [{ voice: v, note: i }], message: `${nameHeOf(piece.parts[v].notes[i]!)} לא שייך לאקורד, וצריך להמשיך ממנו בצעד` })
+    );
+    inner.forEach((p, k) => {
+      let from = 0;
+      p.notes.forEach((want, i) => {
+        const to = from + p.durs[i];
+        let t = 0;
+        const here = piece.parts[v].notes.flatMap((q, j) => {
+          const at = t;
+          t += piece.parts[v].durs[j];
+          return q && at >= from - 1e-6 && at < to - 1e-6 ? [{ q, j }] : [];
+        });
+        if (want && here.length && !here.some(({ q }) => midiOf(q) === midiOf(want)))
+          remarks.unshift({ rule: "skeleton", severity: "error", chordIndex: cols[here[0].j], voices: [], at: here.map(({ j }) => ({ voice: v, note: j })), message: `חסר כאן ${nameHeOf(want)} מהקול ${k ? "התחתון" : "העליון"}` });
+        from = to;
+      });
+    });
+  }
+  if (ask.narrow) {
+    const v = open[0];
+    const l = piece.parts[v].notes;
+    for (let i = l.length - 1; i > 0; i--)
+      if (l[i] && l[i - 1] && Math.abs(diaOf(l[i]!) - diaOf(l[i - 1]!)) >= ask.narrow)
+        remarks.unshift({ rule: "leaps", severity: "error", chordIndex: colsOf(piece)[v][i], voices: [], at: [{ voice: v, note: i - 1 }, { voice: v, note: i }], message: "הקו קופץ. אותו צליל נמצא קרוב יותר באוקטבה אחרת" });
   }
   if (ask.ornament) {
     const got = open.reduce((n, v) => n + roles[v].filter((x, i) => x === "suspension" && piece.parts[v].durs[i] < 2).length, 0);

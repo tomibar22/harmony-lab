@@ -87,6 +87,7 @@ export function PieceView({
         {...under}
         {...(marks ? { marks } : {})}
         fermatas={fermatas}
+        levelBeams={piece.parts.some((p) => p.durs.includes(0.25))}
         highlight={player.index}
         activeCol={activeCol}
         onTap={onTap ? ({ col }) => onTap(col) : undefined}
@@ -175,9 +176,13 @@ export function Roll({ piece, player, bones }: { piece: Piece; player: Player; b
       </svg>
       <div className="cp-roll-key" dir="rtl">
         {bones && <span className="bone">השלד</span>}
-        <span className="imperfect">קונסוננס לא זך</span>
-        <span className="perfect">קונסוננס זך</span>
-        <span className="dissonant">דיסוננס</span>
+        {spans.length > 0 && (
+          <>
+            <span className="imperfect">קונסוננס לא זך</span>
+            <span className="perfect">קונסוננס זך</span>
+            <span className="dissonant">דיסוננס</span>
+          </>
+        )}
       </div>
     </div>
   );

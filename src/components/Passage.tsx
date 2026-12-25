@@ -92,6 +92,8 @@ type Props = {
   excerpt?: boolean;
   /** the clefs of the upper and the lower staff, when they are not the usual two */
   clefs?: Clefs;
+  /** level beams, one stem direction to a group: for figures that leap about */
+  levelBeams?: boolean;
   label: string;
 };
 
@@ -183,7 +185,7 @@ export function Passage(props: Props) {
 
   const sig = JSON.stringify([
     voices, keySig, meter, bars, props.numerals, props.numeralTones, props.numeralKeys, props.figures, props.degrees,
-    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas, props.roomy, props.tight, props.clefs, props.excerpt,
+    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas, props.roomy, props.tight, props.clefs, props.levelBeams, props.excerpt,
   ]);
 
   useEffect(() => {
@@ -234,7 +236,7 @@ export function Passage(props: Props) {
           const reach = (d - TOP[staff]) * 5 + (dir === 1 ? stem : 0) + 6 + arc;
           const above = n.trill || (vi === 0 && props.fermatas?.[cols[vi][ni]]);
           up = Math.max(up, above ? Math.max(reach, 6) + 20 : reach);
-          down = Math.max(down, (BOTTOM[staff] - d) * 5 + (dir === -1 ? stem : 0) + 6);
+          down = Math.max(down, (BOTTOM[staff] - d) * 5 + (dir === -1 || props.levelBeams ? stem + (props.levelBeams ? 8 : 0) : 0) + 6);
         });
       });
       return { up, down };
@@ -393,7 +395,11 @@ export function Passage(props: Props) {
           let group: StaveNote[] = [];
           let groupBeat = -1;
           const flush = () => {
-            if (group.length > 1) beams.push(new Beam(group));
+            if (group.length > 1) {
+              const beam = new Beam(group, !!props.levelBeams && !v.stem);
+              if (props.levelBeams) beam.renderOptions.flatBeams = true;
+              beams.push(beam);
+            }
             group = [];
           };
           v.notes.forEach((n, ni) => {

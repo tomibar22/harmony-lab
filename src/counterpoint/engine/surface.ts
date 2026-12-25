@@ -63,10 +63,11 @@ export function boneNotes(music: PieceText, bones: Reduction): Set<number>[] {
 
 /** Notes that neither belong to the chord of their bar nor move by step: slips of the pen.
  *  `chords` gives the letters allowed in each bar, e.g. "GBD GBD CEG". */
-export function strayNotes(music: Piece, chords: string): string[] {
+export function strayNotes(music: Piece, chords: string, voices = music.parts.map((_, v) => v)): { voice: number; note: number }[] {
   const cells = chords.split(/\s+/).filter(Boolean);
   const unit = (lengthOf(music) - (music.pickup ?? 0)) / cells.length;
-  return music.parts.flatMap((part, v) => {
+  return voices.flatMap((v) => {
+    const part = music.parts[v];
     const at = onsetsOf(part);
     return part.notes.flatMap((p, i) => {
       if (!p) return [];
@@ -74,7 +75,7 @@ export function strayNotes(music: Piece, chords: string): string[] {
       if (cell.includes("CDEFGAB"[p.letter])) return [];
       const step = (q: SpelledPitch | null | undefined) => !!q && Math.abs(q.octave * 7 + q.letter - p.octave * 7 - p.letter) <= 1 && !near(midiOf(p), midiOf(q));
       const held = part.ties?.[i] || part.ties?.[i - 1];
-      return step(part.notes[i + 1]) || held ? [] : [`voice ${v + 1}, note ${i + 1}`];
+      return step(part.notes[i + 1]) || held ? [] : [{ voice: v, note: i }];
     });
   });
 }
