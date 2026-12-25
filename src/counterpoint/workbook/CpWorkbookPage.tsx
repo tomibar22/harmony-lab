@@ -4,11 +4,12 @@ import { Rich } from "../../workbook/Rich";
 import { OpenTask } from "../../workbook/writing";
 import { CpExercise, CpWorkbook } from "./lineLogic";
 import { LineEar, LineHunt, LineMark, LineWrite } from "./lineTasks";
+import { PieceEar, PieceHunt, PieceLabel, PieceQuiz, PieceTap, PieceWrite } from "./pieceTasks";
 
 const LETTERS = ["א", "ב", "ג", "ד", "ה", "ו", "ז", "ח"];
 
 const huntOptions = (ex: CpExercise): string[] => [
-  ...new Set(ex.items.flatMap((it) => (it.kind === "line-hunt" && it.plant ? [it.plant] : []))),
+  ...new Set(ex.items.flatMap((it) => ((it.kind === "line-hunt" || it.kind === "hunt") && it.plant ? [it.plant] : []))),
   "none",
 ];
 
@@ -58,6 +59,18 @@ export function CpWorkbookPage({ data }: { data: CpWorkbook }) {
                 return <LineMark item={item} {...common} />;
               case "line-ear":
                 return <LineEar item={item} {...common} />;
+              case "write":
+                return <PieceWrite item={item} saveKey={`hl-wb-${store}-work-${ex.id}-${i}`} {...common} />;
+              case "label":
+                return <PieceLabel item={item} saveKey={`hl-wb-${store}-work-${ex.id}-${i}`} {...common} />;
+              case "hunt":
+                return <PieceHunt item={item} options={options.get(ex.id)!} {...common} />;
+              case "tap":
+                return <PieceTap item={item} {...common} />;
+              case "ear":
+                return <PieceEar item={item} {...common} />;
+              case "quiz":
+                return <PieceQuiz item={item} {...common} />;
               case "open":
                 return <OpenTask item={item} {...common} />;
             }

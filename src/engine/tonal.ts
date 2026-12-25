@@ -83,6 +83,12 @@ export const RULE_UNIT: Record<RuleId, number> = {
   variety: 5,
   pattern: 5,
   static: 5,
+  preparation: 5,
+  "weak-suspension": 5,
+  together: 5,
+  perfects: 5,
+  syncopation: 5,
+  rhythm: 5,
   task: 1,
 };
 

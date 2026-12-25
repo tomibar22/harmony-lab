@@ -81,11 +81,15 @@ type Props = {
   steady?: boolean;
   /** unbarred notes close together, so that the shape of a line stays in view */
   tight?: boolean;
+  /** the clefs of the upper and the lower staff, when they are not the usual two */
+  clefs?: Clefs;
   label: string;
 };
 
-const BOTTOM = [30, 18]; // E4, G2
-const TOP = [38, 26]; // F5, A3
+export type Clefs = ["treble" | "bass", "treble" | "bass"];
+const USUAL: Clefs = ["treble", "bass"];
+/** bottom line of a staff: E4 or G2 */
+const bottomLine = { treble: 30, bass: 18 } as const;
 const DUR: [number, string, number][] = [
   [6, "w", 1],
   [4, "w", 0],
@@ -170,7 +174,7 @@ export function Passage(props: Props) {
 
   const sig = JSON.stringify([
     voices, keySig, meter, bars, props.numerals, props.numeralTones, props.numeralKeys, props.figures, props.degrees,
-    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas, props.roomy, props.tight,
+    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas, props.roomy, props.tight, props.clefs,
   ]);
 
   useEffect(() => {
@@ -197,6 +201,9 @@ export function Passage(props: Props) {
     const grid = gridOf(voices, bars);
     const { onsets, cols, measures, total } = grid;
     const barred = !!bars;
+    const clefs = props.clefs ?? USUAL;
+    const BOTTOM = clefs.map((c) => bottomLine[c]);
+    const TOP = BOTTOM.map((b) => b + 8);
     const pad = barred ? PAD_L : props.tight ? 13 : 6;
     const durOf = (c: number) => (onsets[c + 1] ?? total) - onsets[c];
     const alters = signatureAlters(keySig);
@@ -240,7 +247,7 @@ export function Passage(props: Props) {
       let need = slash < 0 ? 0 : 20 + text.replace(/\d+/, "0").length * 5.4;
       // columns without a numeral of their own lend it their room
       if (barred) for (let k = c + 1; k < onsets.length && !props.numerals?.[k]; k++) need -= colWidth(durOf(k));
-      return Math.max(props.tight ? 23 : colWidth(durOf(c)), need);
+      return Math.max(props.tight ? (barred ? 28 : 23) : colWidth(durOf(c)), need);
     };
     const natural = (m: Grid["measures"][number]) => {
       let w = pad;
@@ -313,7 +320,7 @@ export function Passage(props: Props) {
           const top = staff === staves[0] ? upperTop : lowerTop;
           const st = new Stave(x, top - 40, w);
           if (mi === 0) {
-            st.addClef(staff === 0 ? "treble" : "bass");
+            st.addClef(clefs[staff]);
             st.addKeySignature(keySig);
             if (si === 0 && meter && barred) st.addTimeSignature(`${meter[0]}/${meter[1]}`);
           }
@@ -360,12 +367,12 @@ export function Passage(props: Props) {
               return;
             }
             const sn = n.rest
-              ? new StaveNote({ keys: [v.staff === 0 ? "b/4" : "d/3"], duration: `${vd}r`, dots, clef: v.staff === 0 ? "treble" : "bass" })
+              ? new StaveNote({ keys: [clefs[v.staff] === "treble" ? "b/4" : "d/3"], duration: `${vd}r`, dots, clef: clefs[v.staff] })
               : new StaveNote({
                   keys: [vexKeyOf(n.p!)],
                   duration: vd,
                   dots,
-                  clef: v.staff === 0 ? "treble" : "bass",
+                  clef: clefs[v.staff],
                   ...(v.stem ? { stemDirection: v.stem } : { autoStem: true }),
                 });
             if (dots) Dot.buildAndAttach([sn]);

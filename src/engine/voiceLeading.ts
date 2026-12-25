@@ -69,6 +69,13 @@ export type RuleId =
   | "variety"
   | "pattern"
   | "static"
+  // species counterpoint in two and three voices (see counterpoint/engine/species.ts)
+  | "preparation"
+  | "weak-suspension"
+  | "together"
+  | "perfects"
+  | "syncopation"
+  | "rhythm"
   // exercise constraints, phrased by the task itself
   | "task";
 

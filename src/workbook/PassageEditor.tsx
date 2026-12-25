@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
-import { Passage, PassageTap, PVoice, CellTone, Bracket, gridOf } from "../components/Passage";
+import { Passage, PassageTap, PVoice, CellTone, Bracket, gridOf, Clefs } from "../components/Passage";
 import { signatureAlters } from "../components/engraveBase";
 import { NumeralText } from "./Rich";
 import { playNote } from "../engine/audio";
@@ -63,6 +63,7 @@ export function PassageEditor({
   disabled,
   flow,
   tight,
+  clefs,
   label,
   playSlot,
   extra,
@@ -103,6 +104,8 @@ export function PassageEditor({
   flow?: boolean;
   /** see `Passage` */
   tight?: boolean;
+  /** clefs other than treble over bass */
+  clefs?: Clefs;
   label: string;
   playSlot?: ReactNode | ((col: number) => ReactNode);
   /** a row of the caller's own under the staff, for the active column */
@@ -368,6 +371,7 @@ export function PassageEditor({
           onTap={tap}
           steady={openVoices.length > 0}
           tight={tight}
+          clefs={clefs}
           label={label}
         />
       </div>
