@@ -9,8 +9,8 @@ import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 
 const FAUX: ScoreNote[] = [
   { keys: ["e/3", "g/3", "c/4"], midi: [52, 55, 60], mark: "I6", fig: "6" },
-  { keys: ["d/3", "f/3", "b/3"], midi: [50, 53, 59], mark: "VII6", fig: "6" },
-  { keys: ["c/3", "e/3", "a/3"], midi: [48, 52, 57], mark: "VI6", fig: "6" },
+  { keys: ["d/3", "f/3", "b/3"], midi: [50, 53, 59], mark: "vii°6", fig: "6" },
+  { keys: ["c/3", "e/3", "a/3"], midi: [48, 52, 57], mark: "vi6", fig: "6" },
   { keys: ["b/2", "d/3", "g/3"], midi: [47, 50, 55], mark: "V6", fig: "6" },
   { keys: ["a/2", "c/3", "f/3"], midi: [45, 48, 53], mark: "IV6", fig: "6" },
 ];
@@ -28,7 +28,7 @@ const CHAIN: Satb[] = [
   { s: ["g/4", 67], a: ["d/4", 62], t: ["b/3", 59], b: ["g/2", 43] },
   { s: ["g/4", 67], a: ["e/4", 64], t: ["c/4", 60], b: ["c/3", 48] },
 ];
-const CHAIN_MARKS = ["I6", "VII6", "VI6", "V6", "IV6", "V", "I"];
+const CHAIN_MARKS = ["I6", "vii°6", "vi6", "V6", "IV6", "V", "I"];
 
 /* in minor the descent walks the natural forms; the sharp returns at V6 */
 const MINOR_CHAIN: Satb[] = [
@@ -196,7 +196,7 @@ export function Unit16() {
           בעוד הסופרן והבס יורדים בעשיריות מקבילות, הפנימיים מתחלפים בתפקיד:
         </p>
         <Widget
-          title="‏I6–VII6–VI6–V6–IV6 ואז V–I: השרשרת יורדת, הקדנצה סוגרת"
+          title="‏I6–vii°6–vi6–V6–IV6 ואז V–I: השרשרת יורדת, הקדנצה סוגרת"
           foot={<PlayButton label="נגנו את המהלך" events={chordSeq(CHAIN, 1.35)} bpm={76} player={chainPlayer} />}
         >
           <SatbScores chords={CHAIN} marks={CHAIN_MARKS} highlight={chainPlayer.index} width={520} label="שרשרת סקסט־אקורדים בארבעה קולות" />

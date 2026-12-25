@@ -104,7 +104,7 @@ export function CircleOfFifths() {
           בחוץ: מז'ור
         </text>
         <text x={cx} y={cy + 12} textAnchor="middle" fontSize={11} fill="var(--ink-soft)">
-          בפנים: המינור המקביל
+          בפנים: המינור הרלטיבי
         </text>
       </svg>
       <div className="panel">
@@ -118,7 +118,7 @@ export function CircleOfFifths() {
           סימני היתק: <b>{signatureLabel(selected.sharps)}</b>
         </div>
         <div className="row">
-          מינור מקביל (רלטיבי): <b>{selected.relativeMinor} מינור</b>
+          מינור רלטיבי: <b>{selected.relativeMinor} מינור</b>
         </div>
         <div style={{ margin: "0.6rem 0", direction: "ltr" }}>
           <Score

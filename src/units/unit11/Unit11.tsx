@@ -28,7 +28,7 @@ const METER_DEMO: ScoreNote[] = [
 
 const I_OPEN: Satb = { s: ["c/5", 72], a: ["e/4", 64], t: ["g/3", 55], b: ["c/3", 48] };
 
-/* full cadence approached from II6: bass fa–sol, then 6/4 melts into 5/3 */
+/* full cadence approached from ii6: bass fa–sol, then 6/4 melts into 5/3 */
 const CADENCE: Satb[] = [
   I_OPEN,
   { s: ["d/5", 74], a: ["f/4", 65], t: ["a/3", 57], b: ["f/3", 53] },
@@ -36,7 +36,7 @@ const CADENCE: Satb[] = [
   { s: ["b/4", 71], a: ["d/4", 62], t: ["g/3", 55], b: ["g/3", 55] },
   I_OPEN,
 ];
-const CADENCE_MARKS = ["I", "II6", "V64", "V53", "I"];
+const CADENCE_MARKS = ["I", "ii6", "V64", "V53", "I"];
 
 /* with V7: the octave above the bass falls to the seventh (8–7) */
 const TO_V7: Satb[] = [
@@ -77,7 +77,7 @@ const IDENTITY_POOL: Question[] = [
     options: [
       "כקישוט של הדומיננטה - שני עיכובים מעל בס של V",
       "כטוניקה לכל דבר, שהרי אלה צליליה",
-      "כאקורד הכנה עצמאי, מקביל ל־II6",
+      "כאקורד הכנה עצמאי, מקביל ל־ii6",
       "כאקורד מעבר בין הטוניקה להיפוכה",
     ],
     answer: "כקישוט של הדומיננטה - שני עיכובים מעל בס של V",
@@ -180,7 +180,7 @@ const CRAFT_POOL: Question[] = [
       { value: "V64-53", label: <FigText text="‏V אחד עם ‏6/4 שנמשך אל ‏5/3" /> },
       { value: "I64", label: <FigText text="‏I עם ספרור ‏6/4, כטוניקה" /> },
       { value: "IV", label: <>‏IV</> },
-      { value: "II64", label: <FigText text="‏II עם ‏6/4" /> },
+      { value: "ii64", label: <FigText text="‏ii עם ‏6/4" /> },
     ],
     answer: "V64-53",
     answerLabel: <FigText text="‏V אחד עם ‏6/4 שנמשך אל ‏5/3" />,
@@ -189,12 +189,12 @@ const CRAFT_POOL: Question[] = [
   {
     prompt: <>מאילו אקורדים מגיעים בדרך כלל אל הקוורט־סקסט הקדנציאלי?</>,
     options: [
-      "‏I, ‏I6, ‏IV או II6 - אקורדי טוניקה והכנה",
+      "‏I, ‏I6, ‏IV או ii6 - אקורדי טוניקה והכנה",
       "‏V או V7 - מתוך הדומיננטה עצמה",
-      "‏VII6 - אקורד המעבר המוקטן",
+      "‏vii°6 - אקורד המעבר המוקטן",
       "רק מ־I במצב יסודי, ותו לא",
     ],
-    answer: "‏I, ‏I6, ‏IV או II6 - אקורדי טוניקה והכנה",
+    answer: "‏I, ‏I6, ‏IV או ii6 - אקורדי טוניקה והכנה",
     explain: <>הוא עומד בשער הדומיננטה, ולכן כל מה שמוביל אל V יכול להוביל גם אליו.</>,
   },
 ];
@@ -260,11 +260,11 @@ export function Unit11() {
           המלאכה פשוטה כשזוכרים ששני הצלילים העליונים הם עיכובים: <b>(1)</b> מכפילים תמיד את הבס -
           הצליל האמיתי היחיד; <b>(2)</b> הסקסטה יורדת בצעד: <Deg n="3" kind="active" /> ←{" "}
           <Deg n="2" />; <b>(3)</b> הקוורטה יורדת בצעד: <Deg n="1" kind="active" /> ←{" "}
-          <Deg n="7" />. הבס אינו זז עד הקדנצה עצמה. הנה הצורה הקלאסית, בהמשך ישיר ליחידה 10 - ‏II6
+          <Deg n="7" />. הבס אינו זז עד הקדנצה עצמה. הנה הצורה הקלאסית, בהמשך ישיר ליחידה 10 - ‏ii6
           מכין, והקוורט־סקסט מעכב:
         </p>
         <Widget
-          title="‏I–II6–V(6/4–5/3)–I: הקדנצה במלוא הדרה"
+          title="‏I–ii6–V(6/4–5/3)–I: הקדנצה במלוא הדרה"
           foot={<PlayButton label="נגנו את הקדנצה" events={chordSeq(CADENCE, 1.5)} bpm={66} player={cadPlayer} />}
         >
           <SatbScores chords={CADENCE} marks={CADENCE_MARKS} highlight={cadPlayer.index} width={400} label="קדנצה עם קוורט־סקסט קדנציאלי" />
@@ -335,7 +335,7 @@ export function Unit11() {
           <div className="review-chip"><b>הפתרון</b>‏6 ← 5 ו־4 ← 3, שניהם בצעד יורד, מעל בס קפוא.</div>
           <div className="review-chip"><b>אל V7</b>אם יש אוקטבה: 8 ← 7, ושלושת הקולות זולגים יחד.</div>
           <div className="review-chip"><b>משקל</b>המתח על פעמה חזקה מהפתרון - אחרת האפקט אובד.</div>
-          <div className="review-chip"><b>הדרך פנימה</b>מ־I, ‏I6, ‏IV או II6 - כמו כל כניסה אל V.</div>
+          <div className="review-chip"><b>הדרך פנימה</b>מ־I, ‏I6, ‏IV או ii6 - כמו כל כניסה אל V.</div>
           <div className="review-chip"><b>במינור</b>הקוורטה נפתרת אל סול♯ - ההגבהה של הצליל המוביל.</div>
         </div>
       </Section>
@@ -352,7 +352,7 @@ export function Unit11() {
       />
 
       <NextUnit current={11}>
-        <b>הבא בתור - יחידה 12: ‏VI ו־IV6.</b> ההפתעה הגדולה של ההרמוניה - הקדנצה הנמנעת, שבה V הולך
+        <b>הבא בתור - יחידה 12: ‏vi ו־IV6.</b> ההפתעה הגדולה של ההרמוניה - הקדנצה הנמנעת, שבה V הולך
         הביתה ומוצא מישהו אחר בדלת - ועוד דרכים להרחיב את הטוניקה.
       </NextUnit>
     </div>

@@ -5,7 +5,7 @@ import { WorkbookData } from "../../workbook/tasks";
 
 export const WB13: WorkbookData = {
   unit: 13,
-  title: "ספטאקורדים של II ו־IV — תרגול",
+  title: "ספטאקורדים של ii ו־IV — תרגול",
   lede: "הדיסוננס עובר גם אל אקורדי ההכנה. בכל תרגיל עוקבים אחרי צליל אחד: מאיפה הספטימה באה, ולאן היא יורדת.",
   exercises: [
     {

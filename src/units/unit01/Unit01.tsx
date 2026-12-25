@@ -128,10 +128,10 @@ function relativeMinorQuestion(): Question {
     .slice(0, 3)
     .map((k) => `${k.relativeMinor} מינור`);
   return {
-    prompt: <>מהו המינור <b>המקביל</b> (הרלטיבי) של <b>{key.name} מז'ור</b>? (אותו סימן היתק)</>,
+    prompt: <>מהו המינור <b>הרלטיבי</b> של <b>{key.name} מז'ור</b>? (אותו סימן היתק)</>,
     options: shuffle([`${key.relativeMinor} מינור`, ...wrong]),
     answer: `${key.relativeMinor} מינור`,
-    explain: <>הטוניקה של המינור המקביל היא הדרגה השישית של המז'ור.</>,
+    explain: <>הטוניקה של המינור הרלטיבי היא הדרגה השישית של המז'ור.</>,
   };
 }
 
@@ -413,7 +413,7 @@ export function Unit01() {
         </Callout>
       </Section>
 
-      <Section id="relations" num="1.9" title="קרובי משפחה: מקביל ומקביל־טוניקה">
+      <Section id="relations" num="1.9" title="קרובי משפחה: רלטיבי ופרלל">
         <p>
           שני מונחי קרבה שכדאי להפריד היטב: <b>מינור רלטיבי</b> חולק עם המז'ור את <em className="hl">סימן ההיתק</em>{" "}
           (לה מינור ↔ דו מז'ור) אבל לא את הטוניקה - אלה שני סולמות שונים! ולעומתו <b>מינור פרלל</b> חולק את{" "}

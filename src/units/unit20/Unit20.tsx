@@ -8,7 +8,7 @@ import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 /* ---------------- one accidental turns a chord into an ambassador ---------------- */
 
 const TRANSFORM: ScoreNote[] = [
-  { keys: ["d/4", "f/4", "a/4"], midi: [62, 65, 69], mark: "II", sub: "הכנה רגילה" },
+  { keys: ["d/4", "f/4", "a/4"], midi: [62, 65, 69], mark: "ii", sub: "הכנה רגילה" },
   { keys: ["d/4", "f#/4", "a/4"], midi: [62, 66, 69], mark: "V/V", sub: "דומיננטה של V", kind: "active" },
   { bar: true, keys: [], midi: [] },
   { keys: ["c/4", "e/4", "g/4"], midi: [60, 64, 67], mark: "I", sub: "הטוניקה" },
@@ -18,9 +18,9 @@ const TRANSFORM: ScoreNote[] = [
 /* ---------------- the ambassador family ---------------- */
 
 const FAMILY: ScoreNote[] = [
-  { keys: ["a/3", "c#/4", "e/4"], midi: [57, 61, 64], mark: "V/II", sub: "דו♯ ← רה" },
-  { keys: ["b/3", "d#/4", "f#/4"], midi: [59, 63, 66], mark: "V/III", sub: "רה♯ ← מי" },
-  { keys: ["e/4", "g#/4", "b/4"], midi: [64, 68, 71], mark: "V/VI", sub: "סול♯ ← לה" },
+  { keys: ["a/3", "c#/4", "e/4"], midi: [57, 61, 64], mark: "V/ii", sub: "דו♯ ← רה" },
+  { keys: ["b/3", "d#/4", "f#/4"], midi: [59, 63, 66], mark: "V/iii", sub: "רה♯ ← מי" },
+  { keys: ["e/4", "g#/4", "b/4"], midi: [64, 68, 71], mark: "V/vi", sub: "סול♯ ← לה" },
 ];
 
 /* ---------------- the reusable four-voice chords ----------------
@@ -43,7 +43,7 @@ const VofIV_MOVE: Satb[] = [
   { s: ["b/4", 71], a: ["d/4", 62], t: ["g/3", 55], b: ["g/3", 55] },
   { s: ["c/5", 72], a: ["e/4", 64], t: ["g/3", 55], b: ["c/3", 48] },
 ];
-const VofIV_MARKS = ["I", "V7/IV", "IV", "II6", "V", "I"];
+const VofIV_MARKS = ["I", "V7/IV", "IV", "ii6", "V", "I"];
 
 /* in minor: D# - a note the scale never heard of - as the local leading tone */
 const MINOR_MOVE: Satb[] = [
@@ -59,8 +59,8 @@ const MINOR_MARKS = ["i", "V7/V", "V", "i"];
 const ACCIDENTAL_POOL = [
   { target: "V/V", acc: "פה♯", why: "פה♯ הוא הצליל המוביל של סול - חצי טון מתחתיו, מושך מעלה." },
   { target: "V7/IV", acc: "סי♭", why: "דווקא הנמכה: סי♭ היא הספטימה שהופכת את I לדומיננטה של פה." },
-  { target: "V/VI", acc: "סול♯", why: "סול♯ - הצליל המוביל של לה. פגשנו אותו כשלה מינור היה הבית; עכשיו הוא אורח." },
-  { target: "V/II", acc: "דו♯", why: "דו♯ מוביל אל רה - אפילו הטוניקה עצמה מוותרת על צליל לטובת השגריר." },
+  { target: "V/vi", acc: "סול♯", why: "סול♯ - הצליל המוביל של לה. פגשנו אותו כשלה מינור היה הבית; עכשיו הוא אורח." },
+  { target: "V/ii", acc: "דו♯", why: "דו♯ מוביל אל רה - אפילו הטוניקה עצמה מוותרת על צליל לטובת השגריר." },
 ] as const;
 
 function accidentalQuestion(): Question {
@@ -134,7 +134,7 @@ const MINOR_POOL: Question[] = [
     options: [
       "רה♯, צליל מוביל מקומי שעולה אל מי ואינו קיים בסולם",
       "סול♯, שיורד חזרה אל הסוּבּטוניקה של המינור הטבעי",
-      "פה♯ בלבד - אותו צליל מוביל בדיוק כמו במז'ור המקביל",
+      "פה♯ בלבד - אותו צליל מוביל בדיוק כמו במז'ור הפרלל",
       "סי♭, הספטימה המושאלת שמפנה את השגריר אל יעדו",
     ],
     answer: "רה♯, צליל מוביל מקומי שעולה אל מי ואינו קיים בסולם",
@@ -183,7 +183,7 @@ export function Unit20() {
         <p>
           כל הכוח של V ← I ישב תמיד על חצי הטון סי–דו. הרעיון הכרומטי הראשון פשוט להפליא: אפשר{" "}
           <em className="hl">לייצר</em> חצי טון כזה אל כל דרגה שהיא. רוצים לתת ל־V יחס של טוניקה?
-          הגביהו את פה לפה♯ בתוך II - וקיבלתם <span dir="ltr">V/V</span>, "דומיננטה של הדומיננטה".
+          הגביהו את פה לפה♯ בתוך ii - וקיבלתם <span dir="ltr">V/V</span>, "דומיננטה של הדומיננטה".
           רוצים להאיר את IV? הנמיכו סי לסי♭ בתוך I - ו־I עצמו הופך{" "}
           <span dir="ltr">V7/IV</span>. אקורד אחד, סימן אחד, עולם חדש:
         </p>
@@ -229,10 +229,10 @@ export function Unit20() {
         <p>
           המקרה המיוחד: I ו־V/IV הם אותו אקורד בדיוק - דו, מי, סול. רק הספטימה סי♭ חושפת את
           הכוונה: ברגע שהיא נכנסת (בקול הסופרן, בירידה דו–סי♭–לה), הבית עצמו הופך שגריר, ומי
-          נעשה צליל מוביל מקומי של פה. אחרי הפתרון אל IV, הדרך חזרה מוכרת מיחידה 10 - ‏II6 והקדנצה:
+          נעשה צליל מוביל מקומי של פה. אחרי הפתרון אל IV, הדרך חזרה מוכרת מיחידה 10 - ‏ii6 והקדנצה:
         </p>
         <Widget
-          title="‏I–V7/IV–IV–II6–V–I: הבית יוצא לביקור אצל השכן - וחוזר"
+          title="‏I–V7/IV–IV–ii6–V–I: הבית יוצא לביקור אצל השכן - וחוזר"
           foot={<PlayButton label="נגנו את המהלך" events={chordSeq(VofIV_MOVE, 1.4)} bpm={69} player={vivPlayer} />}
         >
           <SatbScores chords={VofIV_MOVE} marks={VofIV_MARKS} highlight={vivPlayer.index} width={460} label="דומיננטה משנית של IV" />
@@ -242,8 +242,8 @@ export function Unit20() {
       <Section id="family" num="20.4" title="משפחת השגרירים">
         <p>
           העיקרון כללי: כל דרגה שהאקורד שלה מז'ורי או מינורי - כלומר יכולה להישמע כטוניקה - זכאית
-          לדומיננטה משנית. ‏V/II מגייס את דו♯, ‏V/III את רה♯, ‏V/VI את סול♯ (מכר ותיק - הצליל
-          המוביל של לה מינור, הפעם כאורח). רק VII המוקטן נשאר בחוץ: אקורד שאינו יכול להיות בית,
+          לדומיננטה משנית. ‏V/ii מגייס את דו♯, ‏V/iii את רה♯, ‏V/vi את סול♯ (מכר ותיק - הצליל
+          המוביל של לה מינור, הפעם כאורח). רק vii° המוקטן נשאר בחוץ: אקורד שאינו יכול להיות בית,
           אינו זוכה לשגריר:
         </p>
         <Widget
@@ -257,7 +257,7 @@ export function Unit20() {
             />
           }
         >
-          <Score notes={FAMILY} width={340} highlightIndex={famPlayer.index} ariaLabel="דומיננטות משניות של II, III ו-VI" />
+          <Score notes={FAMILY} width={340} highlightIndex={famPlayer.index} ariaLabel="דומיננטות משניות של ii, iii ו-vi" />
         </Widget>
       </Section>
 
@@ -286,11 +286,11 @@ export function Unit20() {
         <div className="review-grid">
           <div className="review-chip"><b>הרעיון</b>מייצרים צליל מוביל אל כל דרגה - דומיננטה בהשאלה.</div>
           <div className="review-chip"><b>טוניקיזציה</b>יחס של טוניקה לרגע - הבזק, לא מעבר סולם.</div>
-          <div className="review-chip"><b>V/V</b>‏II עם פה♯ - הכרומטיקה הנפוצה ביותר בספרות.</div>
+          <div className="review-chip"><b>V/V</b>‏ii עם פה♯ - הכרומטיקה הנפוצה ביותר בספרות.</div>
           <div className="review-chip"><b>V7/IV</b>‏I עם סי♭ - הספטימה היא שחושפת את הכוונה.</div>
           <div className="review-chip"><b>הצליל המוגבה</b>צליל מוביל מקומי: עולה, לא מוכפל.</div>
           <div className="review-chip"><b>קול אחד</b>המהלך הכרומטי נשאר באותו קול - בלי הצלבה.</div>
-          <div className="review-chip"><b>מי זכאי</b>כל דרגה מז'ורית או מינורית; ‏VII המוקטן - לא.</div>
+          <div className="review-chip"><b>מי זכאי</b>כל דרגה מז'ורית או מינורית; ‏vii° המוקטן - לא.</div>
           <div className="review-chip"><b>במינור</b>‏V/V נושא את רה♯ - צליל מחוץ לסולם לחלוטין.</div>
         </div>
       </Section>

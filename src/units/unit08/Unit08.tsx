@@ -13,7 +13,7 @@ const SIX_CHORDS: ScoreNote[] = [
   { keys: ["e/4", "g/4", "c/5"], midi: [64, 67, 72], mark: "I6", fig: "6", sub: "בס: מי" },
   { keys: ["g/3", "b/3", "d/4"], midi: [55, 59, 62], mark: "V", fig: "5/3", sub: "בס: סול" },
   { keys: ["b/3", "d/4", "g/4"], midi: [59, 62, 67], mark: "V6", fig: "6", sub: "בס: סי" },
-  { keys: ["d/4", "f/4", "b/4"], midi: [62, 65, 71], mark: "VII6", fig: "6", sub: "בס: רה" },
+  { keys: ["d/4", "f/4", "b/4"], midi: [62, 65, 71], mark: "vii°6", fig: "6", sub: "בס: רה" },
 ];
 
 /* ---------------- the reusable four-voice chords (C major) ----------------
@@ -33,19 +33,19 @@ const I6_MOVE: Satb[] = [I_ROOT, I_SIX, V_ROOT, I_ROOT];
 
 const V6_MOVE: Satb[] = [I_ROOT, V_SIX, I_ROOT];
 
-/* ---------------- VII6: the passing chord ---------------- */
+/* ---------------- vii°6: the passing chord ---------------- */
 
 const VII6_FORMS = [
   {
     he: "עולה: 1–2–3",
     chords: [I_ROOT, VII_SIX, I_SIX] as Satb[],
-    marks: ["I", "VII6", "I6"],
-    note: "הבס מטפס דו–רה–מי, והסופרן מצייר שכן תחתון: 8–7–8. ‏VII6 ממלא את הצעד שבין שני מצבי הטוניקה.",
+    marks: ["I", "vii°6", "I6"],
+    note: "הבס מטפס דו–רה–מי, והסופרן מצייר שכן תחתון: 8–7–8. ‏vii°6 ממלא את הצעד שבין שני מצבי הטוניקה.",
   },
   {
     he: "יורדת: 3–2–1",
     chords: [I_SIX, VII_SIX, I_ROOT] as Satb[],
-    marks: ["I6", "VII6", "I"],
+    marks: ["I6", "vii°6", "I"],
     note: "אותו גשר, בכיוון ההפוך: מי–רה–דו בבס. תבנית המעבר עובדת לשני הכיוונים - לכן היא שימושית כל כך.",
   },
 ] as const;
@@ -53,9 +53,9 @@ const VII6_FORMS = [
 /* ---------------- a melodic bass line ---------------- */
 
 const BASS_LINE: Satb[] = [I_ROOT, V_SIX, I_ROOT, VII_SIX, I_SIX, V_ROOT, I_ROOT];
-const BASS_MARKS = ["I", "V6", "I", "VII6", "I6", "V", "I"];
+const BASS_MARKS = ["I", "V6", "I", "vii°6", "I6", "V", "I"];
 
-/* ---------------- in minor: i–VII6–i6 with the raised 7 ---------------- */
+/* ---------------- in minor: i–vii°6–i6 with the raised 7 ---------------- */
 
 const MINOR_PASSING: Satb[] = [
   { s: ["a/4", 69], a: ["c/4", 60], t: ["e/3", 52], b: ["a/2", 45] },
@@ -68,7 +68,7 @@ const MINOR_PASSING: Satb[] = [
 const BASS_POOL = [
   { chord: "I6", deg: "3", why: "בהיפוך ראשון הטרצה בבס - ב־I6 זו המדיאנטה." },
   { chord: "V6", deg: "7", why: "הטרצה של V היא הצליל המוביל - והוא יושב בבס של V6." },
-  { chord: "VII6", deg: "2", why: "הטרצה של VII היא הסופרטוניקה - הבס של VII6." },
+  { chord: "vii°6", deg: "2", why: "הטרצה של vii° היא הסופרטוניקה - הבס של vii°6." },
   { chord: "I", deg: "1", why: "מצב יסודי: היסוד בבס - הטוניקה עצמה." },
   { chord: "V", deg: "5", why: "מצב יסודי: היסוד בבס - הדומיננטה." },
 ] as const;
@@ -100,7 +100,7 @@ const DOUBLING_POOL: Question[] = [
     explain: <>הבס של V6 הוא הצליל המוביל - הכפלתו תגרור אוקטבות מקבילות או צליל מוביל שלא נפתר.</>,
   },
   {
-    prompt: <>מה מכפילים בדרך כלל ב־VII6?</>,
+    prompt: <>מה מכפילים בדרך כלל ב־vii°6?</>,
     options: [
       "את הבס (הסופרטוניקה)",
       "את היסוד (הצליל המוביל)",
@@ -141,13 +141,13 @@ function doublingQuestion(): Question {
 const ROLE_POOL: Question[] = [
   {
     prompt: <>הבס עולה דו–רה–מי (בדו מז'ור). איזה אקורד מתאים על רה?</>,
-    options: ["VII6", "V6", "I6", "V"],
-    answer: "VII6",
-    explain: <>‏VII6 הוא אקורד המעבר בין I ל־I6 - הבס שלו, הסופרטוניקה, הוא בדיוק הצעד שבאמצע.</>,
+    options: ["vii°6", "V6", "I6", "V"],
+    answer: "vii°6",
+    explain: <>‏vii°6 הוא אקורד המעבר בין I ל־I6 - הבס שלו, הסופרטוניקה, הוא בדיוק הצעד שבאמצע.</>,
   },
   {
     prompt: <>הבס מצייר שכן תחתון: דו–סי–דו. איזה אקורד על סי?</>,
-    options: ["V6", "VII6", "I6", "V7"],
+    options: ["V6", "vii°6", "I6", "V7"],
     answer: "V6",
     explain: <>הצליל המוביל בבס נפתר חזרה אל הטוניקה - V6 הוא הדומיננטה בתפקיד שכן.</>,
   },
@@ -163,7 +163,7 @@ const ROLE_POOL: Question[] = [
     explain: <>אותה הרמוניה, בס אחר: ההיפוך הראשון מרחיב את הטוניקה ומעניק לבס חיים מלודיים.</>,
   },
   {
-    prompt: <>מה קורה לטריטון של VII6 כשהוא משמש אקורד מעבר?</>,
+    prompt: <>מה קורה לטריטון של vii°6 כשהוא משמש אקורד מעבר?</>,
     options: [
       "הפתרון מוקל - דרגה 4 רשאית לעלות אל 5",
       "הוא חייב להיפתר כרגיל, בלי שום הקלה",
@@ -175,8 +175,8 @@ const ROLE_POOL: Question[] = [
   },
   {
     prompt: <>איזה אקורד מהיחידה הזו הוא משולש מוקטן - ולכן כמעט לא מופיע במצב יסודי?</>,
-    options: ["VII", "V", "I", "II"],
-    answer: "VII",
+    options: ["vii°", "V", "I", "ii"],
+    answer: "vii°",
     explain: <>הקווינטה המוקטנת מעל הבס גלויה מדי במצב יסודי; בהיפוך ראשון היא נחבאת בין הקולות העליונים.</>,
   },
 ];
@@ -202,7 +202,7 @@ export function Unit08() {
     <div className="lesson">
       <header className="lesson-hero">
         <div className="unit-label">יחידה 8 · חלק שני</div>
-        <h1>סקסט־אקורדים: I6, V6 ו־VII6</h1>
+        <h1>סקסט־אקורדים: I6, V6 ו־vii°6</h1>
         <p className="lede">
           ביחידה 7 הבס קפץ בין יסודות - דו, סול, דו. יחידה זו משחררת אותו: היפוך ראשון שם בבס את הטרצה
           של האקורד, וכך הבס יכול ללכת בצעדים ולשיר בעצמו, בלי לוותר על הדקדוק של I ו־V.
@@ -227,7 +227,7 @@ export function Unit08() {
             />
           }
         >
-          <Score notes={SIX_CHORDS} width={430} highlightIndex={sixPlayer.index} ariaLabel="מצב יסודי מול היפוך ראשון של I, V ו־VII" />
+          <Score notes={SIX_CHORDS} width={430} highlightIndex={sixPlayer.index} ariaLabel="מצב יסודי מול היפוך ראשון של I, V ו־vii°" />
         </Widget>
         <Callout label="רעיון מרכזי" insight>
           היפוך ראשון איננו "גרסה ב'" של האקורד - הוא כלי אחר לאותה מטרה. במצב יסודי האקורד מכריז;
@@ -270,16 +270,16 @@ export function Unit08() {
         </Callout>
       </Section>
 
-      <Section id="vii6" num="8.4" title="‏VII6 - אקורד המעבר">
+      <Section id="vii6" num="8.4" title="‏vii°6 - אקורד המעבר">
         <p>
           משולש הדרגה השביעית הוא מוקטן - קווינטה מוקטנת מעל היסוד - ולכן במצב יסודי כמעט אינו מופיע:
           הדיסוננס גלוי מדי מעל הבס. אבל בהיפוך ראשון הבס שלו הוא <Deg n="2" kind="active" />, בדיוק
-          הצעד שבין דו למי - ו־VII6 הופך ל
+          הצעד שבין דו למי - ו־vii°6 הופך ל
           <Term he="אקורד מעבר" en="Passing chord" def="אקורד שממלא צעד בין שני אקורדים יציבים, כשם שצליל עובר ממלא צעד בין שני צלילים." /> המושלם
           בין I ל־I6. מכפילים בו את הבס - הצליל היחיד שאינו שייך לטריטון:
         </p>
         <Widget
-          title="‏VII6 מגשר בין שני מצבי הטוניקה - בחרו כיוון"
+          title="‏vii°6 מגשר בין שני מצבי הטוניקה - בחרו כיוון"
           foot={
             <>
               <div className="tabs" role="tablist" style={{ direction: "rtl" }}>
@@ -306,7 +306,7 @@ export function Unit08() {
           </p>
         </Widget>
         <Callout label="דקות חשובה">
-          בתוך VII6 מסתתר הטריטון פה–סי. בפתרון רגיל פה יורדת אל מי - אבל כשהאקורד משמש מעבר צעדי,
+          בתוך vii°6 מסתתר הטריטון פה–סי. בפתרון רגיל פה יורדת אל מי - אבל כשהאקורד משמש מעבר צעדי,
           הדין מוקל: <Deg n="4" kind="active" /> רשאית להמשיך מעלה אל <Deg n="5" kind="stable" /> עם כיוון הקו. תנועת
           המעבר, כמו בקונטרפונקט, מרככת את חובות הדיסוננס.
         </Callout>
@@ -314,12 +314,12 @@ export function Unit08() {
 
       <Section id="line" num="8.5" title="קו בס מלודי - הכול ביחד">
         <p>
-          עכשיו אפשר לראות בשביל מה כל זה: עם I, ‏I6, ‏V, ‏V6 ו־VII6 בלבד, הבס מפסיק להיות ספק יסודות
+          עכשיו אפשר לראות בשביל מה כל זה: עם I, ‏I6, ‏V, ‏V6 ו־vii°6 בלבד, הבס מפסיק להיות ספק יסודות
           והופך למלודיה של ממש - שכן תחתון, טיפוס בצעדים, ורק בקדנצה קפיצת היסודות המוכרת. הקשיבו לבס
           לבדו: דו–סי–דו–רה–מי–סול–דו - קו שאפשר לשיר:
         </p>
         <Widget
-          title="‏I–V6–I–VII6–I6–V–I: בס שהוא מנגינה"
+          title="‏I–V6–I–vii°6–I6–V–I: בס שהוא מנגינה"
           foot={<PlayButton label="נגנו את המהלך" events={chordSeq(BASS_LINE, 1.4)} bpm={76} player={linePlayer} />}
         >
           <SatbScores chords={BASS_LINE} marks={BASS_MARKS} highlight={linePlayer.index} width={480} label="מהלך שלם עם קו בס מלודי" />
@@ -334,19 +334,19 @@ export function Unit08() {
       <Section id="minor" num="8.6" title="ובמינור? אותו דקדוק, עם 7 מוגבהת">
         <p>
           הכול עובר למינור כמות שהוא - ובלבד שנזכור את הכלל מיחידה 7: הדומיננטה זקוקה לצליל מוביל, ולכן
-          מגביהים את <Deg n="7" kind="active" /> גם בתוך VII6. בלה מינור, סול♯ הוא חלק מהאקורד, והבס - סי, הסופרטוניקה
+          מגביהים את <Deg n="7" kind="active" /> גם בתוך vii°6. בלה מינור, סול♯ הוא חלק מהאקורד, והבס - סי, הסופרטוניקה
           - מגשר בין לה לדו של i6:
         </p>
         <Widget
-          title="‏i–VII6–i6 בלה מינור - שימו לב לסול הדיאז"
+          title="‏i–vii°6–i6 בלה מינור - שימו לב לסול הדיאז"
           foot={<PlayButton label="נגנו את המהלך" events={chordSeq(MINOR_PASSING, 1.5)} bpm={72} player={minorPlayer} />}
         >
           <SatbScores
             chords={MINOR_PASSING}
-            marks={["i", "VII6", "i6"]}
+            marks={["i", "vii°6", "i6"]}
             highlight={minorPlayer.index}
             width={320}
-            label="מהלך i–VII6–i6 בלה מינור"
+            label="מהלך i–vii°6–i6 בלה מינור"
             accidentalKey="Am"
           />
         </Widget>
@@ -357,11 +357,11 @@ export function Unit08() {
           <div className="review-chip"><b>סקסט־אקורד</b>היפוך ראשון: טרצה בבס, ספרור 6. קליל ומחבר.</div>
           <div className="review-chip"><b>I6</b>‏3 בבס - הטוניקה נשארת, הבס משתחרר לזוז.</div>
           <div className="review-chip"><b>V6</b>הצליל המוביל בבס, נפתר מעלה אל 1. לעולם לא מכפילים את הבס.</div>
-          <div className="review-chip"><b>VII6</b>אקורד מעבר בין I ל־I6, בס על 2. מכפילים את הבס.</div>
-          <div className="review-chip"><b>הטריטון של VII6</b>במעבר צעדי, 4 רשאית לעלות אל 5 עם הקו.</div>
+          <div className="review-chip"><b>vii°6</b>אקורד מעבר בין I ל־I6, בס על 2. מכפילים את הבס.</div>
+          <div className="review-chip"><b>הטריטון של vii°6</b>במעבר צעדי, 4 רשאית לעלות אל 5 עם הקו.</div>
           <div className="review-chip"><b>הכפלה בסקסט־אקורדים</b>גמישה - לפי הובלת הקולות; רק צליל מוביל אסור.</div>
           <div className="review-chip"><b>חלוקת עבודה</b>מצבים יסודיים = עמודים; היפוכים = גשרים של צעדים.</div>
-          <div className="review-chip"><b>במינור</b>מגביהים את 7 גם ב־VII6 - סימן מזדמן, כמו ב־V.</div>
+          <div className="review-chip"><b>במינור</b>מגביהים את 7 גם ב־vii°6 - סימן מזדמן, כמו ב־V.</div>
         </div>
       </Section>
 

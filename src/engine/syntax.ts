@@ -33,6 +33,9 @@ type Verdict = { severity: "error" | "warning"; message: string } | null;
 const bad = (message: string): Verdict => ({ severity: "error", message });
 const weak = (message: string): Verdict => ({ severity: "warning", message });
 
+/** The chord as written, without its figures: ii, ii°, VII. */
+const rn = (s: ChordSpec) => "\u200f" + s.id.replace(/\d+$/, "");
+
 const isDominant = (s: ChordSpec) => s.secondaryOf == null && s.family.startsWith("D");
 
 /** Verdict on one succession; `next` lets passing chords look one step ahead. */
@@ -79,17 +82,17 @@ export function successionVerdict(a: ChordSpec, b: ChordSpec, next?: ChordSpec):
         return bad("‏V42 נפתר אל I6: הספטימה בבס יורדת בצעד");
       return null;
     }
-    if (y === 6) return a.degree === 7 ? weak("‏VII6 נפתר בדרך כלל אל I") : null;
+    if (y === 6) return a.degree === 7 ? weak(`${rn(a)} נפתר בדרך כלל אל הטוניקה`) : null;
     if (y === 4 && b.bassIdx === 1 && next && isDominant(next)) return null; // V–IV6–V6
-    if (y === 3) return weak("‏III אחרי הדומיננטה הוא מהלך נדיר - V רוצה אל I");
+    if (y === 3) return weak(`${rn(b)} אחרי הדומיננטה הוא מהלך נדיר - V רוצה אל הטוניקה`);
     return bad("הדומיננטה לא חוזרת אחורה אל אקורד הכנה");
   }
   if (x === 2 && y === 1)
-    return b.bassIdx === 1 ? weak("‏II ממשיך בדרך כלל אל V, לא אל I6") : bad("‏II לא חוזר אל I - הוא מוביל אל V");
-  if (x === 2 && y === 4) return weak("המהלך הטבעי הפוך: IV ואחריו II");
-  if (x === 2 && y !== 5 && y !== 7) return bad("‏II מוביל אל V");
-  if (x === 6 && y === 1) return weak("‏VI–I הוא מהלך חלש - הטרצות יורדות מן הטוניקה, לא אליה");
-  if (x === 3 && (y === 1 || y === 7)) return weak("‏III מוביל בדרך כלל אל VI או אל IV");
+    return b.bassIdx === 1 ? weak(`${rn(a)} ממשיך בדרך כלל אל V, לא אל הטוניקה`) : bad(`${rn(a)} לא חוזר אל הטוניקה - הוא מוביל אל V`);
+  if (x === 2 && y === 4) return weak(`המהלך הטבעי הפוך: ${rn(b)} ואחריו ${rn(a)}`);
+  if (x === 2 && y !== 5 && y !== 7) return bad(`${rn(a)} מוביל אל V`);
+  if (x === 6 && y === 1) return weak(`${rn(a)}–${rn(b).slice(1)} הוא מהלך חלש - הטרצות יורדות מן הטוניקה, לא אליה`);
+  if (x === 3 && (y === 1 || y === 7)) return weak(`${rn(a)} מוביל בדרך כלל אל דרגה 6 או אל דרגה 4`);
   return null;
 }
 

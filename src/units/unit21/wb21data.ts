@@ -35,7 +35,7 @@ export const WB21: WorkbookData = {
         {
           kind: "ear", key: ["רה", "minor"], to: [["פה", "major"]], rhythm: "h h | h h | h h", rn: "i V6 i iv=ii V7 I",
           lines: { s: "F5 E5 D5 D5 E5 F5", a: "A4 A4 F4 G4 G4 F4", t: "A3 A3 A3 Bb3 Bb3 A3", b: "D3 C#3 D3 G2 C3 F2" },
-          prompt: "מתחילים במינור. איפה מסיימים?", options: ["באותו מינור", "במז'ור המקביל", "במז'ור של הדומיננטה"], answer: 1,
+          prompt: "מתחילים במינור. איפה מסיימים?", options: ["באותו מינור", "במז'ור הרלטיבי", "במז'ור של הדומיננטה"], answer: 1,
           why: "פה מז'ור. הסימן היחיד שהיה, דו♯, שייך לבית הישן. החדש לא נזקק לאף סימן.",
         },
         {
@@ -76,7 +76,7 @@ export const WB21: WorkbookData = {
             t: "B3 B3 B3 C4 A3 G3 F#3 D3",
             b: "E3 D#3 E3 C3 F#2 G2 D3 G2",
           },
-          prompt: "ובמינור, אל המז'ור המקביל.", palette: "i V6 V65 V7 VI iv I i=vi iv=ii VI=IV", fixed: [0],
+          prompt: "ובמינור, אל המז'ור הרלטיבי.", palette: "i V6 V65 V7 VI iv I i=vi iv=ii VI=IV", fixed: [0],
           why: "דו מז'ור הוא [VI] של מי מינור ו־[IV] של סול. אחרי שרה♯ נעלם, שני הסולמות כתובים אותו דבר.",
         },
         {
@@ -131,7 +131,7 @@ export const WB21: WorkbookData = {
         {
           kind: "write", key: ["סול", "minor"], to: [["סי♭", "major"]], rhythm: "h h | h h", rn: "i iv=ii V7 I", given: "b", harmony: "labels",
           lines: { s: "Bb4 C5 A4 Bb4", a: "G4 G4 F4 F4", t: "D4 Eb4 Eb4 D4", b: "G3 C3 F3 Bb2" },
-          prompt: "מהמינור אל המקביל. בדקו: צריך כאן פה♯?",
+          prompt: "מהמינור אל הרלטיבי. בדקו: צריך כאן פה♯?",
         },
         {
           kind: "write", key: ["לה", "major"], to: [["רה", "major"]], rhythm: "h h | w", rn: "I=V V42 I6", given: "b", harmony: "labels",

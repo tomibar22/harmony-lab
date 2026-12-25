@@ -35,7 +35,7 @@ export const WB15: WorkbookData = {
           kind: "ear", key: ["רה", "minor"], rhythm: "h h | h h | h h | h h", rn: "i iv VII III VI ii° V i", sequence: [1, 6],
           lines: { s: "D5 D5 C5 C5 Bb4 Bb4 A4 A4", a: "A4 Bb4 G4 A4 F4 G4 E4 F4", t: "F4 G4 E4 F4 D4 E4 C#4 D4", b: "D3 G3 C3 F3 Bb2 E3 A2 D3" },
           prompt: "במינור. באמצע הדרך נדמה שאנחנו בסולם אחר.", options: ["[i III iv V VI iv V i]", "[i iv VII III VI ii° V i]", "[i VI iv ii° V VI iv V]"], answer: 1,
-          why: "‏VII–III הם דו מז'ור ופה מז'ור, הדומיננטה והטוניקה של הסולם המקביל. דו♯ חוזר רק ב־V.",
+          why: "‏VII–III הם דו מז'ור ופה מז'ור, הדומיננטה והטוניקה של הסולם הרלטיבי. דו♯ חוזר רק ב־V.",
         },
         {
           kind: "ear", key: ["סול", "major"], rhythm: "h h | h h | h h | w", rn: "I IV vii° iii ii6 V I", sequence: [1, 3],

@@ -9,7 +9,7 @@ import { Satb, SatbScores, chordSeq } from "../../components/Satb";
    every adjacent pair in every progression below was checked by hand;
    the sequences use a two-chord pattern, so the checks repeat with it */
 
-/* falling fifths: I-IV-VII-III-VI-II-V-I, soprano descending in pairs */
+/* falling fifths: I-IV-vii°-iii-vi-ii-V-I, soprano descending in pairs */
 const FIFTHS: Satb[] = [
   { s: ["c/5", 72], a: ["e/4", 64], t: ["g/3", 55], b: ["c/3", 48] },
   { s: ["c/5", 72], a: ["f/4", 65], t: ["a/3", 57], b: ["f/3", 53] },
@@ -20,7 +20,7 @@ const FIFTHS: Satb[] = [
   { s: ["g/4", 67], a: ["b/3", 59], t: ["d/3", 50], b: ["g/2", 43] },
   { s: ["g/4", 67], a: ["c/4", 60], t: ["e/3", 52], b: ["c/3", 48] },
 ];
-const FIFTHS_MARKS = ["I", "IV", "VII", "III", "VI", "II", "V", "I"];
+const FIFTHS_MARKS = ["I", "IV", "vii°", "iii", "vi", "ii", "V", "I"];
 
 /* the 5-6 interval skeletons, as two voices over the bass */
 const ASC_SKEL: ScoreNote[] = [
@@ -51,7 +51,7 @@ const ASCENT: Satb[] = [
   { s: ["b/4", 71], a: ["d/4", 62], t: ["g/3", 55], b: ["g/3", 55] },
   { s: ["c/5", 72], a: ["e/4", 64], t: ["g/3", 55], b: ["c/3", 48] },
 ];
-const ASCENT_MARKS = ["I", "VI6", "II", "VII6", "III", "II6", "V", "I"];
+const ASCENT_MARKS = ["I", "vi6", "ii", "vii°6", "iii", "ii6", "V", "I"];
 
 /* the circle in minor: natural forms inside, the raise only at V */
 const MINOR_FIFTHS: Satb[] = [
@@ -64,16 +64,16 @@ const MINOR_FIFTHS: Satb[] = [
   { s: ["e/4", 64], a: ["b/3", 59], t: ["g#/3", 56], b: ["e/3", 52] },
   { s: ["e/4", 64], a: ["c/4", 60], t: ["a/3", 57], b: ["a/2", 45] },
 ];
-const MINOR_FIFTHS_MARKS = ["i", "IV", "VII", "III", "VI", "II", "V", "i"];
+const MINOR_FIFTHS_MARKS = ["i", "iv", "VII", "III", "VI", "ii°", "V", "i"];
 
 /* ---------------- drills ---------------- */
 
 const CHAIN_POOL = [
-  { after: "IV", next: "VII", why: "פה יורד קווינטה אל סי - התחנה המפתיעה של המעגל." },
-  { after: "VII", next: "III", why: "סי אל מי: המעגל ממשיך לרדת בקווינטות." },
-  { after: "III", next: "VI", why: "מי אל לה - בדיוק באמצע הדרך הביתה." },
-  { after: "VI", next: "II", why: "לה אל רה: מכאן כבר מריחים את הקדנצה." },
-  { after: "II", next: "V", why: "רה אל סול - והבית במרחק קווינטה אחת." },
+  { after: "IV", next: "vii°", why: "פה יורד קווינטה אל סי - התחנה המפתיעה של המעגל." },
+  { after: "vii°", next: "iii", why: "סי אל מי: המעגל ממשיך לרדת בקווינטות." },
+  { after: "iii", next: "vi", why: "מי אל לה - בדיוק באמצע הדרך הביתה." },
+  { after: "vi", next: "ii", why: "לה אל רה: מכאן כבר מריחים את הקדנצה." },
+  { after: "ii", next: "V", why: "רה אל סול - והבית במרחק קווינטה אחת." },
 ] as const;
 
 function chainQuestion(): Question {
@@ -84,7 +84,7 @@ function chainQuestion(): Question {
         במעגל הקווינטות היורדות, איזה אקורד בא אחרי <span dir="ltr">{q.after}</span>?
       </>
     ),
-    options: shuffle(["VII", "III", "VI", "II", "V"]),
+    options: shuffle(["vii°", "iii", "vi", "ii", "V"]),
     answer: q.next,
     explain: <>{q.why}</>,
   };
@@ -92,7 +92,7 @@ function chainQuestion(): Question {
 
 const LICENSE_POOL: Question[] = [
   {
-    prompt: <>מדוע VII מופיע במצב יסודי בתוך שרשרת הקווינטות - בניגוד לכלל מיחידה 8?</>,
+    prompt: <>מדוע vii° מופיע במצב יסודי בתוך שרשרת הקווינטות - בניגוד לכלל מיחידה 8?</>,
     options: [
       "בתוך סקוונצה ההיגיון של התבנית גובר על דקדוק האקורד הבודד",
       "הכלל מיחידה 8 נכון רק לקדנצות סיום",
@@ -133,7 +133,7 @@ const LICENSE_POOL: Question[] = [
       "אסור לעצור באמצע - התבנית מחייבת עד הסוף",
     ],
     answer: "בכל חוליה - ובדרך כלל עוצרים כשמגיעים לאקורד שמוביל לקדנצה",
-    explain: <>הסקוונצה היא מסלול, לא כלוב: יורדים ממנה בתחנה הנוחה - לרוב II או IV - וסוגרים בקדנצה רגילה.</>,
+    explain: <>הסקוונצה היא מסלול, לא כלוב: יורדים ממנה בתחנה הנוחה - לרוב ii או IV - וסוגרים בקדנצה רגילה.</>,
   },
 ];
 
@@ -156,13 +156,13 @@ const MINOR_POOL: Question[] = [
   {
     prompt: <>מה מקבל המינור \"במתנה\" כשהמעגל עובר דרך III ו־VII הטבעיים?</>,
     options: [
-      "צבע של הסולם המקביל המז'ורי באמצע המהלך",
+      "צבע של הסולם הרלטיבי המז'ורי באמצע המהלך",
       "שום דבר מיוחד - הצורות הטבעיות שקופות",
       "שני דיסוננסים חדשים שדורשים הכנה",
       "קדנצה נמנעת מובנית בתוך התבנית",
     ],
-    answer: "צבע של הסולם המקביל המז'ורי באמצע המהלך",
-    explain: <>‏VII הטבעי (סול–סי–רה) ו־III (דו–מי–סול) הם אקורדי המז'ור המקביל - לרגע, לה מינור נשמע כמו דו מז'ור.</>,
+    answer: "צבע של הסולם הרלטיבי המז'ורי באמצע המהלך",
+    explain: <>‏VII הטבעי (סול–סי–רה) ו־III (דו–מי–סול) הם אקורדי המז'ור הרלטיבי - לרגע, לה מינור נשמע כמו דו מז'ור.</>,
   },
 ];
 
@@ -195,7 +195,7 @@ export function Unit15() {
       <Section id="fifths" num="15.1" title="המלכה: שרשרת הקווינטות היורדות">
         <p>
           התנועה החזקה של יחידה 14 - קווינטה יורדת - בשרשרת אחת מלאה:{" "}
-          <span dir="ltr">I–IV–VII–III–VI–II–V–I</span>. הבס מסרג קווינטה מטה, קוורטה מעלה; הסופרן
+          <span dir="ltr">I–IV–vii°–iii–vi–ii–V–I</span>. הבס מסרג קווינטה מטה, קוורטה מעלה; הסופרן
           יורד בצעד כל שני אקורדים; ובכל מעבר צליל אחד משותף נשאר במקומו. שימו לב שהמעגל נוגע בכל
           שבעת האקורדים של הסולם - פעם אחת כל אחד - וחוזר הביתה:
         </p>
@@ -206,7 +206,7 @@ export function Unit15() {
           <SatbScores chords={FIFTHS} marks={FIFTHS_MARKS} highlight={fifthsPlayer.index} width={560} label="שרשרת קווינטות יורדות בדו מז'ור" />
         </Widget>
         <Callout label="הרישיון של הסקוונצה" insight>
-          הבטנו בתדהמה: VII במצב יסודי, עם קווינטה מוקטנת גלויה מעל הבס - בדיוק מה שיחידה 8 אסרה!
+          הבטנו בתדהמה: vii° במצב יסודי, עם קווינטה מוקטנת גלויה מעל הבס - בדיוק מה שיחידה 8 אסרה!
           אבל בתוך סקוונצה האוזן שומעת את התבנית, לא את האקורד הבודד: המודל החוזר מכשיר את מה
           שבמשפט רגיל היה צורם. הרישיון תקף בתחומי הסקוונצה - ופג ברגע שהיא נגמרת.
         </Callout>
@@ -249,17 +249,17 @@ export function Unit15() {
       <Section id="ascent" num="15.3" title="הסקוונצה העולה - ‏5–6 בארבעה קולות">
         <p>
           וכך נשמע השלד כשמלבישים אותו: הבס עולה דו–דו–רה–רה–מי, ומעל כל צליל בס האקורד מתחלף ממצב
-          יסודי לסקסט־אקורד - <span dir="ltr">I–VI6, II–VII6, III</span> - טיפוס מדורג שאין בו אף
-          מקבילה. מ־III יורדים מהרכבת אל II6 המוכר, והקדנצה סוגרת:
+          יסודי לסקסט־אקורד - <span dir="ltr">I–vi6, ii–vii°6, iii</span> - טיפוס מדורג שאין בו אף
+          מקבילה. מ־iii יורדים מהרכבת אל ii6 המוכר, והקדנצה סוגרת:
         </p>
         <Widget
-          title="‏I–VI6–II–VII6–III ואז II6–V–I: טיפוס, ירידה בתחנה, קדנצה"
+          title="‏I–vi6–ii–vii°6–iii ואז ii6–V–I: טיפוס, ירידה בתחנה, קדנצה"
           foot={<PlayButton label="נגנו את המהלך" events={chordSeq(ASCENT, 1.35)} bpm={76} player={ascentPlayer} />}
         >
           <SatbScores chords={ASCENT} marks={ASCENT_MARKS} highlight={ascentPlayer.index} width={560} label="סקוונצה עולה 5-6 עם קדנצה" />
         </Widget>
         <Callout label="דקות חשובה">
-          סקוונצה היא מסלול, לא כלוב. יוצאים ממנה בכל חוליה שנוחה - כאן עצרנו על III, החלפנו ל־II6,
+          סקוונצה היא מסלול, לא כלוב. יוצאים ממנה בכל חוליה שנוחה - כאן עצרנו על iii, החלפנו ל־ii6,
           וסגרנו בקדנצה רגילה. היכולת לזהות איפה סקוונצה מתחילה ואיפה היא נמסרת חזרה לדקדוק הרגיל
           היא מיומנות אנליטית ממדרגה ראשונה.
         </Callout>
@@ -269,7 +269,7 @@ export function Unit15() {
         <p>
           שרשרת הקווינטות במינור היא גילוי: בתוך התבנית אין פונקציה דומיננטית, ולכן{" "}
           <em className="hl">אין הגבהות</em> - המעגל צועד בצורות הטבעיות, ובדרכו עובר דרך VII ו־III
-          הטבעיים, אקורדי הסולם המקביל. לרגע, לה מינור נשמע כמו דו מז'ור - ואז החוליה האחרונה נוגעת
+          הטבעיים, אקורדי הסולם הרלטיבי. לרגע, לה מינור נשמע כמו דו מז'ור - ואז החוליה האחרונה נוגעת
           ב־V, סול♯ חוזר, והבית מתייצב:
         </p>
         <Widget
@@ -290,13 +290,13 @@ export function Unit15() {
       <Section id="review" num="15.5" title="נקודות לחזרה">
         <div className="review-grid">
           <div className="review-chip"><b>סקוונצה</b>מודל + העתקים בגבהים עוקבים. האוזן עוקבת אחרי התבנית.</div>
-          <div className="review-chip"><b>קווינטות יורדות</b>‏I–IV–VII–III–VI–II–V–I: כל הסולם, וחזרה הביתה.</div>
-          <div className="review-chip"><b>הרישיון</b>בתוך סקוונצה גם VII יסודי כשר - התבנית גוברת על האקורד.</div>
+          <div className="review-chip"><b>קווינטות יורדות</b>‏I–IV–vii°–iii–vi–ii–V–I: כל הסולם, וחזרה הביתה.</div>
+          <div className="review-chip"><b>הרישיון</b>בתוך סקוונצה גם vii° יסודי כשר - התבנית גוברת על האקורד.</div>
           <div className="review-chip"><b>תבנית 5–6</b>הקווינטה מתחלפת בסקסטה לפני שהבס זז - ואין מקבילות.</div>
-          <div className="review-chip"><b>עולה</b>‏I–VI6–II–VII6–III: מצב יסודי וסקסט־אקורד לסירוגין.</div>
+          <div className="review-chip"><b>עולה</b>‏I–vi6–ii–vii°6–iii: מצב יסודי וסקסט־אקורד לסירוגין.</div>
           <div className="review-chip"><b>יציאה</b>עוצרים בכל חוליה נוחה - ומוסרים חזרה לדקדוק ולקדנצה.</div>
           <div className="review-chip"><b>במינור</b>הצורות הטבעיות בפנים; ♯ רק ב־V שבסוף המעגל.</div>
-          <div className="review-chip"><b>המתנה</b>‏VII ו־III הטבעיים = הצצה אל הסולם המקביל באמצע הדרך.</div>
+          <div className="review-chip"><b>המתנה</b>‏VII ו־III הטבעיים = הצצה אל הסולם הרלטיבי באמצע הדרך.</div>
         </div>
       </Section>
 
