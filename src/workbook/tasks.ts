@@ -448,5 +448,11 @@ export const RULE_HE: Record<RuleId, string> = {
   variety: "יחס לא טוב בין צעדים לקפיצות",
   pattern: "תבנית שחוזרת",
   static: "צליל שמשתלט על הקו",
+  preparation: "השהיה בלי הכנה",
+  "weak-suspension": "השהיה חלשה",
+  together: "שתי קפיצות יחד",
+  perfects: "יותר מדי מרווחים זכים",
+  syncopation: "הסינקופה נשברת",
+  rhythm: "מקצב שנעצר",
   task: "דרישת התרגיל",
 };

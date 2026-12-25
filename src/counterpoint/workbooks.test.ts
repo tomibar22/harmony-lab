@@ -4,6 +4,10 @@ import { line as notesOf } from "../workbook/notes";
 import { midiOf } from "../workbook/pitch";
 import registry from "./registry.ts?raw";
 import * as lesson1 from "./unit01/examples";
+import { Example, Fit, fillGap } from "./lesson";
+import { PieceText, readPiece } from "./engine/piece";
+import { checkPiece } from "./engine/species";
+import { checkWriting, labelAnswer, labelPalette, startPiece, tapAnswer } from "./workbook/pieceLogic";
 import { CpWorkbook, Line, checkLine, markAnswer, readLine, startLine } from "./workbook/lineLogic";
 
 /* Every workbook of the counterpoint book is proved here, item by item: a model
@@ -16,9 +20,10 @@ const books = Object.values(files).flatMap((m) =>
   Object.values(m).filter((x): x is CpWorkbook => typeof x === "object" && x !== null && "exercises" in x)
 );
 
-const DATA = new Set(["line", "fix", "start", "key", "id", "kind", "plant", "ask", "want", "peak"]);
+const DATA = new Set(["voices", "scores", "line", "fix", "start", "key", "id", "kind", "plant", "ask", "want", "peak"]);
 const strings = (x: unknown): string[] =>
   typeof x === "string" ? [x] : x && typeof x === "object" ? Object.entries(x).flatMap(([k, v]) => (DATA.has(k) ? [] : strings(v))) : [];
+const hear = (p: PieceText & { open?: number[] }) => checkWriting(p).map((r) => `${r.severity} ${r.rule} ${r.at.map((s) => `${s.voice}:${s.note}`)} ${r.message}`);
 const say = (l: Line & { want?: object }) => checkLine(l).map((v) => `${v.notes}:${v.rule} ${v.message}`);
 
 it("finds the workbooks", () => expect(books.length).toBeGreaterThan(0));
@@ -88,11 +93,65 @@ describe.each(books.map((b) => [b.unit, b] as const))("counterpoint workbook %i"
             expect(new Set(item.options.map((o) => notesOf(o).length)).size).toBe(1);
           }
         });
+      if (item.kind === "write")
+        it(`${name}: the model solution is clean, and the page starts without one`, () => {
+          expect(hear(item)).toEqual([]);
+          const [model, start] = [readPiece(item), startPiece(item)];
+          for (const v of item.open) expect(model.parts[v].sp).not.toBe("cf");
+          for (const [v, l] of Object.entries(item.hints ?? {})) for (const i of l) expect(model.parts[+v].notes[i]).toBeTruthy();
+          const own = item.open.flatMap((v) => start.parts[v].notes.map((p, i) => ({ p, rest: start.parts[v].rests[i] })));
+          if (item.start) {
+            expect(checkWriting(item, start).some((r) => r.severity === "error")).toBe(true);
+            for (const v of item.open) expect(item.hints![v].length).toBeLessThan(model.parts[v].notes.length);
+            for (const v of item.open) for (const i of item.hints![v]) expect(midiOf(start.parts[v].notes[i]!)).toBe(midiOf(model.parts[v].notes[i]!));
+          } else expect(own.filter((x) => !x.p && !x.rest).length).toBeGreaterThanOrEqual(3);
+          expect(!!item.rhythm).toBe(!!item.rhythm && model.parts[item.open[0]].sp === "5");
+        });
+      if (item.kind === "hunt")
+        it(`${name}: breaks ${item.plant ?? "nothing"}, and only that`, () => {
+          const found = checkWriting(item);
+          expect(found.map((r) => `${r.severity} ${r.rule}`)).toEqual(item.plant ? [`error ${item.plant}`] : []);
+          expect(!!item.fix).toBe(!!item.plant);
+          if (item.fix) expect(hear({ ...item, voices: item.fix })).toEqual([]);
+        });
+      if (item.kind === "label")
+        it(`${name}: has something to label`, () => {
+          expect(hear(item)).toEqual([]);
+          const asked = labelAnswer(item).filter((x, i) => x && !item.fixed?.includes(i));
+          expect(asked.length).toBeGreaterThanOrEqual(4);
+          expect(new Set(asked).size).toBeGreaterThan(1);
+          for (const a of asked) expect(labelPalette(item)).toContain(a);
+        });
+      if (item.kind === "tap")
+        it(`${name}: has something to find`, () => {
+          expect(hear(item)).toEqual([]);
+          expect(tapAnswer(item).length).toBeGreaterThan(0);
+        });
+      if (item.kind === "ear")
+        it(`${name}: has one answer`, () => {
+          expect(checkWriting(item).map((r) => r.rule)).toEqual(item.plant ? [item.plant] : []);
+          expect(new Set(item.options).size).toBe(item.options.length);
+          expect(item.options[item.answer]).toBeDefined();
+          if (item.scores) {
+            expect(item.scores.length).toBe(item.options.length);
+            expect(item.scores[item.answer]).toEqual(item.voices);
+            for (const v of item.scores) expect(hear({ ...item, voices: v })).toEqual([]);
+          }
+        });
+      if (item.kind === "quiz")
+        it(`${name}: has one answer`, () => {
+          expect(new Set(item.options).size).toBe(item.options.length);
+          expect(item.options[item.answer]).toBeDefined();
+          if (item.piece) {
+            const piece = readPiece(item.piece);
+            for (const [v, i] of item.marks ?? []) expect(piece.parts[v].notes[i]).toBeTruthy();
+          }
+        });
     })
   );
 
   it("never offers the same writing model twice", () => {
-    const lines = book.exercises.flatMap((e) => e.items.flatMap((x) => (x.kind === "line-write" ? [x.line] : [])));
+    const lines = book.exercises.flatMap((e) => e.items.flatMap((x) => (x.kind === "line-write" ? [x.line] : x.kind === "write" ? [x.voices.join()] : [])));
     expect(new Set(lines).size).toBe(lines.length);
   });
 });
@@ -111,4 +170,32 @@ describe("the lines of lesson 1", () => {
     expect(say({ key: ["פה", "major"], line: STAGES[STAGES.length - 1].line })).toEqual([]);
     expect(new Set(STAGES.map((s) => s.line.split(" ").length)).size).toBe(1);
   });
+});
+
+/* Every passage of a lesson is what the lesson says it is. */
+const shown = import.meta.glob<Record<string, unknown>>("./unit*/examples.ts", { eager: true });
+describe.each(Object.entries(shown).filter(([p]) => !p.includes("unit01")))("the passages of %s", (_, mod) => {
+  for (const [group, list] of Object.entries(mod)) {
+    if (!Array.isArray(list)) continue;
+    (list as (Example | Fit)[]).filter((e) => e && "voices" in e).forEach((e, i) => {
+      if ("gap" in e)
+        it(`${group} ${i + 1}: some notes fit and some do not`, () => {
+          const verdict = e.tries.map((t) => checkPiece(readPiece(fillGap(e, t))).filter((r) => !e.allow?.includes(r.rule)));
+          expect(new Set(e.tries).size).toBe(e.tries.length);
+          expect(verdict.some((v) => !v.length)).toBe(true);
+          expect(verdict.some((v) => v.some((r) => r.severity === "error"))).toBe(true);
+          for (const t of Object.keys(e.good ?? {})) expect(verdict[e.tries.indexOf(t)]).toEqual([]);
+        });
+      else
+        it(`${group} ${i + 1}, ${e.label}: ${e.breaks ?? "clean"}`, () => {
+          const piece = readPiece(e);
+          const found = checkPiece(piece).filter((r) => !e.allow?.includes(r.rule)).map((r) => `${r.rule} ${r.message}`);
+          if (e.breaks) for (const f of found) expect(f.split(" ")[0]).toBe(e.breaks);
+          else expect(found).toEqual([]);
+          if (e.breaks) expect(found.length).toBeGreaterThan(0);
+          for (const [v, k] of e.mark ?? []) expect(piece.parts[v].notes[k]).toBeTruthy();
+          expect(e.note).not.toMatch(/מושלמ|מושלם/);
+        });
+    });
+  }
 });

@@ -4,6 +4,7 @@ import { Violation } from "../../engine/voiceLeading";
 import { line as notesOf, note } from "../../workbook/notes";
 import { Key, Mode, SpelledPitch, findKey, midiOf, nameHeOf } from "../../workbook/pitch";
 import { OpenItem } from "../../workbook/tasks";
+import type { PieceItem } from "./pieceLogic";
 import { LineRemark, checkCantus, leapsOf, movesOf, peaksOf, turnsOf } from "../engine/melody";
 
 export type Line = {
@@ -58,7 +59,7 @@ export type LineEarItem = Line & {
 };
 
 export type LineItem = LineWriteItem | LineHuntItem | LineMarkItem | LineEarItem;
-export type CpItem = LineItem | OpenItem;
+export type CpItem = LineItem | PieceItem | OpenItem;
 export type CpExercise = { id: string; title: string; instructions: string; items: CpItem[] };
 export type CpWorkbook = { unit: number; title: string; lede: string; exercises: CpExercise[] };
 

@@ -1,0 +1,334 @@
+/** Exercises in two and three voices: reading and checking. No UI. */
+
+import type { Clefs, PVoice } from "../../components/Passage";
+import { gridOf } from "../../components/Passage";
+import { RuleId } from "../../engine/voiceLeading";
+import { vertical } from "../../engine/counterpoint";
+import { SpelledPitch, diaOf, midiOf } from "../../workbook/pitch";
+import { Part, Piece, PieceText, readPiece, tieAfter } from "../engine/piece";
+import { Analysis, Remark, Role, analyse, motionOf } from "../engine/species";
+
+/** What a writing task asks for beyond the rules: at least so many of each. */
+export type Ask = Partial<Record<Exclude<Role, "free">, number>> & {
+  /** the highest note of this voice, reached once */
+  peak?: string;
+  /** a climax in this half */
+  half?: "first" | "second";
+};
+
+export type WriteItem = PieceText & {
+  kind: "write";
+  prompt: string;
+  /** which voices are to be written; the model stands in `voices` */
+  open: number[];
+  /** notes of the open voices printed in advance: hints[voice] = note numbers */
+  hints?: Record<number, number[]>;
+  /** a faulty voice to repair, standing on the page at first; needs hints */
+  start?: Record<number, string>;
+  /** the writer chooses the note values as well (fifth species) */
+  rhythm?: true;
+  ask?: Ask;
+  remark?: string;
+};
+
+export type LabelAsk = "interval" | "role" | "motion" | "chord";
+export type LabelItem = PieceText & {
+  kind: "label";
+  prompt: string;
+  ask: LabelAsk;
+  /** the voice whose notes are labelled */
+  voice: number;
+  /** notes labelled in advance, by number */
+  fixed?: number[];
+  why?: string;
+};
+
+export type TapAsk = "dissonant" | "suspension" | "resolution" | "preparation" | "passing" | "neighbour" | "perfect" | "peak" | "leap" | "incomplete" | "ornament";
+export type TapItem = PieceText & {
+  kind: "tap";
+  prompt: string;
+  /** the voice whose notes are tapped */
+  voice: number;
+  /** what to find; or the notes themselves, when the question is about meaning */
+  ask: TapAsk | number[];
+  why: string;
+};
+
+export type HuntItem = PieceText & { kind: "hunt"; plant: RuleId | null; fix?: string[]; why: string };
+
+export type EarItem = PieceText & {
+  kind: "ear";
+  prompt: string;
+  options: string[];
+  answer: number;
+  why: string;
+  /** the one thing wrong with what is played */
+  plant?: RuleId;
+  /** whole passages to recognise: options are other versions of `voices` */
+  scores?: string[][];
+};
+
+export type QuizItem = {
+  kind: "quiz";
+  prompt: string;
+  options: string[];
+  answer: number;
+  why: string;
+  /** notes painted in the score: [voice, note] */
+  marks?: [number, number][];
+  numbers?: boolean;
+  piece?: PieceText;
+};
+
+export type PieceItem = WriteItem | LabelItem | TapItem | HuntItem | EarItem | QuizItem;
+
+/* ---------------- on the page ---------------- */
+
+/** Which staff each voice stands on, and which way its stems go. */
+export function layout(parts: Part[]): { staff: 0 | 1; stem?: 1 | -1 }[] {
+  const mean = (p: Part) => {
+    const l = p.notes.filter((x): x is SpelledPitch => !!x).map(diaOf);
+    return l.length ? l.reduce((a, b) => a + b, 0) / l.length : 28;
+  };
+  const last = parts.length - 1;
+  const staff = parts.map((p, v): 0 | 1 => (v === 0 ? 0 : v === last ? 1 : mean(p) >= 26.5 ? 0 : 1));
+  return staff.map((s, v) => {
+    const mates = staff.flatMap((x, i) => (x === s ? [i] : []));
+    return mates.length > 1 ? { staff: s, stem: mates[0] === v ? 1 : -1 } : { staff: s };
+  });
+}
+
+/** For each staff the clef that needs the fewest ledger lines. */
+export function clefsOf(parts: Part[], look = layout(parts)): Clefs {
+  const cost = (staff: 0 | 1, low: number) =>
+    parts.reduce((s, p, v) => s + (look[v].staff !== staff ? 0 : p.notes.reduce((n, x) => n + (x ? Math.floor(Math.max(0, low - diaOf(x), diaOf(x) - low - 8) / 2) : 0), 0)), 0);
+  const upper = cost(0, 18) < cost(0, 30) ? "bass" : "treble";
+  return [upper, upper === "bass" || cost(1, 18) <= cost(1, 30) ? "bass" : "treble"];
+}
+
+export function pieceVoices(piece: Piece, look = layout(piece.parts)): PVoice[] {
+  return piece.parts.map((part, v) => {
+    const ties = tieAfter(part, piece.bar);
+    return { ...look[v], notes: part.notes.map((p, i) => ({ p, dur: part.durs[i], rest: part.rests[i], tie: ties[i] })) };
+  });
+}
+
+export const barsOf = (piece: Piece): number[] => Array.from({ length: piece.bars }, () => piece.bar);
+export const meterOf = (piece: Piece): [number, number] => [piece.bar, 4];
+
+/** Quarters a minute: whole notes alone go by faster than running quarters. */
+export const bpmOf = (piece: Piece): number => {
+  const all = piece.parts.map((p) => p.sp);
+  return all.includes("3") || all.includes("5") || all.includes("3t") ? 126 : all.includes("2") || all.includes("4") ? 144 : 168;
+};
+
+const near = (a: number, b: number) => Math.abs(a - b) < 1e-6;
+
+/** the note of each voice sounding at each column of the page: at[col][voice] */
+export function soundingAt(piece: Piece): (number | null)[][] {
+  const grid = gridOf(pieceVoices(piece), barsOf(piece));
+  const starts = piece.parts.map((p) => p.durs.reduce<number[]>((l, d) => [...l, l[l.length - 1] + d], [0]));
+  return grid.onsets.map((t) =>
+    starts.map((l) => {
+      for (let i = 0; i < l.length - 1; i++) if (l[i] <= t + 1e-6 && l[i + 1] > t + 1e-6) return i;
+      return null;
+    })
+  );
+}
+
+const lowHigh = (a: SpelledPitch, b: SpelledPitch): [SpelledPitch, SpelledPitch] => (midiOf(a) <= midiOf(b) ? [a, b] : [b, a]);
+
+/** Two voices: the interval at each column. */
+export function intervalRow(piece: Piece): (string | null)[] {
+  return soundingAt(piece).map(([i, j]) => {
+    const [p, q] = [i === null ? null : piece.parts[0].notes[i], j === null ? null : piece.parts[1].notes[j]];
+    return p && q ? String(Math.abs(vertical(...lowHigh(p, q)).size)) : null;
+  });
+}
+
+/** Three voices: the distances above the bass, like figures. */
+export function figureRow(piece: Piece): (string[] | null)[] {
+  return soundingAt(piece).map((at) => {
+    const p = at.map((i, v) => (i === null ? null : piece.parts[v].notes[i])).filter((x): x is SpelledPitch => !!x);
+    if (p.length < 2) return null;
+    const [bass, ...rest] = p.sort((a, b) => midiOf(a) - midiOf(b));
+    const size = (q: SpelledPitch) => {
+      const s = vertical(bass, q).size;
+      return s <= 9 ? s : ((s - 1) % 7) + 1 === 1 ? 8 : ((s - 1) % 7) + 1;
+    };
+    return rest.map(size).sort((a, b) => b - a).map(String);
+  });
+}
+
+/** Columns in which a note of a voice begins. */
+export const colsOf = (piece: Piece): number[][] => gridOf(pieceVoices(piece), barsOf(piece)).cols;
+export const barAt = (piece: Piece, voice: number, i: number): number => {
+  const t = piece.parts[voice].durs.slice(0, i).reduce((a, b) => a + b, 0);
+  return Math.floor(t / piece.bar + 1e-6) + 1;
+};
+
+/* ---------------- answers ---------------- */
+
+export type Kind = "full53" | "full63" | "thin";
+
+const MOTION_HE = { similar: "ישרה", parallel: "מקבילה", contrary: "נגדית", oblique: "אלכסונית" } as const;
+export const ROLE_HE: Record<Role, string> = { free: "קונסוננס", passing: "עובר", neighbour: "שכן", double: "שכן כפול", cambiata: "קמביאטה", suspension: "השהיה" };
+
+/** The right label under each note of the voice; null where nothing is asked. */
+export function labelAnswer(item: LabelItem): (string | null)[] {
+  const piece = readPiece(item);
+  const at = soundingAt(piece);
+  const cols = colsOf(piece)[item.voice];
+  const notes = piece.parts[item.voice].notes;
+  const roles = item.ask === "role" ? analyse(piece).roles[item.voice] : [];
+  return notes.map((p, i) => {
+    if (!p) return null;
+    const c = cols[i];
+    if (item.ask === "interval") return intervalRow(piece)[c];
+    if (item.ask === "role") return ROLE_HE[roles[i]!];
+    if (item.ask === "chord") {
+      const figs = figureRow(piece)[c];
+      const s = figs && new Set(figs);
+      return s?.has("5") && s.has("3") ? "5/3" : s?.has("6") && s.has("3") ? "6/3" : "חסר";
+    }
+    const other = item.voice === 0 ? piece.parts.length - 1 : 0;
+    if (!i || !notes[i - 1]) return null;
+    const [a, b] = [piece.parts[other].notes[at[cols[i - 1]][other]!], piece.parts[other].notes[at[c][other]!]];
+    return a && b ? MOTION_HE[motionOf(notes[i - 1]!, p, a, b)] : null;
+  });
+}
+
+export function labelPalette(item: LabelItem): string[] {
+  if (item.ask === "motion") return Object.values(MOTION_HE);
+  if (item.ask === "chord") return ["5/3", "6/3", "חסר"];
+  const used = new Set(labelAnswer(item).filter((x): x is string => !!x));
+  if (item.ask === "role") return Object.values(ROLE_HE).filter((x) => used.has(x) || x === ROLE_HE.free || x === ROLE_HE.passing);
+  const n = [...used].map(Number);
+  return Array.from({ length: Math.max(...n) - Math.min(...n) + 1 }, (_, i) => String(Math.min(...n) + i));
+}
+
+/** Numbers of the notes a tapping task looks for. */
+export function tapAnswer(item: TapItem): number[] {
+  if (Array.isArray(item.ask)) return item.ask;
+  const { ask, voice } = item;
+  const piece = readPiece(item);
+  const { roles } = analyse(piece);
+  const notes = piece.parts[voice].notes;
+  const own = roles[voice];
+  const ties = tieAfter(piece.parts[voice], piece.bar);
+  const cols = colsOf(piece)[voice];
+  const all = notes.flatMap((p, i) => (p ? [i] : []));
+  const top = Math.max(...all.map((i) => midiOf(notes[i]!)));
+  switch (ask) {
+    case "dissonant": return all.filter((i) => own[i] !== "free");
+    case "ornament": return all.filter((i) => own[i] !== "free" && own[i] !== "suspension");
+    case "suspension": return all.filter((i) => own[i] === "suspension");
+    case "resolution": return all.filter((i) => own[i - 1] === "suspension");
+    case "preparation": return all.filter((i) => own[i + 1] === "suspension" && ties[i]);
+    case "passing": return all.filter((i) => own[i] === "passing");
+    case "neighbour": return all.filter((i) => own[i] === "neighbour");
+    case "perfect": {
+      const row = intervalRow(piece);
+      return all.filter((i) => ["1", "5", "8", "12", "15"].includes(row[cols[i]] ?? ""));
+    }
+    case "peak": return all.filter((i) => midiOf(notes[i]!) === top);
+    case "leap": return all.filter((i) => notes[i - 1] && Math.abs(diaOf(notes[i]!) - diaOf(notes[i - 1]!)) >= 2);
+    case "incomplete": {
+      const figs = figureRow(piece);
+      return all.filter((i) => !(figs[cols[i]]?.includes("3") && (figs[cols[i]]!.includes("5") || figs[cols[i]]!.includes("6"))));
+    }
+  }
+}
+
+/** The rules, and then what this exercise asked for. */
+export function checkWriting(item: PieceText & { ask?: Ask; open?: number[] }, piece: Piece = readPiece(item)): Remark[] {
+  const { roles, remarks } = analyse(piece);
+  const ask = item.ask ?? {};
+  const open = item.open ?? [];
+  const add = (message: string) => remarks.unshift({ rule: "task", severity: "error", chordIndex: -1, voices: [], at: [], message });
+  const ROLE_MANY: Record<string, string> = { passing: "צלילים עוברים", neighbour: "שכנים", double: "שכן כפול", cambiata: "קמביאטה", suspension: "השהיות דיסוננטיות" };
+  for (const r of ["suspension", "cambiata", "double", "neighbour", "passing"] as const) {
+    const need = ask[r];
+    if (!need) continue;
+    // the double neighbour counts once, though two notes may clash
+    const got = r === "double" ? new Set(open.flatMap((v) => roles[v].flatMap((x, i) => (x === r ? [barAt(piece, v, i)] : [])))).size : open.reduce((s, v) => s + roles[v].filter((x) => x === r).length, 0);
+    if (got < need) add(need === 1 ? `התרגיל מבקש לפחות ${r === "passing" ? "צליל עובר דיסוננטי אחד" : r === "neighbour" ? "שכן דיסוננטי אחד" : r === "suspension" ? "השהיה דיסוננטית אחת" : ROLE_MANY[r]}` : `התרגיל מבקש לפחות ${need} ${ROLE_MANY[r]}, ויש כאן ${got || "אפס"}`);
+  }
+  if (ask.half) {
+    const l = piece.parts[open[0]].notes;
+    const top = Math.max(...l.map((p) => (p ? midiOf(p) : 0)));
+    const at = l.findIndex((p) => p && midiOf(p) === top);
+    const early = (barAt(piece, open[0], at) - 1) / (piece.bars - 1) <= 0.5;
+    if (early !== (ask.half === "first")) add(ask.half === "first" ? "השיא צריך להיות בחצי הראשון" : "השיא צריך להיות בחצי השני");
+  }
+  return remarks;
+}
+
+/** The page as the student first sees it. */
+export function startPiece(item: WriteItem): Piece {
+  const model = readPiece(item);
+  const begun = item.start ? readPiece({ ...item, voices: item.voices.map((v, i) => item.start![i] ?? v) }) : null;
+  return {
+    ...model,
+    parts: model.parts.map((part, v) => {
+      if (!item.open.includes(v)) return part;
+      if (begun) return begun.parts[v];
+      if (item.rhythm) {
+        // halves everywhere, until the writer decides otherwise
+        const notes: Part = { sp: part.sp, notes: [], durs: [], rests: [] };
+        for (let b = 0; b < model.bars; b++) {
+          const final = model.ends && b === model.bars - 1;
+          for (const d of final ? [model.bar] : [2, 2]) {
+            notes.rests.push(model.starts && b === 0 && notes.notes.length === 0);
+            notes.notes.push(null);
+            notes.durs.push(d);
+          }
+        }
+        return notes;
+      }
+      return { ...part, notes: part.notes.map((p, i) => (item.hints?.[v]?.includes(i) ? p : null)) };
+    }),
+  };
+}
+
+export const isPrinted = (item: WriteItem, v: number, i: number): boolean => !item.open.includes(v) || (item.hints?.[v]?.includes(i) ?? false);
+
+/** Another rhythm for one bar: a note stays where it still has a place. */
+export function setBarRhythm(piece: Piece, v: number, bar: number, durs: number[]): Piece {
+  const part = piece.parts[v];
+  const next: Part = { sp: part.sp, notes: [], durs: [], rests: [] };
+  let t = 0;
+  let done = false;
+  const old = part.notes.map((p, i) => {
+    const x = { p, rest: part.rests[i], dur: part.durs[i], t };
+    t += part.durs[i];
+    return x;
+  });
+  const [from, to] = [bar * piece.bar, (bar + 1) * piece.bar];
+  for (const x of old) {
+    if (x.t < from - 1e-6 || x.t >= to - 1e-6) {
+      next.notes.push(x.p);
+      next.durs.push(x.dur);
+      next.rests.push(x.rest);
+      continue;
+    }
+    if (done) continue;
+    done = true;
+    let at = from;
+    durs.forEach((d, k) => {
+      const was = old.find((y) => near(y.t, at));
+      next.notes.push(was && !was.rest ? was.p : null);
+      next.durs.push(d);
+      next.rests.push(piece.starts && bar === 0 && k === 0);
+      at += d;
+    });
+    if (piece.starts && bar === 0) next.notes[next.notes.length - durs.length] = null;
+  }
+  return { ...piece, parts: piece.parts.map((p, i) => (i === v ? next : p)) };
+}
+
+/** Note values offered for a bar of florid counterpoint. */
+export const BAR_SHAPES: number[][] = [[2, 2], [2, 1, 1], [1, 1, 2], [1, 1, 1, 1], [2, 1, 0.5, 0.5], [1, 0.5, 0.5, 2], [1, 0.5, 0.5, 1, 1], [1, 1, 1, 0.5, 0.5]];
+export const FIRST_SHAPES: number[][] = [[2, 2], [2, 1, 1], [1, 1, 1, 1]];
+
+export type { Analysis, Remark };
