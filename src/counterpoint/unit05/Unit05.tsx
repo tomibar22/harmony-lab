@@ -68,6 +68,7 @@ export function Unit05() {
       </Section>
 
       <Section id="try" num="5.6" title="נסו בעצמכם">
+        <p>כל תו חלש צריך להסתדר עם שני הקולות המחזיקים, וגם עם התו שאחריו.</p>
         <WhatFits title="תו חלש אחד" items={FITS} />
       </Section>
 

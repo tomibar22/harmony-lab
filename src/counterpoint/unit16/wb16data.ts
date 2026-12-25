@@ -32,8 +32,8 @@ export const CP16: CpWorkbook = {
     {
       id: "bass", title: "בס למלודיה", instructions: "יש הרבה פתרונות. הבדיקה מקבלת כל בס תקין.",
       items: [
-        {kind: "write", prompt: "כתבו בס לפרזה. סיימו בקדנצה שלמה, ולכו בצעדים לפחות שלוש פעמים.", open: [1], key: ["פה", "major"], pickup: 1, bpm: 72, chorale: true, voices: ["x A4q | A4 Bb4 C5 A4 | G4 G4 F4h", "x F3q | F3 G3 A3 F3 | Bb2 C3 F2h"], ask: {cadence: "full", flow: 3}, hints: {"1": [0]}, remark: "כאן הבס עולה עם המלודיה בדצימות"},
-        {kind: "write", prompt: "אותה מלודיה. הפעם התיבה הראשונה מתחילה ברה, והבס יוצא לדרך אחרת.", open: [1], key: ["פה", "major"], pickup: 1, bpm: 72, chorale: true, voices: ["x A4q | A4 Bb4 C5 A4 | G4 G4 F4h", "x F3q | D3 Bb2 A2 F2 | G2 C3 F2h"], ask: {cadence: "full", must: {"1": "D"}}, hints: {"1": [0]}, remark: "הבס יורד בזמן שהמלודיה עולה"},
+        {kind: "write", prompt: "כתבו בס לפרזה. סיימו בקדנצה שלמה, ולכו בצעדים לפחות שלוש פעמים.", open: [1], key: ["סול", "major"], pickup: 1, bpm: 72, chorale: true, voices: ["x B4q | B4 C5 D5 B4 | A4 A4 G4h", "x G3q | G3 A3 B3 G3 | C3 D3 G2h"], ask: {cadence: "full", flow: 3}, hints: {"1": [0]}, remark: "כאן הבס עולה עם המלודיה בדצימות"},
+        {kind: "write", prompt: "אותה מלודיה. הפעם התיבה הראשונה מתחילה במי, והבס יוצא לדרך אחרת.", open: [1], key: ["סול", "major"], pickup: 1, bpm: 72, chorale: true, voices: ["x B4q | B4 C5 D5 B4 | A4 A4 G4h", "x G3q | E3 C3 B2 G2 | A2 D3 G2h"], ask: {cadence: "full", must: {"1": "E"}}, hints: {"1": [0]}, remark: "הבס יורד בזמן שהמלודיה עולה"},
         {kind: "write", prompt: "במינור. הפרזה נעצרת על {5}.", open: [1], key: ["רה", "minor"], pickup: 1, bpm: 72, chorale: true, voices: ["x A4q | F4 G4 A4 Bb4 | A4 F4 E4h", "x D3q | D3 E3 F3 G3 | F3 D3 A2h"], ask: {cadence: "half", flow: 3}, hints: {"1": [0]}, remark: "הבס מתחיל אוקטבה וקווינטה מתחת למלודיה, ועולה איתה"},
         {kind: "write", prompt: "סיימו בהטעיה: הסופרן מגיע הביתה, והבס לא.", open: [1], key: ["סי♭", "major"], pickup: 1, bpm: 72, chorale: true, voices: ["x D5q | C5 Bb4 A4 Bb4 | C5 C5 Bb4h", "x Bb2q | C3 D3 Eb3 D3 | Eb3 F3 G3h"], ask: {cadence: "deceptive", flow: 3}, hints: {"1": [0]}, remark: "הבס עולה כמעט כל הדרך בצעדים"},
       ],
@@ -43,7 +43,7 @@ export const CP16: CpWorkbook = {
       items: [
         {kind: "write", prompt: "האלט חסר. השלימו את האקורדים בקו שקל לשיר.", open: [1], key: ["דו", "major"], pickup: 1, bpm: 72, chorale: true, voices: ["x G4q | C5 D5 E5 C5 | D5 B4 C5h", "x E4q | F4 F4 E4 E4 | D4 D4 E4h", "x G3q | A3 G3 G3 G3 | A3 G3 G3h", "x C3q | A2 B2 C3 E3 | F3 G3 C3h"], hints: {"1": [0]}, remark: "האלט נע בין רה לפה בלבד"},
         {kind: "write", prompt: "ועכשיו הטנור. קראו קודם אילו צלילים כבר יש בכל אקורד.", open: [2], key: ["מי", "minor"], pickup: 1, bpm: 72, chorale: true, voices: ["x B4q | B4 C5 B4 A4 | G4 F#4 E4h", "x E4q | F#4 E4 D4 E4 | E4 D#4 E4h", "x G3q | F#3 G3 F#3 E3 | E3 F#3 G3h", "x E3q | D3 C3 D3 C3 | E3 B2 E2h"], hints: {"2": [0]}, remark: "טנור בצעדים מתחילתו ועד סופו"},
-        {kind: "write", prompt: "אלט וטנור יחד. התו הראשון והאחרון כבר כתובים.", open: [1, 2], key: ["סול", "major"], pickup: 1, bpm: 72, chorale: true, voices: ["x D5q | D5 E5 D5 C5 | B4 A4 G4h", "x G4q | A4 G4 G4 A4 | G4 F#4 G4h", "x B3q | A3 B3 D4 E4 | D4 D4 B3h", "x G3q | F#3 E3 B2 C3 | D3 D3 G2h"], hints: {"1": [0, 7], "2": [0, 7]}, remark: "זאת הפרזה שפתחה את השיעור"},
+        {kind: "write", prompt: "אלט וטנור יחד. התו הראשון והאחרון כבר כתובים.", open: [1, 2], key: ["פה", "major"], pickup: 1, bpm: 72, chorale: true, voices: ["x C5q | C5 D5 C5 Bb4 | A4 G4 F4h", "x F4q | G4 F4 F4 G4 | F4 E4 F4h", "x A3q | G3 A3 C4 D4 | C4 C4 A3h", "x F3q | E3 D3 A2 Bb2 | C3 C3 F2h"], hints: {"1": [0, 7], "2": [0, 7]}, remark: "זאת הפרזה שפתחה את השיעור, בסולם אחר"},
       ],
     },
     {

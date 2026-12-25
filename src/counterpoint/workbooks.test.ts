@@ -30,6 +30,14 @@ const strings = (x: unknown): string[] =>
 const hear = (p: PieceText & { open?: number[] }) => checkWriting(p).map((r) => `${r.severity} ${r.rule} ${r.at.map((s) => `${s.voice}:${s.note}`)} ${r.message}`);
 const say = (l: Line & { want?: object }) => checkLine(l).map((v) => `${v.notes}:${v.rule} ${v.message}`);
 
+const texts = import.meta.glob<Record<string, unknown>>("./unit*/examples.ts", { eager: true });
+/** Every piece of music inside a value, as plain text. */
+const musicIn = (x: unknown): string[] => {
+  if (!x || typeof x !== "object") return [];
+  const own = "voices" in x && Array.isArray(x.voices) ? [x.voices.map((v: string) => v.replace(/^\S+ /, "")).join(" / ")] : "line" in x && typeof x.line === "string" ? [x.line] : [];
+  return [...own, ...Object.values(x).flatMap(musicIn)];
+};
+
 it("finds the workbooks", () => expect(books.length).toBeGreaterThan(0));
 
 describe.each(books.map((b) => [b.unit, b] as const))("counterpoint workbook %i", (unit, book) => {
@@ -48,6 +56,15 @@ describe.each(books.map((b) => [b.unit, b] as const))("counterpoint workbook %i"
   it("is registered and linked from its lesson", () => {
     expect(registry).toContain(`./unit${id}/Workbook${id}`);
     expect(lessons[`./unit${id}/Unit${id}.tsx`]).toContain(`unitId="${id}"`);
+  });
+
+  it("asks about music that was not already seen, with its answer, in the lesson", () => {
+    const seen = new Set(musicIn(texts[`./unit${id}/examples.ts`]));
+    for (const e of book.exercises) for (const [i, item] of e.items.entries()) for (const m of musicIn(item)) expect(seen.has(m), `${e.id} ${i + 1}: ${m}`).toBe(false);
+    // a model solution is not printed whole in another exercise of the same workbook
+    const shown = new Set(book.exercises.flatMap((e) => e.items.filter((i) => i.kind !== "write" && i.kind !== "line-write").flatMap((i) => musicIn("over" in i ? { ...i, over: null } : i))));
+    for (const e of book.exercises)
+      for (const [i, item] of e.items.entries()) if (item.kind === "write" || item.kind === "line-write") expect(shown.has("line" in item ? item.line : musicIn({ voices: item.voices })[0]), `${e.id} ${i + 1}`).toBe(false);
   });
 
   it("speaks the house language", () => {

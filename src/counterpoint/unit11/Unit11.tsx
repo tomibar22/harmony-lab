@@ -57,6 +57,7 @@ export function Unit11() {
       </Section>
 
       <Section id="try" num="11.6" title="נסו בעצמכם">
+        <p>שני הקולות השקטים קובעים אילו צלילים מתאימים לקו, וגם להפך.</p>
         <WhatFits title="צליל אחד חסר" items={FITS} />
       </Section>
 

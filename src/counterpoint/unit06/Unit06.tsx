@@ -51,7 +51,7 @@ export function Unit06() {
 
       <Section id="patterns" num="6.3" title="שתי תבניות">
         <p>
-          בשתי תבניות קבועות מותר לקפוץ מדיסוננס, כי הקו חוזר מיד ומתקן. שתיהן מתחילות על הפעמה החזקה: <Term he="שכן כפול" en="Double neighbour" def="שני השכנים של צליל בזה אחר זה, וחזרה אליו." />{" "}
+          בשתי תבניות קבועות מותר לקפוץ מדיסוננס, כי הקו חוזר מיד ומתקן. אלה <Term he="שכן כפול" en="Double neighbour" def="שני השכנים של צליל בזה אחר זה, וחזרה אליו." />{" "}
           ו<Term he="קמביאטה" en="Cambiata" def="צעד אל דיסוננס, קפיצת טרצה לאותו כיוון, ושני צעדים בכיוון ההפוך." />.
         </p>
         <Examples title="שכן כפול וקמביאטה" items={PATTERNS} />
@@ -83,6 +83,7 @@ export function Unit06() {
       </Section>
 
       <Section id="try" num="6.8" title="נסו בעצמכם">
+        <p>הקשיבו לצליל שלפני ולצליל שאחרי, לא רק למרווח.</p>
         <WhatFits title="התו החסר" items={FITS} />
       </Section>
 

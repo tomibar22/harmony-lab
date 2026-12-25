@@ -93,6 +93,7 @@ export function Unit08() {
       </Section>
 
       <Section id="try" num="8.9" title="נסו בעצמכם">
+        <p>הכנה, דיסוננס, פתרון. בכל דוגמה חסר שלב אחד.</p>
         <WhatFits title="התו החסר בהשהיה" items={FITS} />
       </Section>
 

@@ -50,9 +50,9 @@ export const SIXTHS: Example[] = [
 ];
 
 export const ENDINGS: Example[] = [
-  { label: "{2} בבס", key: ["דו", "major"], starts: false, voices: ["1 A4 B4 C5", "1 F4 F4 E4", "cf F3 D3 C3"], note: "הקאנטוס בבס יורד {2-1}. מעליו {7} ו{4}: סקסט־אקורד מוקטן." },
+  { label: "{2} בבס", key: ["דו", "major"], starts: false, voices: ["1 A4 B4 C5", "1 F4 F4 E4", "cf F3 D3 C3"], note: "הקאנטוס בבס יורד {2-1}. מעליו {7} ו־{4}: סקסט־אקורד מוקטן." },
   { label: "{7} בבס", key: ["דו", "major"], starts: false, voices: ["cf E5 D5 C5", "1 G4 G4 E4", "1 C4 B3 C4"], note: "הצליל המוביל בבס, והדומיננטה מופיעה כסקסט־אקורד." },
-  { label: "{5} בבס", key: ["לה", "minor"], starts: false, voices: ["1 A4 G#4 A4", "cf C4 B3 A3", "1 A2 E3 A2"], note: "{7} ו{2} נמצאים למעלה, והבס חופשי לקפוץ {5-1}. זה הסיום החזק ביותר, והוא אפשרי רק כשהקאנטוס לא בבס." },
+  { label: "{5} בבס", key: ["לה", "minor"], starts: false, voices: ["1 A4 G#4 A4", "cf C4 B3 A3", "1 A2 E3 A2"], note: "{7} ו־{2} נמצאים למעלה, והבס חופשי לקפוץ {5-1}. זה הסיום החזק ביותר, והוא אפשרי רק כשהקאנטוס לא בבס." },
 ];
 
 export const PAIRS: Example[] = [

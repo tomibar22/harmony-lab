@@ -117,7 +117,7 @@ function Shape({ durs, rest }: { durs: number[]; rest?: boolean }) {
     </svg>
   );
 }
-const SHAPE_WORD: Record<string, string> = { "3": "חצי מנוקדת", "2": "חצי", "1": "רבע", "0.5": "שמינית" };
+const SHAPE_WORD: Record<string, string> = { "3": "חצי מנוקד", "2": "חצי", "1": "רבע", "0.5": "שמינית" };
 
 export function PieceWrite({ item, saveKey, solved, markSolved }: ItemProps & { item: WriteItem; saveKey: string }) {
   const model = useMemo(() => readPiece(item), [item]);

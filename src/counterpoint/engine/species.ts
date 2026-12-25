@@ -852,7 +852,7 @@ function rhythmRemarks(piece: Piece, part: Part, l: LineEv[], say: (rule: RuleId
     const here = all.filter((x) => x.bar === b);
     shape.push(here.map((x) => x.dur).join());
     const final = b === bars - 1 && (ends || here.length === 1);
-    if (!final && here.some((x) => x.dur === 3 && !part.rests[x.i]) && piece.parts.filter((p) => p.sp === "5").length === 1) say("rhythm", "error", evOf(here[0].i), "חצי מנוקדת עוצרת את התנועה. היא אפשרית כשקול אחר ממשיך לזוז");
+    if (!final && here.some((x) => x.dur === 3 && !part.rests[x.i]) && piece.parts.filter((p) => p.sp === "5").length === 1) say("rhythm", "error", evOf(here[0].i), "חצי מנוקד עוצר את התנועה. הוא אפשרי כשקול אחר ממשיך לזוז");
     if (!final && here.some((x) => x.dur >= 4 && !part.rests[x.i]) && !helped(b * bar + 2)) say("rhythm", "error", evOf(here[0].i), "תו שלם באמצע עוצר את התנועה. הוא שמור לתיבה האחרונה");
     const eighths = here.filter((x) => x.dur === 0.5);
     if (eighths.length > 2) say("rhythm", "error", eighths.flatMap((x) => evOf(x.i)), "יותר מזוג שמיניות אחד בתיבה");

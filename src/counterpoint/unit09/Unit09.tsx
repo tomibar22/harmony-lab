@@ -81,6 +81,7 @@ export function Unit09() {
       </Section>
 
       <Section id="try" num="9.8" title="נסו בעצמכם">
+        <p>הקול הנוסף צריך להשלים אקורד, בלי להקדים את צליל הפתרון.</p>
         <WhatFits title="הקול הנוסף בתיבה 2" items={FITS} />
       </Section>
 

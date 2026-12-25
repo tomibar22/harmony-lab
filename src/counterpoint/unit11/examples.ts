@@ -43,7 +43,7 @@ export const ENDINGS: Example[] = [
 export const FITS: Fit[] = [
   {
     label: "הקישוט", key: C, ...part, voices: ["5 rh C5h | C5q A4q B4h | B4h A4h", "1 G4 | F4 | E4", "cf E3 D3 C3"], gap: [0, 3], tries: ["F4", "G4", "A4", "B4", "D5"],
-    good: { A4: "קונסוננטי גם מול פה וגם מול רה.", B4: "הקדמה של הפתרון.", D5: "שכן עליון, אוקטבות מעל הבס." },
+    good: { A4: "קונסוננטי גם מול פה וגם מול רה.", B4: "הקדמה של הפתרון.", D5: "שכן עליון, אוקטבה מעל הבס." },
   },
   {
     label: "הקול השקט", key: C, ...part, voices: ["5 rh D5h | D5q B4q C5h | C5q D5e C5e B4h | B4h A4h", "1 A4 | G4 | D4 | D4", "cf F3 E3 G3 F3"], gap: [1, 1], tries: ["F4", "G4", "A4", "B4", "C5"],

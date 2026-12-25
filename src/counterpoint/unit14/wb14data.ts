@@ -26,7 +26,7 @@ export const CP14: CpWorkbook = {
     {
       id: "exchange", title: "חילופי קולות", instructions: "קול אחד יורד, השני עולה, והם מגיעים אל הצלילים זה של זה.",
       items: [
-        {kind: "write", prompt: "הסופרן יורד מ{3} ל{1} וחוזר. כתבו בס שעושה בדיוק את ההפך, בצעדים.", open: [2], ask: {must: {"1": "C", "3": "E", "5": "C"}, narrow: 2}, key: ["דו", "major"], starts: false, ends: false, light: true, voices: ["1 E5 D5 C5 D5 E5", "1 G4 F4 G4 F4 G4", "1 C4 D4 E4 D4 C4"], hints: {"2": [0]}, remark: "הבס והסופרן מחליפים מקומות פעמיים"},
+        {kind: "write", prompt: "הסופרן יורד מ־{3} ל־{1} וחוזר. כתבו בס שעושה בדיוק את ההפך, בצעדים.", open: [2], ask: {must: {"1": "C", "3": "E", "5": "C"}, narrow: 2}, key: ["דו", "major"], starts: false, ends: false, light: true, voices: ["1 E5 D5 C5 D5 E5", "1 G4 F4 G4 F4 G4", "1 C4 D4 E4 D4 C4"], hints: {"2": [0]}, remark: "הבס והסופרן מחליפים מקומות פעמיים"},
         {kind: "write", prompt: "הקול האמצעי נתון. כתבו למעלה ולמטה חילופי קולות בין סול לסי.", open: [0, 2], ask: {must: {"1": "B", "3": "G", "5": "B"}, narrow: 2}, key: ["סול", "major"], starts: false, ends: false, light: true, voices: ["1 B4 A4 G4 A4 B4", "1 D4 C4 D4 C4 D4", "1 G3 A3 B3 A3 G3"], hints: {"0": [0], "2": [0]}, remark: "אפשר גם להתחיל את החזרה דרך אקורד אחר"},
         {kind: "write", prompt: "במינור: הבס נתון. כתבו סופרן שמתחלף איתו ואז מגיע לצליל המוביל.", open: [0], ask: {must: {"1": "C", "3": "A", "4": "G#", "5": "A"}, narrow: 2}, key: ["לה", "minor"], starts: false, ends: false, light: true, voices: ["1 C5 B4 A4 G#4 A4", "1 E4 D4 E4 D4 E4", "1 A3 B3 C4 B3 A3"], hints: {"0": [0]}, remark: "החילופים מסתיימים בתיבה 3, ואז בא השכן"},
       ],
@@ -50,7 +50,7 @@ export const CP14: CpWorkbook = {
       items: [
         {kind: "quiz", prompt: "יש כאן קווינטות מקבילות. איפה הן?", options: ["רק בקישוט, זה בסדר", "בשלד, צריך לתקן"], answer: 0, why: "דו–רה–דו ופה–סול–פה הם שני שכנים שנפגשו. הקולות עצמם עומדים.", marks: [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2]], piece: {key: ["פה", "major"], voices: ["x C5e D5e C5h. | C5e D5e C5h. | C5w", "x F4e G4e F4h. | E4w | F4w", "x F3w | C3w | F3w"]}},
         {kind: "quiz", prompt: "יש כאן קווינטות מקבילות. איפה הן?", options: ["רק בקישוט, זה בסדר", "בשלד, צריך לתקן"], answer: 1, why: "בתחילת כל תיבה הקול העליון קווינטה מעל הבס, ושניהם יורדים יחד. הקישוט באמצע התיבה לא עוזר.", marks: [[0, 0], [0, 4], [1, 0], [1, 2]], piece: {key: ["סול", "major"], voices: ["x D5q G5e D5e D5h | C5q E5e C5e C5h | B4q G4e B4e B4h | A4w", "x G3h B3h | F#3h A3h | E3h G3h | D3w"]}},
-        {kind: "quiz", prompt: "קווינטה בתחילת כל תיבה. האם זאת בעיה?", options: ["לא, יש סקסטות באמצע", "כן, צריך לתקן"], answer: 0, why: "בכל תיבה יש סקסטה לפני הקווינטה הבאה, והקווינטה מגיעה כשהקול העליון עומד. התנועה המקבילה נשברה.", marks: [[0, 0], [0, 2], [1, 0], [1, 1]], piece: {key: ["דו", "major"], voices: ["x G4h A4h | A4h B4h | B4h C5h | C5w", "x C4w | D4w | E4w | F4w"]}},
+        {kind: "quiz", prompt: "קווינטה בתחילת כל תיבה. האם זאת בעיה?", options: ["לא, יש סקסטות באמצע", "כן, צריך לתקן"], answer: 0, why: "בכל תיבה יש סקסטה לפני הקווינטה הבאה, והקווינטה מגיעה כשהקול העליון עומד. התנועה המקבילה נשברה.", marks: [[0, 0], [0, 2], [1, 0], [1, 1]], piece: {key: ["מי♭", "major"], voices: ["x Bb4h C5h | C5h D5h | D5h Eb5h | Eb5w", "x Eb4w | F4w | G4w | Ab4w"]}},
       ],
     },
     {

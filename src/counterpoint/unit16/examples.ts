@@ -62,7 +62,7 @@ export const LEADING: Example[] = [
 
 const SOP = "x E5q | C5 D5 C5 B4 | A4 G#4 A4h", LOW = "x A2q | C3 G#2 A2 B2 | C3 E3 A2h";
 export const BUILD: Example[] = [
-  { label: "1. המלודיה", key: Am, ...up, voices: [SOP], tags: [[0, "5"], [1, "3"], [7, "1"]], note: "קודם מבינים לאן היא הולכת: מ{5} דרך {3} אל {1}. הסוף יורד אל הצליל המוביל וחוזר, אז צריך שם קדנצה שלמה." },
+  { label: "1. המלודיה", key: Am, ...up, voices: [SOP], tags: [[0, "5"], [1, "3"], [7, "1"]], note: "קודם מבינים לאן היא הולכת: מ־{5} דרך {3} אל {1}. הסוף יורד אל הצליל המוביל וחוזר, אז צריך שם קדנצה שלמה." },
   { label: "2. הבס", key: Am, ...plain, voices: [SOP, LOW], note: "כותבים קודם את הקדנצה: מי, לה. אחר כך את הדרך אליה. כאן הבס מקיף את לה ואז עולה דרך סי ודו." },
   { label: "3. אלט וטנור", key: Am, ...plain, voices: [SOP, "x E4q | E4 E4 E4 D4 | E4 E4 E4h", "x C4q | C4 B3 A3 G#3 | A3 B3 C4h", LOW], note: "האלט כמעט לא זז, הטנור יורד ועולה בצעדים. אפשר לשיר את שניהם." },
   { label: "4. שמיניות", key: Am, ...up, voices: ["x E5e D5e | C5q D5q C5q B4q | A4q~ A4e G#4e A4h", "x E4q | E4q E4q E4q D4q | E4q E4q E4h", "x C4q | C4q B3q A3q G#3q | A3q B3q C4h", "x A2e B2e | C3q G#2q A2q B2q | C3e D3e E3q A2h"], mark: [[0, 1], [0, 7], [3, 1], [3, 7]], note: "שלושה צלילים עוברים והשהיה אחת. מוסיפים רק במקום שבו הקו מבקש." },

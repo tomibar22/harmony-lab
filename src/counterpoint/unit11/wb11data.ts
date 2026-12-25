@@ -11,7 +11,7 @@ export const CP11: CpWorkbook = {
       items: [
         { kind: "ear", key: ["דו", "major"], ends: false, voices: ["cf C5 D5 F5 E5 G5", "1 C5 G4 F4 A4 G4", "5 rh C4h | C4h B3h | B3q A3e G3e A3h | A3q B3q C4h | C4q D4q E4q D4q"], prompt: "איזה קול פורח?", options: ["העליון", "האמצעי", "התחתון"], answer: 2, why: "הבס זז ברבעים ובשמיניות, ושני הקולות מעליו מחזיקים תווים שלמים." },
         { kind: "ear", key: ["סול", "minor"], voices: ["cf G4 Bb4 A4 C5 Bb4 D5 C5 Bb4 A4 G4", "5 rh G4h | Eb4q F4q G4q D4q | C4q Bb3q C4h | C4q D4e Eb4e F4h | F4h Eb4h | D4q C4q D4q Eb4e F4e | F4h G4q A4q | G4q A4q G4h | G4q F4e E4e F#4h | G4w", "1 G3 G3 A3 F3 G3 Bb3 A3 Bb3 D4 G3"], prompt: "ועכשיו?", options: ["העליון", "האמצעי", "התחתון"], answer: 1, why: "הסופרן והבס בתווים שלמים. כל התנועה ביניהם." },
-        { kind: "ear", key: ["דו", "major"], starts: false, voices: ["5 E5h C5h | C5q D5e C5e B4h | C5w", "1 G4 | F4 | E4", "cf E3 D3 C3"], scores: [["5 E5h C5h | C5q B4e A4e B4h | C5w", "1 G4 | F4 | E4", "cf E3 D3 C3"], ["5 E5h C5h | C5q D5e C5e B4h | C5w", "1 G4 | F4 | E4", "cf E3 D3 C3"]], prompt: "איזה סיום שמעתם?", options: ["סיום 1", "סיום 2"], answer: 1, why: "אחרי ההשהיה הקו עולה לרה לפני שהוא יורד לסי." },
+        { kind: "ear", key: ["רה", "major"], starts: false, voices: ["5 F#5h D5h | D5q E5e D5e C#5h | D5w", "1 A4 | G4 | F#4", "cf F#3 E3 D3"], scores: [["5 F#5h D5h | D5q C#5e B4e C#5h | D5w", "1 A4 | G4 | F#4", "cf F#3 E3 D3"], ["5 F#5h D5h | D5q E5e D5e C#5h | D5w", "1 A4 | G4 | F#4", "cf F#3 E3 D3"]], prompt: "איזה סיום שמעתם?", options: ["סיום 1", "סיום 2"], answer: 1, why: "אחרי ההשהיה הקו עולה למי לפני שהוא יורד לדו♯." },
       ],
     },
     {
@@ -65,7 +65,7 @@ export const CP11: CpWorkbook = {
       items: [
         { kind: "write", rhythm: true, key: ["רה", "minor"], voices: ["5 rh F5h | F5q D5q C5h | C5q E5q F5q E5q | D5h C5q Bb4e C5e | D5q C5q D5h | D5h C5h | E5q F5q G5q F5e E5e | D5h C5q Bb4e A4e | B4h C#5h | D5w", "1 A4 A4 C5 Bb4 A4 F4 E4 F4 G4 F4", "cf D3 F3 E3 G3 F3 A3 G3 F3 E3 D3"], open: [0], ask: { suspension: 1 }, prompt: "הקול העליון, עם לפחות השהיה דיסוננטית אחת." },
         { kind: "write", rhythm: true, key: ["פה", "major"], voices: ["cf F4 A4 G4 Bb4 C5 D5 C5 A4 G4 F4", "5 rh A3h | A3h C4h | C4h Bb3q C4q | D4h F4q G4e A4e | G4q F4q G4h | G4h F4q E4e D4e | E4q F4q A4h | A4q F4e E4e F4h | F4h E4h | F4w", "1 F3 C3 E3 D3 E3 F3 A3 A3 C4 F3"], open: [1], ask: { suspension: 1 }, prompt: "הקול האמצעי, עם לפחות השהיה דיסוננטית אחת." },
-        { kind: "write", rhythm: true, key: ["דו", "major"], voices: ["cf C5 D5 F5 E5 G5 F5 E5 D5 C5", "1 C5 G4 F4 A4 G4 C5 B4 B4 C5", "5 rh C4h | C4h B3h | B3q A3e G3e A3h | A3q B3q C4h | C4q D4e C4e B3h | B3h A3h | A3q G3e F3e G3h | G3h G4h | C4w"], open: [2], ask: { suspension: 2 }, prompt: "הבס, עם לפחות שתי השהיות דיסוננטיות." },
+        { kind: "write", rhythm: true, key: ["רה", "major"], voices: ["cf D5 E5 G5 F#5 A5 G5 F#5 E5 D5", "1 D5 A4 G4 B4 A4 D5 C#5 C#5 D5", "5 rh D4h | D4h C#4h | C#4q B3e A3e B3h | B3q C#4q D4h | D4q E4e D4e C#4h | C#4h B3h | B3q A3e G3e A3h | A3h A4h | D4w"], open: [2], ask: { suspension: 2 }, prompt: "הבס, עם לפחות שתי השהיות דיסוננטיות." },
       ],
     },
     {

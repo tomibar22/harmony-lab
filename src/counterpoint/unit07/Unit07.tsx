@@ -65,6 +65,7 @@ export function Unit07() {
       </Section>
 
       <Section id="try" num="7.6" title="נסו בעצמכם">
+        <p>כל רבע נמדד מול כל הקולות המחזיקים.</p>
         <WhatFits title="הרבע השני" items={FITS} />
       </Section>
 
@@ -80,9 +81,9 @@ export function Unit07() {
       <Section id="review" num="7.8" title="נקודות לחזרה">
         <div className="review-grid">
           <div className="review-chip"><b>פעמה חזקה</b>אקורד קונסוננטי, מלא או חסר.</div>
-          <div className="review-chip"><b>דיסוננס</b>מול הבס, או מול הקול המחזיק השני.</div>
+          <div className="review-chip"><b>דיסוננס</b>נמדד מול הבס, וגם מול הקול המחזיק השני.</div>
           <div className="review-chip"><b>השלמה</b>צליל חסר יכול להגיע ברבע חלש.</div>
-          <div className="review-chip"><b>סיום</b>{"הצליל המוביל פעם אחת, צמוד לטוניקה אם הוא בקול הזז."}</div>
+          <div className="review-chip"><b>סיום</b>{"הצליל המוביל רק בקול אחד. בקול הזז הוא צמוד לטוניקה."}</div>
           <div className="review-chip"><b>שלושה מול אחד</b>עוברים, שכנים וצלילי אקורד.</div>
           <div className="review-chip"><b>מקבילות</b>שלושה זוגות לבדוק.</div>
         </div>

@@ -11,7 +11,7 @@ export const WEAVE: Example[] = [
 ];
 
 export const LONG: Example[] = [
-  { label: "חצי מנוקדת", key: C, ...part, voices: ["5 C5h. B4q | A4h D5h | C5w", "5 E4q G4 A4 E4 | F4q E4 F4 A4 | G4w", "cf C3 F3 E3"], mark: [[0, 0]], note: "דו נשאר שלושה רבעים, והקול השני מסמן את הפעמות במקומו." },
+  { label: "חצי מנוקד", key: C, ...part, voices: ["5 C5h. B4q | A4h D5h | C5w", "5 E4q G4 A4 E4 | F4q E4 F4 A4 | G4w", "cf C3 F3 E3"], mark: [[0, 0]], note: "דו נשאר שלושה רבעים, והקול השני מסמן את הפעמות במקומו." },
   { label: "תו שלם", key: C, ...part, voices: ["5 C5w | D5q E5 F5 D5 | C5w", "5 G4q A4 F4 G4 | F4h. A4q | G4w", "cf C3 F3 E3"], mark: [[0, 0]], note: "אפשר גם תו שלם באמצע, כל עוד מישהו אחר זז." },
   { label: "שניהם עומדים", key: C, ...part, breaks: "rhythm", voices: ["5 C5h. B4q | A4h D5h | C5w", "5 E4h. G4q | F4q E4 F4 A4 | G4w", "cf C3 F3 E3"], mark: [[0, 0], [1, 0]], note: "באמצע התיבה הראשונה לא קורה כלום. התנועה נתקעת." },
   { label: "דיסוננס באמצע", key: C, ...part, breaks: "dissonance", voices: ["5 C5h. B4q | A4h D5h | C5w", "5 E4q C4 D4 E4 | F4q E4 F4 A4 | G4w", "cf C3 F3 E3"], mark: [[0, 0], [1, 2]], note: "ברבע השלישי רה מתנגש בדו הארוך. זה נשמע כמו השהיה באמצע התיבה, בלי הכנה ובלי פתרון." },
@@ -42,7 +42,7 @@ export const KIND: EchoItem[] = [
     label: "תשובה טונלית", key: ["דו", "minor"], credit: "י״ס באך, פוגה בדו מינור BWV 847, הנושא ותחילת התשובה. הקול המלווה הושמט.",
     lead: { voice: 1 }, answer: { voice: 0 }, count: 10, bpm: 76,
     voices: ["x rw | rw | re G5s F#5s G5e C5e Eb5e G5s F#5s G5e A5e | D5e re rq rh", "x re C5s B4s C5e G4e Ab4e C5s B4s C5e D5e | G4e C5s B4s C5e D5e F4s G4s Ab4q G4s F4s | Eb4e re rq rh | rw"],
-    note: "הנושא יורד מ{1} ל{5}. התשובה יורדת מ{5} ל{1}, קווינטה במקום קוורטה, וכך שני הקולות נשארים באותו סולם.",
+    note: "הנושא יורד מ־{1} ל־{5}. התשובה יורדת מ־{5} ל־{1}, קווינטה במקום קוורטה, וכך שני הקולות נשארים באותו סולם.",
   },
 ];
 
@@ -55,7 +55,7 @@ export const MUSIC: EchoItem[] = [
   {
     label: "שרשרת השהיות", key: C, credit: "קטע מקורי", lead: { voice: 0 }, answer: { voice: 1 }, count: 4, bpm: 84,
     voices: ["x C5h. B4q | E5h. D5q | G5h F5h | E5h D5h | E5w", "x rh D5h~ | D5q C5q F5h~ | F5q E5q D5h | C5h B4h | C5w", "x C4h G3h | A3h B3h | C4h F3h | G3h G2h | C3w"],
-    note: "שני קולות עליונים שנתקעים זה בזה בתורות. כל אחד נפתר בצעד וקופץ מעל חברו, והשני חוזר אחריו צעד גבוה יותר.",
+    note: "שני קולות עליונים שמתנגשים לסירוגין. כל אחד נפתר בצעד וקופץ מעל חברו, והשני חוזר אחריו צעד גבוה יותר.",
   },
   {
     label: "אינוונציה", key: C, credit: "י״ס באך, אינוונציה בדו מז׳ור BWV 772, תיבות 1–2, בלי הקישוטים", lead: { voice: 0 }, answer: { voice: 1 }, count: 8, bpm: 66,

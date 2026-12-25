@@ -44,7 +44,7 @@ export const JUMPS: Story[] = [
     note: "הקו נראה פרוע: ספטימות ונונות לכל כיוון.",
     steps: [
       { label: "הצלילים העיקריים", key: ["פה", "major"], ...light, allow: ["melodic", "direct"], voices: ["1 C5 Bb5 A4 G5 A4", "cf A3 G3 F3 C4 F3"], note: "צליל אחד בכל תיבה. חלקם אוקטבה גבוה מדי." },
-      { label: "באוקטבה אחת", key: ["פה", "major"], ...light, voices: ["1 C5 Bb4 A4 G4 A4", "cf A3 G3 F3 C4 F3"], note: "אחרי שמחזירים אותם למקום נשאר סולם יורד." },
+      { label: "באוקטבה אחת", key: ["פה", "major"], ...light, voices: ["1 C5 Bb4 A4 G4 A4", "cf A3 G3 F3 C4 F3"], note: "אחרי שמחזירים אותם למקום נשארים רק צעדים." },
     ],
   },
 ];

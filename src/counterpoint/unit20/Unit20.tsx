@@ -25,7 +25,7 @@ export function Unit20() {
       <div className="lesson-hero">
         <div className="unit-label">קונטרפונקט · יחידה 20</div>
         <h1>הובלת קולות לאורך הדורות</h1>
-        <p className="lede">ארבע מאות וחמישים שנה, מלחנים שלא נשמעים דומים בכלל. ומתחת, אותם צעדים.</p>
+        <p className="lede">כמעט ארבע מאות וחמישים שנה, מלחנים שלא נשמעים דומים בכלל. ומתחת, אותם צעדים.</p>
       </div>
 
       <Section id="ages" num="20.1" title="ציר הזמן">

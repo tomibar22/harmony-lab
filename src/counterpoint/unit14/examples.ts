@@ -6,11 +6,11 @@ const OWN = "קטע מקורי";
 
 export const ONE: Story[] = [
   {
-    label: "אקורד אחד", credit: OWN, chords: "CEG BDF CEG FAC CEG", spans: [[0, 20, "דו מז׳ור"]],
-    music: { key: C, voices: ["x E5q F5e E5e C5q E5q | D5q E5e D5e B4q D5q | C5q D5e C5e G4q C5q | A4q C5q B4e A4e B4q | C5w", "x G4h G4h | F4h F4h | G4h E4h | F4h F4h | E4w", "x C4h G3h | D4h B3h | E4h C4h | F4h D4h | C4w"] },
+    label: "אקורד אחד", credit: OWN, chords: "CEG BDF CEG GBD CEG", spans: [[0, 20, "דו מז׳ור"]],
+    music: { key: C, voices: ["x C5q D5e C5e G4q C5q | D5q E5e D5e B4q D5q | E5q F5e E5e C5q E5q | D5q E5e D5e B4q D5q | C5w", "x G4h E4h | F4h F4h | G4h G4h | G4h F4h | E4w", "x E4h C4q E4q | D4h B3h | C4h E4h | B3h G3h | C4w"] },
     note: "חמש תיבות, הרבה אקורדים. אבל הכול מתחיל בדו מז׳ור, מסתובב, וחוזר אליו.",
     steps: [
-      { label: "אקורד לתיבה", key: C, ...light, voices: ["1 E5 D5 C5 A4 C5", "1 G4 F4 G4 F4 E4", "cf C4 D4 E4 F4 C4"], spans: [[0, 20, "דו מז׳ור"]], tags: [[4, "עובר"], [12, "שכן"]], note: "האקורדים בתיבות 2 ו־4 לא מתחילים שום דבר חדש. הם מחברים בין צורות של אותו אקורד." },
+      { label: "אקורד לתיבה", key: C, ...light, voices: ["1 C5 D5 E5 D5 C5", "1 G4 F4 G4 G4 E4", "cf E4 D4 C4 B3 C4"], spans: [[0, 20, "דו מז׳ור"]], tags: [[4, "עובר"], [12, "שכן"]], note: "האקורדים בתיבות 2 ו־4 לא מתחילים שום דבר חדש. הם מחברים בין צורות של אותו אקורד." },
     ],
   },
 ];

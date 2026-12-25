@@ -12,17 +12,17 @@ export const CP07: CpWorkbook = {
       instructions: "האזינו לכל הקולות, ואז רק לקול הזז.",
       items: [
         {
-          kind: "ear", key: ["מי♭", "major"], starts: false, ends: false, voices: ["cf F4 G4 F4 Bb4", "3 C4 Bb3 Ab3 C4 | D4 G4 F4 Eb4 | C4 D4 Eb4 F4 | G4", "1 Ab3 Bb3 Ab3 G3"],
+          kind: "ear", key: ["פה", "major"], starts: false, ends: false, voices: ["cf G4 A4 G4 C5", "3 D4 C4 Bb3 D4 | E4 A4 G4 F4 | D4 E4 F4 G4 | A4", "1 Bb3 C4 Bb3 A3"],
           prompt: "איזה קול נע ברבעים?", options: ["העליון", "האמצעי", "הבס"], answer: 1,
           why: "שני הקולות החיצוניים מחזיקים תווים שלמים, והתנועה ביניהם.",
         },
         {
-          kind: "ear", key: ["דו", "major"], starts: false, ends: false, voices: ["3 C5 B4 G4 A4 | B4", "1 E4 D4", "cf C3 G3"],
+          kind: "ear", key: ["מי♭", "major"], starts: false, ends: false, voices: ["3 Eb5 D5 Bb4 C5 | D5", "1 G4 F4", "cf Eb3 Bb3"],
           prompt: "מה עושה הסופרן?", options: ["שכן כפול", "קמביאטה", "סולם יורד"], answer: 1,
           why: "צעד מטה, קפיצת טרצה מטה, ושני צעדים חזרה למעלה.",
         },
         {
-          kind: "ear", key: ["סול", "major"], voices: ["3t r B4 G4 | F#4 E4 D4 | C4 E4 F#4 | G4 A4 G4 | F#4 D4 C4 | B3 C4 B3 | D4 E4 F#4 | G4 A4 G4 | F#4 E4 F#4 | G4", "1 D4 C4 A3 B3 A3 G3 B3 B3 C4 D4", "cf G2 A2 C3 B2 D3 E3 D3 B2 A2 G2"],
+          kind: "ear", key: ["לה", "major"], voices: ["3t r C#5 A4 | G#4 F#4 E4 | D4 F#4 G#4 | A4 B4 A4 | G#4 E4 D4 | C#4 D4 C#4 | E4 F#4 G#4 | A4 B4 A4 | G#4 F#4 G#4 | A4", "1 E4 D4 B3 C#4 B3 A3 C#4 C#4 D4 E4", "cf A2 B2 D3 C#3 E3 F#3 E3 C#3 B2 A2"],
           prompt: "כמה תווים יש בקול הזז מול כל תו של הבס?", options: ["שניים", "שלושה", "ארבעה"], answer: 1,
           why: "משקל של שלושה רבעים. בכל תיבה פעמה חזקה אחת ושתיים חלשות.",
         },
@@ -40,11 +40,11 @@ export const CP07: CpWorkbook = {
       items: [
         {
           kind: "label", key: ["רה", "major"], voices: ["3 r D5 A4 G4 | A4 B4 G4 A4 | B4 A4 B4 C#5 | D5 E5 C#5 D5 | E5 C#5 B4 C#5 | D5 E5 F#5 G5 | F#5 E5 D5 C#5 | B4 A4 G4 F#4 | A4 E4 F#4 G4 | F#4", "cf D4 E4 F#4 D4 G4 F#4 A4 F#4 E4 D4", "1 D3 C#3 D3 F#3 E3 B3 A3 D4 C#4 D4"], ask: "role", voice: 0,
-          prompt: "סמנו כל תו דיסוננטי.", why: "שני שכנים כפולים, בתיבות 2 ו־4. ביניהם שכנים רגילים ועוברים.",
+          prompt: "סמנו כל תו דיסוננטי.", why: "שני שכנים כפולים, בתיבות 2 ו־4. בשאר התיבות שכנים רגילים ועוברים.",
         },
         {
-          kind: "label", key: ["פה", "major"], voices: ["cf F4 A4 G4 Bb4 C5 D5 C5 A4 G4 F4", "1 F4 E4 C4 D4 G4 A4 A4 F4 E4 F4", "3 r F3 E3 D3 | C3 D3 C3 Bb2 | C3 E3 F3 E3 | D3 Bb2 C3 D3 | C3 Bb2 C3 D3 | F3 E3 D3 E3 | F3 G3 F3 E3 | F3 G3 A3 Bb3 | C4 D4 Bb3 C4 | F3"], ask: "role", voice: 2,
-          prompt: "הפעם הבס זז.", why: "בסוף תיבה 5 קמביאטה עולה: דו, רה, קפיצה לפה, וחזרה. בתיבה 9 שכן כפול.",
+          kind: "label", key: ["סול", "major"], voices: ["cf G4 B4 A4 C5 D5 E5 D5 B4 A4 G4", "1 G4 F#4 D4 E4 A4 B4 B4 G4 F#4 G4", "3 r G3 F#3 E3 | D3 E3 D3 C3 | D3 F#3 G3 F#3 | E3 C3 D3 E3 | D3 C3 D3 E3 | G3 F#3 E3 F#3 | G3 A3 G3 F#3 | G3 A3 B3 C4 | D4 E4 C4 D4 | G3"], ask: "role", voice: 2,
+          prompt: "הפעם הבס זז.", why: "בסוף תיבה 5 קמביאטה עולה: רה, מי, קפיצה לסול, וחזרה. בתיבה 9 שכן כפול.",
         },
       ],
     },
@@ -92,28 +92,28 @@ export const CP07: CpWorkbook = {
       instructions: "בכל קטע שגיאה אחת לכל היותר. בדקו כל זוג קולות.",
       items: [
         {
-          kind: "hunt", key: ["לה", "minor"], voices: ["cf A4 C5 B4 D5 C5 E5 D5 C5 B4 A4", "3 r C4 E4 D4 | C4 F4 G4 F4 | G4 E4 F4 E4 | D4 C4 B3 D4 | E4 F4 G4 F4 | E4 D4 E4 F4 | G4 F4 E4 D4 | E4 F4 G4 A4 | G4 E4 F#4 G#4 | A4", "1 A3 F3 G3 B3 A3 G3 B3 C4 E4 A3"], plant: "parallel-octaves", fix: ["cf A4 C5 B4 D5 C5 E5 D5 C5 B4 A4", "3 r C4 E4 D4 | C4 F4 G4 F4 | D4 E4 F4 E4 | D4 C4 B3 D4 | E4 F4 G4 F4 | E4 D4 E4 F4 | G4 F4 E4 D4 | E4 F4 G4 A4 | G4 E4 F#4 G#4 | A4", "1 A3 F3 G3 B3 A3 G3 B3 C4 E4 A3"],
-          why: "האמצע והבס עולים יחד מפה לסול. רבע רביעי ופעמה חזקה הם תווים צמודים.",
+          kind: "hunt", key: ["סי", "minor"], voices: ["cf B4 D5 C#5 E5 D5 F#5 E5 D5 C#5 B4", "3 r D4 F#4 E4 | D4 G4 A4 G4 | A4 F#4 G4 F#4 | E4 D4 C#4 E4 | F#4 G4 A4 G4 | F#4 E4 F#4 G4 | A4 G4 F#4 E4 | F#4 G4 A4 B4 | A4 F#4 G#4 A#4 | B4", "1 B3 G3 A3 C#4 B3 A3 C#4 D4 F#4 B3"], plant: "parallel-octaves", fix: ["cf B4 D5 C#5 E5 D5 F#5 E5 D5 C#5 B4", "3 r D4 F#4 E4 | D4 G4 A4 G4 | E4 F#4 G4 F#4 | E4 D4 C#4 E4 | F#4 G4 A4 G4 | F#4 E4 F#4 G4 | A4 G4 F#4 E4 | F#4 G4 A4 B4 | A4 F#4 G#4 A#4 | B4", "1 B3 G3 A3 C#4 B3 A3 C#4 D4 F#4 B3"],
+          why: "האמצע והבס עולים יחד מסול ללה. רבע רביעי ופעמה חזקה הם תווים צמודים.",
         },
         {
-          kind: "hunt", key: ["מי♭", "major"], voices: ["cf Eb4 F4 G4 F4 Bb4 C5 Ab4 G4 F4 Eb4", "3 r G3 Eb4 D4 | C4 Bb3 Ab3 C4 | D4 G4 F4 Eb4 | C4 D4 Eb4 F4 | G4 F4 Eb4 F4 | G4 Ab4 G4 Eb4 | D4 C4 Bb3 Ab3 | Bb3 Ab3 Bb3 C4 | Bb3 F3 G3 Ab3 | Bb3", "1 Eb3 Ab3 Bb3 Ab3 G3 Eb3 F3 Bb2 D3 Eb3"], plant: "parallel-fifths", fix: ["cf Eb4 F4 G4 F4 Bb4 C5 Ab4 G4 F4 Eb4", "3 r G3 Eb4 D4 | C4 Bb3 Ab3 C4 | D4 G4 F4 Eb4 | C4 D4 Eb4 F4 | G4 F4 Eb4 F4 | G4 Ab4 G4 Eb4 | D4 C4 Bb3 Ab3 | Bb3 Ab3 G3 Ab3 | Bb3 F3 G3 Ab3 | Bb3", "1 Eb3 Ab3 Bb3 Ab3 G3 Eb3 F3 Bb2 D3 Eb3"],
-          why: "דו–סול ומיד סי♭–פה, בין שני הקולות העליונים. הבס לא קשור לעניין.",
+          kind: "hunt", key: ["רה", "major"], voices: ["cf D4 E4 F#4 E4 A4 B4 G4 F#4 E4 D4", "3 r F#3 D4 C#4 | B3 A3 G3 B3 | C#4 F#4 E4 D4 | B3 C#4 D4 E4 | F#4 E4 D4 E4 | F#4 G4 F#4 D4 | C#4 B3 A3 G3 | A3 G3 A3 B3 | A3 E3 F#3 G3 | A3", "1 D3 G3 A3 G3 F#3 D3 E3 A2 C#3 D3"], plant: "parallel-fifths", fix: ["cf D4 E4 F#4 E4 A4 B4 G4 F#4 E4 D4", "3 r F#3 D4 C#4 | B3 A3 G3 B3 | C#4 F#4 E4 D4 | B3 C#4 D4 E4 | F#4 E4 D4 E4 | F#4 G4 F#4 D4 | C#4 B3 A3 G3 | A3 G3 F#3 G3 | A3 E3 F#3 G3 | A3", "1 D3 G3 A3 G3 F#3 D3 E3 A2 C#3 D3"],
+          why: "סי–פה♯ ומיד לה–מי, בין שני הקולות העליונים. הבס לא קשור לעניין.",
         },
         {
-          kind: "hunt", key: ["סול", "major"], voices: ["3t r B4 G4 | F#4 E4 D4 | C4 E4 F#4 | G4 E4 G4 | F#4 D4 C4 | B3 C4 B3 | D4 E4 F#4 | G4 A4 G4 | F#4 E4 F#4 | G4", "1 D4 C4 A3 B3 A3 G3 B3 B3 C4 D4", "cf G2 A2 C3 B2 D3 E3 D3 B2 A2 G2"], plant: "dissonance", fix: ["3t r B4 G4 | F#4 E4 D4 | C4 E4 F#4 | G4 A4 G4 | F#4 D4 C4 | B3 C4 B3 | D4 E4 F#4 | G4 A4 G4 | F#4 E4 F#4 | G4", "1 D4 C4 A3 B3 A3 G3 B3 B3 C4 D4", "cf G2 A2 C3 B2 D3 E3 D3 B2 A2 G2"],
-          why: "מי הוא קוורטה מעל סי שבבס, והקו קופץ אליו וממנו. לה במקומו הוא שכן.",
+          kind: "hunt", key: ["סי♭", "major"], voices: ["3t r D5 Bb4 | A4 G4 F4 | Eb4 G4 A4 | Bb4 G4 Bb4 | A4 F4 Eb4 | D4 Eb4 D4 | F4 G4 A4 | Bb4 C5 Bb4 | A4 G4 A4 | Bb4", "1 F4 Eb4 C4 D4 C4 Bb3 D4 D4 Eb4 F4", "cf Bb2 C3 Eb3 D3 F3 G3 F3 D3 C3 Bb2"], plant: "dissonance", fix: ["3t r D5 Bb4 | A4 G4 F4 | Eb4 G4 A4 | Bb4 C5 Bb4 | A4 F4 Eb4 | D4 Eb4 D4 | F4 G4 A4 | Bb4 C5 Bb4 | A4 G4 A4 | Bb4", "1 F4 Eb4 C4 D4 C4 Bb3 D4 D4 Eb4 F4", "cf Bb2 C3 Eb3 D3 F3 G3 F3 D3 C3 Bb2"],
+          why: "סול הוא קוורטה מעל רה שבבס, והקו קופץ אליו וממנו. דו במקומו הוא שכן.",
         },
         {
-          kind: "hunt", key: ["פה", "major"], voices: ["cf F4 A4 G4 Bb4 C5 D5 C5 A4 G4 F4", "1 F4 E4 C4 D4 G4 A4 A4 F4 E4 F4", "3 r F3 E3 D3 | C3 D3 C3 Bb2 | C3 E3 F3 E3 | D3 Bb2 C3 D3 | C3 Bb2 C3 D3 | F3 E3 D3 E3 | F3 G3 F3 E3 | F3 G3 A3 Bb3 | C4 D4 Bb3 C4 | F3"], plant: null,
+          kind: "hunt", key: ["מי♭", "major"], voices: ["cf Eb4 G4 F4 Ab4 Bb4 C5 Bb4 G4 F4 Eb4", "1 Eb4 D4 Bb3 C4 F4 G4 G4 Eb4 D4 Eb4", "3 r Eb3 D3 C3 | Bb2 C3 Bb2 Ab2 | Bb2 D3 Eb3 D3 | C3 Ab2 Bb2 C3 | Bb2 Ab2 Bb2 C3 | Eb3 D3 C3 D3 | Eb3 F3 Eb3 D3 | Eb3 F3 G3 Ab3 | Bb3 C4 Ab3 Bb3 | Eb3"], plant: null,
           why: "הבס נע כמעט כולו בצעדים, וכל הדיסוננסים מוסברים. הכול תקין.",
         },
         {
-          kind: "hunt", key: ["רה", "major"], voices: ["3 r D5 A4 F#4 | A4 B4 G4 A4 | B4 A4 B4 C#5 | D5 E5 C#5 D5 | E5 C#5 B4 C#5 | D5 E5 F#5 G5 | F#5 E5 D5 C#5 | B4 A4 G4 F#4 | A4 E4 F#4 G4 | F#4", "cf D4 E4 F#4 D4 G4 F#4 A4 F#4 E4 D4", "1 D3 C#3 D3 F#3 E3 B3 A3 D4 C#4 D4"], plant: "leaps", fix: ["3 r D5 A4 G4 | A4 B4 G4 A4 | B4 A4 B4 C#5 | D5 E5 C#5 D5 | E5 C#5 B4 C#5 | D5 E5 F#5 G5 | F#5 E5 D5 C#5 | B4 A4 G4 F#4 | A4 E4 F#4 G4 | F#4", "cf D4 E4 F#4 D4 G4 F#4 A4 F#4 E4 D4", "1 D3 C#3 D3 F#3 E3 B3 A3 D4 C#4 D4"],
-          why: "רה–לה–פה♯: שתי קפיצות מטה ברצף כבר בתיבה הראשונה.",
+          kind: "hunt", key: ["דו", "major"], voices: ["3 r C5 G4 E4 | G4 A4 F4 G4 | A4 G4 A4 B4 | C5 D5 B4 C5 | D5 B4 A4 B4 | C5 D5 E5 F5 | E5 D5 C5 B4 | A4 G4 F4 E4 | G4 D4 E4 F4 | E4", "cf C4 D4 E4 C4 F4 E4 G4 E4 D4 C4", "1 C3 B2 C3 E3 D3 A3 G3 C4 B3 C4"], plant: "leaps", fix: ["3 r C5 G4 F4 | G4 A4 F4 G4 | A4 G4 A4 B4 | C5 D5 B4 C5 | D5 B4 A4 B4 | C5 D5 E5 F5 | E5 D5 C5 B4 | A4 G4 F4 E4 | G4 D4 E4 F4 | E4", "cf C4 D4 E4 C4 F4 E4 G4 E4 D4 C4", "1 C3 B2 C3 E3 D3 A3 G3 C4 B3 C4"],
+          why: "דו–סול–מי: שתי קפיצות מטה ברצף כבר בתיבה הראשונה.",
         },
         {
-          kind: "hunt", key: ["רה", "major"], voices: ["3 r D5 A4 G4 | A4 B4 G4 A4 | B4 A4 B4 C#5 | D5 E5 C#5 D5 | E5 C#5 B4 C#5 | D5 E5 F#5 G5 | F#5 E5 D5 C#5 | B4 A4 G4 F#4 | C#5 E4 F#4 G4 | F#4", "cf D4 E4 F#4 D4 G4 F#4 A4 F#4 E4 D4", "1 D3 C#3 D3 F#3 E3 B3 A3 D4 C#4 D4"], plant: "doubled-leading-tone", fix: ["3 r D5 A4 G4 | A4 B4 G4 A4 | B4 A4 B4 C#5 | D5 E5 C#5 D5 | E5 C#5 B4 C#5 | D5 E5 F#5 G5 | F#5 E5 D5 C#5 | B4 A4 G4 F#4 | A4 E4 F#4 G4 | F#4", "cf D4 E4 F#4 D4 G4 F#4 A4 F#4 E4 D4", "1 D3 C#3 D3 F#3 E3 B3 A3 D4 C#4 D4"],
-          why: "דו♯ כבר בבס של התיבה שלפני האחרונה. הסופרן לא צריך לחזור עליו.",
+          kind: "hunt", key: ["מי♭", "major"], voices: ["3 r Eb5 Bb4 Ab4 | Bb4 C5 Ab4 Bb4 | C5 Bb4 C5 D5 | Eb5 F5 D5 Eb5 | F5 D5 C5 D5 | Eb5 F5 G5 Ab5 | G5 F5 Eb5 D5 | C5 Bb4 Ab4 G4 | D5 F4 G4 Ab4 | G4", "cf Eb4 F4 G4 Eb4 Ab4 G4 Bb4 G4 F4 Eb4", "1 Eb3 D3 Eb3 G3 F3 C4 Bb3 Eb4 D4 Eb4"], plant: "doubled-leading-tone", fix: ["3 r Eb5 Bb4 Ab4 | Bb4 C5 Ab4 Bb4 | C5 Bb4 C5 D5 | Eb5 F5 D5 Eb5 | F5 D5 C5 D5 | Eb5 F5 G5 Ab5 | G5 F5 Eb5 D5 | C5 Bb4 Ab4 G4 | Bb4 F4 G4 Ab4 | G4", "cf Eb4 F4 G4 Eb4 Ab4 G4 Bb4 G4 F4 Eb4", "1 Eb3 D3 Eb3 G3 F3 C4 Bb3 Eb4 D4 Eb4"],
+          why: "רה כבר בבס של התיבה שלפני האחרונה. הסופרן לא צריך לחזור עליו.",
         },
       ],
     },
