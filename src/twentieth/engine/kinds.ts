@@ -93,7 +93,7 @@ export function isKind(m: number[], k: Kind): boolean {
     case "add6": return added(m, [[9]]);
     case "add62": return added(m, [[2, 9]]);
     case "added": return !!addedOf(m) && !inThirds(m).length;
-    case "poly": return !!handsOf(m);
+    case "poly": return n > 3 && !!handsOf(m);
     case "mirror": return n > 2 && isMirror(m);
     case "calm": case "restless": case "sharp": case "both": return drawerOf(m) === k;
     case "unsharp": return !hasSharp(m);

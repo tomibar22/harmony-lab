@@ -32,7 +32,8 @@ export function describe(notes: SpelledPitch[]): string | null {
   const sec = secondsOf(m);
   if (sec && pcs.length <= 4) return `סקונדות מ${nameOf(sec.root)}: ${[...sec.form].map((x) => (x === "M" ? "גדולה" : "קטנה")).join(", ")}`;
   const hands = pcs.length >= 5 ? handsOf(m) : null;
-  if (hands && pcs.length !== 5) {
+  // five notes are a ninth chord first, unless the bass and the distance say two hands
+  if (hands && (pcs.length !== 5 || (th?.root !== bass && Math.min(...hands.high) - Math.max(...hands.low) >= 5))) {
     const [a, b] = [triadOf(hands.low)!, triadOf(hands.high)!];
     return `שני משולשים: ${nameOf(a.root)} ${TRIAD_HE[a.q]} ומעליו ${nameOf(b.root)} ${TRIAD_HE[b.q]}`;
   }

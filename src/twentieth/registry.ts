@@ -91,14 +91,18 @@ export const TC_UNITS: TcUnitMeta[] = [
     workbook: lazy(() => import("./unit10/Workbook10").then((m) => ({ default: m.Workbook10 }))),
   },
   {
-    id: "11", num: 11, part: 2, ready: false,
+    id: "11", num: 11, part: 2, ready: true,
     title: "פוליאקורדים",
     blurb: "שני אקורדים מוכרים שנשמעים יחד, כל אחד במקום משלו.",
+    component: lazy(() => import("./unit11/Unit11").then((m) => ({ default: m.Unit11 }))),
+    workbook: lazy(() => import("./unit11/Workbook11").then((m) => ({ default: m.Workbook11 }))),
   },
   {
-    id: "12", num: 12, part: 2, ready: false,
+    id: "12", num: 12, part: 2, ready: true,
     title: "אקורדים מעורבים ומראה",
     blurb: "מרווחים שונים באותו אקורד, וכתיבה שבה כל קול רואה את היפוכו.",
+    component: lazy(() => import("./unit12/Unit12").then((m) => ({ default: m.Unit12 }))),
+    workbook: lazy(() => import("./unit12/Workbook12").then((m) => ({ default: m.Workbook12 }))),
   },
   {
     id: "13", num: 13, part: 3, ready: false,

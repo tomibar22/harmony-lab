@@ -3,9 +3,9 @@
 import type { VoiceName } from "../../engine/voiceLeading";
 import type { Notes } from "../../workbook/PassageEditor";
 import { SpelledPitch, midiOf, nameHeOf } from "../../workbook/pitch";
-import { Kind, isKind, rootOf } from "../engine/kinds";
+import { Kind, handsOf, isKind, rootOf } from "../engine/kinds";
 import { Music, readMusic } from "../engine/music";
-import { spellMidi } from "../engine/rows";
+import { reflectSpelled, spellMidi } from "../engine/rows";
 import { Remark, RuleId, Want, checkMusic } from "../engine/rules";
 import { CYCLE_HE, DRAWER_HE, addedOf, FAMILY_HE, FOURTHS_HE, SEVENTH_WORD, TRIAD_HE, Cycle, Tension, cycleOf, drawerOf, familyOf, fourthsOf, mod12, pairsOf, secondsOf, seventhOf, tensionOf, thirdsOf, triadOf } from "../engine/sonority";
 import { ScaleId, numeral, scaleOf, scalePcs, spell } from "../engine/scales";
@@ -18,7 +18,8 @@ export type KeysItem = Named & { kind: "keys"; prompt: string; given?: string; r
 /** Write one or more lines of a passage. The music here is a model solution. */
 export type WriteItem = Music & Named & { kind: "write"; prompt: string; open: VoiceName[]; hints?: Partial<Record<VoiceName, number[]>>; want: Want[]; why: string };
 export type Ask =
-  | "tension" | "triad" | "seventh" | "family" | "fourths" | "seconds" | "drawer" | "cycle" | "root" | "size" | "height" | "added"
+  | "tension" | "triad" | "seventh" | "family" | "fourths" | "seconds" | "drawer" | "cycle" | "root" | "size" | "height" | "added" | "upper" | "lower"
+  | { mirror: string }
   | { degree: [string, ScaleId] }
   | { given: (string | null)[] };
 /** Name every chord, or every step between two. */
@@ -45,6 +46,7 @@ export function labelAnswer(it: LabelItem): (string | null)[] {
   const ask = it.ask;
   if (typeof ask === "object" && "given" in ask) return ask.given;
   const each = (f: (x: number[], c: number) => string | null | undefined) => m.map((x, c) => (x.length ? (f(x, c) ?? null) : null));
+  if (typeof ask === "object" && "mirror" in ask) return each((x, c) => (x.length === 1 ? nameHeOf(reflectSpelled(r.chords[c][0], note(ask.mirror))) : null));
   if (typeof ask === "object") {
     const pcs = scalePcs(`${ask.degree[0]}4`, ask.degree[1]);
     return each((x) => {
@@ -55,6 +57,13 @@ export function labelAnswer(it: LabelItem): (string | null)[] {
   switch (ask) {
     case "tension": return each((x) => TENSION_WORD[tensionOf(x[x.length - 1] - x[0])]);
     case "size": return each((x) => String(x[x.length - 1] - x[0]));
+    // the triad in one hand of a polychord
+    case "upper": case "lower": return each((x, c) => {
+      const h = handsOf(x);
+      const t = h && triadOf(ask === "upper" ? h.high : h.low);
+      const p = t && r.chords[c].find((q) => mod12(midiOf(q)) === t.root);
+      return p && `${nameHeOf(p)}${t.q === "m" ? " מינור" : ""}`;
+    });
     // what was laid beside a triad that stands on the bass
     case "added": return each((x) => {
       const a = addedOf(x);

@@ -62,3 +62,10 @@ export function walkRoots(start: number, step: number, qs: Q[], n: number): { ro
 }
 /** How many notes two triads share. */
 export const shared = (a: SpelledPitch[], b: SpelledPitch[]) => a.filter((p) => b.some((q) => mod12(midiOf(p)) === mod12(midiOf(q)))).length;
+
+/** A chord in close position, the lowest note as near as it can be to a floor and not under it. */
+export function closeAbove(chord: SpelledPitch[], floor: number): SpelledPitch[] {
+  const at = (p: SpelledPitch, from: number) => [1, 2, 3, 4, 5, 6, 7].map((octave) => ({ ...p, octave })).find((x) => midiOf(x) >= from)!;
+  const low = chord.map((p) => at(p, floor)).sort((a, b) => midiOf(a) - midiOf(b))[0];
+  return [low, ...chord.map((p) => at(p, midiOf(low) + 1)).filter((p) => mod12(midiOf(p)) !== mod12(midiOf(low)))].sort((a, b) => midiOf(a) - midiOf(b));
+}

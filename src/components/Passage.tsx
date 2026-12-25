@@ -311,7 +311,8 @@ export function Passage(props: Props) {
           // the first signs of all stand clear of the clef
           const own = [n.p, ...(n.more ?? [])];
           const signs = own.filter((p) => p.alter !== signatureAlters(keySig)[p.letter] || own.some((q) => diaOf(q) === diaOf(p) && q.alter !== p.alter)).length;
-          need = Math.max(need, signs > 2 ? 8 + signs * 13 : signs ? 4 + signs * 7 : 0);
+          const step = own.some((p) => own.some((q) => diaOf(q) === diaOf(p) + 1));
+          need = Math.max(need, signs > 2 ? (step ? 20 : 4) + signs * 13 : signs ? (step ? 16 : 8) + signs * 7 : 0);
         }
         if (!n?.p || !barred || !props.tight) return;
         if (n.grace) need = Math.max(need, 16);
@@ -369,6 +370,8 @@ export function Passage(props: Props) {
     // a busy bar that would not fit the page is drawn smaller
     const busy = props.tight && barred && measures.some((m) => m.last - m.first >= 11);
     if (props.levelBeams || busy) scale = Math.max(busy ? 0.85 : 0.7, Math.min(scale, (cssWidth - 6) / Math.max(...measures.map((m, i) => X0 + (i ? begRest : begFirst) + natural(m) * SQUEEZE))));
+    // a lone chord in a narrow column keeps its distances and is drawn smaller
+    if (props.spaced && measures.length === 1) scale = Math.max(0.72, Math.min(scale, (cssWidth - 6) / (X0 + begFirst + natural(measures[0]))));
     const W = cssWidth / scale;
     const limit = W - 5;
     for (const m of measures) {
