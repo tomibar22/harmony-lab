@@ -46,16 +46,17 @@ function fromOnset(sound: AudioBuffer): AudioBuffer {
 }
 
 export function pianoVoice(keys: Keys): Tone.Sampler {
-  return new Tone.Sampler({ urls: keys, release: 0.9, curve: "exponential", volume: -2 });
+  return new Tone.Sampler({ urls: keys, release: 0.55, curve: "exponential", volume: -2 });
 }
 
-/** A small, dark room around the piano. */
+/** A small, quiet room around the piano. */
 export function pianoRoom(): Tone.Gain {
   const input = new Tone.Gain(1);
   const out = new Tone.Limiter(-1.5).toDestination();
   input.connect(out);
-  const walls = new Tone.Reverb({ decay: 1.8, preDelay: 0.015, wet: 1 });
-  input.chain(new Tone.Filter(1100, "lowpass"), walls, new Tone.Gain(0.3), out);
+  const walls = new Tone.Reverb({ decay: 1.3, preDelay: 0.015, wet: 1 });
+  // no lows in the room, or the deeper notes seem to resonate on their own
+  input.chain(new Tone.Filter(300, "highpass"), new Tone.Filter(2600, "lowpass"), walls, new Tone.Gain(0.26), out);
   return input;
 }
 
