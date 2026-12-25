@@ -921,3 +921,22 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .tc-degrees .odd { color: var(--ink-soft); border-style: dashed; }
 .tc-half { direction: rtl; text-align: right; margin: 0.9rem 0 0.35rem; font-size: 0.88rem; color: var(--ink-soft); }
 .tc-node text, .tc-piano span { direction: rtl; unicode-bidi: isolate; }
+.tc-wheel { width: 100%; max-width: 17rem; display: block; margin-inline: auto; touch-action: manipulation; }
+.tc-wheel .rim { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.tc-wheel .way { stroke: var(--gold); stroke-width: 2; opacity: 0.55; }
+.tc-wheel .way.on { stroke: var(--accent); opacity: 1; stroke-width: 3; }
+.tc-wheel .node circle { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+.tc-wheel .node text { font: 600 12.5px var(--font-body); fill: var(--ink-soft); direction: rtl; unicode-bidi: isolate; }
+.tc-wheel .node.in circle { fill: var(--gold-soft); stroke: var(--gold); }
+.tc-wheel .node.in text { fill: var(--ink); }
+.tc-wheel .node.also circle { stroke: var(--stable); stroke-width: 3; }
+.tc-wheel .node.on circle { fill: var(--accent); stroke: var(--accent); }
+.tc-wheel .node.on text { fill: var(--paper); }
+.tc-wheel [role="button"] { cursor: pointer; }
+.tc-wheel [role="button"]:focus-visible { outline: none; }
+.tc-wheel [role="button"]:focus-visible circle { stroke: var(--focus); stroke-width: 3.5; }
+.tc-duo { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1.2rem; align-items: center; margin-top: 1rem; }
+@media (max-width: 40rem) { .tc-duo { grid-template-columns: minmax(0, 1fr); } }
+.tc-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 0.8rem; }
+.tc-steps-more { display: inline-flex; gap: 0.3rem; margin-inline-start: 0.5rem; }
+.tc-steps .wb-chip:disabled { opacity: 0.35; }

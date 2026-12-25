@@ -49,9 +49,11 @@ export const TC_UNITS: TcUnitMeta[] = [
     workbook: lazy(() => import("./unit04/Workbook04").then((m) => ({ default: m.Workbook04 }))),
   },
   {
-    id: "05", num: 5, part: 2, ready: false,
+    id: "05", num: 5, part: 2, ready: true,
     title: "משולשים ומחזורי שורשים",
     blurb: "השורש זז בקווינטות, בטרצות או בסקונדות, גם מחוץ לסולם.",
+    component: lazy(() => import("./unit05/Unit05").then((m) => ({ default: m.Unit05 }))),
+    workbook: lazy(() => import("./unit05/Workbook05").then((m) => ({ default: m.Workbook05 }))),
   },
   {
     id: "06", num: 6, part: 2, ready: false,

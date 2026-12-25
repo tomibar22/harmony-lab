@@ -251,7 +251,7 @@ export function Passage(props: Props) {
           const dias = [n.p, ...(n.more ?? [])].map(diaOf);
           const [d, low] = [Math.max(...dias), Math.min(...dias)];
           const stem = n.dur >= 4 ? 0 : 33;
-          const dir = v.stem ?? (d >= (BOTTOM[staff] + TOP[staff]) / 2 ? -1 : 1);
+          const dir = v.stem ?? ((d + low) / 2 >= (BOTTOM[staff] + TOP[staff]) / 2 ? -1 : 1);
           const arc = props.tight && props.marks && n.tie && dir === -1 ? 9 : 0; // words stand clear of a tie
           const reach = (d - TOP[staff]) * 5 + (dir === 1 ? stem : 0) + 6 + arc;
           const above = n.trill || isTriplet(n.dur) || (vi === 0 && props.fermatas?.[cols[vi][ni]]);
