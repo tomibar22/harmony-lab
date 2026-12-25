@@ -1,0 +1,90 @@
+/** A passage written as text, and what sounds in every column of it. No UI here. */
+
+import { LessonExample, readExample } from "../../components/examples";
+import { PVoice, gridOf } from "../../components/Passage";
+import type { SeqEvent } from "../../engine/audio";
+import type { VoiceName } from "../../engine/voiceLeading";
+import { passageSeq } from "../../workbook/passage";
+import { SpelledPitch, keyOf, midiOf } from "../../workbook/pitch";
+import type { CellTone } from "../../components/Passage";
+
+/** Notation as in the lessons of the harmony book (see components/examples):
+ *  "h C5 D5~ | q D5+F5+A5 -". The signature is given in sharps. */
+export type Music = Pick<LessonExample, "meter" | "s" | "a" | "t" | "b" | "rn" | "words" | "brackets" | "excerpt" | "tight" | "clefs" | "fermatas" | "bpm"> & {
+  /** sharps of the signature, negative for flats */
+  sig?: number;
+  /** a meter for every bar, when they change */
+  meters?: [number, number][];
+  /** dynamics per column, "." where nothing changes: "p . . f" */
+  dyn?: string;
+  /** strokes of a drum-like layer instead of pitches */
+  beat?: true;
+};
+
+export type Read = {
+  names: VoiceName[];
+  voices: PVoice[];
+  tones: (CellTone | null)[][];
+  bars?: number[];
+  allBars: number[][];
+  onsets: number[];
+  cols: number[][];
+  /** every note sounding in a column, held ones included, from low to high */
+  chords: SpelledPitch[][];
+  /** the same, voice by voice: [voice][column] */
+  lines: (SpelledPitch | null)[][];
+};
+
+export const vexSig = (m: Pick<Music, "sig">) => keyOf(m.sig ?? 0, "major").vex;
+
+const READ = new WeakMap<Music, Read>();
+export function readMusic(m: Music): Read {
+  const old = READ.get(m);
+  if (old) return old;
+  const x = readExample({ ...m, key: ["דו", "major"], label: "" });
+  const { onsets, cols } = gridOf(x.voices, x.bars);
+  const soundsAt = (v: number, c: number) => {
+    let k = 0;
+    while (k + 1 < cols[v].length && cols[v][k + 1] <= c) k += 1;
+    return x.voices[v].notes[k];
+  };
+  const chords = onsets.map((_, c) =>
+    x.voices
+      .flatMap((_, v) => {
+        const n = soundsAt(v, c);
+        return n.p ? [n.p, ...(n.more ?? [])] : [];
+      })
+      .sort((p, q) => midiOf(p) - midiOf(q))
+  );
+  const lines = x.voices.map((_, v) => onsets.map((_, c) => soundsAt(v, c).p));
+  const read: Read = { ...x, onsets, cols, chords, lines };
+  READ.set(m, read);
+  return read;
+}
+
+const LOUD: Record<string, number> = { ppp: 0.28, pp: 0.36, p: 0.48, mp: 0.62, mf: 0.76, f: 0.92, ff: 1 };
+
+/** The sound of a passage. Thick chords are not louder than thin ones. */
+export function seqOf(m: Music, only?: number): SeqEvent[] {
+  const r = readMusic(m);
+  const voices = only === undefined ? r.voices : [r.voices[only]];
+  const thick = Math.max(1, ...r.chords.map((c) => c.length));
+  const scale = Math.sqrt(voices.length) / Math.sqrt(Math.max(2, thick) * 0.8);
+  const marks = m.dyn?.split(/\s+/).filter((t) => t !== "|");
+  let now = 0.8;
+  const level = r.onsets.map((_, c) => (now = LOUD[marks?.[c] ?? ""] ?? now));
+  const at = (t: number) => {
+    let c = 0;
+    while (c + 1 < r.onsets.length && r.onsets[c + 1] <= t + 1e-6) c += 1;
+    return level[c];
+  };
+  return passageSeq(voices, r.onsets).map((e) => (Array.isArray(e.midi) && !e.midi.length ? e : { ...e, vel: Math.min(1, (e.vel ?? 0.6) * scale * (marks ? at(e.time) / 0.8 : 1)), ...(m.beat && { perc: true }) }));
+}
+
+/** A chord on its own: "C3 G3 E4", one column, split between the two staves at middle C. */
+export function chordMusic(text: string | SpelledPitch[], sig = 0): Music {
+  const names = typeof text === "string" ? text.split(/\s+/) : text.map((p) => `${"CDEFGAB"[p.letter]}${p.alter > 0 ? "#".repeat(p.alter) : "b".repeat(-p.alter)}${p.octave}`);
+  const high = names.filter((n) => Number(n.slice(-1)) >= 4);
+  const low = names.filter((n) => Number(n.slice(-1)) < 4);
+  return { sig, ...(high.length && { s: `w ${high.join("+")}` }), ...(low.length && { b: `w ${low.join("+")}` }) };
+}

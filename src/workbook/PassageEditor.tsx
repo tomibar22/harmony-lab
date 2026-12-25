@@ -15,6 +15,8 @@ export type EditorVoice = {
   rests?: boolean[];
   /** ties[i]: note i is held into the next, once both are the same */
   ties?: boolean[];
+  /** more printed notes on the stem of a printed one: a chord that stays as it is */
+  more?: (SpelledPitch[] | undefined)[];
   /** staff positions the line may reach, as diatonic numbers */
   span: [number, number];
   /** where an opening note is suggested when there is nothing to follow */
@@ -119,7 +121,7 @@ export function PassageEditor({
       voices.map((v, vi) => ({
         staff: v.staff,
         stem: v.stem,
-        notes: v.durs.map((dur, i) => ({ p: notes[vi][i], dur, rest: v.rests?.[i], tie: v.ties?.[i] && sameNote(notes[vi][i], notes[vi][i + 1]) })),
+        notes: v.durs.map((dur, i) => ({ p: notes[vi][i], dur, rest: v.rests?.[i], ...(v.more?.[i] && { more: v.more[i] }), tie: v.ties?.[i] && sameNote(notes[vi][i], notes[vi][i + 1]) })),
       })),
     [voices, notes]
   );
@@ -272,7 +274,7 @@ export function PassageEditor({
       .filter(isOpen);
     if (!here.length) {
       setFocus({ voice: focus.voice, note: noteAt(focus.voice, c) });
-      const sounding = voices.map((_, vi) => notes[vi][noteAt(vi, c)]).filter((p): p is SpelledPitch => !!p);
+      const sounding = voices.flatMap((v, vi) => [notes[vi][noteAt(vi, c)], ...(v.more?.[noteAt(vi, c)] ?? [])]).filter((p): p is SpelledPitch => !!p);
       if (sounding.length) void playNote(sounding.map(midiOf));
       return;
     }

@@ -61,6 +61,8 @@ type Props = {
   /** a new signature from this measure on (counted from 0), which opens a line */
   keyChange?: { at: number; keySig: string };
   meter?: [number, number];
+  /** a meter for every measure, when they change; a new one is printed where it begins */
+  meters?: [number, number][];
   /** measure lengths in quarters; omit for unbarred notes */
   bars?: number[];
   /** roman numerals per column */
@@ -200,7 +202,7 @@ export function Passage(props: Props) {
   }, []);
 
   const sig = JSON.stringify([
-    voices, keySig, keyChange, meter, bars, props.numerals, props.numeralTones, props.numeralKeys, props.figures, props.degrees,
+    voices, keySig, keyChange, meter, props.meters, bars, props.numerals, props.numeralTones, props.numeralKeys, props.figures, props.degrees,
     props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas, props.roomy, props.tight, props.clefs, props.levelBeams, props.excerpt,
   ]);
 
@@ -328,8 +330,12 @@ export function Passage(props: Props) {
       return Math.max(props.tight ? (barred ? 28 : 23) : colWidth(durOf(c)), need) + next + (staves.some((st) => beside(c, st)) ? BESIDE + 6 : 0) + (twin ? (durOf(c) >= 4 ? 24 : 12) : 0);
     };
     // a grace note on the first beat stands between the barline and its note
+    const changes = (m: Grid["measures"][number]) => {
+      const i = measures.indexOf(m);
+      return !!props.meters && i > 0 && props.meters[i]?.join() !== props.meters[i - 1]?.join();
+    };
     const padOf = (m: Grid["measures"][number]) =>
-      pad + Math.max(voices.some((v, vi) => v.notes.some((n, ni) => n.grace && cols[vi][ni] === m.first)) ? 16 : 0, before(m.first));
+      pad + (changes(m) ? 24 : 0) + Math.max(voices.some((v, vi) => v.notes.some((n, ni) => n.grace && cols[vi][ni] === m.first)) ? 16 : 0, before(m.first));
     const natural = (m: Grid["measures"][number]) => {
       let w = padOf(m);
       for (let c = m.first; c <= m.last; c++) w += wide(c);
@@ -415,6 +421,7 @@ export function Passage(props: Props) {
             st.addKeySignature(sigOf(m));
             if (si === 0 && meter && barred) st.addTimeSignature(`${meter[0]}/${meter[1]}`);
           }
+          if (changes(m)) st.addTimeSignature(props.meters![measures.indexOf(m)].join("/"));
           const final = isLast && mi === sys.length - 1 && !props.excerpt;
           st.setBegBarType(1 + 6); // NONE: the previous measure drew the line
           st.setEndBarType(!barred && !final ? 7 : final ? 3 : 1);

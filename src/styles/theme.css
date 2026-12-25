@@ -126,6 +126,7 @@ button { font-family: var(--font-body); }
 }
 .cover:hover { transform: translateY(-4px); box-shadow: inset -7px 0 0 rgba(0, 0, 0, 0.16), var(--shadow-lift); }
 .cover-harmony { --cover: linear-gradient(150deg, #a9484b, #7f3040); }
+.cover-twentieth { --cover: linear-gradient(150deg, #4d6a94, #2c3f61); }
 .cover-counterpoint { --cover: linear-gradient(150deg, #37877a, #22594f); }
 .cover-title { font-family: var(--font-display); font-size: 1.55rem; line-height: 1.25; }
 .cover-notes { width: 100%; direction: ltr; }
@@ -850,3 +851,64 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .cp-plan button.on > :first-child { border-color: var(--gold); background: linear-gradient(var(--gold-soft), var(--gold-soft)), var(--card); }
 .cp-plan button.lit > :first-child { border-color: var(--stable); background: linear-gradient(var(--stable-soft), var(--stable-soft)), var(--card); }
 .cp-plan button small { font-size: 0.78rem; color: var(--ink-soft); direction: rtl; background: var(--paper); padding: 0 0.25rem; border-radius: 4px; }
+
+/* ---------- the twentieth century: tension, chords from the inside, keys to press ---------- */
+.tc-music .wb-solution-label { direction: rtl; }
+.tc-music + .cp-note { margin-top: 0.7rem; }
+.tc-about { direction: rtl; min-height: 1.6em; margin: 0.35rem 0 0; font-size: 0.92rem; color: var(--ink-soft); }
+.tc-curve { position: relative; margin: 0.6rem 0 0; direction: ltr; }
+.tc-curve svg { display: block; width: 100%; height: 5.4rem; margin-inline: auto; }
+.tc-curve path { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.tc-dots { position: absolute; inset: 0; margin-inline: auto; pointer-events: none; }
+.tc-dots button { position: absolute; width: 0.95rem; height: 0.95rem; padding: 0; transform: translate(-50%, -50%); border-radius: 50%; border: 2.5px solid var(--card); background: var(--gold); cursor: pointer; pointer-events: auto; transition: background 0.12s; }
+.tc-dots button::after { content: ""; position: absolute; inset: -0.7rem; }
+.tc-dots button.on { background: var(--accent); }
+.tc-pair { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.4fr); gap: 0.6rem 1.4rem; align-items: center; }
+@media (max-width: 640px) { .tc-pair { grid-template-columns: 1fr; } }
+.tc-xray { text-align: center; }
+.tc-xray svg { width: 100%; height: auto; }
+.tc-arc { cursor: pointer; transition: opacity 0.15s; outline: none; }
+.tc-arc path { fill: none; stroke-width: 3; stroke-linecap: round; }
+.tc-arc path.hit { stroke: transparent; stroke-width: 15; }
+.tc-arc.off { opacity: 0.22; }
+.tc-arc:hover path:not(.hit), .tc-arc:focus-visible path:not(.hit) { stroke-width: 5; }
+.tc-arc.open path:not(.hit) { stroke: var(--stable); }
+.tc-arc.soft path:not(.hit) { stroke: var(--stable); opacity: 0.5; }
+.tc-arc.fourth path:not(.hit) { stroke: var(--ink-soft); opacity: 0.65; }
+.tc-arc.mild path:not(.hit) { stroke: var(--gold); }
+.tc-arc.tritone path:not(.hit) { stroke: var(--accent); stroke-dasharray: 2 7; }
+.tc-arc.sharp path:not(.hit) { stroke: var(--accent); }
+.tc-node { cursor: pointer; }
+.tc-node circle { fill: var(--ink); }
+.tc-node text { font: 600 13px var(--font-body); fill: var(--ink); }
+.prose .tc-key, .tc-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 1rem; margin: 0.4rem 0 0; font-size: 0.84rem; color: var(--ink-soft); }
+.tc-chip::before { content: ""; display: inline-block; width: 1.1rem; height: 0; border-top: 3px solid var(--stable); margin-inline-end: 0.4rem; vertical-align: 0.25em; }
+.tc-chip.soft::before { opacity: 0.5; }
+.tc-chip.fourth::before { border-color: var(--ink-soft); }
+.tc-chip.mild::before { border-color: var(--gold); }
+.tc-chip.sharp::before { border-color: var(--accent); }
+.tc-chip.tritone::before { border-color: var(--accent); border-top-style: dotted; }
+.tc-built { min-height: 9.5rem; display: grid; align-items: center; max-width: 16rem; margin-inline: auto; }
+.tc-piano-room { overflow-x: auto; padding-bottom: 0.3rem; }
+.tc-piano { position: relative; height: 8.6rem; margin-inline: auto; }
+.tc-piano button { position: absolute; top: 0; padding: 0; border: 1px solid var(--notation); cursor: pointer; border-radius: 0 0 5px 5px; transition: background 0.12s; font-family: var(--font-body); }
+.tc-piano span { position: absolute; bottom: 0.35rem; inset-inline: 0; font-size: 0.72rem; font-weight: 700; color: var(--ink); }
+.tc-key-w { height: 100%; background: var(--card); }
+.tc-key-b { height: 62%; background: var(--ink); z-index: 1; }
+.tc-piano .tc-key-b span { color: var(--paper); font-size: 0.64rem; }
+.tc-key-w.on { background: color-mix(in srgb, var(--gold) 38%, var(--card)); }
+.tc-key-b.on { background: var(--gold); }
+.tc-key-w.given { background: color-mix(in srgb, var(--ink-soft) 30%, var(--card)); }
+.tc-key-b.given { background: var(--ink-soft); }
+.tc-key-w.ok { background: color-mix(in srgb, var(--stable) 40%, var(--card)); }
+.tc-key-b.ok { background: var(--stable); }
+.tc-key-w.bad { background: color-mix(in srgb, var(--accent) 35%, var(--card)); }
+.tc-key-b.bad { background: var(--accent); }
+.tc-key-w.soft { background: color-mix(in srgb, var(--stable) 16%, var(--card)); }
+.tc-key-b.soft { background: color-mix(in srgb, var(--stable) 60%, var(--ink)); }
+.tc-piano button:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; z-index: 2; }
+.tc-ladder { display: grid; gap: 0.35rem; }
+.tc-ladder > div { display: grid; grid-template-columns: 9.5rem 1fr; align-items: center; gap: 0.6rem; padding: 0.25rem 0.5rem; border-radius: 8px; font-size: 0.9rem; }
+.tc-ladder > div.on { background: var(--paper-deep); }
+.tc-ladder-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+@media (max-width: 480px) { .tc-ladder > div { grid-template-columns: 1fr; gap: 0.2rem; } }

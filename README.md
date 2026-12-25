@@ -3,6 +3,10 @@
 עיבוד עברי אינטראקטיבי, יחידה אחר יחידה, של המהלך הפדגוגי בספר
 *Harmony & Voice Leading* (אלדוול, שכטר וקדוולדר, מהדורה 5).
 
+באפליקציה יש שלושה ספרים, כל אחד עם מפת לימוד משלו: הרמוניה (`src/units`), קונטרפונקט
+(`src/counterpoint`, ‏[תוכנית](docs/counterpoint-plan.md)) והרמוניה של המאה העשרים
+(`src/twentieth`, ‏[תוכנית](docs/twentieth-plan.md)).
+
 ## What the tool teaches
 Classical tonal harmony from the ground up — keys, scales, scale degrees,
 stable vs. active tones, key signatures, minor forms, modes — as an

@@ -1,0 +1,125 @@
+import { ComponentType, lazy } from "react";
+
+/** The third book of the hub. It has its own units and addresses
+ *  (#/twentieth/01), so nothing here touches the other two. */
+export type TcUnitMeta = {
+  id: string;
+  num: number;
+  part: number;
+  title: string;
+  blurb: string;
+  ready: boolean;
+  component?: ComponentType;
+  workbook?: ComponentType;
+};
+
+export const TC_PARTS: { num: number; title: string; desc: string }[] = [
+  { num: 1, title: "חלק ראשון · החומרים", desc: "מרווחים וסולמות: ממה בונים, עוד לפני שיש אקורד." },
+  { num: 2, title: "חלק שני · האקורדים", desc: "טרצות, קוורטות, סקונדות, צלילים מוספים, פוליאקורדים ומראה." },
+  { num: 3, title: "חלק שלישי · המוזיקה", desc: "כיוון, זמן, קישוט, מרכז וסדרה: איך האקורדים הופכים ליצירה." },
+];
+
+export const TC_UNITS: TcUnitMeta[] = [
+  {
+    id: "01", num: 1, part: 1, ready: true,
+    title: "מרווחים ומתח",
+    blurb: "שישה סוגי מתח, ואיך פיזור ורגיסטר משנים את אותו אקורד.",
+    component: lazy(() => import("./unit01/Unit01").then((m) => ({ default: m.Unit01 }))),
+    workbook: lazy(() => import("./unit01/Workbook01").then((m) => ({ default: m.Workbook01 }))),
+  },
+  {
+    id: "02", num: 2, part: 1, ready: false,
+    title: "המודוסים",
+    blurb: "שבעה צבעים של אותו סולם: הצליל האופייני, האקורדים שלו וההשוואה ביניהם.",
+  },
+  {
+    id: "03", num: 3, part: 1, ready: false,
+    title: "סולמות סינתטיים",
+    blurb: "סולמות שבונים מטטראקורדים: הרמוני כפול, הונגרי, העיליים ואחרים.",
+  },
+  {
+    id: "04", num: 4, part: 1, ready: false,
+    title: "חמישה, שישה ושנים־עשר צלילים",
+    blurb: "פנטטוני, הקסטוני, טונים שלמים והסולם הכרומטי.",
+  },
+  {
+    id: "05", num: 5, part: 2, ready: false,
+    title: "משולשים ומחזורי שורשים",
+    blurb: "השורש זז בקווינטות, בטרצות או בסקונדות, גם מחוץ לסולם.",
+  },
+  {
+    id: "06", num: 6, part: 2, ready: false,
+    title: "ספטאקורדים ונונאקורדים",
+    blurb: "שבעה סוגי ספטימה ושנים־עשר סוגי נונה, בלי חובה לפתור.",
+  },
+  {
+    id: "07", num: 7, part: 2, ready: false,
+    title: "אקורדי 11, 13 ומעלה",
+    blurb: "ערימות גבוהות של טרצות: מה משמיטים, ואיך שומרים על בהירות.",
+  },
+  {
+    id: "08", num: 8, part: 2, ready: false,
+    title: "אקורדים בקוורטות",
+    blurb: "בלי שורש ובלי טרצה: צליל פתוח שיכול ללכת לכל מקום.",
+  },
+  {
+    id: "09", num: 9, part: 2, ready: false,
+    title: "אקורדים עם צלילים מוספים",
+    blurb: "משולש מוכר, ולידו עוד צליל. התפקיד נשאר, הצבע משתנה.",
+  },
+  {
+    id: "10", num: 10, part: 2, ready: false,
+    title: "סקונדות וקלאסטרים",
+    blurb: "אקורדים צפופים, פיזור שלהם, וגושי צליל שזזים כגוף אחד.",
+  },
+  {
+    id: "11", num: 11, part: 2, ready: false,
+    title: "פוליאקורדים",
+    blurb: "שני אקורדים מוכרים שנשמעים יחד, כל אחד במקום משלו.",
+  },
+  {
+    id: "12", num: 12, part: 2, ready: false,
+    title: "אקורדים מעורבים ומראה",
+    blurb: "מרווחים שונים באותו אקורד, וכתיבה שבה כל קול רואה את היפוכו.",
+  },
+  {
+    id: "13", num: 13, part: 3, ready: false,
+    title: "כיוון הרמוני",
+    blurb: "מה דוחף אקורד הלאה: שורשים, קולות חיצוניים ומתח יחסי.",
+  },
+  {
+    id: "14", num: 14, part: 3, ready: false,
+    title: "הרמוניה מקבילה וקדנצות",
+    blurb: "אקורד שנע כמו קו אחד, וסיומים בלי הדומיננטה הרגילה.",
+  },
+  {
+    id: "15", num: 15, part: 3, ready: false,
+    title: "זמן ודינמיקה",
+    blurb: "קצב הרמוני, משקלים מתחלפים, שכבות של משקל והרמוניה כמו כלי הקשה.",
+  },
+  {
+    id: "16", num: 16, part: 3, ready: false,
+    title: "קישוט והתמרה",
+    blurb: "צלילים ואקורדים מקשטים, אוסטינטו, והארכה של רעיון קטן.",
+  },
+  {
+    id: "17", num: 17, part: 3, ready: false,
+    title: "מרכז ומודולציה",
+    blurb: "איך מרגישים בית בלי סולם אחד, ואיך עוברים למרכז אחר.",
+  },
+  {
+    id: "18", num: 18, part: 3, ready: false,
+    title: "פוליטונליות",
+    blurb: "שני מרכזים בבת אחת: מרווח ביניהם, הפרדה והתכנסות.",
+  },
+  {
+    id: "19", num: 19, part: 3, ready: false,
+    title: "אטונליות וסדרה",
+    blurb: "שנים־עשר צלילים שווים, ארבע צורות של שורה, והרמוניה שנולדת ממנה.",
+  },
+  {
+    id: "20", num: 20, part: 3, ready: false,
+    title: "סינתזה",
+    blurb: "איך עוברים ממרקם למרקם בלי תפר, ואיך הרמוניה בונה צורה.",
+  },
+];

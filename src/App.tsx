@@ -1,6 +1,7 @@
 import { ReactNode, Suspense, useEffect, useState } from "react";
 import { PARTS, UNITS } from "./units/registry";
 import { CP_PARTS, CP_UNITS } from "./counterpoint/registry";
+import { TC_PARTS, TC_UNITS } from "./twentieth/registry";
 import { TOOLS } from "./tools/registry";
 import { FigText } from "./components/ui";
 
@@ -86,6 +87,7 @@ const BOOKS = {
     href: "#/harmony",
     unitHref: "#/unit/",
     title: "הרמוניה והולכת קולות",
+    link: "ספר ההרמוניה",
     cover: [[34, 1], [34, 3], [34, 5], [84, 2], [84, 4], [84, 7], [134, 0], [134, 4], [134, 6], [184, 1], [184, 3], [184, 8]] as [number, number][],
     parts: PARTS,
     units: UNITS,
@@ -97,12 +99,25 @@ const BOOKS = {
     href: "#/counterpoint",
     unitHref: "#/counterpoint/",
     title: "קונטרפונקט",
+    link: "ספר הקונטרפונקט",
     cover: [[30, 7], [62, 6], [94, 8], [126, 7], [158, 5], [190, 7], [30, 0], [62, 1], [94, -1], [126, 2], [158, 3], [190, 0]] as [number, number][],
     parts: CP_PARTS,
     units: CP_UNITS,
     source: "Counterpoint in Composition",
     edition: "",
     subject: "בקונטרפונקט",
+  },
+  twentieth: {
+    href: "#/twentieth",
+    unitHref: "#/twentieth/",
+    title: "הרמוניה של המאה העשרים",
+    link: "ספר המאה העשרים",
+    cover: [[34, -1], [34, 2], [34, 5], [34, 8], [84, 0], [84, 1], [97, 2], [97, 7], [140, 3], [186, -1], [186, 1], [186, 3], [186, 5], [186, 7]] as [number, number][],
+    parts: TC_PARTS,
+    units: TC_UNITS,
+    source: "Twentieth-Century Harmony",
+    edition: "",
+    subject: "בהרמוניה של המאה העשרים",
   },
 };
 type Book = (typeof BOOKS)[keyof typeof BOOKS];
@@ -200,12 +215,14 @@ function BookPage({ book }: { book: Book }) {
 export default function App() {
   const route = useHashRoute();
   const { theme, cycle } = useTheme();
-  const unitMatch = route.match(/^#\/(unit|counterpoint)\/(\d+)(\/workbook)?/);
+  const unitMatch = route.match(/^#\/(unit|counterpoint|twentieth)\/(\d+)(\/workbook)?/);
   const book: Book | undefined = /^#\/(unit|harmony)\b/.test(route)
     ? BOOKS.harmony
     : /^#\/counterpoint\b/.test(route)
       ? BOOKS.counterpoint
-      : undefined;
+      : /^#\/twentieth\b/.test(route)
+        ? BOOKS.twentieth
+        : undefined;
   // compare numerically so a typed "#/unit/8" matches the zero-padded id "08"
   const unit = unitMatch
     ? book?.units.find((u) => Number(u.id) === Number(unitMatch[2]) && u.ready)
@@ -230,7 +247,7 @@ export default function App() {
         )}
         {unit && book && (
           <a className="book-link" href={book.href}>
-            {book === BOOKS.harmony ? "ספר ההרמוניה" : "ספר הקונטרפונקט"}
+            {book.link}
           </a>
         )}
         <span className="spacer" />

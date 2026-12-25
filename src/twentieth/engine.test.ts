@@ -1,0 +1,99 @@
+import { describe, expect, it } from "vitest";
+import { midiOf, nameHeOf } from "../workbook/pitch";
+import { note } from "../workbook/notes";
+import { familyOf, fourthsOf, secondsOf, seventhOf, stacksOf, tensionLevel, tensionOf, triadOf } from "./engine/sonority";
+import { isKind, rootOf } from "./engine/kinds";
+import { MODES, SCALES, ScaleId, primaries, scaleTriads, signatureOf, spell } from "./engine/scales";
+import { formOf, isRow, reflectSpelled, rowPcs } from "./engine/rows";
+import { describe as say } from "./engine/describe";
+
+const m = (t: string) => t.split(" ").map((x) => midiOf(note(x)));
+
+describe("tension", () => {
+  it("keeps an interval and its inversion in one class", () => {
+    for (let i = 1; i < 12; i++) if (i !== 5 && i !== 7) expect(tensionOf(i)).toBe(tensionOf(12 - i));
+  });
+  it("softens a chord that is spread", () => {
+    expect(tensionLevel(m("C3 B3 E4 D5"))).toBeLessThan(tensionLevel(m("B3 C4 D4 E4")));
+    expect(tensionLevel(m("C4 G4 C5"))).toBe(0);
+  });
+});
+
+describe("chords", () => {
+  it("knows how a chord is built", () => {
+    expect(triadOf(m("E3 G3 C4"))).toEqual({ root: 0, q: "M" });
+    expect(seventhOf(m("G3 B3 D4 F4"))?.q).toBe("7");
+    expect(familyOf(m("C4 F4 Bb4"))).toBe("fourths");
+    expect(fourthsOf(m("C4 F#4 B4"))?.form).toBe("AP");
+    expect(fourthsOf(m("C4 F4 B4"))?.form).toBe("PA");
+    expect(secondsOf(m("C4 D4 E4"))?.form).toBe("MM");
+    expect(isKind(m("C4 E4 G4 A4"), "add6")).toBe(true);
+    expect(isKind(m("A3 C4 E4 G4"), "add6")).toBe(false);
+    expect(isKind(m("C3 E3 G3 F#4 A#4 C#5"), "poly")).toBe(true);
+    expect(isKind(m("D4 E4 F4"), "Mmm")).toBe(true);
+    expect(rootOf(m("B3 D4 G4"))).toBe(7);
+  });
+  it("finds seven sorts of seventh chord and twelve of ninth chord by stacking thirds", () => {
+    const pile = (n: number): number[][] => (n === 0 ? [[]] : pile(n - 1).flatMap((x) => [[...x, 3], [...x, 4]]));
+    const real = (steps: number[]) => { let t = 0; const at = [0, ...steps.map((s) => (t += s))]; return new Set(at.map((x) => x % 12)).size === at.length; };
+    const sevenths = pile(3).filter(real);
+    expect(sevenths.length).toBe(7);
+    const ninths = pile(4).filter(real).filter((s) => sevenths.some((x) => x.join() === s.slice(0, 3).join()));
+    expect(ninths.length).toBe(12);
+  });
+  it("describes them in one line", () => {
+    const d = (t: string) => say(t.split(" ").map(note));
+    expect(d("C4 E4 G4")).toBe("משולש מז'ורי על דו");
+    expect(d("G3 D4 F4 B4")).toBe("ספטאקורד דומיננטי על סול");
+    expect(d("D3 G3 C4 F4")).toBe("שלוש קוורטות זכות מרה");
+    expect(d("C4 G4")).toBe("קווינטה זכה: קונסוננס פתוח");
+    expect(d("C3 E3 G3 F#4 A#4 C#5")).toBe("שני משולשים: דו מז'ורי ומעליו פה♯ מז'ורי");
+  });
+});
+
+describe("scales", () => {
+  it("spells every scale with letters that go up", () => {
+    for (const id of Object.keys(SCALES) as ScaleId[]) {
+      const s = spell("C4", id);
+      expect(s.length).toBe(SCALES[id].semis.length);
+      s.forEach((p, i) => expect(midiOf(p) - 60).toBe(SCALES[id].semis[i]));
+      for (const p of s) expect(Math.abs(p.alter)).toBeLessThanOrEqual(1);
+    }
+  });
+  it("orders the modes from the brightest to the darkest", () => {
+    const sum = MODES.map((id) => SCALES[id].semis.reduce((a, b) => a + b, 0));
+    for (let i = 1; i < sum.length; i++) expect(sum[i]).toBe(sum[i - 1] - 1);
+  });
+  it("finds the two chords that give a mode away, and its diminished chord", () => {
+    expect(primaries("lydian")).toEqual({ main: [2, 7], dim: 4 });
+    expect(primaries("mixolydian")).toEqual({ main: [5, 7], dim: 3 });
+    expect(primaries("dorian")).toEqual({ main: [2, 4], dim: 6 });
+    expect(primaries("phrygian")).toEqual({ main: [2, 7], dim: 5 });
+  });
+  it("prints the signature of a mode", () => {
+    expect(signatureOf(note("D4"), "dorian")).toBe(0);
+    expect(signatureOf(note("F4"), "lydian")).toBe(0);
+    expect(signatureOf(note("E4"), "phrygian")).toBe(0);
+    expect(signatureOf(note("G4"), "dorian")).toBe(-1);
+    expect(signatureOf(note("A4"), "mixolydian")).toBe(2);
+  });
+  it("gives the triads of the double harmonic scale", () => {
+    expect(scaleTriads("C4", "doubleHarmonic").map((t) => t.q).slice(0, 2)).toEqual(["M", "M"]);
+  });
+});
+
+describe("rows and mirrors", () => {
+  const berg = rowPcs("G Bb D F# A C E G# B C# D# F");
+  it("holds twelve notes in every form", () => {
+    for (const f of ["O", "R", "I", "RI"] as const) expect(isRow(formOf(berg, f, 3))).toBe(true);
+    expect(formOf(berg, "I")[1]).toBe(4);
+    expect(formOf(berg, "R")[11]).toBe(7);
+  });
+  it("mirrors spelled notes round an axis", () => {
+    const f = (t: string) => { const p = reflectSpelled(note(t), note("D4")); return `${nameHeOf(p)}${p.octave}`; };
+    expect(f("E4")).toBe("דו4");
+    expect(f("F#4")).toBe("סי♭3");
+    expect(f("A4")).toBe("סול3");
+  });
+  it("piles whole-tone chords from any note", () => expect(stacksOf(m("C4 D4 E4"), [2]).length).toBe(1));
+});
