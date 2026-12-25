@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Formatter, Renderer, Stave, StaveConnector, StaveNote, Voice } from "vexflow";
 import { playNote, SeqEvent } from "../engine/audio";
-import { addAccidentals, cssVar, elementOf, useThemeVersion } from "./engraveBase";
+import { addAccidentals, cssVar, elementOf, fitWidth, useRoom, useThemeVersion } from "./engraveBase";
 import { drawNumeral } from "./engraveText";
 
 /** One four-voice chord: [VexFlow key, midi] per voice. */
@@ -14,6 +14,8 @@ export const chordSeq = (chords: Satb[], durBeats = 1.4): SeqEvent[] =>
     dur: durBeats * 1.04,
     idx: i,
   }));
+
+const hasSign = (c: Satb) => [c.s, c.a, c.t, c.b].some(([key]) => key.length > 3);
 
 /** SATB on a joined grand staff: soprano+alto in treble, tenor+bass in bass,
  *  braced together and formatted as one system so the voices line up vertically -
@@ -39,13 +41,14 @@ export function SatbScores({
   const upperEls = useRef<(SVGGElement | null)[]>([]);
   const lowerEls = useRef<(SVGGElement | null)[]>([]);
   const themeVersion = useThemeVersion();
+  const room = useRoom(ref);
+  const w = fitWidth(width ?? Math.max(300, 90 + chords.length * 58), room, (keySig ? 104 : 74) + chords.reduce((sum, c) => sum + (hasSign(c) ? 44 : 36), 0));
 
   useEffect(() => {
     const host = ref.current;
     if (!host) return;
     host.innerHTML = "";
 
-    const w = width ?? Math.max(300, 90 + chords.length * 58);
     const upperY = 38;
     // staves start at x=16 so the brace (drawn to their left) isn't clipped
     const engrave = (lowerY: number) => {
@@ -157,7 +160,7 @@ export function SatbScores({
     svg.setAttribute("viewBox", `0 ${top} ${w} ${bottom - top}`);
     svg.setAttribute("width", String(w));
     svg.setAttribute("height", String(bottom - top));
-  }, [chords, marks, width, label, accidentalKey, keySig, themeVersion]);
+  }, [chords, marks, w, label, accidentalKey, keySig, themeVersion]);
 
   // playback highlight: gold on the active chord's notes in both staves
   useEffect(() => {

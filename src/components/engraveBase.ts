@@ -1,6 +1,6 @@
 /** What every engraver shares: theme colours, key signatures, accidentals. */
 
-import { useEffect, useState } from "react";
+import { RefObject, useEffect, useLayoutEffect, useState } from "react";
 import { Accidental, StaveNote } from "vexflow";
 
 export function cssVar(name: string): string {
@@ -23,6 +23,29 @@ export function useThemeVersion(): number {
   }, []);
   return v;
 }
+
+/** The width an engraving's box offers, or 0 before it is known. */
+export function useRoom(ref: RefObject<HTMLElement | null>): number {
+  const [room, setRoom] = useState(0);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const w = Math.floor(el.clientWidth);
+      if (w > 0) setRoom(w);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref]);
+  return room;
+}
+
+/** On a phone, set the notes closer together before shrinking them: the width
+ *  asked for, down to the room there is, but never tighter than `least`. */
+export const fitWidth = (asked: number, room: number, least: number) =>
+  room > 0 && room < asked ? Math.min(asked, Math.max(room, least)) : asked;
 
 const SHARP_ORDER = [3, 0, 4, 1, 5, 2, 6];
 const MAJOR_SHARPS: Record<string, number> = {

@@ -1,7 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { BarNote, Barline, Beam, Dot, Formatter, Renderer, Stave, StaveNote, StaveTie, Voice } from "vexflow";
 import { playNote } from "../engine/audio";
-import { addAccidentals, cssVar, elementOf, useThemeVersion } from "./engraveBase";
+import { addAccidentals, cssVar, elementOf, fitWidth, useRoom, useThemeVersion } from "./engraveBase";
 import { drawDegree, drawFigures, drawNumeral, drawWord } from "./engraveText";
 
 export type ScoreNote = {
@@ -32,10 +32,68 @@ type Props = {
   ariaLabel?: string;
 };
 
+type LineProps = Props & { opens?: boolean };
+
+/** The narrowest a staff can be set: room for the notes, and for the words under
+ *  them (which may take two rows) and over them. */
+function leastWidth(notes: ScoreNote[], lead: number): number {
+  const sum = (f: (n: ScoreNote) => number) => notes.reduce((t, n) => t + f(n), 0);
+  const heads = sum((n) => (n.bar ? 14 : /[♯♭#b]/.test(n.keys.map((k) => k.slice(1)).join("")) ? 38 : n.duration && n.duration !== "w" ? 24 : 28));
+  const subs = sum((n) => (n.sub ? n.sub.length * 6.4 + 10 : 0)) / 1.8;
+  const marks = sum((n) => (n.mark ? n.mark.length * 8 + 10 : 0));
+  return Math.ceil(lead + Math.max(heads, subs, marks));
+}
+
 /** marks that name a chord or a beat stand in one row; P, N, AP… hug their note */
 const ROW_MARK = /^([IVXivx♭♯°]|It|Ger|Fr|CT|A6)|[\u0590-\u05ff]/;
 
-export function Score({
+const leadOf = (keySig?: string, timeSig?: string) => 62 + (keySig ? 30 : 0) + (timeSig ? 24 : 0);
+
+/** Whole measures gathered into lines that fit the room, as [from, to) pairs. */
+function breakLines(notes: ScoreNote[], room: number, keySig?: string, timeSig?: string): [number, number][] {
+  const lines: [number, number][] = [];
+  let from = 0;
+  let to = 0;
+  for (let i = 0; i <= notes.length; i++) {
+    if (i < notes.length && !notes[i].bar) continue;
+    if (to > from && leastWidth(notes.slice(from, i), leadOf(keySig, from === 0 ? timeSig : undefined)) > room && !notes[to - 1].tie) {
+      lines.push([from, to]);
+      from = to + 1;
+    }
+    to = i;
+  }
+  if (from < notes.length) lines.push([from, notes.length]);
+  return lines;
+}
+
+/** A line of music. On a phone a metred line that would have to be shrunk is
+ *  broken at its barlines instead. */
+export function Score(props: Props) {
+  const { notes, keySig, timeSig, highlightIndex = null } = props;
+  const box = useRef<HTMLDivElement>(null);
+  const room = useRoom(box);
+  const tight = room > 0 && !!timeSig && notes.some((n) => n.bar) && leastWidth(notes, leadOf(keySig, timeSig)) > room * 1.15;
+  const lines = useMemo(
+    () => (tight ? breakLines(notes, room, keySig, timeSig) : [[0, notes.length] as [number, number]]).map(([a, b]) => ({ a, b, notes: a === 0 && b === notes.length ? notes : notes.slice(a, b) })),
+    [notes, room, keySig, timeSig, tight]
+  );
+  return (
+    <div ref={box}>
+      {lines.map((l, i) => (
+        <ScoreLine
+          key={l.a}
+          {...props}
+          notes={l.notes}
+          width={lines.length > 1 ? room : props.width}
+          opens={i === 0}
+          highlightIndex={highlightIndex !== null && highlightIndex >= l.a && highlightIndex < l.b ? highlightIndex - l.a : null}
+        />
+      ))}
+    </div>
+  );
+}
+
+function ScoreLine({
   notes,
   clef = "treble",
   keySig,
@@ -46,18 +104,20 @@ export function Score({
   clickable = true,
   highlightIndex = null,
   ariaLabel,
-}: Props) {
+  opens = true,
+}: LineProps) {
   const ref = useRef<HTMLDivElement>(null);
   const noteEls = useRef<(SVGGElement | null)[]>([]);
   const themeVersion = useThemeVersion();
+  const room = useRoom(ref);
+  const asked = width ?? Math.max(300, 90 + notes.length * 58);
+  const w = fitWidth(asked, room, leastWidth(notes, leadOf(keySig, timeSig)));
 
   // engrave
   useEffect(() => {
     const host = ref.current;
     if (!host) return;
     host.innerHTML = "";
-
-    const w = width ?? Math.max(300, 90 + notes.length * 58);
 
     const renderer = new Renderer(host, Renderer.Backends.SVG);
     renderer.resize(w, 240); // trimmed below, once the content is known
@@ -66,7 +126,7 @@ export function Score({
     const stave = new Stave(4, 32, w - 10);
     stave.addClef(clef);
     if (keySig) stave.addKeySignature(keySig);
-    if (timeSig) stave.addTimeSignature(timeSig);
+    if (timeSig && opens) stave.addTimeSignature(timeSig);
     // a staff without a metre is a diagram, not a measure: no closing barline
     stave.setBegBarType(Barline.type.NONE);
     stave.setEndBarType(timeSig ? Barline.type.SINGLE : Barline.type.NONE);
@@ -83,6 +143,10 @@ export function Score({
       svg.setAttribute("stroke", notation0);
       if (ariaLabel) svg.setAttribute("aria-label", ariaLabel);
       noteEls.current = [];
+      const y = stave.getYForLine(0) - 24;
+      const h = stave.getYForLine(4) + 24 - y;
+      renderer.resize(w, h);
+      svg.setAttribute("viewBox", `0 ${y} ${w} ${h}`);
       return;
     }
 
@@ -196,7 +260,7 @@ export function Score({
     // content extent tracking so the SVG can be trimmed to what was engraved -
     // the fixed canvas left a large blank band above and below the staff
     let extTop = Math.min(staffTop - 14, ...noteTops.map((y) => y - 4));
-    let extBottom = Math.max(staffBottom + 14, ...noteBottoms.map((y) => y + 4));
+    let extBottom = Math.max(staffBottom + 20, ...noteBottoms.map((y) => y + 4));
     const subs: { x: number; text: string }[] = [];
     const ink = cssVar("--ink");
     const rows = Math.max(0, ...notes.map((n) => n.fig?.split("/").length ?? 0));
@@ -223,25 +287,23 @@ export function Score({
       if (n.sub) subs.push({ x, text: n.sub });
     });
 
-    // words flow below everything else; when neighbours would overlap they
-    // alternate between two rows, and none may leave the page
+    // words flow below everything else; a word that would run into its
+    // neighbour takes the next row down, and none may leave the page
     if (subs.length) {
       const soft = cssVar("--ink-soft");
       const base = extBottom + 13;
-      const drawn = subs.map(({ x, text }) => ({ x, el: drawWord(svg, text, x, base, soft, 12.5) }));
-      const half = drawn.map(({ el }) => el.getComputedTextLength() / 2);
-      const xs = drawn.map(({ x }, i) => Math.min(w - 3 - half[i], Math.max(3 + half[i], x)));
-      const crowded = xs.some((x, i) => i > 0 && x - half[i] < xs[i - 1] + half[i - 1] + 7);
-      const ends = [-Infinity, -Infinity];
-      let low = false;
-      drawn.forEach(({ el }, i) => {
-        const row = crowded && xs[i] - half[i] < ends[0] + 7 ? 1 : 0;
-        low ||= row === 1;
-        ends[row] = xs[i] + half[i];
-        el.setAttribute("x", String(xs[i]));
+      const ends: number[] = [];
+      subs.forEach(({ x, text }) => {
+        const el = drawWord(svg, text, x, base, soft, 12.5);
+        const half = el.getComputedTextLength() / 2;
+        const at = Math.min(w - 3 - half, Math.max(3 + half, x));
+        let row = ends.findIndex((end) => at - half >= end + 7);
+        if (row < 0) row = ends.length;
+        ends[row] = at + half;
+        el.setAttribute("x", String(at));
         el.setAttribute("y", String(base + row * 16));
       });
-      extBottom = base + (low ? 16 : 0) + 5;
+      extBottom = base + (ends.length - 1) * 16 + 5;
     }
 
     // trim the canvas to the engraved content - no dead space above or below
@@ -251,7 +313,7 @@ export function Score({
     svg.setAttribute("viewBox", `0 ${top} ${w} ${bottom - top}`);
     svg.setAttribute("width", String(w));
     svg.setAttribute("height", String(bottom - top));
-  }, [notes, clef, keySig, timeSig, even, accidentalKey, width, clickable, ariaLabel, themeVersion]);
+  }, [notes, clef, keySig, timeSig, even, accidentalKey, w, clickable, ariaLabel, opens, themeVersion]);
 
   // playback highlight (group-level fill/stroke override, restoring the kind colour)
   useEffect(() => {
