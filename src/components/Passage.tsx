@@ -263,7 +263,10 @@ export function Passage(props: Props) {
           const dias = [n.p, ...(n.more ?? [])].map(diaOf);
           const [d, low] = [Math.max(...dias), Math.min(...dias)];
           const stem = n.dur >= 4 ? 0 : 33;
-          const dir = v.stem ?? ((d + low) / 2 >= (BOTTOM[staff] + TOP[staff]) / 2 ? -1 : 1);
+          const own = (x: typeof n) => { const y = [x.p!, ...(x.more ?? [])].map(diaOf); return (Math.max(...y) + Math.min(...y)) / 2 >= (BOTTOM[staff] + TOP[staff]) / 2 ? -1 : 1; };
+          // a high note under a beam goes with its lower neighbours, stem up
+          const beamed = props.spaced && n.dur < 1 && v.notes.slice(Math.max(0, ni - 3), ni + 4).some((x) => x.p && x.dur < 1 && own(x) === 1);
+          const dir = v.stem ?? (beamed ? 1 : own(n));
           const arc = dir === -1 && ((props.tight && props.marks && n.tie) || (props.spaced && (n.tie || v.notes[ni - 1]?.tie))) ? 9 : 0; // words stand clear of a tie
           const reach = (d - TOP[staff]) * 5 + (dir === 1 ? stem : 0) + 6 + arc;
           const above = n.trill || isTriplet(n.dur) || (vi === 0 && (props.fermatas?.[cols[vi][ni]] || props.accents?.[cols[vi][ni]]));

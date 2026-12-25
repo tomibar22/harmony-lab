@@ -3,7 +3,7 @@
 import type { VoiceName } from "../../engine/voiceLeading";
 import type { Notes } from "../../workbook/PassageEditor";
 import { SpelledPitch, midiOf, nameHeOf } from "../../workbook/pitch";
-import { Fn, TIE_HE, fnOf, tieOf } from "../engine/axis";
+import { Fn, TIE_HE, Tie, fnOf, tieOf } from "../engine/axis";
 import { greekOf } from "../engine/greek";
 import { Kind, centreOf, handsOf, isKind, rootOf } from "../engine/kinds";
 import { Music, readMusic } from "../engine/music";
@@ -28,7 +28,7 @@ export type Ask =
   | { given: (string | null)[] };
 /** Name every chord, or every step between two. */
 export type LabelItem = Music & Named & { kind: "label"; prompt: string; ask: Ask; palette: string[]; fixed?: number[]; why: string };
-export type Find = { is: Kind } | { out: [string, ScaleId] } | { tell: [string, ScaleId] } | { cycle: Cycle } | { holds: Tension } | { ornament: true } | { cross: true } | { fn: [string, Fn] } | { step: number[] } | { cols: number[] };
+export type Find = { is: Kind } | { out: [string, ScaleId] } | { tell: [string, ScaleId] } | { cycle: Cycle } | { holds: Tension } | { ornament: true } | { cross: true } | { fn: [string, Fn] } | { step: number[] } | { tie: Tie } | { cols: number[] };
 export type TapItem = Music & Named & { kind: "tap"; prompt: string; find: Find; why: string };
 export type HuntItem = Music & Named & { kind: "hunt"; /** what the passage set out to do */ prompt: string; want: Want[]; plant: RuleId | null; fix?: Pick<Music, "s" | "a" | "t" | "b">; why: string };
 export type EarItem = Music & { kind: "ear"; prompt: string; options: string[]; answer: number; why: string; scores?: Music[]; is?: Want[] };
@@ -106,6 +106,7 @@ export function tapAnswer(it: TapItem): number[] {
   const at = (ok: (x: number[], c: number) => boolean) => m.flatMap((x, c) => (x.length && ok(x, c) ? [c] : []));
   if ("is" in f) return at((x) => isKind(x, f.is));
   if ("fn" in f) { const home = mod12(midiOf(note(`${f.fn[0]}4`))); return at((x) => { const c = centreOf(x); return c !== null && fnOf(c, home) === f.fn[1]; }); }
+  if ("tie" in f) return at((x, c) => { const [a, b] = [c ? centreOf(m[c - 1]) : null, centreOf(x)]; return a !== null && b !== null && tieOf(a, b) === f.tie; });
   if ("step" in f) return at((x, c) => c > 0 && m[c - 1].length > 0 && f.step.includes(Math.abs(x[x.length - 1] - m[c - 1][m[c - 1].length - 1])));
   if ("holds" in f) return at((x) => pairsOf(x).some((p) => p.tension === f.holds));
   const fresh = (c: number) => r.voices.flatMap((v, vi) => { const n = v.notes[r.cols[vi].indexOf(c)]; return n?.p ? [n.p, ...(n.more ?? [])].map((p) => mod12(midiOf(p))) : []; });

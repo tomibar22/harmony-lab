@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { FORMS, PHI, SECTIONS, heights, rowsOf, wave } from "./engine/golden";
 import { note } from "../workbook/notes";
 import { midiOf } from "../workbook/pitch";
 import { axisOf, fnOf, tieOf } from "../twentieth/engine/axis";
@@ -65,5 +66,28 @@ describe("the new rules", () => {
     const up = "q C4 D4 E4 F4 G4 C5 G4 E4";
     expect(checkRule({ s: up }, { rule: "golden", sign: "+" })).toEqual([]);
     expect(checkRule({ s: up }, { rule: "golden", sign: "-" }).length).toBe(1);
+  });
+});
+
+describe("the golden section", () => {
+  it("cuts what rises long first, and what falls short first", () => {
+    expect(wave(34, 2).parts!.map((p) => [p.len, p.parts!.map((q) => q.len)])).toEqual([[21, [13, 8]], [13, [5, 8]]]);
+    expect(wave(21, 1, "-").parts!.map((p) => p.len)).toEqual([8, 13]);
+  });
+  it("fills every row of the ruler", () => {
+    for (const f of [...FORMS, ...SECTIONS]) for (const row of rowsOf(f.part)) expect(row.reduce((a, x) => a + x.len, 0), f.label).toBe(f.part.len);
+  });
+  it("puts the summit of a wave at the cut", () => {
+    for (const n of [13, 21, 34]) for (const sign of ["+", "-"] as const) {
+      const w = wave(n, 2, sign);
+      const h = heights(w, 11);
+      expect(h).toHaveLength(n);
+      expect(h.indexOf(11)).toBe(w.parts![0].len);
+      expect(h.filter((x) => x === 11)).toHaveLength(1);
+      expect(Math.min(...h)).toBeGreaterThanOrEqual(0);
+    }
+  });
+  it("finds the events of the real works within a bar of the section", () => {
+    for (const f of SECTIONS) expect(Math.abs(f.event!.at - f.part.len * PHI), f.label).toBeLessThan(1);
   });
 });

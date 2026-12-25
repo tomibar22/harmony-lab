@@ -941,7 +941,7 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .tc-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 0.8rem; }
 .tc-steps-more { display: inline-flex; gap: 0.3rem; margin-inline-start: 0.5rem; }
 .tc-steps .wb-chip:disabled, .tc-acts .wb-chip:disabled { opacity: 0.35; }
-.tc-acts { margin-top: 0.9rem; }
+.tc-acts { margin-top: 0.9rem; direction: rtl; }
 .tc-beats { display: flex; gap: 0.35rem; margin: 1.1rem 0; }
 .tc-beats button { flex: 1; max-width: 4rem; height: 3.6rem; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); cursor: pointer; transition: background 0.12s, transform 0.12s; }
 .tc-beats button.start { background: var(--gold-soft); border-color: var(--gold); }
@@ -972,3 +972,20 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .bb-fns span::before { content: ""; display: inline-block; width: 0.72rem; height: 0.72rem; border-radius: 50%; margin-inline-end: 0.4rem; vertical-align: -0.05rem; background: var(--stable); }
 .bb-fns .D::before { background: var(--accent); }
 .bb-fns .S::before { background: var(--gold); }
+.bb-ruler { display: grid; gap: 4px; margin: 1.2rem 0 0.4rem; direction: ltr; position: relative; }
+.bb-ruler .row { display: flex; gap: 3px; }
+.bb-ruler .seg { min-width: 0; padding: 0.4rem 0.15rem; border-radius: 7px; text-align: center; font-size: 0.85rem; font-weight: 600; line-height: 1.25; overflow: hidden; background: var(--paper-deep); color: var(--ink); transition: flex-grow 0.35s var(--ease), background 0.15s; }
+.bb-ruler .seg small { display: block; font-weight: 400; font-size: 0.75rem; color: var(--ink-soft); direction: rtl; }
+.bb-ruler .seg.up { background: var(--gold-soft); }
+.bb-ruler .seg.down { background: var(--stable-soft); }
+.bb-ruler .seg.on { box-shadow: inset 0 0 0 2px var(--gold); }
+.bb-ruler .seg.none { visibility: hidden; padding: 0; }
+.bb-ruler .pin { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--accent); transition: left 0.35s var(--ease); }
+.bb-ruler .pin.soft { background: var(--ink-soft); opacity: 0.45; }
+.bb-slide { display: flex; align-items: center; gap: 0.9rem; direction: rtl; margin-top: 0.9rem; font-size: 0.92rem; color: var(--ink-soft); }
+.bb-slide input { flex: 1; accent-color: var(--accent); min-width: 0; }
+.bb-seeds { display: block; width: min(100%, 17rem); margin: 0 auto; }
+.bb-seeds circle { fill: var(--ink-soft); }
+.bb-seeds .a0 { fill: var(--gold); }
+.bb-seeds .a1 { fill: var(--stable); }
+.bb-seeds .a2 { fill: var(--accent); }
