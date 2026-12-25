@@ -320,7 +320,7 @@ export function PieceLabel({ item, saveKey, solved, markSolved }: ItemProps & { 
   const [focus, setFocus] = useState<{ voice: number | null; col: number; stamp: number } | null>(null);
   const player = usePlayer();
   const ok = marks !== null && marks.every((m, c) => !byCol[c] || m === "ok");
-  const inWords = item.ask === "role" || item.ask === "motion";
+  const inWords = item.ask === "role" || item.ask === "motion" || item.ask === "function";
   const look = layout(piece.parts);
   const clefs = useMemo(() => clefsOf(piece.parts), [piece]);
   const notes = piece.parts.map((p) => p.notes);
@@ -353,7 +353,7 @@ export function PieceLabel({ item, saveKey, solved, markSolved }: ItemProps & { 
         keySig={piece.key.vex}
         meter={meterOf(piece)}
         clefs={clefs}
-        tight={!inWords}
+        tight={!inWords || item.ask === "function"}
         bars={barsOf(piece)}
         {...(inWords ? { marks: shown, markTones: tone, chosen: labels } : { numerals: shown, numeralTones: tone })}
         palette={labelPalette(item)}

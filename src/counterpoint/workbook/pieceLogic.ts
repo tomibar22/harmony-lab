@@ -31,7 +31,7 @@ export type WriteItem = PieceText & {
   remark?: string;
 };
 
-export type LabelAsk = "interval" | "role" | "motion" | "chord";
+export type LabelAsk = "interval" | "role" | "motion" | "chord" | "function";
 export type LabelItem = PieceText & {
   kind: "label";
   prompt: string;
@@ -174,6 +174,17 @@ export type Kind = "full53" | "full63" | "thin";
 const MOTION_HE = { similar: "ישרה", parallel: "מקבילה", contrary: "נגדית", oblique: "אלכסונית" } as const;
 export const ROLE_HE: Record<Role, string> = { free: "קונסוננס", passing: "עובר", neighbour: "שכן", double: "שכן כפול", cambiata: "קמביאטה", suspension: "השהיה" };
 
+const FUNCTIONS_HE = ["עובר", "שכן", "דילוג ממלא", "חלוקה", "אוקטבה", "עיקוף"] as const;
+
+/** Second species: what the note between two downbeats does for the line. */
+export function functionOf(a: SpelledPitch, b: SpelledPitch, c: SpelledPitch): (typeof FUNCTIONS_HE)[number] {
+  const [x, y] = [diaOf(b) - diaOf(a), diaOf(c) - diaOf(b)];
+  const [m, n] = [Math.abs(x), Math.abs(y)];
+  if (m === 7) return "אוקטבה";
+  if (x * y > 0) return m === 1 && n === 1 ? "עובר" : m + n === 3 ? "דילוג ממלא" : "חלוקה";
+  return m === 1 && n === 1 ? "שכן" : "עיקוף";
+}
+
 /** The right label under each note of the voice; null where nothing is asked. */
 export function labelAnswer(item: LabelItem): (string | null)[] {
   const piece = readPiece(item);
@@ -191,6 +202,10 @@ export function labelAnswer(item: LabelItem): (string | null)[] {
       const s = figs && new Set(figs);
       return s?.has("5") && s.has("3") ? "5/3" : s?.has("6") && s.has("3") ? "6/3" : "חסר";
     }
+    if (item.ask === "function") {
+      const t = piece.parts[item.voice].durs.slice(0, i).reduce((a, b) => a + b, 0) % piece.bar;
+      return t > 0 && notes[i - 1] && notes[i + 1] ? functionOf(notes[i - 1]!, p, notes[i + 1]!) : null;
+    }
     const other = item.voice === 0 ? piece.parts.length - 1 : 0;
     if (!i || !notes[i - 1]) return null;
     const [a, b] = [piece.parts[other].notes[at[cols[i - 1]][other]!], piece.parts[other].notes[at[c][other]!]];
@@ -201,6 +216,7 @@ export function labelAnswer(item: LabelItem): (string | null)[] {
 export function labelPalette(item: LabelItem): string[] {
   if (item.ask === "motion") return Object.values(MOTION_HE);
   if (item.ask === "chord") return ["5/3", "6/3", "חסר"];
+  if (item.ask === "function") return [...FUNCTIONS_HE];
   const used = new Set(labelAnswer(item).filter((x): x is string => !!x));
   if (item.ask === "role") return Object.values(ROLE_HE).filter((x) => used.has(x) || x === ROLE_HE.free || x === ROLE_HE.passing);
   const n = [...used].map(Number);
