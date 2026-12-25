@@ -112,9 +112,11 @@ export const TC_UNITS: TcUnitMeta[] = [
     workbook: lazy(() => import("./unit13/Workbook13").then((m) => ({ default: m.Workbook13 }))),
   },
   {
-    id: "14", num: 14, part: 3, ready: false,
+    id: "14", num: 14, part: 3, ready: true,
     title: "הרמוניה מקבילה וקדנצות",
     blurb: "אקורד שנע כמו קו אחד, וסיומים בלי הדומיננטה הרגילה.",
+    component: lazy(() => import("./unit14/Unit14").then((m) => ({ default: m.Unit14 }))),
+    workbook: lazy(() => import("./unit14/Workbook14").then((m) => ({ default: m.Workbook14 }))),
   },
   {
     id: "15", num: 15, part: 3, ready: false,
