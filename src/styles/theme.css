@@ -912,3 +912,12 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .tc-ladder > div.on { background: var(--paper-deep); }
 .tc-ladder-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 @media (max-width: 480px) { .tc-ladder > div { grid-template-columns: 1fr; gap: 0.2rem; } }
+.tc-tonic { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0.9rem 0 0.4rem; font-size: 0.88rem; color: var(--ink-soft); }
+.tc-tonic span { margin-inline-end: 0.3rem; }
+.tc-degrees { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+.tc-degrees .pe-rn { min-width: 3.1rem; }
+.tc-degrees .main { border-color: var(--stable); color: var(--stable); font-weight: 700; }
+.tc-degrees .main.on { border-color: var(--gold); }
+.tc-degrees .odd { color: var(--ink-soft); border-style: dashed; }
+.tc-half { direction: rtl; text-align: right; margin: 0.9rem 0 0.35rem; font-size: 0.88rem; color: var(--ink-soft); }
+.tc-node text, .tc-piano span { direction: rtl; unicode-bidi: isolate; }

@@ -79,14 +79,39 @@ export function spell(tonic: string | SpelledPitch, id: ScaleId): SpelledPitch[]
 export const scalePcs = (tonic: string | SpelledPitch, id: ScaleId) => spell(tonic, id).map((p) => mod12(midiOf(p)));
 
 /** The triad on every degree of a seven-note scale, and what sort it is; null when it is none of the four. */
-export function scaleTriads(tonic: string | SpelledPitch, id: ScaleId): { notes: SpelledPitch[]; q: Triad | null }[] {
-  const low = spell(tonic, id);
+export const scaleTriads = (tonic: string | SpelledPitch, id: ScaleId) => triadsOn(spell(tonic, id));
+export function triadsOn(low: SpelledPitch[]): { notes: SpelledPitch[]; q: Triad | null }[] {
   const two = [...low, ...low.map((p) => ({ ...p, octave: p.octave + 1 }))];
   return low.map((_, i) => {
     const notes = [two[i], two[i + 2], two[i + 4]];
     const m = notes.map(midiOf);
     const t = triadOf(m);
     return { notes, q: t && t.root === mod12(m[0]) ? t.q : null };
+  });
+}
+
+/** Four notes inside a fourth (or a tritone), the halves that scales are built of. */
+export const TETRA = {
+  major: { he: "מז'ורי", semis: [0, 2, 4, 5] },
+  minor: { he: "מינורי", semis: [0, 2, 3, 5] },
+  phrygian: { he: "פריגי", semis: [0, 1, 3, 5] },
+  harmonic: { he: "הרמוני", semis: [0, 1, 4, 5] },
+  lydian: { he: "לידי", semis: [0, 2, 4, 6] },
+  hungarian: { he: "הונגרי", semis: [0, 2, 3, 6] },
+} as const;
+export type TetraId = keyof typeof TETRA;
+
+/** The scale that two halves make: the lower one on the tonic, the upper one on the fifth above it. */
+export function joined(low: TetraId, high: TetraId): { semis: number[]; id: ScaleId | null } {
+  const semis = [...TETRA[low].semis, ...TETRA[high].semis.slice(0, 3).map((x) => x + 7)];
+  const id = (Object.keys(SCALES) as ScaleId[]).find((k) => scaleOf(k).semis.join() === semis.join()) ?? null;
+  return { semis, id };
+}
+/** Any seven-note scale spelled with seven letters. */
+export function spellSemis(tonic: SpelledPitch, semis: number[]): SpelledPitch[] {
+  return semis.map((x, i) => {
+    const p = pitchFromDia(diaOf(tonic) + i, 0);
+    return { ...p, alter: midiOf(tonic) + x - midiOf(p) };
   });
 }
 

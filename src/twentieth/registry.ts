@@ -28,14 +28,18 @@ export const TC_UNITS: TcUnitMeta[] = [
     workbook: lazy(() => import("./unit01/Workbook01").then((m) => ({ default: m.Workbook01 }))),
   },
   {
-    id: "02", num: 2, part: 1, ready: false,
+    id: "02", num: 2, part: 1, ready: true,
     title: "המודוסים",
     blurb: "שבעה צבעים של אותו סולם: הצליל האופייני, האקורדים שלו וההשוואה ביניהם.",
+    component: lazy(() => import("./unit02/Unit02").then((m) => ({ default: m.Unit02 }))),
+    workbook: lazy(() => import("./unit02/Workbook02").then((m) => ({ default: m.Workbook02 }))),
   },
   {
-    id: "03", num: 3, part: 1, ready: false,
+    id: "03", num: 3, part: 1, ready: true,
     title: "סולמות סינתטיים",
     blurb: "סולמות שבונים מטטראקורדים: הרמוני כפול, הונגרי, העיליים ואחרים.",
+    component: lazy(() => import("./unit03/Unit03").then((m) => ({ default: m.Unit03 }))),
+    workbook: lazy(() => import("./unit03/Workbook03").then((m) => ({ default: m.Workbook03 }))),
   },
   {
     id: "04", num: 4, part: 1, ready: false,

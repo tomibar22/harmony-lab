@@ -351,7 +351,7 @@ export function HuntTask({ item, options, solved, markSolved }: ItemProps & { it
         {state === "ok" && <Well why={item.why} />}
         {state && state !== "ok" && (
           <span className="wb-bad">
-            {state === "where" ? "זה הסוג הנכון, במקום אחר." : state === "what" ? "המקום נכון, אבל קרה שם משהו אחר." : "עוד לא. האזינו שוב, אקורד אחרי אקורד."}
+            {state === "where" ? "זה הסוג הנכון, במקום אחר." : state === "what" ? (answer?.cols.length ? "המקום נכון, אבל קרה שם משהו אחר." : "לא זה מה שקרה כאן.") : "עוד לא. האזינו שוב, אקורד אחרי אקורד."}
             {fails >= 2 && (answer ? answer.cols.length > 0 && ` כדאי לחפש ב${placeOf(item, answer.cols[0])}.` : " אולי אין כאן בכלל שגיאה.")}
           </span>
         )}
