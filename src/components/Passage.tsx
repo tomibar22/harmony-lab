@@ -95,6 +95,8 @@ type Props = {
   steady?: boolean;
   /** unbarred notes close together, so that the shape of a line stays in view */
   tight?: boolean;
+  /** the signs of the first chord stand clear of the clef, a last chord with seconds clear of the double bar */
+  spaced?: boolean;
   /** an excerpt: the music goes on after the last bar */
   excerpt?: boolean;
   /** the clefs of the upper and the lower staff, when they are not the usual two */
@@ -203,7 +205,7 @@ export function Passage(props: Props) {
 
   const sig = JSON.stringify([
     voices, keySig, keyChange, meter, props.meters, bars, props.numerals, props.numeralTones, props.numeralKeys, props.figures, props.degrees,
-    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas, props.roomy, props.tight, props.clefs, props.levelBeams, props.excerpt,
+    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas, props.roomy, props.tight, props.clefs, props.levelBeams, props.excerpt, props.spaced,
   ]);
 
   useEffect(() => {
@@ -305,6 +307,11 @@ export function Passage(props: Props) {
       let need = 0;
       voices.forEach((v, vi) => {
         const n = v.notes[cols[vi].indexOf(c)];
+        if (n?.p && props.spaced && c === 0) {
+          // the first signs of all stand clear of the clef
+          const signs = [n.p, ...(n.more ?? [])].filter((p) => p.alter !== signatureAlters(keySig)[p.letter]).length;
+          need = Math.max(need, signs ? 4 + signs * 7 : 0);
+        }
         if (!n?.p || !barred || !props.tight) return;
         if (n.grace) need = Math.max(need, 16);
         const all = [n.p, ...(n.more ?? [])];
@@ -329,7 +336,9 @@ export function Passage(props: Props) {
       // two voices ending on one note stand side by side, clear of the double bar
       const twin = props.tight && barred && c === onsets.length - 1 && voices.some((v, i) => voices.some((u, j) => j < i && u.staff === v.staff && samePlace(u.notes[u.notes.length - 1]?.p, v.notes[v.notes.length - 1]?.p)));
       const next = barred && measures.some((m) => m.first === c + 1) ? 0 : before(c + 1);
-      return Math.max(props.tight ? (barred ? 28 : 23) : colWidth(durOf(c)), need) + next + (staves.some((st) => beside(c, st)) ? BESIDE + 6 : 0) + (twin ? (durOf(c) >= 4 ? 24 : 12) : 0);
+      // heads a step apart: one of them stands on the right, clear of the double bar
+      const leans = props.spaced && c === onsets.length - 1 && voices.some((v) => { const n = v.notes[v.notes.length - 1]; const d = n?.p ? [n.p, ...(n.more ?? [])].map(diaOf) : []; return d.some((x) => d.includes(x + 1)); });
+      return Math.max(props.tight ? (barred ? 28 : 23) : colWidth(durOf(c)), need) + next + (staves.some((st) => beside(c, st)) ? BESIDE + 6 : 0) + (twin ? (durOf(c) >= 4 ? 24 : 12) : 0) + (leans ? 18 : 0);
     };
     // a grace note on the first beat stands between the barline and its note
     const changes = (m: Grid["measures"][number]) => {

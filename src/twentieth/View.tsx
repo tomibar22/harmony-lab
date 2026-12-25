@@ -84,6 +84,7 @@ export function MusicView({
       tight={music.tight ?? !!music.meter}
       clefs={music.clefs}
       excerpt={music.excerpt}
+      spaced
       label={label}
     />
   );

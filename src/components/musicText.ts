@@ -13,9 +13,10 @@ const LABEL = `(?:${CHORD}(?:\\/${CHORD})?(?:\\(${FIGURE}(?:–${FIGURE})*\\))?|
 const NUMBER = `(?:${SIGN}?\\d{1,2}(?:\\/\\d{1,2})?)`;
 const LINK = `(?:${LABEL}|${NUMBER}|[TSD])`;
 
-/** a chain of labels, figures or degrees; a single label; a figure; an altered degree */
+/** a chain of labels, figures or degrees; a single label; a figure; an altered degree
+ *  (but not the sign of a note's own name, as in רה♭7) */
 const RUN = new RegExp(
-  `(?<![A-Za-z\\d/])(?:${LINK}(?:[–—-]${LINK})+|${LABEL}|\\d{1,2}\\/\\d{1,2}|${SIGN}\\d)(?![A-Za-z\\d])`,
+  `(?<![A-Za-z\\d/])(?:${LINK}(?:[–—-]${LINK})+|${LABEL}|\\d{1,2}\\/\\d{1,2}|(?<![\u05d0-\u05ea])${SIGN}\\d)(?![A-Za-z\\d])`,
   "g"
 );
 

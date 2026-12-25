@@ -145,6 +145,7 @@ export function WriteTask({ item, saveKey, solved, markSolved }: ItemProps & { i
     <div>
       <Prompt text={item.prompt} name={item.key} solved={solved} />
       <PassageEditor
+        spaced
         voices={r.voices.map((v, vi) => ({ name: VOICE_HE[r.names[vi]], staff: v.staff, stem: v.stem, durs: v.notes.map((n) => n.dur), rests: v.notes.map((n) => !!n.rest), ties: v.notes.map((n) => !!n.tie), more: v.notes.map((n) => n.more), span: SPAN[v.staff], home: near(vi) }))}
         notes={notes}
         locked={locked}
@@ -222,6 +223,7 @@ export function LabelTask({ item, saveKey, solved, markSolved }: ItemProps & { i
     <div>
       <Prompt text={item.prompt} name={item.key} solved={solved} />
       <PassageEditor
+        spaced
         voices={r.voices.map((v) => ({ name: "", staff: v.staff, stem: v.stem, durs: v.notes.map((n) => n.dur), rests: v.notes.map((n) => !!n.rest), ties: v.notes.map((n) => !!n.tie), more: v.notes.map((n) => n.more), span: [10, 44], home: r.chords.flat()[0] }))}
         notes={r.voices.map((v) => v.notes.map((n) => n.p))}
         locked={r.voices.map((v) => v.notes.map(() => true))}

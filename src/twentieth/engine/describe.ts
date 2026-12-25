@@ -20,8 +20,11 @@ export function describe(notes: SpelledPitch[]): string | null {
   if (t) return t.q === "A" ? "משולש מוגדל" : `משולש ${TRIAD_HE[t.q]} על ${nameOf(t.root)}${turned(t.root)}`;
   const s = seventhOf(m);
   if (s) return s.q === "°7" ? "ספטאקורד מוקטן" : `ספטאקורד ${SEVENTH_HE[s.q]} על ${nameOf(s.root)}${turned(s.root)}`;
+  const bass = mod12(Math.min(...m));
+  const th = thirdsOf(m);
   const f = fourthsOf(m);
-  if (f && isKind(m, "P4")) return `${pcs.length === 3 ? "שתי" : pcs.length === 4 ? "שלוש" : pcs.length === 5 ? "ארבע" : "ערימת"} קוורטות זכות מ${nameOf(f.root)}`;
+  // seven notes can always be read in fourths too: the bass decides
+  if (f && isKind(m, "P4") && !(pcs.length > 6 && th?.root === bass)) return `${pcs.length === 3 ? "שתי" : pcs.length === 4 ? "שלוש" : pcs.length === 5 ? "ארבע" : "ערימת"} קוורטות זכות מ${nameOf(f.root)}`;
   if (f && pcs.length === 3) return `קוורטות מ${nameOf(f.root)}: ${FOURTHS_HE[f.form]}`;
   const sec = secondsOf(m);
   if (sec && pcs.length <= 4) return `סקונדות מ${nameOf(sec.root)}: ${[...sec.form].map((x) => (x === "M" ? "גדולה" : "קטנה")).join(", ")}`;
@@ -30,11 +33,10 @@ export function describe(notes: SpelledPitch[]): string | null {
     const [a, b] = [triadOf(hands.low)!, triadOf(hands.high)!];
     return `שני משולשים: ${nameOf(a.root)} ${TRIAD_HE[a.q]} ומעליו ${nameOf(b.root)} ${TRIAD_HE[b.q]}`;
   }
-  const th = thirdsOf(m);
-  if (th && pcs.length > 4 && th.root === mod12(Math.min(...m))) return `${pcs.length === 5 ? "נונאקורד" : pcs.length === 6 ? "אקורד 11" : "אקורד 13"} על ${nameOf(th.root)}`;
+  if (th && pcs.length > 4 && th.root === bass) return `${pcs.length === 5 ? "נונאקורד" : pcs.length === 6 ? "אקורד 11" : "אקורד 13"} על ${nameOf(th.root)}`;
   const a = addedOf(m);
+  if (a && a.added.length === 1 && bass === mod12(a.root + a.added[0]) && m.filter((x) => mod12(x) === bass).length === 1) return `משולש ${TRIAD_HE[a.q]} על ${nameOf(a.root)}, מעל ${nameOf(bass)} בבס`;
   if (a && a.added.length <= 2) return `משולש ${TRIAD_HE[a.q]} על ${nameOf(a.root)}, ועוד ${a.added.map((x) => NTH[x]).join(" ו")}`;
-  const bass = mod12(Math.min(...m));
   const over = pcs.map((x) => mod12(x - bass));
   if (pcs.length === 3 && over.some((x) => x === 3 || x === 4) && over.some((x) => x === 10 || x === 11)) return `ספטאקורד על ${nameOf(bass)}, בלי קווינטה`;
   if (pcs.length <= 4) {

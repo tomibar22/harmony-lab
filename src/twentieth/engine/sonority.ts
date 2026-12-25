@@ -114,6 +114,8 @@ export const SEVENTH_HE: Record<Seventh, string> = {
   "°7": "מוקטן",
   "+M7": "מוגדל עם ספטימה גדולה",
 };
+/** One word for each, where the room is short. */
+export const SEVENTH_WORD: Record<Seventh, string> = { M7: "גדול", "7": "דומיננטי", m7: "קטן", mM7: "קטן־גדול", "ø7": "חצי מוקטן", "°7": "מוקטן", "+M7": "מוגדל" };
 export function seventhOf(midis: number[]): { root: number; q: Seventh } | null {
   if (pcsOf(midis).length !== 4) return null;
   const all = inThirds(midis).filter((s) => SEVENTHS[s.steps.join()]);

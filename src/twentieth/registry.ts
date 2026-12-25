@@ -56,14 +56,18 @@ export const TC_UNITS: TcUnitMeta[] = [
     workbook: lazy(() => import("./unit05/Workbook05").then((m) => ({ default: m.Workbook05 }))),
   },
   {
-    id: "06", num: 6, part: 2, ready: false,
+    id: "06", num: 6, part: 2, ready: true,
     title: "ספטאקורדים ונונאקורדים",
     blurb: "שבעה סוגי ספטימה ושנים־עשר סוגי נונה, בלי חובה לפתור.",
+    component: lazy(() => import("./unit06/Unit06").then((m) => ({ default: m.Unit06 }))),
+    workbook: lazy(() => import("./unit06/Workbook06").then((m) => ({ default: m.Workbook06 }))),
   },
   {
-    id: "07", num: 7, part: 2, ready: false,
+    id: "07", num: 7, part: 2, ready: true,
     title: "אקורדי 11, 13 ומעלה",
     blurb: "ערימות גבוהות של טרצות: מה משמיטים, ואיך שומרים על בהירות.",
+    component: lazy(() => import("./unit07/Unit07").then((m) => ({ default: m.Unit07 }))),
+    workbook: lazy(() => import("./unit07/Workbook07").then((m) => ({ default: m.Workbook07 }))),
   },
   {
     id: "08", num: 8, part: 2, ready: false,
