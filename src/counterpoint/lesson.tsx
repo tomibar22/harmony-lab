@@ -175,7 +175,7 @@ export function Layers({ title, items }: { title: string; items: Story[] }) {
   );
 }
 
-function OneStory({ s }: { s: Story }) {
+export function OneStory({ s }: { s: Story }) {
   const [level, setLevel] = useState(0);
   const player = usePlayer();
   const music = useMemo(() => readPiece(s.music), [s]);
@@ -183,7 +183,8 @@ function OneStory({ s }: { s: Story }) {
   // the simplest version that still goes bar by bar with the music
   const last = s.steps.reduce((k, x, i) => (x.loose ? k : i), 0);
   const bones = s.steps[last];
-  const kept = useMemo(() => boneNotes(s.music, bones), [s, bones]);
+  const drawn = !bones.loose;
+  const kept = useMemo(() => (drawn ? boneNotes(s.music, bones) : music.parts.map(() => new Set<number>())), [s, bones, drawn, music]);
   const step = level ? s.steps[level - 1] : null;
   const pick = (i: number) => {
     player.stop();
@@ -203,7 +204,7 @@ function OneStory({ s }: { s: Story }) {
       ) : (
         <PieceView key="music" piece={music} tones={music.parts.map((p, v) => p.notes.map((_, i): CellTone | null => (kept[v].has(i) ? "mark" : null)))} spans={s.spans} tags={s.tags} player={player} label="המוזיקה" caption={s.credit} />
       )}
-      <Roll key={`r${level}`} piece={step ? steps[level - 1] : music} bones={step?.loose ? undefined : steps[last]} player={player} />
+      <Roll key={`r${level}`} piece={step ? steps[level - 1] : music} bones={step?.loose || !drawn ? undefined : steps[last]} player={player} />
       <p className="cp-note">
         <Rich text={step ? step.note : s.note} />
       </p>

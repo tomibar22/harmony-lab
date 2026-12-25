@@ -152,5 +152,11 @@ export const CP_UNITS: CpUnitMeta[] = [
     component: lazy(() => import("./unit19/Unit19").then((m) => ({ default: m.Unit19 }))),
     workbook: lazy(() => import("./unit19/Workbook19").then((m) => ({ default: m.Workbook19 }))),
   },
-  { id: "20", num: 20, part: 2, ready: false, title: "הובלת קולות לאורך הדורות", blurb: "ניתוחים קצרים, מהמאה ה־15 ועד סוף המאה ה־19." },
+  {
+    id: "20", num: 20, part: 2, ready: true,
+    title: "הובלת קולות לאורך הדורות",
+    blurb: "ניתוחים קצרים, מהמאה ה־15 ועד סוף המאה ה־19.",
+    component: lazy(() => import("./unit20/Unit20").then((m) => ({ default: m.Unit20 }))),
+    workbook: lazy(() => import("./unit20/Workbook20").then((m) => ({ default: m.Workbook20 }))),
+  },
 ];

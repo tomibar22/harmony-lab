@@ -118,7 +118,7 @@ export function PieceView({
         {...(marks ? { marks } : {})}
         {...above}
         fermatas={fermatas ?? haltCols(piece)}
-        levelBeams={piece.parts.some((p) => p.durs.includes(0.25))}
+        levelBeams={piece.bar > 4 || piece.parts.some((p) => p.durs.includes(0.25))}
         highlight={player.index}
         activeCol={activeCol}
         onTap={onTap ? ({ col }) => onTap(col) : undefined}

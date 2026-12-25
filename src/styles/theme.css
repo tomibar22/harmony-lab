@@ -792,6 +792,18 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .cp-shape:hover:not(:disabled) { border-color: var(--ink-soft); }
 .cp-shape.on { border-color: var(--gold); background: var(--gold-soft); }
 .cp-shape:disabled { opacity: 0.4; cursor: default; }
+.cp-how { margin: 0; padding-inline-start: 1.4rem; line-height: 1.9; }
+.cp-how li::marker { color: var(--gold); font-weight: 700; }
+.cp-ages { position: relative; height: 3.6rem; margin: 0.4rem 0 0.2rem; }
+.cp-ages-line { position: absolute; left: 0; right: 0; top: 1.1rem; height: 3px; border-radius: 2px; background: linear-gradient(to right, var(--stable), var(--gold), var(--accent)); opacity: 0.6; }
+.cp-ages-tick { position: absolute; top: 2.1rem; transform: translateX(-50%); font-size: 0.78rem; color: var(--ink-soft); }
+.cp-ages-stop { position: absolute; top: 1.18rem; width: 1.15rem; height: 1.15rem; padding: 0; transform: translate(-50%, -50%); border-radius: 50%; border: 3px solid var(--card); background: var(--ink-soft); cursor: pointer; transition: transform 0.15s, background 0.15s; }
+.cp-ages-stop::after { content: ""; position: absolute; inset: -0.6rem -0.35rem; }
+.cp-ages-stop.on { background: var(--accent); transform: translate(-50%, -50%) scale(1.45); }
+.cp-ages-now { display: flex; align-items: center; justify-content: center; gap: 0.9rem; margin-bottom: 0.9rem; font-size: 1.05rem; }
+.cp-ages-now b { min-width: 11em; text-align: center; }
+.cp-ages-go { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.cp-ages-go:disabled { opacity: 0.3; cursor: default; }
 .cp-levels { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
 .cp-above { border-bottom: 1px solid var(--line); margin-bottom: 0.9rem; padding-bottom: 0.4rem; }
 .cp-above .wb-actions { margin-bottom: 0.8rem; }
