@@ -201,7 +201,7 @@ export function labelAnswer(item: LabelItem): (string | null)[] {
     if (!p) return null;
     const c = cols[i];
     if (item.ask === "interval") return intervalRow(piece)[c];
-    if (item.ask === "role") return ROLE_HE[roles[i]!];
+    if (item.ask === "role") return roles[i] === "free" ? null : ROLE_HE[roles[i]!]; // only dissonances need explaining
     if (item.ask === "chord") {
       const figs = figureRow(piece)[c];
       const s = figs && new Set(figs);
@@ -231,7 +231,7 @@ export function labelPalette(item: LabelItem): string[] {
   if (item.ask === "harmony") return [...HARMONY_HE];
   if (item.ask === "function") return [...FUNCTIONS_HE];
   const used = new Set(labelAnswer(item).filter((x): x is string => !!x));
-  if (item.ask === "role") return Object.values(ROLE_HE).filter((x) => used.has(x) || x === ROLE_HE.free || x === ROLE_HE.passing);
+  if (item.ask === "role") return Object.values(ROLE_HE).filter((x) => used.has(x) || x === ROLE_HE.passing || x === ROLE_HE.neighbour);
   const n = [...used].map(Number);
   return Array.from({ length: Math.max(...n) - Math.min(...n) + 1 }, (_, i) => String(Math.min(...n) + i));
 }
