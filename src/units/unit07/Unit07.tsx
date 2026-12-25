@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
+import { ExampleWidget } from "../../components/Example";
+import { K458 } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -403,6 +405,15 @@ export function Unit07() {
             {pattern.note}
           </p>
         </Widget>
+        <p>
+          וכך זה נשמע ביצירה אמיתית: נושא שלם של מוצרט על שני אקורדים בלבד. הבס מנגן רק יסודות, והאלט
+          מחזיק מתחילת הנושא ועד סופו את דו, הצליל המשותף:
+        </p>
+        <ExampleWidget
+          title="מוצרט, רביעיית מיתרים ק. 458, פרק ראשון, תיבות 91–99"
+          play="נגנו את הקטע"
+          tabs={[{ example: K458, note: "עקבו אחרי הסופרן. בפעם הראשונה סי♭ נפתר ישר אל לה, ובשנייה הוא יורד דרך סול ומי אל פה." }]}
+        />
       </Section>
 
       <Section id="minor" num="7.6" title="ובמינור? מגביהים את 7">

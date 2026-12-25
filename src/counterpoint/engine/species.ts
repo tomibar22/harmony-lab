@@ -72,6 +72,9 @@ export type Analysis = {
   remarks: Remark[];
 };
 
+/** "7–6", kept left to right inside a Hebrew sentence. */
+export const pairOf = (a: number, b: number): string => `\u2066${a}–${b}\u2069`;
+
 const RANK: Role[] = ["suspension", "passing", "neighbour", "double", "cambiata"];
 
 export function analyse(piece: Piece): Analysis {
@@ -237,7 +240,7 @@ export function analyse(piece: Piece): Analysis {
       const from = vertical(...((lowest ? [e.p, others[0].p] : [others[0].p, e.p]) as [SpelledPitch, SpelledPitch]));
       const to = lowest ? vertical(goal.p, others[0].p) : vertical(others[0].p, goal.p);
       if (!twins.length || !lowest)
-        if (to.perfect) say("weak-suspension", "warning", [goal, e], `${from.size}–${to.size}: ההשהיה נפתרת אל מרווח זך, והצליל דליל. עדיף ${lowest ? "2–3 או 9–10" : "7–6 או 4–3"}`);
+        if (to.perfect) say("weak-suspension", "warning", [goal, e], `${pairOf(from.size, to.size)}: ההשהיה נפתרת אל מרווח זך, והצליל דליל. עדיף ${lowest ? `${pairOf(2, 3)} או ${pairOf(9, 10)}` : `${pairOf(7, 6)} או ${pairOf(4, 3)}`}`);
     }
   }
 
@@ -406,7 +409,7 @@ export function analyse(piece: Piece): Analysis {
       const now = e.tied && base && goal && goal !== e ? `${cons(e, base).simple}-${cons(goal, base).simple}` : "";
       chain = now && now === kind ? [...chain, e] : [e];
       kind = now;
-      if (chain.length >= 4) chains.push({ kind: `${cons(e, base).size}–${cons(goal!, base).size}`, at: chain.slice() });
+      if (chain.length >= 4) chains.push({ kind: pairOf(cons(e, base).size, cons(goal!, base).size), at: chain.slice() });
     }
   });
   for (const c of chains.filter((c, k) => !(chains[k + 1] && chains[k + 1].at[0] === c.at[0])))

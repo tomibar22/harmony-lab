@@ -31,7 +31,7 @@ export type WriteItem = PieceText & {
   remark?: string;
 };
 
-export type LabelAsk = "interval" | "role" | "motion" | "chord" | "function" | "harmony";
+export type LabelAsk = "interval" | "role" | "motion" | "chord" | "function" | "harmony" | "tie";
 export type LabelItem = PieceText & {
   kind: "label";
   prompt: string;
@@ -190,23 +190,44 @@ const HARMONY_HE = ["דיסוננס", "אותו אקורד", "אקורד אחר"
 /** Do these letters fit into one triad? */
 const oneTriad = (letters: Set<number>): boolean => [...letters].some((r) => [...letters].every((x) => [0, 2, 4].includes((x - r + 7) % 7)));
 
+const CONSONANT_HE = "קונסוננטית";
+
+/** A tied note: which suspension it is, counted from the voice it leans on. */
+function tieName(piece: Piece, voice: number, i: number, role: Role, at: (number | null)[], next: (number | null)[]): string {
+  if (role !== "suspension") return CONSONANT_HE;
+  const [p, q] = [piece.parts[voice].notes[i]!, piece.parts[voice].notes[i + 1]!];
+  const last = piece.parts.length - 1;
+  const size = (v: number, x: SpelledPitch, col: (number | null)[]) => {
+    const y = piece.parts[v].notes[col[v]!];
+    return y ? vertical(...lowHigh(x, y)).size : 1;
+  };
+  const clash = (v: number) => [2, 4, 7].includes(((size(v, p, at) - 1) % 7) + 1);
+  const others = piece.parts.map((_, v) => v).filter((v) => v !== voice);
+  const from = voice !== last && clash(last) ? last : (others.find(clash) ?? others[0]);
+  let [a, b] = [size(from, p, at), size(from, q, next)];
+  while (a > 9) [a, b] = [a - 7, b - 7];
+  return `${a}–${b}`;
+}
+
 /** The right label under each note of the voice; null where nothing is asked. */
 export function labelAnswer(item: LabelItem): (string | null)[] {
   const piece = readPiece(item);
   const at = soundingAt(piece);
   const cols = colsOf(piece)[item.voice];
   const notes = piece.parts[item.voice].notes;
-  const roles = item.ask === "role" || item.ask === "harmony" ? analyse(piece).roles[item.voice] : [];
+  const ties = tieAfter(piece.parts[item.voice], piece.bar);
+  const roles = item.ask === "role" || item.ask === "harmony" || item.ask === "tie" ? analyse(piece).roles[item.voice] : [];
   return notes.map((p, i) => {
     if (!p) return null;
     const c = cols[i];
     if (item.ask === "interval") return intervalRow(piece)[c];
-    if (item.ask === "role") return ROLE_HE[roles[i]!];
+    if (item.ask === "role") return roles[i] === "free" ? null : ROLE_HE[roles[i]!]; // only dissonances need explaining
     if (item.ask === "chord") {
       const figs = figureRow(piece)[c];
       const s = figs && new Set(figs);
       return s?.has("5") && s.has("3") ? "5/3" : s?.has("6") && s.has("3") ? "6/3" : "חסר";
     }
+    if (item.ask === "tie") return i && ties[i - 1] ? tieName(piece, item.voice, i, roles[i]!, at[c], at[cols[i + 1]] ?? at[c]) : null;
     if (item.ask === "function") {
       const t = piece.parts[item.voice].durs.slice(0, i).reduce((a, b) => a + b, 0) % piece.bar;
       return t > 0 && notes[i - 1] && notes[i + 1] ? functionOf(notes[i - 1]!, p, notes[i + 1]!) : null;
@@ -231,7 +252,11 @@ export function labelPalette(item: LabelItem): string[] {
   if (item.ask === "harmony") return [...HARMONY_HE];
   if (item.ask === "function") return [...FUNCTIONS_HE];
   const used = new Set(labelAnswer(item).filter((x): x is string => !!x));
-  if (item.ask === "role") return Object.values(ROLE_HE).filter((x) => used.has(x) || x === ROLE_HE.free || x === ROLE_HE.passing);
+  if (item.ask === "tie") {
+    const low = item.voice === readPiece(item).parts.length - 1;
+    return [...(low ? ["2–3", "9–10", "4–5"] : ["7–6", "4–3", "9–8"]), CONSONANT_HE].filter((x) => used.has(x) || x !== "4–5").concat([...used].filter((x) => !["2–3", "9–10", "4–5", "7–6", "4–3", "9–8", CONSONANT_HE].includes(x)));
+  }
+  if (item.ask === "role") return Object.values(ROLE_HE).filter((x) => used.has(x) || x === ROLE_HE.passing || x === ROLE_HE.neighbour);
   const n = [...used].map(Number);
   return Array.from({ length: Math.max(...n) - Math.min(...n) + 1 }, (_, i) => String(Math.min(...n) + i));
 }

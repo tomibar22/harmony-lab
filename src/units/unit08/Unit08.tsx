@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, Fig, FigText, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
+import { ExampleWidget } from "../../components/Example";
+import { BWV20 } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -324,6 +326,15 @@ export function Unit08() {
         >
           <SatbScores chords={BASS_LINE} marks={BASS_MARKS} highlight={linePlayer.index} width={480} label="מהלך שלם עם קו בס מלודי" />
         </Widget>
+        <p>
+          אצל באך הבס עולה באותם צעדים, הפעם בפה מז'ור: פה–סול–לה. ‏vii°6 הוא הגשר בין I ל־I6, ובסוף
+          הפסוק קדנצה רגילה:
+        </p>
+        <ExampleWidget
+          title="באך, הכורל ״O Ewigkeit, du Donnerwort״ מקנטטה 20, הפסוק הראשון"
+          play="נגנו את הקטע"
+          tabs={[{ example: BWV20, note: "IV מופיע כאן פעם אחת, לפני הקדנצה." }]}
+        />
         <Callout label="רעיון מרכזי" insight>
           זו חלוקת העבודה של ההרמוניה הטונאלית: מצבים יסודיים מציבים את עמודי התווך – בפתיחה ובקדנצה –
           וסקסט־אקורדים מותחים ביניהם קווים. כשקוראים בס של כורל, מהירות הזיהוי הזו היא הכול: קפיצה =

@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, Fig, FigText, PlayButton, Rn, Section, Widget, usePlayer } from "../../components/ui";
+import { ExampleWidget } from "../../components/Example";
+import { K545 } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -317,6 +319,15 @@ export function Unit09() {
         >
           <SatbScores chords={GRAND_LINE} marks={GRAND_MARKS} highlight={grandPlayer.index} width={560} label="מהלך שלם עם כל היפוכי הדומיננטה" />
         </Widget>
+        <p>
+          את העיקרון הזה כולם מכירים באוזן. בפתיחת הסונטה של מוצרט הבס כמעט לא זז מדו, וכל צעד שלו לרה
+          או לסי הוא היפוך של V7:
+        </p>
+        <ExampleWidget
+          title="מוצרט, סונטה לפסנתר ק. 545, פרק ראשון, תיבות 1–4"
+          play="נגנו את הקטע"
+          tabs={[{ example: K545, note: "IV64 בתיבה 3 הוא אקורד שכן מעל אותו בס. הוא הנושא של יחידה 17, וכאן הוא רק עובר אורח." }]}
+        />
         <Callout label="רעיון מרכזי" insight>
           יחידות 7–9 בנו יחד מערכת אחת: ציר I–V שבו הבס חופשי לנוע בצעדים לכל כיוון, וכל צעד מקבל
           אקורד משלו. מעכשיו, כשתראו בס צעדי בכורל של באך – נסו קודם לפרש אותו כטוניקה ודומיננטה

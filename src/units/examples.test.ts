@@ -22,12 +22,18 @@ for (const [path, examples] of Object.entries(files)) {
 
       it(`${name}: full bars, and a label for every column`, () => {
         for (const bars of read.allBars) expect(bars).toEqual(read.allBars[0]);
-        if (x.meter) for (const b of read.bars!) expect(b).toBe((x.meter[0] * 4) / x.meter[1]);
+        if (x.meter) {
+          const full = (x.meter[0] * 4) / x.meter[1];
+          // an excerpt may open with an upbeat and stop in the middle of a bar
+          const whole = x.excerpt ? read.bars!.slice(1, -1) : read.bars!;
+          for (const b of whole) expect(b).toBe(full);
+          for (const b of read.bars!) expect(b).toBeLessThanOrEqual(full);
+        }
         for (const row of [tokens(x.rn), tokens(x.figs), x.words])
           if (row) expect(row.length).toBe(grid.onsets.length);
       });
 
-      it(`${name}: no parallel or direct perfect intervals between moving voices`, () => {
+      if (!x.excerpt) it(`${name}: no parallel or direct perfect intervals between moving voices`, () => {
         const bad: string[] = [];
         for (let i = 0; i < read.voices.length; i++)
           for (let j = i + 1; j < read.voices.length; j++)
@@ -62,7 +68,7 @@ for (const [path, examples] of Object.entries(files)) {
         });
       });
 
-      if (read.names.length === VOICES.length)
+      if (read.names.length === VOICES.length && !x.excerpt)
         it(`${name}: follows the rules of its unit`, () => {
           const found = checkWriting(chords as SatbChord[], specs, { rules: rulesFor(unit), sequence: x.sequence });
           expect(errorsOf(found).map((v) => `${v.rule}: ${v.message}`)).toEqual([]);
