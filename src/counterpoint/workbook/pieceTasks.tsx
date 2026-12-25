@@ -41,13 +41,13 @@ import {
 export const voiceName = (v: number, n: number) => [["יחיד"], ["עליון", "תחתון"], ["עליון", "אמצעי", "תחתון"], ["סופרן", "אלט", "טנור", "בס"]][n - 1][v];
 
 /** The music an exercise is drawn from. */
-function Above({ over }: { over?: Over }) {
+function Above({ over, under = "השלד" }: { over?: Over; under?: string | null }) {
   const piece = useMemo(() => (over ? readPiece(over) : null), [over]);
   if (!piece) return null;
   return (
     <div className="cp-above">
       <PieceView piece={piece} caption={over!.caption ?? "הקטע"} label="הקטע המקורי" />
-      <div className="wb-solution-label" dir="rtl">השלד</div>
+      {under && <div className="wb-solution-label" dir="rtl">{under}</div>}
     </div>
   );
 }
@@ -189,7 +189,7 @@ export function PieceWrite({ item, saveKey, solved, markSolved }: ItemProps & { 
   return (
     <div>
       <Task keyName={piece.key.nameHe} prompt={item.prompt} solved={solved} />
-      <Above over={item.over} />
+      <Above over={item.over ?? item.show} under={item.over ? (item.over.under ?? "השלד") : null} />
       <PassageEditor
         key={parts.map((p) => p.durs.length).join()}
         voices={voices}
@@ -508,7 +508,7 @@ export function PieceHunt({ item, options, ...rest }: ItemProps & { item: HuntIt
       spots={spotsOf(piece, answer)}
       why={item.why}
       hint={answer ? placeIn(piece)(answer) : ""}
-      view={({ found, ...v }) => <><Above over={item.over} /><PieceView piece={piece} {...v} numbers={found && "intervals"} tones={found && answer ? paintPiece(piece, [answer]) : undefined} /></>}
+      view={({ found, ...v }) => <><Above over={item.over} under={item.over?.under} /><PieceView piece={piece} {...v} numbers={found && "intervals"} tones={found && answer ? paintPiece(piece, [answer]) : undefined} /></>}
       fixed={fixed && <PieceView piece={fixed} numbers="intervals" caption="תיקון אפשרי" />}
       {...rest}
     />
