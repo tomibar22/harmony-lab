@@ -35,6 +35,8 @@ import { drawBracket, drawDegree, drawFigures, drawNumeral, drawWord, svgEl } fr
 export type PNote = {
   /** null = an empty cell waiting for a note */
   p: SpelledPitch | null;
+  /** more notes on the same stem: a chord in a piano part */
+  more?: SpelledPitch[];
   /** length in quarter notes */
   dur: number;
   rest?: boolean;
@@ -229,14 +231,15 @@ export function Passage(props: Props) {
         if (v.staff !== staff) return;
         v.notes.forEach((n, ni) => {
           if (!n.p || cols[vi][ni] < m0 || cols[vi][ni] > m1) return;
-          const d = diaOf(n.p);
+          const dias = [n.p, ...(n.more ?? [])].map(diaOf);
+          const [d, low] = [Math.max(...dias), Math.min(...dias)];
           const stem = n.dur >= 4 ? 0 : 33;
           const dir = v.stem ?? (d >= (BOTTOM[staff] + TOP[staff]) / 2 ? -1 : 1);
           const arc = props.tight && props.marks && n.tie && dir === -1 ? 9 : 0; // words stand clear of a tie
           const reach = (d - TOP[staff]) * 5 + (dir === 1 ? stem : 0) + 6 + arc;
           const above = n.trill || (vi === 0 && props.fermatas?.[cols[vi][ni]]);
           up = Math.max(up, above ? Math.max(reach, 6) + 20 : reach);
-          down = Math.max(down, (BOTTOM[staff] - d) * 5 + (dir === -1 || props.levelBeams ? stem + (props.levelBeams ? 8 : 0) : 0) + 6);
+          down = Math.max(down, (BOTTOM[staff] - low) * 5 + (dir === -1 || props.levelBeams ? stem + (props.levelBeams ? 8 : 0) : 0) + 6);
         });
       });
       return { up, down };
@@ -389,7 +392,7 @@ export function Passage(props: Props) {
         const byStaff: { stave: Stave; voices: Voice[] }[] = pair.map((stave) => ({ stave, voices: [] }));
         const beams: Beam[] = [];
         const state = pair.map(() => new Map<number, number>()); // accidentals in force
-        const fresh: { col: number; staffIdx: number; sn: StaveNote; p: SpelledPitch }[] = [];
+        const fresh: { col: number; staffIdx: number; sn: StaveNote; p: SpelledPitch; at: number }[] = [];
 
         voices.forEach((v, vi) => {
           const staffIdx = staves.indexOf(v.staff);
@@ -416,13 +419,13 @@ export function Passage(props: Props) {
             const sn = n.rest
               ? new StaveNote({ keys: [restKey(v, vi, c)], duration: `${vd}r`, dots, clef: clefs[v.staff] })
               : new StaveNote({
-                  keys: [vexKeyOf(n.p!)],
+                  keys: [n.p!, ...(n.more ?? [])].sort((p, q) => diaOf(p) - diaOf(q)).map(vexKeyOf),
                   duration: vd,
                   dots,
                   clef: clefs[v.staff],
                   ...(v.stem ? { stemDirection: v.stem } : { autoStem: true }),
                 });
-            if (dots) Dot.buildAndAttach([sn]);
+            if (dots) Dot.buildAndAttach([sn], { all: true });
             if (vi === 0 && props.fermatas?.[c] && n.p) sn.addModifier(new Articulation("a@a").setPosition(Modifier.Position.ABOVE), 0);
             if (n.trill) sn.addModifier(new Ornament("tr"), 0);
             if (n.grace) {
@@ -435,7 +438,9 @@ export function Passage(props: Props) {
               return;
             }
             noteOf[vi][ni] = sn;
-            fresh.push({ col: c, staffIdx, sn, p: n.p! });
+            [n.p!, ...(n.more ?? [])]
+              .sort((p, q) => diaOf(p) - diaOf(q))
+              .forEach((p, at) => fresh.push({ col: c, staffIdx, sn, p, at }));
             const beat = Math.floor((onsets[c] - m.start) / beatLength + 1e-6);
             if (n.dur < 1) {
               if (beat !== groupBeat) flush();
@@ -461,7 +466,7 @@ export function Passage(props: Props) {
             const inForce = (barred ? state[f.staffIdx].get(dia) : undefined) ?? alters[f.p.letter];
             const id = `${f.staffIdx}:${dia}:${f.p.alter}`;
             if (inForce !== f.p.alter && !written.has(id)) {
-              f.sn.addModifier(new Accidental(ACC[f.p.alter]), 0);
+              f.sn.addModifier(new Accidental(ACC[f.p.alter]), f.at);
               written.add(id);
             }
           }
@@ -694,7 +699,7 @@ export function Passage(props: Props) {
       voices.forEach((v, vi) =>
         v.notes.forEach((n, ni) => {
           const c = cols[vi][ni];
-          if (n.p && c <= col && onsets[c] + n.dur > onsets[col] + 1e-6) midis.push(midiOf(n.p));
+          if (n.p && c <= col && onsets[c] + n.dur > onsets[col] + 1e-6) midis.push(midiOf(n.p), ...(n.more ?? []).map(midiOf));
         })
       );
       if (midis.length) void playNote(midis);

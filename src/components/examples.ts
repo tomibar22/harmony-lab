@@ -14,7 +14,8 @@ export type LessonExample = {
   meter?: [number, number];
   /** "h E5 C5~ | C5! q B4 A4 | w -": a value holds until the next one,
    *  "~" ties to the next note, "!" marks a dissonance, "-" is a rest,
-   *  "(C5)B4" has a grace note, "F5^G5" is a trill */
+   *  "(C5)B4" has a grace note, "F5^G5" is a trill,
+   *  "D5+B4+F4" is a chord on one stem, "_" is an unwritten silence of a voice */
   s?: string;
   a?: string;
   t?: string;
@@ -58,13 +59,15 @@ export function readVoice(text: string): VoiceLine {
       dur = UNIT[value[1]] * (value[2] ? 1.5 : 1);
       continue;
     }
-    const m = /^(?:\(([^)]+)\))?(-|[A-G](?:##?|bb?)?\d)(?:\^([A-G](?:##?|bb?)?\d))?(!?)(~?)$/.exec(w);
+    const m = /^(?:\(([^)]+)\))?(-|_|[A-G](?:##?|bb?)?\d)((?:\+[A-G](?:##?|bb?)?\d)*)(?:\^([A-G](?:##?|bb?)?\d))?(!?)(~?)$/.exec(w);
     if (!m) throw new Error(`unreadable note: "${w}"`);
-    const [, grace, name, trill, mark, tie] = m;
+    const [, grace, name, more, trill, mark, tie] = m;
     notes.push(
-      name === "-"
+      name === "_"
+        ? { p: null, dur }
+        : name === "-"
         ? { p: null, dur, rest: true }
-        : { p: note(name), dur, ...(tie && { tie: true }), ...(grace && { grace: note(grace) }), ...(trill && { trill: note(trill) }) }
+        : { p: note(name), dur, ...(more && { more: more.slice(1).split("+").map(note) }), ...(tie && { tie: true }), ...(grace && { grace: note(grace) }), ...(trill && { trill: note(trill) }) }
     );
     tones.push(mark ? "mark" : null);
     bars[bars.length - 1] += dur;
@@ -99,9 +102,13 @@ export function readExample(x: LessonExample): ReadExample {
 
 /** What each voice sounds at a moment (a held note included). */
 export function soundingAt(v: PVoice, at: number): SpelledPitch | null {
+  return noteAt(v, at)?.p ?? null;
+}
+
+export function noteAt(v: PVoice, at: number): PNote | null {
   let t = 0;
   for (const n of v.notes) {
-    if (at < t + n.dur - 1e-6) return n.p;
+    if (at < t + n.dur - 1e-6) return n;
     t += n.dur;
   }
   return null;

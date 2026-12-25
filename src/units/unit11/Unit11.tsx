@@ -1,6 +1,8 @@
 import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick } from "../../components/Drill";
 import { Callout, Deg, Fig, FigText, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
+import { ExampleWidget } from "../../components/Example";
+import { K331 } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -283,6 +285,15 @@ export function Unit11() {
         >
           <SatbScores chords={TO_V7} marks={TO_V7_MARKS} highlight={v7Player.index} width={340} label="קוורט־סקסט קדנציאלי הנפתר אל V7" />
         </Widget>
+        <p>
+          בנושא המפורסם של מוצרט הקוורט־סקסט שומר את הרגע לסוף המשפט: ‏ii6 מודגש, הקוורט־סקסט על הפעמה
+          החזקה, ומיד אחריו V7 והבית:
+        </p>
+        <ExampleWidget
+          title="מוצרט, סונטה לפסנתר ק. 331, פרק ראשון, הנושא, תיבות 5–8"
+          play="נגנו את הקטע"
+          tabs={[{ example: K331, note: "בתיבה האחרונה דו♯ יורד אל סי ולה יורד אל סול♯. מתחתם מופיע גם רה, הספטימה, צעד אחד מתחת למי. הבס קופץ אוקטבה, אבל נשאר על מי." }]}
+        />
       </Section>
 
       <Section id="meter" num="11.4" title="החוק הרביעי: המשקל">

@@ -97,7 +97,7 @@ export function passageSeq(voices: PVoice[], onsets: number[]): SeqEvent[] {
         const small = Math.min(0.25, dur / 3);
         out.push({ midi: midiOf(n.grace), time: start, dur: small, vel });
         out.push({ midi: midiOf(n.p), time: start + small, dur: dur - small, vel });
-      } else out.push({ midi: midiOf(n.p), time: start, dur, vel });
+      } else for (const p of [n.p, ...(n.more ?? [])]) out.push({ midi: midiOf(p), time: start, dur, vel });
     }
   }
   return out;

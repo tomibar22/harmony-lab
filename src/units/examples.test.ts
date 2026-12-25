@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { gridOf } from "../components/Passage";
-import { LessonExample, readExample, soundingAt, tokens } from "../components/examples";
+import { LessonExample, noteAt, readExample, soundingAt, tokens } from "../components/examples";
 import { chroma, mod12, parseProgression } from "../engine/chords";
 import { checkWriting, errorsOf, rulesFor } from "../engine/tonal";
 import { VOICES, SatbChord } from "../engine/voiceLeading";
@@ -64,7 +64,10 @@ for (const [path, examples] of Object.entries(files)) {
       it(`${name}: every chord is the chord its numeral says`, () => {
         chords.forEach((c, i) => {
           const tones = specs[i]!.tones.map(chroma);
-          for (const p of Object.values(c)) expect(tones, `chord ${i + 1}`).toContain(chroma(p));
+          for (const p of Object.values(c)) if (p) expect(tones, `chord ${i + 1}`).toContain(chroma(p));
+          if (!x.plain)
+            for (const v of read.voices)
+              for (const p of noteAt(v, at[i])?.more ?? []) expect(tones, `chord ${i + 1}`).toContain(chroma(p));
         });
       });
 

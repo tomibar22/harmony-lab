@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
+import { ExampleWidget } from "../../components/Example";
+import { BWV140 } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -259,6 +261,14 @@ export function Unit12() {
           קיומם המדויק – במקום הלא צפוי. ומכיוון ש־vi איננו בית אמיתי, המתח רק נדחה: אחרי נמנעת
           יבוא כמעט תמיד סיבוב נוסף אל קדנצה אמיתית.
         </Callout>
+        <p>
+          והנה הסיבוב הנוסף אצל באך. בסוף הפסוק הראשון בקטע V7 פונה אל vi, והפסוק הבא מגיע אל הבית:
+        </p>
+        <ExampleWidget
+          title="באך, ״Wachet auf״, הכורל מקנטטה 140, שני הפסוקים האחרונים"
+          play="נגנו את הקטע"
+          tabs={[{ example: BWV140, note: "בסיום הנמנע הסופרן מגיע אל מי♭, הטוניקה, אבל בבס יושב דו. באך מכפיל את מי♭, הטרצה של vi. האקורד ii7 שלפני הסיום הוא הנושא של יחידה 13." }]}
+        />
       </Section>
 
       <Section id="thirds" num="12.3" title="‏vi כתחנה: טרצות יורדות">

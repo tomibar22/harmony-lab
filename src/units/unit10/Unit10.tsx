@@ -1,6 +1,8 @@
 import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
+import { ExampleWidget } from "../../components/Example";
+import { BWV380 } from "./examples";
 import { NextUnit } from "../../components/NextUnit";
 import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
@@ -283,6 +285,15 @@ export function Unit10() {
         >
           <SatbScores chords={SENTENCE} marks={SENTENCE_MARKS} highlight={sentPlayer.index} width={340} label="מהלך I–ii6–V7–I עם ספטימה מוכנה" />
         </Widget>
+        <p>
+          כך זה נשמע אצל באך, בפסוק אחד של כורל. עקבו אחרי הבס: הוא פותח בטוניקה, נשען על לה♭ לאורך
+          כל ההכנה, ומשם עולה אל הדומיננטה:
+        </p>
+        <ExampleWidget
+          title="באך, ״Meinen Jesum laß ich nicht״, כורל BWV 380, הפסוק הראשון"
+          play="נגנו את הקטע"
+          tabs={[{ example: BWV380, note: "בפעמה 4 האלט מגיע אל לה♭, הדרגה הרביעית. הוא נשאר במקומו כשהבס עולה אל V, ושם הוא כבר הספטימה." }]}
+        />
         <Callout label="רעיון מרכזי" insight>
           ‏T–S–D–T: טוניקה, הכנה, דומיננטה, טוניקה. זה השלד של רוב המשפטים במוזיקה הטונאלית – מקורל
           של באך ועד שיר פופ. שלוש היחידות הבאות יעשירו כל צלע במבנה הזה, אבל התחביר עצמו כבר שלם.
