@@ -3,7 +3,7 @@
  *  Hebrew messages ready for the UI. Pitch-class comparisons use chroma
  *  (midi mod 12), never string equality. */
 
-import { SpelledPitch, diaOf, intervalBetween, midiOf, nameHeOf, sameSpelling } from "../workbook/pitch";
+import { SpelledPitch, diaOf, intervalBetween, midiOf, nameHeOf } from "../workbook/pitch";
 
 export type VoiceName = "s" | "a" | "t" | "b";
 export const VOICES: VoiceName[] = ["s", "a", "t", "b"];
@@ -217,7 +217,7 @@ export type MelodicFault = "augmented" | "seventh" | "wide";
 /** Melodic intervals the style avoids in any voice. The chromatic semitone
  *  (augmented unison) is not one of them. */
 export function melodicFault(p: SpelledPitch, q: SpelledPitch): MelodicFault | null {
-  if (isHeld(p, q) && sameSpelling(p, q)) return null;
+  if (isHeld(p, q)) return null; // the same key, even when it is respelled
   const iv = intervalBetween(p, q);
   if (!iv) return Math.abs(midiOf(q) - midiOf(p)) > 12 ? "wide" : "augmented";
   if (iv.quality === "aug" && iv.size > 1) return "augmented";

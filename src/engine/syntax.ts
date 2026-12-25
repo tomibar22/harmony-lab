@@ -16,6 +16,18 @@ export const NEXT: Record<number, number[]> = {
   7: [1, 7],
 };
 
+const isDim7 = (s: ChordSpec) => s.kind === "seventh" && s.tones.length === 4 && [0, 3, 6, 9].every((d) => s.tones.some((t) => chroma(t) === mod12(s.rootPc + d)));
+
+/** Two diminished sevenths a half step apart: a chromatic slide, up or down. */
+export const dimSlide = (a: ChordSpec, b: ChordSpec) =>
+  isDim7(a) && isDim7(b) && !b.tones.some((t) => a.tones.some((u) => chroma(u) === chroma(t)));
+
+/** In major, I–♭VI–III♯–I and its kin: roots a major third apart, all major. */
+const majorTriad = (s: ChordSpec) =>
+  s.kind === "triad" && s.tones.length === 3 && mod12(chroma(s.tones[1]) - s.rootPc) === 4 && mod12(chroma(s.tones[2]) - s.rootPc) === 7;
+const thirdCycle = (a: ChordSpec, b: ChordSpec) =>
+  majorTriad(a) && majorTriad(b) && [4, 8].includes(mod12(b.rootPc - a.rootPc));
+
 type Verdict = { severity: "error" | "warning"; message: string } | null;
 
 const bad = (message: string): Verdict => ({ severity: "error", message });
@@ -31,7 +43,7 @@ export function successionVerdict(a: ChordSpec, b: ChordSpec, next?: ChordSpec):
     return b.family === `D${a.rootPc}` ? null : bad("אחרי הקוורט־סקסט הקדנציאלי בא V, על אותו בס");
 
   if (a.kind === "aug6")
-    return b.kind === "cad64" || b.kind === "aug6" || isDominant(b)
+    return b.kind === "cad64" || b.kind === "aug6" || isDominant(b) || chroma(bassTone(b)) === a.resolvePc
       ? null
       : bad("הסקסטה המוגדלת מכוונת אל הדומיננטה");
 
@@ -40,6 +52,8 @@ export function successionVerdict(a: ChordSpec, b: ChordSpec, next?: ChordSpec):
     return b.kind === "ct" || b.tones.some((t) => chroma(t) === chroma(bassTone(a)))
       ? null
       : bad("האקורד המוקטן הזה רק מקשט: אחריו חוזר אקורד שמכיל את הצליל המשותף");
+
+  if (dimSlide(a, b) || (!isDominant(a) && thirdCycle(a, b))) return null;
 
   // applied dominants go to their target, to another dominant, or deceive
   if (a.secondaryOf != null) {
@@ -112,7 +126,7 @@ export function checkSyntax(specs: (ChordSpec | null)[], weights?: number[]): Vi
       });
     if (!weights) continue;
     // the opening tonic may repeat from an upbeat
-    if (i > 1 && weights[i] >= 3 && weights[i - 1] < 3 && sameChord(a, b) && a.bassIdx === b.bassIdx)
+    if (i > 1 && weights[i] >= 3 && weights[i - 1] < 3 && sameChord(a, b) && a.bassIdx === b.bassIdx && chroma(bassTone(a)) === chroma(bassTone(b)))
       out.push({
         rule: "weak-strong",
         severity: "warning",

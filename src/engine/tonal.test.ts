@@ -233,3 +233,23 @@ describe("the common-tone diminished seventh", () => {
     expect(syn("I CT°7 V I").map((v) => v.chordIndex)).toEqual([2]);
   });
 });
+
+describe("chromatic voice leading", () => {
+  const syn = (rn: string, k = C) => checkSyntax(words(rn).map((l) => parseChord(l, k)));
+  it("lets diminished sevenths slide by half step", () => {
+    expect(syn("i iv vii°43 vii°7/V V", Am)).toEqual([]);
+    const up = run(Am, "vii°43 vii°7/V V", { s: "F4 F#4 E4", a: "B3 C4 B3", t: "G#3 A3 G#3", b: "D3 D#3 E3" });
+    expect(errorsOf(up)).toEqual([]);
+  });
+  it("closes the circle of major thirds, respelling on the way", () => {
+    expect(syn("I ♭VI III♯ I")).toEqual([]);
+    const v = run(C, "I ♭VI III♯ I", { s: "C5 C5 B4 C5", a: "E4 Eb4 E4 E4", t: "G3 Ab3 G#3 G3", b: "C3 Ab2 E2 C3" });
+    expect(v).toEqual([]);
+  });
+  it("accepts the chromatic voice exchange around the dominant", () => {
+    const rn = "V65 Ger65/ii ii64 vii°42 V7 I";
+    expect(syn(rn)).toEqual([]);
+    const v = run(C, rn, { s: "G4 G#4 A4 B4 B4 C5", a: "F4 F4 F4 F4 F4 E4", t: "D4 D4 D4 D4 D4 C4", b: "B3 Bb3 A3 Ab3 G3 C3" });
+    expect(errorsOf(v)).toEqual([]);
+  });
+});

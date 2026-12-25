@@ -315,6 +315,7 @@ export const UNITS: UnitMeta[] = [
     blurb: "כרומטיקה כדרך תנועה: מקבילים מז'וריים, מוקטנים עוקבים, החלפת קולות 6–10, חלוקות שוות של האוקטבה - והסולם האוקטטוני.",
     ready: true,
     component: lazy(() => import("./unit27/Unit27").then((m) => ({ default: m.Unit27 }))),
+    workbook: lazy(() => import("./unit27/Workbook27").then((m) => ({ default: m.Workbook27 }))),
   },
   {
     id: "28",

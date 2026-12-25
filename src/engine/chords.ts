@@ -275,7 +275,7 @@ function build(tonic: Tonic, mode: Mode, label: string): ChordSpec {
     downPcs: down,
     upPcs: up,
     optional,
-    flat6: mode === "major" && !dominant && tones.some((t) => chroma(t) === mod12(tonicPc + 8)) ? mod12(tonicPc + 8) : undefined,
+    flat6: mode === "major" && !dominant && tones.some((t) => chroma(t) === mod12(tonicPc + 8) && t.letter === (tonic.letter + 5) % 7) ? mod12(tonicPc + 8) : undefined,
   };
 }
 

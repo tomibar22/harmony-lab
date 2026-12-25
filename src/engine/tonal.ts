@@ -10,6 +10,7 @@
 
 import { SpelledPitch, midiOf, nameHeOf, pitchFromDia, diaOf } from "../workbook/pitch";
 import { ChordSpec, bassTone, chroma, leaving, mod12, sameChord } from "./chords";
+import { dimSlide } from "./syntax";
 import {
   RuleId,
   SatbChord,
@@ -281,6 +282,7 @@ function checkDissonance({ a, b, sa, sb, i }: Step): Violation[] {
         if (diaOf(q) - diaOf(p) === 1 && midiOf(q) - midiOf(p) === 1) continue;
       } else {
         if (stepsDown(p, q)) continue;
+        if (dimSlide(sa, sb) && Math.abs(midiOf(q) - midiOf(p)) === 1) continue; // the whole chord slides
         if (still && isHeld(p, q)) continue; // resolution postponed, not dodged
         // V43–I6: 4̂ may follow the bass up in parallel tenths
         const third = sa.resolvePc != null && chroma(b.b) === chroma(sb.tones[1]) && sb.bassIdx === 1;

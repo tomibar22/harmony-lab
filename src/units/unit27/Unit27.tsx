@@ -2,6 +2,7 @@ import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick } from "../../components/Drill";
 import { Callout, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { NextUnit } from "../../components/NextUnit";
+import { WorkbookCta } from "../../workbook/WorkbookCta";
 import { Satb, SatbScores, chordSeq } from "../../components/Satb";
 
 /* ---------------- parallel major 6/3 chords on a chromatic bass ---------------- */
@@ -411,6 +412,11 @@ export function Unit27() {
         <Drill title="מוקטנים והחלפות" generate={dimQuestion} />
         <Drill title="חלוקות שוות" generate={equalQuestion} />
       </Section>
+
+      <WorkbookCta
+        unitId="27"
+        blurb="קינה כרומטית, מוקטנים שמחליקים, טרצות גדולות שסוגרות מעגל: לשמוע את הקווים ולמצוא את הדרך הפשוטה שמאחוריהם."
+      />
 
       <NextUnit current={27}>
         למדנו איך הכרומטיקה נעה. נשארה השאלה הגדולה מכולן: איך היא <em>בונה</em>? היחידה האחרונה
