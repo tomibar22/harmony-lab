@@ -63,6 +63,7 @@ export function PassageEditor({
   disabled,
   flow,
   tight,
+  roomy,
   clefs,
   label,
   playSlot,
@@ -104,6 +105,8 @@ export function PassageEditor({
   flow?: boolean;
   /** see `Passage` */
   tight?: boolean;
+  /** smaller notes on a phone, so that more of the music shares a line */
+  roomy?: boolean;
   /** clefs other than treble over bass */
   clefs?: Clefs;
   label: string;
@@ -371,6 +374,7 @@ export function PassageEditor({
           onTap={tap}
           steady={openVoices.length > 0}
           tight={tight}
+          roomy={roomy}
           clefs={clefs}
           label={label}
         />

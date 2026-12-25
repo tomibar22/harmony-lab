@@ -18,7 +18,7 @@ export const CP02: CpWorkbook = {
           why: "העליון יורד והתחתון עולה. הקווינטה נסגרת לטרצה.",
         },
         {
-          kind: "ear", key: ["סול", "major"], starts: false, ends: false, voices: ["1 B4 A4 G4 A4", "cf G4 F#4 E4 C4"],
+          kind: "ear", key: ["פה", "major"], starts: false, ends: false, voices: ["1 A4 G4 F4 G4", "cf F4 E4 D4 Bb3"],
           prompt: "מתי הקולות מפסיקים לזוז במקביל?", options: ["במעבר השני", "במעבר השלישי", "הם מקבילים עד הסוף"], answer: 1,
           why: "שלוש טרצות ברצף, ואז העליון עולה והתחתון יורד אל סקסטה.",
         },
@@ -33,10 +33,10 @@ export const CP02: CpWorkbook = {
           why: "דו מעל סול: קוורטה. בין שני קולות היא דיסוננס, והיא בולטת כשכל התווים שלמים.",
         },
         {
-          kind: "ear", key: ["רה", "major"], voices: ["cf D4 F#4 E4 G4 F#4 A4 B4 G4 F#4 E4 D4", "1 D4 A3 G3 E3 F#3 F#3 G3 B3 A3 C#4 D4"],
-          scores: [["cf D4 F#4 E4 G4 F#4 A4 B4 G4 F#4 E4 D4", "1 D4 B3 C#4 B3 A3 F#3 G3 G3 D3 C#3 D3"], ["cf D4 F#4 E4 G4 F#4 A4 B4 G4 F#4 E4 D4", "1 D4 A3 G3 E3 F#3 F#3 G3 B3 A3 C#4 D4"]],
+          kind: "ear", key: ["מי♭", "major"], voices: ["cf Eb4 G4 F4 Ab4 G4 Bb4 C5 Ab4 G4 F4 Eb4", "1 Eb4 Bb3 Ab3 F3 G3 G3 Ab3 C4 Bb3 D4 Eb4"],
+          scores: [["cf Eb4 G4 F4 Ab4 G4 Bb4 C5 Ab4 G4 F4 Eb4", "1 Eb4 C4 D4 C4 Bb3 G3 Ab3 Ab3 Eb3 D3 Eb3"], ["cf Eb4 G4 F4 Ab4 G4 Bb4 C5 Ab4 G4 F4 Eb4", "1 Eb4 Bb3 Ab3 F3 G3 G3 Ab3 C4 Bb3 D4 Eb4"]],
           prompt: "הקאנטוס זהה בשני הקטעים. איזה מהם שמעתם?", options: ["קטע 1", "קטע 2"], answer: 1,
-          why: "הבס יורד מוקדם אל מי הנמוך, וחוזר אל הטוניקה מלמטה. בקטע השני הסיום הוא פרימה.",
+          why: "הבס יורד מוקדם אל פה הנמוך, וחוזר אל הטוניקה מלמטה. בקטע השני הסיום הוא פרימה.",
         },
       ],
     },
@@ -50,15 +50,15 @@ export const CP02: CpWorkbook = {
           prompt: "כתבו את המרווח בין הקולות בכל תיבה.", why: "חמישה מרווחים זכים: בהתחלה, בסוף, ושלושה בדרך. כל השאר דצימות, וטרצה אחת לפני הסיום.",
         },
         {
-          kind: "tap", key: ["רה", "minor"], voices: ["1 D5 C5 A5 F5 E5 D5 C5 Bb4 A4 C#5 D5", "cf D4 E4 F4 D4 G4 F4 A4 G4 F4 E4 D4"], voice: 0, ask: "perfect",
+          kind: "tap", key: ["מי", "minor"], voices: ["1 E5 D5 B5 G5 F#5 E5 D5 C5 B4 D#5 E5", "cf E4 F#4 G4 E4 A4 G4 B4 A4 G4 F#4 E4"], voice: 0, ask: "perfect",
           prompt: "הקישו על כל מקום שבו המרווח זך.", why: "רק שניים: האוקטבה הפותחת והאוקטבה הסוגרת. כל האמצע טרצות, סקסטות ודצימות.",
         },
         {
-          kind: "label", key: ["פה", "major"], voices: ["cf F4 A4 G4 A4 C5 D5 C5 Bb4 F4 G4 F4", "1 F4 D4 E4 F4 E4 D4 A3 Bb3 A3 E3 F3"], ask: "motion", voice: 1,
+          kind: "label", key: ["סול", "major"], voices: ["cf G4 B4 A4 B4 D5 E5 D5 C5 G4 A4 G4", "1 G4 E4 F#4 G4 F#4 E4 B3 C4 B3 F#3 G3"], ask: "motion", voice: 1,
           prompt: "איזו תנועה הובילה אל כל תיבה?", why: "רוב התנועה נגדית. אל כל המרווחים הזכים הקולות מגיעים מכיוונים הפוכים.",
         },
         {
-          kind: "tap", key: ["סול", "minor"], voices: ["cf G4 Bb4 A4 G4 D5 C5 Eb5 D5 Bb4 A4 G4", "1 G4 G4 F4 Eb4 D4 Eb4 C4 Bb3 D4 F#3 G3"], voice: 1, ask: "perfect",
+          kind: "tap", key: ["לה", "minor"], voices: ["cf A4 C5 B4 A4 E5 D5 F5 E5 C5 B4 A4", "1 A4 A4 G4 F4 E4 F4 D4 C4 E4 G#3 A3"], voice: 1, ask: "perfect",
           prompt: "הקישו על כל מקום שבו המרווח זך.", why: "פרימה בהתחלה, אוקטבה באמצע הדרך ואוקטבה בסוף.",
         },
       ],
@@ -69,8 +69,8 @@ export const CP02: CpWorkbook = {
       instructions: "חלק מהצלילים מודפסים. כתבו את השאר, רק בקונסוננסים.",
       items: [
         {
-          kind: "write", key: ["דו", "major"], voices: ["1 G4 G4 B4 A4 B4 E5 C5 D5 C5 B4 C5", "cf C4 E4 D4 F4 G4 E4 A4 G4 E4 D4 C4"], open: [0], hints: { 0: [0, 5, 9, 10] },
-          prompt: "עלו אל מי ורדו ממנו. שמרו על רוב טרצות וסקסטות.",
+          kind: "write", key: ["מי♭", "major"], voices: ["1 Bb4 Bb4 D5 C5 D5 G5 Eb5 F5 Eb5 D5 Eb5", "cf Eb4 G4 F4 Ab4 Bb4 G4 C5 Bb4 G4 F4 Eb4"], open: [0], hints: { 0: [0, 5, 9, 10] },
+          prompt: "עלו אל סול ורדו ממנו. שמרו על רוב טרצות וסקסטות.",
         },
         {
           kind: "write", key: ["רה", "major"], voices: ["cf D4 F#4 E4 G4 F#4 A4 B4 G4 F#4 E4 D4", "1 D4 B3 C#4 B3 A3 F#3 G3 G3 D3 C#3 D3"], open: [1], hints: { 1: [0, 4, 9, 10] },
@@ -132,14 +132,14 @@ export const CP02: CpWorkbook = {
       items: [
         {
           kind: "write", key: ["סול", "major"], voices: ["1 D4 F#4 E4 B4 A4 G4 F#4 G4 F#4 G4", "cf G3 A3 C4 B3 D4 E4 D4 C4 A3 G3"], open: [0], start: { 0: "1 D4 F#4 E4 B4 D5 G4 F#4 G4 F#4 G4" }, hints: { 0: [0, 1, 2, 3, 5, 6, 7, 8, 9] },
-          prompt: "צליל אחד פתוח. לבחור אותו כך שגם המרווח וגם הקו יעבדו.",
+          prompt: "צליל אחד פתוח. בחרו אותו כך שגם המרווח וגם הקו יעבדו.",
         },
         {
           kind: "write", key: ["סול", "minor"], voices: ["cf G4 Bb4 A4 G4 D5 C5 Eb5 D5 Bb4 A4 G4", "1 G4 G4 F4 Eb4 D4 Eb4 C4 Bb3 D4 F#3 G3"], open: [1], start: { 1: "1 G4 G4 F4 Eb4 G4 F4 G4 Bb3 D4 F#3 G3" }, hints: { 1: [0, 1, 2, 3, 7, 8, 9, 10] },
           prompt: "שלושה צלילים פתוחים באמצע.",
         },
         {
-          kind: "write", key: ["רה", "minor"], voices: ["1 D5 C5 A5 F5 E5 D5 C5 Bb4 A4 C#5 D5", "cf D4 E4 F4 D4 G4 F4 A4 G4 F4 E4 D4"], open: [0], start: { 0: "1 D5 C5 A5 F5 D5 C5 E5 Bb4 A4 C5 D5" }, hints: { 0: [0, 1, 2, 3, 7, 8, 10] },
+          kind: "write", key: ["דו", "minor"], voices: ["1 C5 Bb4 G5 Eb5 D5 C5 Bb4 Ab4 G4 B4 C5", "cf C4 D4 Eb4 C4 F4 Eb4 G4 F4 Eb4 D4 C4"], open: [0], start: { 0: "1 C5 Bb4 G5 Eb5 C5 Bb4 D5 Ab4 G4 Bb4 C5" }, hints: { 0: [0, 1, 2, 3, 7, 8, 10] },
           prompt: "גם באמצע יש בעיה, וגם הסיום לא נסגר.",
         },
       ],
@@ -151,7 +151,7 @@ export const CP02: CpWorkbook = {
       items: [
         {
           kind: "write", key: ["לה", "major"], voices: ["cf A4 B4 C#5 A4 E5 D5 F#5 E5 C#5 B4 A4", "1 A3 D4 E4 F#4 G#4 F#4 D4 E4 F#4 G#4 A4"], open: [1],
-          prompt: "קול חדש *מתחת* לקאנטוס. לפתוח בלה.",
+          prompt: "קול חדש *מתחת* לקאנטוס. פתחו בלה.",
         },
         {
           kind: "write", key: ["לה", "major"], voices: ["1 A4 F#4 E4 F#4 G#4 B4 A4 G#4 E4 G#4 A4", "cf A3 B3 C#4 A3 E4 D4 F#4 E4 C#4 B3 A3"], open: [0],

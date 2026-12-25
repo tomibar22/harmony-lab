@@ -16,7 +16,7 @@ export const CP13: CpWorkbook = {
       ],
     },
     {
-      id: "label", title: "מי שייך למי", instructions: "בלי בדיקת מרווחים. רק לאיזה קול כל צליל שייך.",
+      id: "label", title: "מי שייך למי", instructions: "סמנו לאיזה קול שייך כל צליל.",
       items: [
         {kind: "label", prompt: "שני קולות מסתתרים בקו. סמנו לכל צליל ראשי לאיזה קול הוא שייך.", ask: "given", voice: 0, palette: ["עליון", "תחתון"], answers: ["עליון", "-", "עליון", "תחתון", "עליון", "-", "עליון", "תחתון", "עליון", "-", "עליון", "תחתון", "עליון", "תחתון"], why: "העליון: מי, רה, דו, סי. התחתון: סול, סול, מי, רה.", key: ["דו", "major"], voices: ["x E5e F5e E5q G4h | D5e E5e D5q G4h | C5e D5e C5q E4h | B4h D4h", "x C4w | B3w | A3w | G3w"]},
         {kind: "label", prompt: "כאן התחתון מגיע קודם. מי עליון ומי תחתון?", ask: "given", voice: 0, palette: ["עליון", "תחתון"], answers: ["תחתון", "עליון", "-", "עליון", "תחתון", "עליון", "-", "עליון", "תחתון", "עליון", "-", "עליון", "תחתון", "עליון"], why: "התחתון עולה: פה, סול, לה, סי♭. העליון: לה, סי♭, דו, רה. שניהם זזים יחד בצעדים.", key: ["פה", "major"], voices: ["x F4q A4e G4e A4h | G4q Bb4e A4e Bb4h | A4q C5e Bb4e C5h | Bb4h D5h", "x F3w | E3w | F3w | Bb3w"]},
@@ -27,7 +27,7 @@ export const CP13: CpWorkbook = {
       items: [
         {kind: "tap", prompt: "הקישו רק על צלילי הקול התחתון. אחד בכל תיבה.", voice: 0, ask: "skeleton", why: "סול, פה♯, מי, רה: קו יורד בצעדים מתחת למלודיה.", key: ["סול", "major"], voices: ["x B4q C5q D5q G4q | A4q B4q C5q F#4q | G4q A4q B4q E4q | F#4q G4q A4q D4q | G4w"], bones: {key: ["סול", "major"], starts: false, ends: false, light: true, voices: ["1 G4 F#4 E4 D4 G4"], of: [0]}},
         {kind: "tap", prompt: "ועכשיו רק את צלילי הקול העליון. אחד בכל תיבה.", voice: 0, ask: "skeleton", why: "סול, לה♭, סי♭, דו, סי♭. השאר שייכים לקול שמתחת.", key: ["מי♭", "major"], voices: ["x G4q Eb4q D4q Eb4q | Ab4q F4q Eb4q F4q | Bb4q G4q F4q G4q | C5q Ab4q G4q Ab4q | Bb4h G4h"], bones: {key: ["מי♭", "major"], starts: false, ends: false, light: true, voices: ["1 G4 Ab4 Bb4 C5 Bb4"], of: [0]}},
-        {kind: "tap", prompt: "הקול העליון, אבל כאן הוא בקצב של חצאים, ומאחר. שני צלילים חדשים לא יתחילו יחד.", voice: 0, ask: "skeleton", why: "דו יורד לסי, ללה ולסול♯, תמיד בסוף התיבה: שרשרת [7–6] בקו אחד.", key: ["לה", "minor"], voices: ["x E4q C5q A4q C5q | D4q C5q F4q B4q | C4q B4q E4q A4q | B3q A4q E4q G#4q | A4w"], bones: {key: ["לה", "minor"], starts: false, light: true, voices: ["4 r C5 | C5 B4 | B4 A4 | A4 G#4 | A4"], of: [0]}},
+        {kind: "tap", prompt: "הקול העליון. כאן הוא מאחר: כל צליל חדש שלו מגיע רק בסוף התיבה.", voice: 0, ask: "skeleton", why: "דו יורד לסי, ללה ולסול♯, תמיד בסוף התיבה: שרשרת [7–6] בקו אחד.", key: ["לה", "minor"], voices: ["x E4q C5q A4q C5q | D4q C5q F4q B4q | C4q B4q E4q A4q | B3q A4q E4q G#4q | A4w"], bones: {key: ["לה", "minor"], starts: false, light: true, voices: ["4 r C5 | C5 B4 | B4 A4 | A4 G#4 | A4"], of: [0]}},
       ],
     },
     {

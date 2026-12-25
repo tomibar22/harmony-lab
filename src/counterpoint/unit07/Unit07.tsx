@@ -1,5 +1,6 @@
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Callout, Deg, Section, Term } from "../../components/ui";
+import { RichDrill } from "../drill";
 import { Examples, WhatFits } from "../lesson";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { BASS, CHORD, ENDINGS, FITS, MAIN, THREE } from "./examples";
@@ -9,12 +10,16 @@ const RULES: Question[] = [
   { prompt: "קווינטות צמודות בין האמצע לבס.", options: ["מותר", "אסור"], answer: "אסור", explain: "כל זוג נבדק, גם פנימי." },
   { prompt: "אקורד בלי קווינטה על הפעמה החזקה.", options: ["מותר", "אסור"], answer: "מותר", explain: "ונוח להשלים אותה באחד הרבעים הבאים." },
   { prompt: "קוורטה מעל הבס על הפעמה החזקה.", options: ["מותר", "אסור"], answer: "אסור", explain: "מול הבס היא דיסוננס." },
+  { prompt: "אוקטבה על הרבע הרביעי ואוקטבה על הפעמה החזקה, בין הסופרן לבס.", options: ["מותר", "אסור"], answer: "אסור", explain: "צמודות אסורות בכל זוג." },
+  { prompt: "שכן דיסוננטי בקול האמצעי, על הרבע השלישי.", options: ["מותר", "אסור"], answer: "מותר", explain: "הכללים של הקו המהיר זהים בכל קול." },
 ];
 const THREE_Q: Question[] = [
   { prompt: "איפה הצליל המוביל לפני הסיום?", options: ["רבע ראשון", "רבע שני", "רבע שלישי"], answer: "רבע שלישי", explain: "צמוד לטוניקה." },
   { prompt: "דו, סי, סול. קמביאטה מקוצרת לתיבה של שלושה?", options: ["מותר", "אסור"], answer: "אסור", explain: "אין מקום לשני הצעדים שמחזירים את הקו." },
   { prompt: "מי, פה, סול, כשפה דיסוננטי.", options: ["מותר", "אסור"], answer: "מותר", explain: "פה עובר בצעדים." },
   { prompt: "לה, סול, לה, כשסול דיסוננטי.", options: ["מותר", "אסור"], answer: "מותר", explain: "שכן, כמו בארבעה רבעים." },
+  { prompt: "שכן כפול בתיבה של שלושה רבעים.", options: ["מותר", "אסור"], answer: "אסור", explain: "הוא צריך ארבעה תווים." },
+  { prompt: "קווינטות על שתי פעמות חזקות רצופות, בשלושה רבעים.", options: ["מותר", "אסור"], answer: "אסור", explain: "הפעמות החזקות קרובות יותר, כמו במין השני." },
 ];
 
 export function Unit07() {
@@ -65,6 +70,7 @@ export function Unit07() {
       </Section>
 
       <Section id="try" num="7.6" title="נסו בעצמכם">
+        <p>כל רבע נמדד מול כל הקולות המחזיקים.</p>
         <WhatFits title="הרבע השני" items={FITS} />
       </Section>
 
@@ -80,17 +86,17 @@ export function Unit07() {
       <Section id="review" num="7.8" title="נקודות לחזרה">
         <div className="review-grid">
           <div className="review-chip"><b>פעמה חזקה</b>אקורד קונסוננטי, מלא או חסר.</div>
-          <div className="review-chip"><b>דיסוננס</b>מול הבס, או מול הקול המחזיק השני.</div>
+          <div className="review-chip"><b>דיסוננס</b>נמדד מול הבס, וגם מול הקול המחזיק השני.</div>
           <div className="review-chip"><b>השלמה</b>צליל חסר יכול להגיע ברבע חלש.</div>
-          <div className="review-chip"><b>סיום</b>{"הצליל המוביל פעם אחת, צמוד לטוניקה אם הוא בקול הזז."}</div>
+          <div className="review-chip"><b>סיום</b>{"הצליל המוביל רק בקול אחד. בקול הזז הוא צמוד לטוניקה."}</div>
           <div className="review-chip"><b>שלושה מול אחד</b>עוברים, שכנים וצלילי אקורד.</div>
           <div className="review-chip"><b>מקבילות</b>שלושה זוגות לבדוק.</div>
         </div>
       </Section>
 
       <Section id="drills" num="7.9" title="תרגול מהיר">
-        <Drill title="שלושה קולות" generate={() => pick(RULES)} />
-        <Drill title="שלושה מול אחד" generate={() => pick(THREE_Q)} />
+        <RichDrill title="שלושה קולות" list={RULES} />
+        <RichDrill title="שלושה מול אחד" list={THREE_Q} />
       </Section>
 
       <CpWorkbookCta unitId="07" blurb="מזהים את הקול הזז ואת הדיסוננסים שלו, משלימים תיבות, עוברים לשלושה מול אחד, וכותבים שני קולות מול קאנטוס." />

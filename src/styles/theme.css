@@ -749,6 +749,9 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 /* ---------- counterpoint: the voices as lines in space, and notes to try out ---------- */
 .cp-roll { margin-top: 0.9rem; }
 .cp-roll svg { width: 100%; height: auto; display: block; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+.cp-roll .cp-roll-fit { min-height: 9.5rem; }
+.cp-roll-fit path { vector-effect: non-scaling-stroke; }
+@media (max-width: 640px) { .cp-roll-fit .cp-roll-line { stroke-width: 2.6; } .cp-roll-fit .cp-roll-line.thin { stroke-width: 1.6; } .cp-roll-fit .cp-roll-bone { stroke-width: 7; } }
 .cp-roll-bar { stroke: var(--line); stroke-width: 1; }
 .cp-roll-gap { opacity: 0.2; transition: opacity 0.12s; }
 .cp-roll-gap.on { opacity: 0.55; }
@@ -804,7 +807,17 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .cp-ages-now b { min-width: 11em; text-align: center; }
 .cp-ages-go { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
 .cp-ages-go:disabled { opacity: 0.3; cursor: default; }
-.cp-levels { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
+.cp-tabs { margin-bottom: 1rem; }
+.cp-levels { display: flex; flex-wrap: wrap; gap: 0.2rem; width: fit-content; max-width: 100%; margin: 0 0 1rem auto; padding: 0.22rem; border-radius: 12px; background: var(--paper-deep); }
+.cp-levels .wb-chip { border-color: transparent; background: none; border-radius: 9px; color: var(--ink-soft); }
+.cp-levels .wb-chip:hover { color: var(--ink); }
+.cp-levels .wb-chip.sel { background: var(--card); color: var(--ink); border-color: var(--line); }
+.wb-next { margin-inline-start: auto; }
+.wb-nav:empty { display: none; }
+.wb-cardhead { scroll-margin-top: 4.6rem; }
+.cp-tapkeys { border-radius: 8px; position: relative; }
+.cp-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.workbook .play-btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 .cp-above { border-bottom: 1px solid var(--line); margin-bottom: 0.9rem; padding-bottom: 0.4rem; }
 .cp-above .wb-actions { margin-bottom: 0.8rem; }
 

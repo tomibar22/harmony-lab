@@ -1,5 +1,6 @@
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Callout, Deg, Section, Term } from "../../components/ui";
+import { RichDrill } from "../drill";
 import { Examples, WhatFits } from "../lesson";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { ENDINGS, FITS, GROW, JOBS, MAIN, PASSING, PERFECTS, STARTS, UNISON } from "./examples";
@@ -10,6 +11,7 @@ const JOB_Q: Question[] = [
   { prompt: "חזק דו, חלש מי, חזק לה.", options: ["דילוג ממלא", "חלוקה", "עיקוף"], answer: "חלוקה", explain: "שתי קפיצות קטנות במקום סקסטה אחת." },
   { prompt: "חזק סול, חלש דו מעליו, חזק לה.", options: ["עיקוף", "חלוקה", "עובר"], answer: "עיקוף", explain: "סול–לה הוא צעד. דו הוא סטייה בדרך." },
   { prompt: "חזק מי, חלש מי באוקטבה מעל.", options: ["אוקטבה", "חלוקה", "שכן"], answer: "אוקטבה", explain: "הצליל לא השתנה, רק האזור." },
+  { prompt: "חזק סול, חלש לה, חזק סול.", options: ["שכן", "עובר", "עיקוף"], answer: "שכן", explain: "במין השני הוא מותר רק כשהוא קונסוננטי." },
 ];
 const DISS: Question[] = [
   { prompt: "ספטימה על פעמה חלשה. נכנסים בצעד מטה ויוצאים בצעד מטה.", options: ["מותר", "אסור"], answer: "מותר", explain: "צליל עובר, כמו שצריך." },
@@ -17,6 +19,7 @@ const DISS: Question[] = [
   { prompt: "סקסטה על פעמה חלשה. נכנסים ויוצאים בקפיצה.", options: ["מותר", "אסור"], answer: "מותר", explain: "קונסוננס לא צריך צעדים." },
   { prompt: "סקונדה על פעמה חזקה, באמצע ירידה בצעדים.", options: ["מותר", "אסור"], answer: "אסור", explain: "על הפעמה החזקה תמיד קונסוננס." },
   { prompt: "קוורטה על פעמה חלשה. נכנסים בקפיצה ויוצאים בצעד.", options: ["מותר", "אסור"], answer: "אסור", explain: "צליל עובר צריך צעד משני הצדדים." },
+  { prompt: "קוורטה על פעמה חלשה. נכנסים בצעד מעלה ויוצאים בצעד מעלה.", options: ["מותר", "אסור"], answer: "מותר", explain: "צליל עובר. אפשר לעבור גם בעלייה, כל עוד שומרים על הכיוון." },
 ];
 const PERF_Q: Question[] = [
   { prompt: "קווינטות על שתי פעמות חזקות רצופות.", options: ["מותר", "אסור"], answer: "אסור", explain: "האוזן מחברת בין הפעמות החזקות." },
@@ -24,6 +27,7 @@ const PERF_Q: Question[] = [
   { prompt: "קווינטה על החלשה, וקווינטה על החזקה שאחריה.", options: ["מותר", "אסור"], answer: "אסור", explain: "שתי קווינטות צמודות." },
   { prompt: "פרימה על פעמה חלשה באמצע התרגיל.", options: ["מותר", "אסור"], answer: "מותר", explain: "ויוצאים ממנה בצעד." },
   { prompt: "פרימה על פעמה חזקה באמצע התרגיל.", options: ["מותר", "אסור"], answer: "אסור", explain: "שני הקולות הופכים לאחד ברגע המודגש ביותר." },
+  { prompt: "אוקטבה על החלשה, וקווינטה על החזקה שאחריה, בתנועה נגדית.", options: ["מותר", "אסור"], answer: "מותר", explain: "אלה שני מרווחים שונים, והקולות באים מכיוונים הפוכים." },
 ];
 
 export function Unit04() {
@@ -113,9 +117,9 @@ export function Unit04() {
       </Section>
 
       <Section id="drills" num="4.10" title="תרגול מהיר">
-        <Drill title="מה התפקיד?" generate={() => pick(JOB_Q)} />
-        <Drill title="דיסוננס: מותר או אסור?" generate={() => pick(DISS)} />
-        <Drill title="מרווח זך: מותר או אסור?" generate={() => pick(PERF_Q)} />
+        <RichDrill title="מה התפקיד?" list={JOB_Q} />
+        <RichDrill title="דיסוננס: מותר או אסור?" list={DISS} />
+        <RichDrill title="מרווח זך: מותר או אסור?" list={PERF_Q} />
       </Section>
 
       <CpWorkbookCta unitId="04" blurb="מזהים מה עושה כל תו חלש, משלימים קווים מתוך הפעמות החזקות, מוצאים שגיאות, וכותבים קולות שלמים." />

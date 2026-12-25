@@ -39,7 +39,7 @@ const book = Object.values(mod).find((x) => x && x.exercises);
   };
   const run = async (ex, k) => {
     const p = await ctx.newPage();
-    p.setDefaultTimeout(6000);
+    p.setDefaultTimeout(20000);
     p.on("console", (m) => m.type() === "error" && errors.push(m.text().slice(0, 300)));
     p.on("pageerror", (e) => errors.push("PAGE " + e.message.slice(0, 300)));
     await p.goto(`${base}/#/counterpoint/${unit}/workbook`);
@@ -48,7 +48,7 @@ const book = Object.values(mod).find((x) => x && x.exercises);
     if (!(await card.locator(".wb-cardbody").count())) await card.locator(".wb-cardhead").click();
     for (const [i, it] of ex.items.entries()) {
       const name = `${ex.id} ${i + 1}`;
-      await card.locator(".wb-dot").nth(i).click();
+      if (await card.locator(".wb-dot").count()) await card.locator(".wb-dot").nth(i).click();
       await p.waitForTimeout(150);
       const snap = async (tag) => out && (await card.screenshot({ path: path.join(out, `${ex.id}-${i + 1}-${tag}${phone ? "-m" : ""}.png`) }));
       const said = async () => (await card.locator(".wb-feedback, .wb-violations").allInnerTexts()).filter(Boolean).join(" | ");
@@ -95,7 +95,7 @@ const book = Object.values(mod).find((x) => x && x.exercises);
         const model = mod.readPiece(it);
         const n = model.parts.length;
         const staff = card.locator(".pe-staff");
-        const DUR = { 3: "חצי מנוקדת", 2: "חצי", 1: "רבע", 0.5: "שמינית" };
+        const DUR = { 3: "חצי מנוקד", 2: "חצי", 1: "רבע", 0.5: "שמינית" };
         if (!it.start) await press("בדיקה"); // unfinished: the page asks for the rest
         for (const v of it.open) {
           if (it.open.length > 1) await card.getByRole("button", { name: `קול ${n === 2 ? ["עליון", "תחתון"][v] : n === 4 ? ["סופרן", "אלט", "טנור", "בס"][v] : ["עליון", "אמצעי", "תחתון"][v]}`, exact: true }).first().click();

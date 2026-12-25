@@ -12,24 +12,24 @@ export const CP09: CpWorkbook = {
       instructions: "שלושה קולות זזים יחד, ואחד מהם מאחר.",
       items: [
         {
-          kind: "ear", key: ["דו", "major"], starts: false, ends: false, voices: ["cf A4 B4 C5", "1 F4 | E4 | G4", "4 r A3 | A3 G3 | C3"],
+          kind: "ear", key: ["רה", "major"], starts: false, ends: false, voices: ["cf B4 C#5 D5", "1 G4 | F#4 | A4", "4 r B3 | B3 A3 | D3"],
           prompt: "איזה קול מתעכב?", options: ["העליון", "האמצעי", "התחתון"], answer: 2,
-          why: "שני הקולות העליונים זזים בתחילת התיבה, והבס יורד מלה לסול באמצע שלה.",
+          why: "שני הקולות העליונים זזים בתחילת התיבה, והבס יורד מסי ללה באמצע שלה.",
         },
         {
-          kind: "ear", key: ["דו", "major"], starts: false, ends: false, voices: ["1 G4 | A4 | C5", "4 r G4 | G4 F4 | E4", "cf E3 F3 C3"],
+          kind: "ear", key: ["סי♭", "major"], starts: false, ends: false, voices: ["1 F4 | G4 | Bb4", "4 r F4 | F4 Eb4 | D4", "cf D3 Eb3 Bb2"],
           prompt: "ועכשיו?", options: ["העליון", "האמצעי", "התחתון"], answer: 1,
-          why: "סול מתחיל באותו גובה כמו הסופרן, נשאר כשהוא עולה, ואז יורד לפה.",
+          why: "פה מתחיל באותו גובה כמו הסופרן, נשאר כשהוא עולה, ואז יורד למי♭.",
         },
         {
-          kind: "ear", key: ["דו", "major"], starts: false, ends: false, voices: ["4 r F4 | F4 E4 | D4", "1 D4 | G3 | B3", "cf D3 C3 G3"], scores: [["4 r F4 | F4 E4 | D4", "1 D4 | G3 | B3", "cf D3 C3 G3"], ["4 r F4 | F4 E4 | D4", "1 D4 | A3 | B3", "cf D3 C3 G3"]],
+          kind: "ear", key: ["מי♭", "major"], starts: false, ends: false, voices: ["4 r Ab4 | Ab4 G4 | F4", "1 F4 | Bb3 | D4", "cf F3 Eb3 Bb3"], scores: [["4 r Ab4 | Ab4 G4 | F4", "1 F4 | Bb3 | D4", "cf F3 Eb3 Bb3"], ["4 r Ab4 | Ab4 G4 | F4", "1 F4 | C4 | D4", "cf F3 Eb3 Bb3"]],
           prompt: "באמצע הקטע, הפתרון הוא לאקורד יסודי או לסקסט־אקורד?", options: ["קטע 1: יסודי", "קטע 2: סקסט־אקורד"], answer: 0,
-          why: "הקול האמצעי הוא סול, קווינטה מעל הבס. עם לה במקומו זה היה סקסט־אקורד.",
+          why: "הקול האמצעי הוא סי♭, קווינטה מעל הבס. עם דו במקומו זה היה סקסט־אקורד.",
         },
         {
-          kind: "ear", key: ["דו", "major"], voices: ["4 r E5 | D5 F5 | F5 D5 | D5 C5 | C5 B4 | B4 A4 | A4 E4 | A4 B4 | C5", "1 G4 F4 A4 G4 D4 D4 E4 F4 G4", "cf C3 D3 F3 E3 G3 F3 E3 D3 C3"], plant: "resolution",
+          kind: "ear", key: ["סי♭", "major"], voices: ["4 r D5 | C5 Eb5 | Eb5 C5 | C5 Bb4 | Bb4 A4 | A4 G4 | G4 D4 | G4 A4 | Bb4", "1 F4 Eb4 G4 F4 C4 C4 D4 Eb4 F4", "cf Bb2 C3 Eb3 D3 F3 Eb3 D3 C3 Bb2"], plant: "resolution",
           prompt: "השהיה אחת לא נפתרת. באיזו תיבה?", options: ["תיבה 4", "תיבה 5", "תיבה 7"], answer: 2,
-          why: "לה מעל מי קופץ למי, ובמקום פתרון נשמעת אוקטבה ריקה.",
+          why: "סול מעל רה קופץ לרה, ובמקום פתרון נשמעת אוקטבה ריקה.",
         },
       ],
     },
@@ -58,11 +58,11 @@ export const CP09: CpWorkbook = {
       instructions: "ההשהיה נתונה. כתבו לה קול שמשלים אקורד, ולא מקדים את צליל הפתרון.",
       items: [
         {
-          kind: "write", key: ["דו", "major"], starts: false, ends: false, voices: ["4 r C5 | C5 B4 | A4", "1 G4 | F4 | E4", "cf E3 D3 C3"], open: [1],
+          kind: "write", key: ["פה", "major"], starts: false, ends: false, voices: ["4 r F5 | F5 E5 | D5", "1 C5 | Bb4 | A4", "cf A3 G3 F3"], open: [1],
           prompt: "קול אמצעי מתחת ל־[7–6].",
         },
         {
-          kind: "write", key: ["דו", "major"], starts: false, ends: false, voices: ["1 D5 | B4 | C5", "4 r G4 | G4 F4 | E4", "cf B3 D4 C4"], open: [0],
+          kind: "write", key: ["לה", "major"], starts: false, ends: false, voices: ["1 B4 | G#4 | A4", "4 r E4 | E4 D4 | C#4", "cf G#3 B3 A3"], open: [0],
           prompt: "קול עליון מעל [4–3].",
         },
         {
@@ -100,8 +100,8 @@ export const CP09: CpWorkbook = {
           why: "בתיבה 8 הקול האמצעי כבר מנגן לה, הצליל שהסופרן עומד להגיע אליו. פה במקומו משאיר את לה לסופרן.",
         },
         {
-          kind: "hunt", key: ["לה", "minor"], voices: ["cf A4 C5 B4 D5 C5 E5 D5 C5 B4 A4", "4 r C4 | C4 F4 | F4 E4 | D4 G4 | F4 E4 | E4 G4 | G4 B4 | B4 A4 | A4 G#4 | A4", "1 A3 F3 G3 B3 A3 G3 B3 C4 E4 A3"], plant: "parallel-fifths", fix: ["cf A4 C5 B4 D5 C5 E5 D5 C5 B4 A4", "4 r C4 | C4 F4 | F4 E4 | D4 E4 | F4 E4 | E4 G4 | G4 B4 | B4 A4 | A4 G#4 | A4", "1 A3 F3 G3 B3 A3 G3 B3 C4 E4 A3"],
-          why: "סול–רה ואחריהן פה–דו בין שני הקולות העליונים, במעבר לתיבה 5. מי במקום סול מתקן.",
+          kind: "hunt", key: ["סול", "minor"], voices: ["cf G4 Bb4 A4 C5 Bb4 D5 C5 Bb4 A4 G4", "4 r Bb3 | Bb3 Eb4 | Eb4 D4 | C4 F4 | Eb4 D4 | D4 F4 | F4 A4 | A4 G4 | G4 F#4 | G4", "1 G3 Eb3 F3 A3 G3 F3 A3 Bb3 D4 G3"], plant: "parallel-fifths", fix: ["cf G4 Bb4 A4 C5 Bb4 D5 C5 Bb4 A4 G4", "4 r Bb3 | Bb3 Eb4 | Eb4 D4 | C4 D4 | Eb4 D4 | D4 F4 | F4 A4 | A4 G4 | G4 F#4 | G4", "1 G3 Eb3 F3 A3 G3 F3 A3 Bb3 D4 G3"],
+          why: "פה–דו ואחריהן מי♭–סי♭ בין שני הקולות העליונים, במעבר לתיבה 5. רה במקום פה מתקן.",
         },
         {
           kind: "hunt", key: ["סי♭", "major"], voices: ["cf Bb4 C5 Eb5 D5 F5 G5 Eb5 D5 C5 Bb4", "1 D4 F4 Eb4 F4 A4 G4 G4 A4 A4 Bb4", "4 r Bb3 | Bb3 A3 | G3 C4 | C4 D4 | D4 C4 | Bb3 G3 | G3 G4 | G4 F4 | F4 F3 | Bb3"], plant: "resolution", fix: ["cf Bb4 C5 Eb5 D5 F5 G5 Eb5 D5 C5 Bb4", "1 D4 F4 Eb4 F4 A4 G4 G4 A4 A4 Bb4", "4 r Bb3 | Bb3 A3 | G3 A3 | Bb3 D4 | D4 C4 | Bb3 G3 | G3 G4 | G4 F4 | F4 F3 | Bb3"],
@@ -112,12 +112,12 @@ export const CP09: CpWorkbook = {
           why: "שלוש השהיות, וכל אחת נפתרת בצעד אל צליל שעוד לא נשמע. הכול תקין.",
         },
         {
-          kind: "hunt", key: ["דו", "major"], voices: ["cf C5 D5 F5 E5 G5 F5 E5 D5 C5", "1 E4 D4 A4 G4 B4 C5 B4 B4 C5", "4 r C4 | C4 B3 | A3 B3 | C4 E4 | E4 B3 | B3 A3 | A3 G3 | G3 G4 | C4"], plant: "doubled-leading-tone", fix: ["cf C5 D5 F5 E5 G5 F5 E5 D5 C5", "1 E4 D4 A4 G4 G4 C5 B4 B4 C5", "4 r C4 | C4 B3 | A3 B3 | C4 E4 | E4 B3 | B3 A3 | A3 G3 | G3 G4 | C4"],
-          why: "בתיבה 5 סי נמצא גם באמצע וגם בבס. שני צלילים מובילים ירצו לעלות יחד לדו, וייווצרו אוקטבות.",
+          kind: "hunt", key: ["סי♭", "major"], voices: ["cf Bb4 C5 Eb5 D5 F5 Eb5 D5 C5 Bb4", "1 D4 C4 G4 F4 A4 Bb4 A4 A4 Bb4", "4 r Bb3 | Bb3 A3 | G3 A3 | Bb3 D4 | D4 A3 | A3 G3 | G3 F3 | F3 F4 | Bb3"], plant: "doubled-leading-tone", fix: ["cf Bb4 C5 Eb5 D5 F5 Eb5 D5 C5 Bb4", "1 D4 C4 G4 F4 F4 Bb4 A4 A4 Bb4", "4 r Bb3 | Bb3 A3 | G3 A3 | Bb3 D4 | D4 A3 | A3 G3 | G3 F3 | F3 F4 | Bb3"],
+          why: "בתיבה 5 לה נמצא גם באמצע וגם בבס. שני צלילים מובילים ירצו לעלות יחד לסי♭, וייווצרו אוקטבות.",
         },
         {
-          kind: "hunt", key: ["דו", "major"], voices: ["4 r E5 | D5 F5 | F5 D5 | E5 C5 | C5 B4 | B4 A4 | A4 G4 | A4 B4 | C5", "1 G4 F4 A4 G4 D4 D4 E4 F4 G4", "cf C3 D3 F3 E3 G3 F3 E3 D3 C3"], plant: "parallel-octaves", fix: ["4 r E5 | D5 F5 | F5 D5 | D5 C5 | C5 B4 | B4 A4 | A4 G4 | A4 B4 | C5", "1 G4 F4 A4 G4 D4 D4 E4 F4 G4", "cf C3 D3 F3 E3 G3 F3 E3 D3 C3"],
-          why: "פה מעל פה בתיבה 3, ומי מעל מי בתיבה 4. אם קושרים את רה, הוא מתנגש עם מי ונפתר לדו.",
+          kind: "hunt", key: ["רה", "major"], voices: ["4 r F#5 | E5 G5 | G5 E5 | F#5 D5 | D5 C#5 | C#5 B4 | B4 A4 | B4 C#5 | D5", "1 A4 G4 B4 A4 E4 E4 F#4 G4 A4", "cf D3 E3 G3 F#3 A3 G3 F#3 E3 D3"], plant: "parallel-octaves", fix: ["4 r F#5 | E5 G5 | G5 E5 | E5 D5 | D5 C#5 | C#5 B4 | B4 A4 | B4 C#5 | D5", "1 A4 G4 B4 A4 E4 E4 F#4 G4 A4", "cf D3 E3 G3 F#3 A3 G3 F#3 E3 D3"],
+          why: "סול מעל סול בתיבה 3, ופה♯ מעל פה♯ בתיבה 4. אם קושרים את מי, הוא מתנגש עם פה♯ ונפתר לרה.",
         },
       ],
     },

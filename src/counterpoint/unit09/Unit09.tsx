@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Callout, Deg, Section, Term } from "../../components/ui";
+import { RichDrill } from "../drill";
 import { Examples, WhatFits } from "../lesson";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { ADDED, BELOW, CHAINS, DOUBLED, ENDINGS, FITS, INSIDE, MAIN } from "./examples";
@@ -13,12 +14,16 @@ const ADD: Question[] = [
   { prompt: "פה מתעכב מעל דו ונפתר למי. איזה צליל מתאים באמצע?", options: ["סול", "מי", "רה"], answer: "סול", explain: "קווינטה מעל הבס, והפתרון משלים את הטרצה." },
   { prompt: "רה מתעכב מעל דו ונפתר לדו. איזה צליל מתאים באמצע?", options: ["מי", "רה", "פה"], answer: "מי", explain: "הטרצה ממלאת את האוקטבה שבפתרון." },
   { prompt: "הבס מתעכב על לה ונפתר לסול. בסופרן יש סי. מה מתאים באמצע?", options: ["מי", "סול", "לה"], answer: "מי", explain: "סקסטה מעל סול. סול כבר יגיע מהבס." },
+  { prompt: "דו מתעכב מעל סול ונפתר לסי. איזה צליל מתאים באמצע?", options: ["רה", "סי", "לה"], answer: "רה", explain: "קווינטה מעל הבס. סי מקדים את הפתרון, ולה מתנגש עם סול." },
+  { prompt: "סול מתעכב מעל לה ונפתר לפה. איזה צליל מתאים באמצע?", options: ["דו", "פה", "סי"], answer: "דו", explain: "טרצה מעל לה. פה מקדים את הפתרון, וסי מתנגש עם הבס." },
 ];
 const OK: Question[] = [
   { prompt: "קול אחר מנגן את צליל הפתרון בזמן ההשהיה.", options: ["מותר", "אסור"], answer: "אסור", explain: "הפתרון חייב להיות חדש." },
   { prompt: <><S>9–8</S> עם טרצה באמצע.</>, options: ["מותר", "אסור"], answer: "מותר", explain: "הקול השלישי ממלא את האקורד." },
   { prompt: "הקולות שלא נקשרים זזים יחד בקווינטות.", options: ["מותר", "אסור"], answer: "אסור", explain: "בודקים את כל שלושת הזוגות." },
   { prompt: "השהיה שמתנגשת עם שני קולות בבת אחת.", options: ["מותר", "אסור"], answer: "מותר", explain: "כל עוד הפתרון קונסוננטי מול שניהם." },
+  { prompt: "הקול הנוסף נשאר במקום בזמן שההשהיה נפתרת.", options: ["מותר", "אסור"], answer: "מותר", explain: "רק בודקים אותו מול הבס וגם מול הפתרון." },
+  { prompt: "השהיה בקול האמצעי, כשהסופרן מחזיק תו שלם.", options: ["מותר", "אסור"], answer: "מותר", explain: "כל קול יכול להתעכב." },
 ];
 
 export function Unit09() {
@@ -81,6 +86,7 @@ export function Unit09() {
       </Section>
 
       <Section id="try" num="9.8" title="נסו בעצמכם">
+        <p>הקול הנוסף צריך להשלים אקורד, בלי להקדים את צליל הפתרון.</p>
         <WhatFits title="הקול הנוסף בתיבה 2" items={FITS} />
       </Section>
 
@@ -109,8 +115,8 @@ export function Unit09() {
       </Section>
 
       <Section id="drills" num="9.11" title="תרגול מהיר">
-        <Drill title="הקול השלישי" generate={() => pick(ADD)} />
-        <Drill title="מותר או אסור?" generate={() => pick(OK)} />
+        <RichDrill title="הקול השלישי" list={ADD} />
+        <RichDrill title="מותר או אסור?" list={OK} />
       </Section>
 
       <CpWorkbookCta unitId="09" blurb="שומעים מי מתעכב, מזהים השהיות בכל קול, כותבים להן קול שלישי, מוצאים שגיאות, וכותבים קול שלם." />

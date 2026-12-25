@@ -52,11 +52,13 @@ type CardProps = {
   /** Renders the current item. `solved` is persisted state; call markSolved(i) on success. */
   children: (item: number, solved: boolean, markSolved: () => void) => ReactNode;
   markSolved: (item: number) => void;
+  /** where the last item leads, null for nowhere; an exercise of one item then shows no dots */
+  onNext?: (() => void) | null;
 };
 
 /** One workbook exercise: an accordion card holding a series of items with
  *  dot navigation and per-item persistence. One item on screen at a time. */
-export function ExerciseCard({ exId, title, instructions, count, done, open, onToggle, children, markSolved }: CardProps) {
+export function ExerciseCard({ exId, title, instructions, count, done, open, onToggle, children, markSolved, onNext }: CardProps) {
   const [item, setItem] = useState(() => {
     const firstOpen = done.findIndex((d) => !d);
     return firstOpen === -1 ? 0 : firstOpen;
@@ -83,7 +85,7 @@ export function ExerciseCard({ exId, title, instructions, count, done, open, onT
       {open && (
         <div className="wb-cardbody">
           <p className="wb-instructions">{instructions}</p>
-          <div className="wb-dots" role="tablist" aria-label="פריטי התרגיל">
+          {(count > 1 || onNext === undefined) && <div className="wb-dots" role="tablist" aria-label="פריטי התרגיל">
             {Array.from({ length: count }, (_, i) => (
               <button
                 key={i}
@@ -96,22 +98,32 @@ export function ExerciseCard({ exId, title, instructions, count, done, open, onT
                 {i + 1}
               </button>
             ))}
-          </div>
+          </div>}
           {/* key remounts the item body so per-item state never leaks between items */}
           <div className="wb-itembody" key={`${exId}-${item}`}>
             {children(item, done[item] ?? false, () => markSolved(item))}
           </div>
           <div className="wb-nav">
-            <button className="play-btn ghost" disabled={item === 0} onClick={() => setItem((i) => i - 1)}>
-              → הקודם
-            </button>
-            <button
-              className="play-btn ghost"
-              disabled={item === count - 1}
-              onClick={() => setItem((i) => i + 1)}
-            >
-              הבא ←
-            </button>
+            {(count > 1 || onNext === undefined) && (
+              <button className="play-btn ghost" disabled={item === 0} onClick={() => setItem((i) => i - 1)}>
+                → הקודם
+              </button>
+            )}
+            {onNext !== undefined && item === count - 1 ? (
+              onNext && (
+                <button className="play-btn ghost wb-next" onClick={onNext}>
+                  לתרגיל הבא ←
+                </button>
+              )
+            ) : (
+              <button
+                className="play-btn ghost"
+                disabled={item === count - 1}
+                onClick={() => setItem((i) => i + 1)}
+              >
+                הבא ←
+              </button>
+            )}
           </div>
         </div>
       )}

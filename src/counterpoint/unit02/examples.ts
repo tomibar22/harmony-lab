@@ -71,7 +71,7 @@ export const ENDINGS: Example[] = [
   { label: "קול עליון, מז'ור", key: ["דו", "major"], starts: false, voices: ["1 C5 B4 C5", "cf E4 D4 C4"], note: "הקאנטוס יורד {2-1}, והקול העליון עולה {7-1}: סקסטה שנפתחת לאוקטבה." },
   { label: "קול תחתון, מז'ור", key: ["דו", "major"], starts: false, voices: ["cf F4 D4 C4", "1 A3 B3 C4"], note: "כאן {7} בקול התחתון: טרצה שנסגרת לפרימה. אפשר גם דצימה שנסגרת לאוקטבה." },
   { label: "קול עליון, מינור", key: ["לה", "minor"], starts: false, voices: ["1 A4 G#4 A4", "cf C4 B3 A3"], note: "במינור מגביהים את {7} לפני הסיום, בדיוק כמו בקאנטוס." },
-  { label: "עם {6} מוגבה", key: ["לה", "minor"], starts: false, voices: ["1 F#4 G#4 A4", "cf D4 B3 A3"], note: "כש{6} בא לפני {7} המוגבה, מגביהים גם אותו. בשאר התרגיל המינור נשאר טבעי." },
+  { label: "עם {6} מוגבה", key: ["לה", "minor"], starts: false, voices: ["1 F#4 G#4 A4", "cf D4 B3 A3"], note: "כש־{6} בא לפני {7} המוגבה, מגביהים גם אותו. בשאר התרגיל המינור נשאר טבעי." },
 ];
 
 export const FITS: Fit[] = [

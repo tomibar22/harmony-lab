@@ -504,7 +504,7 @@ export function checkWriting(item: PieceText & { ask?: Ask; open?: number[]; ove
     const [x, y] = l.slice(-2);
     const want = { full: [5, 1], half: [null, 5], deceptive: [5, 6] }[ask.cadence ?? "full"];
     if (ask.cadence && ((want[0] && deg(x.p) !== want[0]) || deg(y.p) !== want[1]))
-      remarks.unshift({ rule: "task", severity: "error", chordIndex: colsOf(piece)[v][y.i], voices: [], at: [{ voice: v, note: y.i }], message: { full: "הפרזה צריכה להסתיים ב{5-1} בבס", half: "הפרזה צריכה להיעצר על {5} בבס", deceptive: "הפרזה צריכה להסתיים ב{5-6} בבס" }[ask.cadence] });
+      remarks.unshift({ rule: "task", severity: "error", chordIndex: colsOf(piece)[v][y.i], voices: [], at: [{ voice: v, note: y.i }], message: { full: "הפרזה צריכה להסתיים ב־{5-1} בבס", half: "הפרזה צריכה להיעצר על {5} בבס", deceptive: "הפרזה צריכה להסתיים ב־{5-6} בבס" }[ask.cadence] });
     const steps = l.filter(({ p }, k) => k && Math.abs(diaOf(p) - diaOf(l[k - 1].p)) === 1).length;
     if (ask.flow && steps < ask.flow) add(`הבס קופץ יותר מדי. צריך לפחות ${ask.flow} צעדים, ויש כאן ${steps || "אפס"}`);
   }

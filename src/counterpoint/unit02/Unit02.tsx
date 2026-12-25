@@ -1,5 +1,6 @@
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Deg, Section, Term } from "../../components/ui";
+import { RichDrill } from "../drill";
 import { Examples, WhatFits } from "../lesson";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { CONSONANCES, ENDINGS, FITS, MAIN, MOTIONS, PEAKS, PERFECTS, RUNS, SPACE, TWO_WAYS } from "./examples";
@@ -10,6 +11,7 @@ const INTERVALS: Question[] = [
   { prompt: "קווינטה זכה בין שני קולות:", options: ["קונסוננס זך", "קונסוננס לא זך", "דיסוננס"], answer: "קונסוננס זך", explain: "יציבה וחלולה. משתמשים בה מעט, ונכנסים אליה בזהירות." },
   { prompt: "קווינטה מוקטנת בין שני קולות:", options: ["קונסוננס זך", "קונסוננס לא זך", "דיסוננס"], answer: "דיסוננס", explain: "רק קווינטה זכה היא קונסוננס." },
   { prompt: "דצימה בין שני קולות:", options: ["קונסוננס זך", "קונסוננס לא זך", "דיסוננס"], answer: "קונסוננס לא זך", explain: "דצימה היא טרצה מעל אוקטבה, ומתנהגת כמו טרצה." },
+  { prompt: "ספטימה קטנה בין שני קולות:", options: ["קונסוננס זך", "קונסוננס לא זך", "דיסוננס"], answer: "דיסוננס", explain: "סקונדות וספטימות הן תמיד דיסוננס." },
 ];
 const APPROACH: Question[] = [
   { prompt: "שני הקולות עולים, והמרווח החדש הוא קווינטה.", options: ["מותר", "אסור"], answer: "אסור", explain: "תנועה ישרה אל מרווח זך." },
@@ -24,6 +26,8 @@ const CLOSE: Question[] = [
   { prompt: "לה מינור, הקאנטוס למעלה מסתיים סי–לה. מה בקול התחתון?", options: ["סול♯–לה", "סול–לה", "מי–לה"], answer: "סול♯–לה", explain: "במינור מגביהים את הצליל המוביל לפני הסיום." },
   { prompt: "סול מז'ור. באיזה צליל יכול להיפתח קול שמתחת לקאנטוס?", options: ["סול", "רה", "סי"], answer: "סול", explain: "הקול התחתון הוא הבס, ולכן הוא פותח בטוניקה." },
   { prompt: "סול מז'ור. באיזה צליל לא נפתח קול שמעל הקאנטוס?", options: ["סי", "רה", "סול"], answer: "סי", explain: "הפתיחה היא מרווח זך: פרימה, קווינטה או אוקטבה." },
+  { prompt: "דו מז'ור, הקאנטוס למעלה מסתיים רה–דו. מה בקול התחתון?", options: ["סי–דו", "סול–דו", "פה–דו"], answer: "סי–דו", explain: "דצימה שנסגרת לאוקטבה, או טרצה שנסגרת לפרימה." },
+  { prompt: "מה המרווח האחרון בתרגיל?", options: ["פרימה או אוקטבה", "קווינטה", "טרצה"], answer: "פרימה או אוקטבה", explain: "שני הקולות מסיימים על הטוניקה." },
 ];
 
 export function Unit02() {
@@ -49,7 +53,7 @@ export function Unit02() {
           משתמשים רק בקונסוננסים. טרצות, סקסטות ודצימות הן רוב התרגיל: הן מלאות, ולא עוצרות את התנועה. פרימה, קווינטה ואוקטבה זכות נשמעות
           סגורות, ולכן הן מעטות. קוורטה בין שני קולות נחשבת דיסוננס.
         </p>
-        <Examples title="אותו סולם, שלוש בחירות" items={CONSONANCES} />
+        <Examples title="שלוש דרכים לבחור מרווחים" items={CONSONANCES} />
       </Section>
 
       <Section id="motion" num="2.3" title="ארבע תנועות">
@@ -117,9 +121,9 @@ export function Unit02() {
       </Section>
 
       <Section id="drills" num="2.12" title="תרגול מהיר">
-        <Drill title="איזה מרווח זה?" generate={() => pick(INTERVALS)} />
-        <Drill title="מותר או אסור?" generate={() => pick(APPROACH)} />
-        <Drill title="פותחים וסוגרים" generate={() => pick(CLOSE)} />
+        <RichDrill title="איזה מרווח זה?" list={INTERVALS} />
+        <RichDrill title="מותר או אסור?" list={APPROACH} />
+        <RichDrill title="פותחים וסוגרים" list={CLOSE} />
       </Section>
 
       <CpWorkbookCta unitId="02" blurb="שומעים, מזהים מרווחים ותנועה, מוצאים שגיאות, ואז כותבים קולות שלמים מעל הקאנטוס ומתחתיו." />

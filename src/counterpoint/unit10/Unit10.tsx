@@ -1,5 +1,6 @@
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Callout, Deg, Section, Term } from "../../components/ui";
+import { RichDrill } from "../drill";
 import { Examples, WhatFits } from "../lesson";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { EIGHTHS, ENDINGS, FITS, MAIN, MIX, TURNS } from "./examples";
@@ -10,11 +11,15 @@ const RHYTHM: Question[] = [
   { prompt: "שני רבעים ואז חצי. מה צריך לקרות לחצי?", options: ["להיקשר לתיבה הבאה", "לקפוץ", "להתקצר"], answer: "להיקשר לתיבה הבאה", explain: "אחרת הקו נעצר. רק לפני הסיום זה מותר." },
   { prompt: "חצי שמתחיל ברבע השני.", options: ["מותר", "אסור"], answer: "אסור", explain: "הוא מכסה את הפעמה השלישית." },
   { prompt: "שלוש תיבות של רבעים ברצף.", options: ["עדיף לשנות", "אין בעיה"], answer: "עדיף לשנות", explain: "עד שתי תיבות באותו ערך." },
+  { prompt: "באיזו פעמה מתחיל חצי?", options: ["בראשונה או בשלישית", "בשנייה", "בכל פעמה"], answer: "בראשונה או בשלישית", explain: "כך הוא לא מכסה את אמצע התיבה." },
 ];
 const TURN: Question[] = [
   { prompt: "על איזו פעמה נמצא הפתרון, גם כשהוא מעוטר?", options: ["השלישית", "השנייה", "הרביעית"], answer: "השלישית", explain: "הקישוט ממלא את הרבע השני בלבד." },
   { prompt: "דו מתעכב ונפתר לסי. איזה רבע שני מתאים?", options: ["לה", "פה", "סול♯"], answer: "לה", explain: "צעד מתחת לפתרון, ומשם עולים אליו." },
-  { prompt: "מה מותר ברבע השני לפני הפתרון?", options: ["להקדים את הפתרון", "לחזור על ההשהיה", "להישאר על שמינית"], answer: "להקדים את הפתרון", explain: "הצליל נשמע מוקדם, וחוזר על הפעמה השלישית." },
+  { prompt: "מה מותר ברבע השני לפני הפתרון?", options: ["להקדים את הפתרון", "לחזור על ההשהיה", "לקפוץ אל דיסוננס אחר"], answer: "להקדים את הפתרון", explain: "הצליל נשמע מוקדם, וחוזר על הפעמה השלישית." },
+  { prompt: "השהיה בלי שום קישוט. מותר?", options: ["כן", "לא"], answer: "כן", explain: "הקישוט הוא אפשרות. קו טוב מערב בין השניים." },
+  { prompt: "זוג שמיניות בדרך אל הפתרון. איך הן נעות?", options: ["בצעדים", "בקפיצות", "על אותו צליל"], answer: "בצעדים", explain: "שמיניות מהירות מדי בשביל קפיצות." },
+  { prompt: "דו מתעכב. איזה צליל חייב לבוא על הפעמה השלישית?", options: ["סי", "רה", "לה"], answer: "סי", explain: "הפתרון הוא צעד למטה, עם קישוט או בלעדיו." },
 ];
 
 export function Unit10() {
@@ -36,7 +41,7 @@ export function Unit10() {
 
       <Section id="mix" num="10.2" title="איך מערבבים ערכים">
         <p>
-          ערך ארוך בתחילת התיבה, קצרים אחריו. לא יותר משתי תיבות באותו ערך, ולא אותו מקצב פעמיים ברצף.
+          ערך ארוך בתחילת התיבה, קצרים אחריו. שתי תיבות רצופות לא מקבלות אותו מקצב מעורב, ותיבות של ערך אחד, כמו ארבעה רבעים, לא חוזרות שלוש פעמים ברצף.
         </p>
         <Examples title="מקצב של תיבה" items={MIX} />
       </Section>
@@ -70,6 +75,7 @@ export function Unit10() {
       </Section>
 
       <Section id="try" num="10.7" title="נסו בעצמכם">
+        <p>הקישוט יכול להשתנות. הפתרון נשאר על הפעמה השלישית.</p>
         <WhatFits title="התו החסר בפתרון המעוטר" items={FITS} />
       </Section>
 
@@ -95,8 +101,8 @@ export function Unit10() {
       </Section>
 
       <Section id="drills" num="10.10" title="תרגול מהיר">
-        <Drill title="מקצב" generate={() => pick(RHYTHM)} />
-        <Drill title="פתרונות" generate={() => pick(TURN)} />
+        <RichDrill title="מקצב" list={RHYTHM} />
+        <RichDrill title="פתרונות" list={TURN} />
       </Section>
 
       <CpWorkbookCta unitId="10" blurb="שומעים פתרונות מעוטרים, מזהים את המין בכל תיבה, מקשטים קו פשוט, מוצאים שגיאות, וכותבים קווים שלמים במקצב שלכם." />

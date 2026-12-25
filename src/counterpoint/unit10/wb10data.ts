@@ -12,17 +12,17 @@ export const CP10: CpWorkbook = {
       instructions: "אותה השהיה, ובכל פעם דרך אחרת אל הפתרון.",
       items: [
         {
-          kind: "ear", key: ["דו", "major"], starts: false, ends: false, voices: ["5 rh C5h | C5q B4e A4e B4h | B4h A4h", "cf E4 D4 C4"],
+          kind: "ear", key: ["רה", "major"], starts: false, ends: false, voices: ["5 rh D5h | D5q C#5e B4e C#5h | C#5h B4h", "cf F#4 E4 D4"],
           prompt: "מה קורה בין ההשהיה לפתרון?", options: ["כלום, הפתרון פשוט", "זוג שמיניות", "קפיצה למטה"], answer: 1,
-          why: "דו, ואז סי–לה בשמיניות, וסי על הפעמה השלישית.",
+          why: "רה, ואז דו♯–סי בשמיניות, ודו♯ על הפעמה השלישית.",
         },
         {
-          kind: "ear", key: ["דו", "major"], starts: false, ends: false, voices: ["5 rh C5h | C5q A4q B4h | B4h A4h", "cf E4 D4 C4"],
+          kind: "ear", key: ["סי♭", "major"], starts: false, ends: false, voices: ["5 rh Bb4h | Bb4q G4q A4h | A4h G4h", "cf D4 C4 Bb3"],
           prompt: "ועכשיו?", options: ["כלום, הפתרון פשוט", "זוג שמיניות", "קפיצה למטה"], answer: 2,
-          why: "דו קופץ ללה, ומשם עולה צעד אל סי.",
+          why: "סי♭ קופץ לסול, ומשם עולה צעד אל לה.",
         },
         {
-          kind: "ear", key: ["דו", "major"], starts: false, ends: false, voices: ["5 C5h F4q G4e A4e | B4h G4h", "cf A3 G3"], scores: [["5 C5q A4e G4e F4q A4q | B4h G4h", "cf A3 G3"], ["5 C5h F4q G4e A4e | B4h G4h", "cf A3 G3"]],
+          kind: "ear", key: ["פה", "major"], starts: false, ends: false, voices: ["5 F5h Bb4q C5e D5e | E5h C5h", "cf D4 C4"], scores: [["5 F5q D5e C5e Bb4q D5q | E5h C5h", "cf D4 C4"], ["5 F5h Bb4q C5e D5e | E5h C5h", "cf D4 C4"]],
           prompt: "איזה קטע שמעתם? הקשיבו למקום של השמיניות.", options: ["קטע 1", "קטע 2"], answer: 1,
           why: "חצי ארוך בהתחלה, והשמיניות בסוף התיבה.",
         },
@@ -58,11 +58,11 @@ export const CP10: CpWorkbook = {
       instructions: "המקצב נתון, וחלק מהתווים. השלימו את השאר.",
       items: [
         {
-          kind: "write", key: ["רה", "minor"], voices: ["5 rh A4h | A4h C5h | C5q D5q E5h | E5h G5q A5e Bb5e | A5q F5q E5q D5q | C5h E5h | E5q D5q D5h | D5h C5q Bb4e A4e | B4q C#5q C#5h | D5w", "cf D4 F4 E4 G4 F4 A4 G4 F4 E4 D4"], open: [0], hints: { 0: [] },
+          kind: "write", key: ["רה", "minor"], voices: ["5 rh A4h | A4h C5h | C5q D5q E5h | E5h G5q A5e Bb5e | A5q F5q E5q D5q | C5h E5h | E5q D5q D5h | D5h C5q Bb4e A4e | B4q C#5q C#5h | D5w", "cf D4 F4 E4 G4 F4 A4 G4 F4 E4 D4"], open: [0], hints: { 0: [1, 6, 11, 16, 21, 22, 23] },
           prompt: "מעל הקאנטוס.",
         },
         {
-          kind: "write", key: ["סי♭", "major"], voices: ["cf Bb4 C5 Eb5 D5 F5 G5 Eb5 D5 C5 Bb4", "5 rh Bb4h | A4h G4q F4q | Eb4q D4q C4q Bb3e C4e | D4h Eb4q F4q | D4q C4q Bb3q D4q | Eb4q D4q C4h | C4q Eb4e F4e G4h | G4h Bb4h | Bb4q C5e Bb4e A4h | Bb4w"], open: [1], hints: { 1: [] },
+          kind: "write", key: ["סי♭", "major"], voices: ["cf Bb4 C5 Eb5 D5 F5 G5 Eb5 D5 C5 Bb4", "5 rh Bb4h | A4h G4q F4q | Eb4q D4q C4q Bb3e C4e | D4h Eb4q F4q | D4q C4q Bb3q D4q | Eb4q D4q C4h | C4q Eb4e F4e G4h | G4h Bb4h | Bb4q C5e Bb4e A4h | Bb4w"], open: [1], hints: { 1: [1, 5, 10, 17, 23, 27, 28] },
           prompt: "מתחת לקאנטוס.",
         },
       ],
@@ -88,8 +88,8 @@ export const CP10: CpWorkbook = {
       instructions: "בכל קטע שגיאה אחת לכל היותר. הקשיבו גם למקצב.",
       items: [
         {
-          kind: "hunt", key: ["דו", "major"], voices: ["5 rh C5h | F5q E5q D5h | A4q C5q B4q A4q | G4q A4q B4h | B4h E5q F5e G5e | A5q G5q F5q D5q | C5q B4q C5h | C5q B4e A4e B4h | C5w", "cf C4 D4 F4 E4 G4 F4 E4 D4 C4"], plant: "rhythm", fix: ["5 rh C5h | F5q E5q D5h | D5q C5q B4q A4q | G4q A4q B4h | B4h E5q F5e G5e | A5q G5q F5q D5q | C5q B4q C5h | C5q B4e A4e B4h | C5w", "cf C4 D4 F4 E4 G4 F4 E4 D4 C4"],
-          why: "שני רבעים וחצי בתיבה 2, והחצי לא נקשר הלאה. הקו נעצר באמצע. קשירת רה מתקנת.",
+          kind: "hunt", key: ["סי♭", "major"], voices: ["5 rh Bb4h | Eb5q D5q C5h | G4q Bb4q A4q G4q | F4q G4q A4h | A4h D5q Eb5e F5e | G5q F5q Eb5q C5q | Bb4q A4q Bb4h | Bb4q A4e G4e A4h | Bb4w", "cf Bb3 C4 Eb4 D4 F4 Eb4 D4 C4 Bb3"], plant: "rhythm", fix: ["5 rh Bb4h | Eb5q D5q C5h | C5q Bb4q A4q G4q | F4q G4q A4h | A4h D5q Eb5e F5e | G5q F5q Eb5q C5q | Bb4q A4q Bb4h | Bb4q A4e G4e A4h | Bb4w", "cf Bb3 C4 Eb4 D4 F4 Eb4 D4 C4 Bb3"],
+          why: "שני רבעים וחצי בתיבה 2, והחצי לא נקשר הלאה. הקו נעצר באמצע. קשירת דו מתקנת.",
         },
         {
           kind: "hunt", key: ["סי♭", "major"], voices: ["cf Bb4 C5 Eb5 D5 F5 G5 Eb5 D5 C5 Bb4", "5 rh Bb3q D4q | C4h F4h | Eb4q F4q G4h | G4h A4q Bb4e C5e | Bb4q A4q F4h | F4q G4e F4e Eb4h | Eb4h D4q C4q | Bb3q A3q Bb3q D4q | Eb4q F4e G4e A4h | Bb4w"], plant: "parallel-octaves", fix: ["cf Bb4 C5 Eb5 D5 F5 G5 Eb5 D5 C5 Bb4", "5 rh Bb3q D4q | C4h Eb4h | Eb4q F4q G4h | G4h A4q Bb4e C5e | Bb4q A4q F4h | F4q G4e F4e Eb4h | Eb4h D4q C4q | Bb3q A3q Bb3q D4q | Eb4q F4e G4e A4h | Bb4w"],

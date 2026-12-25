@@ -1,5 +1,6 @@
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Callout, Deg, Section } from "../../components/ui";
+import { RichDrill } from "../drill";
 import { Examples, Layers } from "../lesson";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { COLOUR, CUT, FREER, LAMENT, LEADING, PASSING, SIXTH } from "./examples";
@@ -11,6 +12,8 @@ const SOURCE: Question[] = [
   { prompt: "צליל של האקורד הבא שמגיע מוקדם. מה זה?", options: ["אנטיציפציה", "השהיה", "צליל עובר"], answer: "אנטיציפציה", explain: "בהשהיה הצליל מאחר, כאן הוא מקדים." },
   { prompt: "סול–פה–מי מעל סול–דו בבס, ואז מוותרים על הסול. מה נוצר?", options: ["אקורד ספטימה", "סקסט־אקורד", "קוורטסקסט"], answer: "אקורד ספטימה", explain: "הצליל העובר פה הפך לחלק מהאקורד." },
   { prompt: "לה♭ בבס ופה♯ למעלה. לאן הם נפתחים?", options: ["אל אוקטבה על סול", "אל קווינטה על דו", "אל טרצה על פה"], answer: "אל אוקטבה על סול", explain: "לה♭ יורד חצי טון, פה♯ עולה חצי טון." },
+  { prompt: "צליל נשאר מהאקורד הקודם, מתנגש, ויורד בצעד. מה זה?", options: ["השהיה", "אפוג'טורה", "אנטיציפציה"], answer: "השהיה", explain: "יש לו הכנה, וזה כל ההבדל מאפוג'טורה." },
+  { prompt: "בדו מז׳ור מופיע לה♭ במקום לה, מעל פה בבס. מאיפה הוא?", options: ["מדו מינור", "מסול מז׳ור", "מלה מינור"], answer: "מדו מינור", explain: "הוא מושאל מהמינור של אותה טוניקה." },
 ];
 const DIRECTION: Question[] = [
   { prompt: "פה♯ בדו מז׳ור. לאן הוא נמשך?", options: ["סול", "פה", "מי"], answer: "סול", explain: "צליל מוגבה ממשיך למעלה." },
@@ -18,6 +21,7 @@ const DIRECTION: Question[] = [
   { prompt: "איזה צליל עובר כרומטי נכנס בין רה למי בעלייה?", options: ["רה♯", "מי♭"], answer: "רה♯", explain: "בעלייה כותבים את הצליל הנמוך עם דיאז." },
   { prompt: "איזה צליל עובר כרומטי נכנס בין לה לסול בירידה?", options: ["לה♭", "סול♯"], answer: "לה♭", explain: "בירידה כותבים את הצליל הגבוה עם במול." },
   { prompt: "הבס עולה דו–דו♯–רה. איזה אקורד מתאים על דו♯?", options: ["דו♯–מי–לה", "דו♯–פה–סול", "דו♯–רה–לה"], answer: "דו♯–מי–לה", explain: "סקסט־אקורד שהבס שלו הוא הצליל המוביל של רה." },
+  { prompt: "סול♯ בלה מינור. לאן הוא נמשך?", options: ["לה", "סול", "פה"], answer: "לה", explain: "זה הצליל המוביל." },
 ];
 
 export function Unit15() {
@@ -95,8 +99,8 @@ export function Unit15() {
       </Section>
 
       <Section id="drills" num="15.9" title="תרגול מהיר">
-        <Drill title="מאיפה הצליל" generate={() => pick(SOURCE)} />
-        <Drill title="לאן הוא הולך" generate={() => pick(DIRECTION)} />
+        <RichDrill title="מאיפה הצליל" list={SOURCE} />
+        <RichDrill title="לאן הוא הולך" list={DIRECTION} />
       </Section>
 
       <CpWorkbookCta unitId="15" blurb="מזהים מאיפה הגיע כל דיסוננס, מוסיפים כרומטיקה לקו, וכותבים אקורדים שמובילים בחצי טון." />

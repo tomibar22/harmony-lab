@@ -1,5 +1,6 @@
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Callout, Deg, Section, Term } from "../../components/ui";
+import { RichDrill } from "../drill";
 import { Examples } from "../lesson";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { CHORDS, DOUBLE, ENDINGS, HIDDEN, MAIN, PAIRS, SIXTHS, THIN } from "./examples";
@@ -10,19 +11,23 @@ const KINDS: Question[] = [
   { prompt: "בס רה, ומעליו פה וסי.", options: ["5/3", "6/3", "אסור"], answer: "6/3", explain: "משולש מוקטן כסקסט־אקורד. מול הבס יש טרצה וסקסטה, וזה מותר." },
   { prompt: "בס סי, ומעליו רה ופה.", options: ["5/3", "6/3", "אסור"], answer: "אסור", explain: "קווינטה מוקטנת מעל הבס." },
   { prompt: "בס לה, ומעליו דו ומי.", options: ["5/3", "6/3", "אסור"], answer: "5/3", explain: "לה מינור במצב יסוד." },
+  { prompt: "בס רה, ומעליו פה ולה.", options: ["5/3", "6/3", "אסור"], answer: "5/3", explain: "רה מינור במצב יסוד." },
 ];
 const DOUBLES: Question[] = [
   { prompt: "דו מז'ור. איזה צליל לא מכפילים אף פעם?", options: ["סי", "סול", "רה"], answer: "סי", explain: "הצליל המוביל. שני קולות שעולים ממנו יוצרים אוקטבות." },
   { prompt: "לה מינור, רגע לפני הסיום. מה לא מכפילים?", options: ["סול♯", "מי", "סי"], answer: "סול♯", explain: "במינור הצליל המוביל הוא הצליל המוגבה." },
   { prompt: "באקורד יש שני צלילים בלבד. איזה זוג עדיף באמצע תרגיל?", options: ["שורש וטרצה", "שורש וקווינטה"], answer: "שורש וטרצה", explain: "הטרצה נותנת לאקורד צבע. בלעדיה הצליל חלול." },
   { prompt: "איזו הכפלה הכי נוחה בסקסט־אקורד רגיל?", options: ["כל צליל שמשרת את הקווים, חוץ מהמוביל", "תמיד הבס", "תמיד הטרצה"], answer: "כל צליל שמשרת את הקווים, חוץ מהמוביל", explain: "הכפלת הבס היא ברירת מחדל טובה, אבל הקו קודם." },
+  { prompt: "שלושת הקולות על אותו צליל. איפה זה מתאים?", options: ["רק בהתחלה ובסוף", "בכל מקום", "אף פעם"], answer: "רק בהתחלה ובסוף", explain: "באמצע התרגיל זה נשמע ריק." },
+  { prompt: "שני קולות עולים יחד מהצליל המוביל לטוניקה. מה נוצר?", options: ["אוקטבות מקבילות", "קווינטות מקבילות", "דיסוננס"], answer: "אוקטבות מקבילות", explain: "או פרימות, אם הם באותו גובה." },
 ];
 const FIFTHS: Question[] = [
   { prompt: "סופרן ובס עולים יחד אל אוקטבה.", options: ["מותר", "אסור"], answer: "אסור", explain: "בין הקולות החיצוניים אין הקלה." },
   { prompt: "הקול האמצעי והבס יורדים אל קווינטה, והסופרן עולה.", options: ["מותר", "אסור"], answer: "מותר", explain: "הסופרן בתנועה נגדית, והוא מסתיר את הקווינטה." },
   { prompt: "הקול האמצעי והבס יורדים אל קווינטה, וגם הסופרן יורד.", options: ["מותר", "אסור"], answer: "אסור", explain: "כולם באותו כיוון. אין מה שיסתיר." },
-  { prompt: "קוורטה בין שני הקולות העליונים.", options: ["מותר", "אסור"], answer: "מותר", explain: "הבס שמתחתיהן הופך אותה לחלק מאקורד." },
+  { prompt: "קוורטה בין שני הקולות העליונים.", options: ["מותר", "אסור"], answer: "מותר", explain: "הבס שמתחתיהם הופך אותה לחלק מאקורד." },
   { prompt: "קוורטה בין הבס לקול האמצעי.", options: ["מותר", "אסור"], answer: "אסור", explain: "מול הקול הנמוך קוורטה היא דיסוננס." },
+  { prompt: "שני הקולות העליונים עולים יחד אל סקסטה.", options: ["מותר", "אסור"], answer: "מותר", explain: "סקסטה אינה מרווח זך." },
 ];
 
 export function Unit03() {
@@ -121,9 +126,9 @@ export function Unit03() {
       </Section>
 
       <Section id="drills" num="3.11" title="תרגול מהיר">
-        <Drill title="איזה אקורד?" generate={() => pick(KINDS)} />
-        <Drill title="מכפילים ומשמיטים" generate={() => pick(DOUBLES)} />
-        <Drill title="מותר או אסור?" generate={() => pick(FIFTHS)} />
+        <RichDrill title="איזה אקורד?" list={KINDS} />
+        <RichDrill title="מכפילים ומשמיטים" list={DOUBLES} />
+        <RichDrill title="מותר או אסור?" list={FIFTHS} />
       </Section>
 
       <CpWorkbookCta unitId="03" blurb="מזהים אקורדים, משלימים קול שלישי, מוצאים שגיאות, וכותבים שני קולות לקאנטוס בכל עמדה." />

@@ -1,5 +1,6 @@
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Callout, Deg, Section } from "../../components/ui";
+import { RichDrill } from "../drill";
 import { Examples, WhatFits } from "../lesson";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { BASS, ENDINGS, FITS, MAIN, PERFECTS, STARTS, WEAK } from "./examples";
@@ -10,12 +11,15 @@ const CHORD_Q: Question[] = [
   { prompt: "דו–מי–דו, והקול העליון יורד מדו לסי בדרך ללה.", options: ["אותו אקורד", "אקורד אחר", "דיסוננס"], answer: "דיסוננס", explain: "סי עובר מול דו שבבס." },
   { prompt: "בס דו, מעליו סול ומי. הבס קופץ למי.", options: ["אותו אקורד", "אקורד אחר", "דיסוננס"], answer: "אותו אקורד", explain: "עדיין דו מז'ור, עכשיו כסקסט־אקורד." },
   { prompt: "בס דו, מעליו סול ומי. הבס יורד ללה.", options: ["אותו אקורד", "אקורד אחר", "דיסוננס"], answer: "דיסוננס", explain: "לה מול סול היא ספטימה, והגענו אליה בקפיצה. כאן זה אסור." },
+  { prompt: "רה–פה–לה, והקול העליון עולה מלה לסי.", options: ["אותו אקורד", "אקורד אחר", "דיסוננס"], answer: "אקורד אחר", explain: "סי מוקטן כסקסט־אקורד. מול הבס יש סקסטה, וזה מותר." },
 ];
 const PAIRS_Q: Question[] = [
   { prompt: "קווינטות בין האמצע לבס, על שתי פעמות חזקות. האמצע זז.", options: ["נסבל", "אסור"], answer: "נסבל", explain: "קול פנימי שזז, ותו אחר ביניהן. לא להגזים." },
   { prompt: "קווינטות בין הסופרן לבס, על שתי פעמות חזקות. הסופרן זז.", options: ["נסבל", "אסור"], answer: "אסור", explain: "הקולות החיצוניים חשופים." },
   { prompt: "אוקטבה בחלשה ואוקטבה בחזקה שאחריה, בין האמצע לבס.", options: ["נסבל", "אסור"], answer: "אסור", explain: "צמודות אסורות בכל זוג." },
   { prompt: "תו חלש שקונסוננטי מול הבס ודיסוננטי מול האמצע, אחרי קפיצה.", options: ["נסבל", "אסור"], answer: "אסור", explain: "כל קול נבדק מול שני האחרים." },
+  { prompt: "אוקטבות בין הסופרן לבס, על שתי פעמות חזקות.", options: ["נסבל", "אסור"], answer: "אסור", explain: "ההקלה היא רק לקול פנימי." },
+  { prompt: "קווינטות בין האמצע לבס, על שתי פעמות חלשות.", options: ["נסבל", "אסור"], answer: "נסבל", explain: "הן לא מודגשות ולא צמודות." },
 ];
 
 export function Unit05() {
@@ -68,6 +72,7 @@ export function Unit05() {
       </Section>
 
       <Section id="try" num="5.6" title="נסו בעצמכם">
+        <p>כל תו חלש צריך להסתדר עם שני הקולות המחזיקים, וגם עם התו שאחריו.</p>
         <WhatFits title="תו חלש אחד" items={FITS} />
       </Section>
 
@@ -93,8 +98,8 @@ export function Unit05() {
       </Section>
 
       <Section id="drills" num="5.9" title="תרגול מהיר">
-        <Drill title="מה קרה לאקורד?" generate={() => pick(CHORD_Q)} />
-        <Drill title="נסבל או אסור?" generate={() => pick(PAIRS_Q)} />
+        <RichDrill title="מה קרה לאקורד?" list={CHORD_Q} />
+        <RichDrill title="נסבל או אסור?" list={PAIRS_Q} />
       </Section>
 
       <CpWorkbookCta unitId="05" blurb="מקשיבים מי זז, מסמנים מה קורה לאקורד, כותבים קול זז וקול מחזיק, ומוצאים שגיאות." />

@@ -3,7 +3,8 @@ import { CellTone, gridOf } from "../components/Passage";
 import { Widget, usePlayer } from "../components/ui";
 import { Rich } from "../workbook/Rich";
 import { passageSeq } from "../workbook/passage";
-import { Example, Tabs } from "./lesson";
+import { Levels, Tabs } from "./Choice";
+import { Example } from "./lesson";
 import { PieceView, Roll, pieceSeq } from "./PieceView";
 import { readPiece } from "./engine/piece";
 import { barsOf, pairRow, pieceVoices } from "./workbook/pieceLogic";
@@ -17,7 +18,8 @@ export type PairItem = Example & {
 export function Pairs({ title, items }: { title: string; items: PairItem[] }) {
   const [at, setAt] = useState(0);
   return (
-    <Widget title={title} foot={items.length > 1 ? <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} /> : undefined}>
+    <Widget title={title}>
+      <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} />
       <OnePair key={at} e={items[at]} />
     </Widget>
   );
@@ -41,13 +43,7 @@ function OnePair({ e }: { e: PairItem }) {
   };
   return (
     <>
-      <div className="cp-levels" dir="rtl" role="radiogroup" aria-label="זוגות קולות">
-        {["הכול", ...e.about.map((a) => a.name)].map((x, i) => (
-          <button key={x} role="radio" aria-checked={which === i - 1} className={"wb-chip" + (which === i - 1 ? " sel" : "")} onClick={() => pick(i - 1)}>
-            {x}
-          </button>
-        ))}
-      </div>
+      <Levels name="זוגות קולות" labels={["הכול", ...e.about.map((a) => a.name)]} at={which + 1} onPick={(i) => pick(i - 1)} />
       <PieceView piece={piece} tones={tones} numbers={pair ? false : "intervals"} under={row ? { numerals: row.sizes } : undefined} seq={seq} player={player} tags={e.tags} label={e.label} />
       <Roll piece={piece} player={player} pair={pair} />
       <p className="cp-note">

@@ -12,9 +12,9 @@ export const CP03: CpWorkbook = {
       instructions: "האזינו לכולם יחד, ואז לכל קול לבדו.",
       items: [
         {
-          kind: "ear", key: ["דו", "major"], starts: false, ends: false, voices: ["1 C5 D5 C5", "1 E4 G4 G4", "cf A3 G3 E3"], plant: "incomplete",
+          kind: "ear", key: ["מי♭", "major"], starts: false, ends: false, voices: ["1 Eb5 F5 Eb5", "1 G4 Bb4 Bb4", "cf C4 Bb3 G3"], plant: "incomplete",
           prompt: "באחד האקורדים אין טרצה. באיזה?", options: ["בראשון", "בשני", "בשלישי"], answer: 1,
-          why: "באמצע נשמעים רק סול ורה. קווינטה חלולה, בלי הצבע של הטרצה.",
+          why: "באמצע נשמעים רק סי♭ ופה. קווינטה חלולה, בלי הצבע של הטרצה.",
         },
         {
           kind: "ear", key: ["פה", "major"], starts: false, ends: false, voices: ["1 A4 G4 F4", "1 E4 D4 C4", "cf C4 Bb3 A3"],
@@ -22,10 +22,10 @@ export const CP03: CpWorkbook = {
           why: "כל הקולות יורדים יחד בצעדים, והסקסטה למעלה. משולשים מקבילים היו יוצרים קווינטות.",
         },
         {
-          kind: "ear", key: ["דו", "major"], starts: false, voices: ["1 A4 B4 C5", "1 F4 F4 E4", "cf F3 D3 C3"],
-          scores: [["1 A4 B4 C5", "1 F4 F4 E4", "cf F3 D3 C3"], ["cf E5 D5 C5", "1 G4 G4 E4", "1 C4 B3 C4"]],
+          kind: "ear", key: ["סי♭", "major"], starts: false, voices: ["1 G4 A4 Bb4", "1 Eb4 Eb4 D4", "cf Eb3 C3 Bb2"],
+          scores: [["1 G4 A4 Bb4", "1 Eb4 Eb4 D4", "cf Eb3 C3 Bb2"], ["cf D5 C5 Bb4", "1 F4 F4 D4", "1 Bb3 A3 Bb3"]],
           prompt: "איזה סיום שמעתם?", options: ["סיום 1", "סיום 2"], answer: 0,
-          why: "הבס יורד רה–דו, והסופרן עולה סי–דו. בסיום השני זה בדיוק הפוך.",
+          why: "הבס יורד דו–סי♭, והסופרן עולה לה–סי♭. בסיום השני זה בדיוק הפוך.",
         },
         {
           kind: "ear", key: ["סול", "minor"], voices: ["cf G4 Bb4 A4 C5 Bb4 D5 C5 Bb4 A4 G4", "1 Bb3 Bb3 C4 A4 G4 G4 F4 G4 F#4 G4", "1 G3 G3 A3 F3 G3 Bb3 A3 Bb3 D4 G3"], plant: "parallel-fifths",
@@ -37,7 +37,7 @@ export const CP03: CpWorkbook = {
     {
       id: "chords",
       title: "איזה אקורד זה?",
-      instructions: "5/3 הוא משולש במצב יסוד, 6/3 הוא סקסט־אקורד. חסר: אקורד שאין בו גם טרצה וגם קווינטה או סקסטה.",
+      instructions: "5/3 הוא משולש במצב יסוד, 6/3 הוא סקסט־אקורד. חסר: אקורד שאין בו שלושה צלילים שונים.",
       items: [
         {
           kind: "label", key: ["דו", "major"], voices: ["1 C5 B4 D5 C5 B4 A4 G4 B4 C5", "1 G4 F4 A4 G4 D4 D4 E4 F4 G4", "cf C3 D3 F3 E3 G3 F3 E3 D3 C3"], ask: "chord", voice: 2,
@@ -82,19 +82,19 @@ export const CP03: CpWorkbook = {
       instructions: "בכל קטע שגיאה אחת לכל היותר. בדקו כל זוג קולות.",
       items: [
         {
-          kind: "hunt", key: ["סי♭", "major"], voices: ["1 D4 A4 G4 Bb4 C5 Bb4 A4 Bb4 F4 F4", "cf Bb3 C4 D4 Bb3 Eb4 D4 F4 D4 C4 Bb3", "1 Bb2 A2 Bb2 D3 C3 G3 F3 G3 A3 Bb3"], plant: "doubled-leading-tone", fix: ["1 D4 F4 G4 Bb4 C5 Bb4 A4 Bb4 F4 F4", "cf Bb3 C4 D4 Bb3 Eb4 D4 F4 D4 C4 Bb3", "1 Bb2 A2 Bb2 D3 C3 G3 F3 G3 A3 Bb3"],
-          why: "לה נמצא גם בסופרן וגם בבס. פה למעלה משלים את האקורד, והצליל המוביל נשאר בקול אחד.",
+          kind: "hunt", key: ["דו", "major"], voices: ["1 E4 B4 A4 C5 D5 C5 B4 C5 G4 G4", "cf C4 D4 E4 C4 F4 E4 G4 E4 D4 C4", "1 C3 B2 C3 E3 D3 A3 G3 A3 B3 C4"], plant: "doubled-leading-tone", fix: ["1 E4 G4 A4 C5 D5 C5 B4 C5 G4 G4", "cf C4 D4 E4 C4 F4 E4 G4 E4 D4 C4", "1 C3 B2 C3 E3 D3 A3 G3 A3 B3 C4"],
+          why: "סי נמצא גם בסופרן וגם בבס. סול למעלה משלים את האקורד, והצליל המוביל נשאר בקול אחד.",
         },
         {
           kind: "hunt", key: ["רה", "minor"], voices: ["1 D5 C5 C5 G4 F4 F4 G4 A4 G4 F4", "1 A4 A4 G4 E4 D4 C4 Bb3 A3 C#4 D4", "cf D3 F3 E3 G3 F3 A3 G3 F3 E3 D3"], plant: "parallel-octaves", fix: ["1 D5 C5 C5 G4 A4 F4 G4 A4 G4 F4", "1 A4 A4 G4 E4 D4 C4 Bb3 A3 C#4 D4", "cf D3 F3 E3 G3 F3 A3 G3 F3 E3 D3"],
           why: "הסופרן והבס יורדים יחד סול–פה, באוקטבות. לה בסופרן מחזיר תנועה נגדית.",
         },
         {
-          kind: "hunt", key: ["סול", "major"], voices: ["1 G4 F#4 A4 G4 F#4 E4 F#4 G4 F#4 G4", "1 D4 C4 E4 B3 A3 G3 B3 B3 C4 D4", "cf G2 A2 C3 B2 D3 E3 D3 B2 A2 G2"], plant: "direct", fix: ["1 G4 F#4 A4 G4 F#4 E4 F#4 G4 F#4 G4", "1 D4 C4 A3 B3 A3 G3 B3 B3 C4 D4", "cf G2 A2 C3 B2 D3 E3 D3 B2 A2 G2"],
-          why: "הקול האמצעי והבס יורדים יחד אל אוקטבה על סי, וגם הסופרן יורד. אף קול לא מסתיר את זה.",
+          kind: "hunt", key: ["לה", "major"], voices: ["1 A4 G#4 B4 A4 G#4 F#4 G#4 A4 G#4 A4", "1 E4 D4 F#4 C#4 B3 A3 C#4 C#4 D4 E4", "cf A2 B2 D3 C#3 E3 F#3 E3 C#3 B2 A2"], plant: "direct", fix: ["1 A4 G#4 B4 A4 G#4 F#4 G#4 A4 G#4 A4", "1 E4 D4 B3 C#4 B3 A3 C#4 C#4 D4 E4", "cf A2 B2 D3 C#3 E3 F#3 E3 C#3 B2 A2"],
+          why: "הקול האמצעי והבס יורדים יחד אל אוקטבה על דו♯, וגם הסופרן יורד. אף קול לא מסתיר את זה.",
         },
         {
-          kind: "hunt", key: ["רה", "major"], voices: ["1 F#4 A4 B4 D5 E5 D5 C#5 B4 A4 A4", "cf D4 E4 F#4 D4 G4 F#4 A4 F#4 E4 D4", "1 D3 C#3 D3 F#3 E3 B3 A3 D4 C#4 D4"], plant: null,
+          kind: "hunt", key: ["דו", "major"], voices: ["1 E4 G4 A4 C5 D5 C5 B4 A4 G4 G4", "cf C4 D4 E4 C4 F4 E4 G4 E4 D4 C4", "1 C3 B2 C3 E3 D3 A3 G3 C4 B3 C4"], plant: null,
           why: "יש כאן קוורטות בין הקולות העליונים, אבל אף אחת לא מול הבס. הכול תקין.",
         },
         {
@@ -106,8 +106,8 @@ export const CP03: CpWorkbook = {
           why: "מי–סי ואחריה סול–רה, בין הסופרן לבס. קל לפספס כי הקול האמצעי ממלא את האקורד.",
         },
         {
-          kind: "hunt", key: ["סול", "major"], voices: ["1 G4 F#4 A4 G4 F#4 E4 F#4 D4 E4 G4", "1 D4 C4 A3 B3 A3 G3 B3 B3 C4 D4", "cf G2 A2 C3 B2 D3 E3 D3 B2 A2 G2"], plant: "frame", fix: ["1 G4 F#4 A4 G4 F#4 E4 F#4 G4 F#4 G4", "1 D4 C4 A3 B3 A3 G3 B3 B3 C4 D4", "cf G2 A2 C3 B2 D3 E3 D3 B2 A2 G2"],
-          why: "לפני הסיום אין פה♯. בלי הצליל המוביל האקורד לא מבקש להגיע לטוניקה.",
+          kind: "hunt", key: ["סי♭", "major"], voices: ["1 Bb4 A4 C5 Bb4 A4 G4 A4 F4 G4 Bb4", "1 F4 Eb4 C4 D4 C4 Bb3 D4 D4 Eb4 F4", "cf Bb2 C3 Eb3 D3 F3 G3 F3 D3 C3 Bb2"], plant: "frame", fix: ["1 Bb4 A4 C5 Bb4 A4 G4 A4 Bb4 A4 Bb4", "1 F4 Eb4 C4 D4 C4 Bb3 D4 D4 Eb4 F4", "cf Bb2 C3 Eb3 D3 F3 G3 F3 D3 C3 Bb2"],
+          why: "הצליל המוביל, לה, חסר לפני הסיום. בלעדיו האקורד לא מבקש להגיע לטוניקה.",
         },
       ],
     },
@@ -117,7 +117,7 @@ export const CP03: CpWorkbook = {
       instructions: "כתבו שני קולות לסיום קצר.",
       items: [
         {
-          kind: "write", key: ["דו", "major"], starts: false, voices: ["1 A4 B4 C5", "1 F4 F4 E4", "cf F3 D3 C3"], open: [0, 1],
+          kind: "write", key: ["רה", "major"], starts: false, voices: ["1 B4 C#5 D5", "1 G4 G4 F#4", "cf G3 E3 D3"], open: [0, 1],
           prompt: "הקאנטוס בבס. לפני הסיום צריך להישמע אקורד מלא עם {7} ועם {2}.",
         },
         {
@@ -125,7 +125,7 @@ export const CP03: CpWorkbook = {
           prompt: "הקאנטוס למעלה, והבס שלכם. יש יותר מדרך אחת.",
         },
         {
-          kind: "write", key: ["לה", "minor"], starts: false, voices: ["1 A4 G#4 A4", "cf C4 B3 A3", "1 A2 E3 A2"], open: [0, 2],
+          kind: "write", key: ["סי", "minor"], starts: false, voices: ["1 B4 A#4 B4", "cf D4 C#4 B3", "1 B2 F#3 B2"], open: [0, 2],
           prompt: "הקאנטוס באמצע, במינור. נסו בס שקופץ {5-1}.",
         },
       ],

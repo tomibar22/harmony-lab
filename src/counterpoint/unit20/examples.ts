@@ -86,12 +86,13 @@ export const AGES: Age[] = [
 
 /* the same five bars, dressed four times */
 const BONES = { key: C, ...light, voices: ["1 G5 F5 E5 D5 E5", "5 C5w | C5h B4h | B4h A4h | A4h G4h | G4w", "cf E4 D4 C4 B3 C4"], numbers: "figures" as const };
-const bones = (of?: number[]): Story["steps"] => [{ label: "השלד", ...BONES, ...(of ? { of } : {}), note: "למעלה ולמטה יורדים בדצימות, והקול האמצעי תמיד מאחר בחצי תיבה: שרשרת 7–6." }];
+const bones = (note = "אותו שלד בדיוק.", of?: number[]): Story["steps"] => [{ label: "השלד", ...BONES, ...(of ? { of } : {}), note }];
+const FIRST = "למעלה ולמטה יורדים בדצימות, והקול האמצעי תמיד מאחר בחצי תיבה: שרשרת 7–6.";
 export const DRESS: Story[] = [
   {
     label: "1580", credit: "קטע מקורי", chords: "CEG DFACB CEGBA BDFAG CEG", note: "מקהלה. כל קול שר שורה פשוטה, וההשהיה היא המתח היחיד.",
     music: { key: C, bpm: 120, voices: ["x G5h. G5q | F5h. F5q | E5h. E5q | D5h. D5q | E5w", "x rh C5h~ | C5h B4h~ | B4h A4h~ | A4h G4h~ | G4w", "x E4h. E4q | D4h. D4q | C4h. C4q | B3h. B3q | C4w"] },
-    steps: bones(),
+    steps: bones(FIRST),
   },
   {
     label: "1700", credit: "קטע מקורי", chords: "CEG ACEG DFAC GBDF CEGB FACE BDFA EGBD CEG CEG", note: "טריו־סונטה. בין תחנה לתחנה הבס מוסיף קפיצה בקווינטות, ופתאום לכל השהיה יש גם כיוון הרמוני.",
@@ -101,7 +102,7 @@ export const DRESS: Story[] = [
   {
     label: "1790", credit: "קטע מקורי", chords: "CEG DFACB CEGBA BDFAG CEG", note: "סונטה לפסנתר. השרשרת התחבאה בתוך הליווי של יד שמאל, ולמעלה יש מנגינה.",
     music: { key: C, bpm: 104, voices: ["x G5q. A5e G5q E5q | F5q. G5e F5q D5q | E5q. F5e E5q C5q | D5q. E5e D5q F5q | E5w", "x E4e C5e G4e C5e E4e C5e G4e C5e | D4e C5e F4e C5e D4e B4e F4e B4e | C4e B4e E4e B4e C4e A4e E4e A4e | B3e A4e D4e A4e B3e G4e D4e G4e | C4e G4e E4e G4e C4h"] },
-    steps: bones([0, 1, 1]),
+    steps: bones(undefined, [0, 1, 1]),
   },
   {
     label: "1880", credit: "קטע מקורי", chords: "CEG CEG DFAC DFAB CEGB CEGA BDFA BDFG CEG CEG", note: "כל צעד שלם קיבל חצי טון באמצע. ההשהיות הן אותן השהיות, רק שגם הבס לא נח.",

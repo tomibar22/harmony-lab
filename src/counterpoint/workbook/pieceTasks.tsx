@@ -3,10 +3,11 @@ import { CellTone, gridOf } from "../../components/Passage";
 import { PlayButton, usePlayer } from "../../components/ui";
 import { Violation } from "../../engine/voiceLeading";
 import { EditorVoice, PassageEditor } from "../../workbook/PassageEditor";
-import { SpelledPitch, diaOf } from "../../workbook/pitch";
+import { SpelledPitch, diaOf, nameHeOf } from "../../workbook/pitch";
 import { Rich } from "../../workbook/Rich";
 import { HuntShell, ItemProps, Options, Remarks, Task, useChoice } from "../../workbook/writing";
-import { PieceView, haltCols, paintPiece, pieceSeq, useNumbers } from "../PieceView";
+import { TapKeys } from "../Choice";
+import { PieceView, haltCols, isClose, paintPiece, pieceSeq, useNumbers } from "../PieceView";
 import { Piece, readPiece, tieAfter, withNotes } from "../engine/piece";
 import { Remark } from "../engine/species";
 import {
@@ -55,6 +56,16 @@ function Above({ over, under = "השלד" }: { over?: Over; under?: string | nul
 const placeIn = (piece: Piece) => (v: Violation) => {
   const bars = [...new Set((v as Remark).at.map((s) => barAt(piece, s.voice, s.note)))].sort((a, b) => a - b);
   return !bars.length ? "" : bars.length > 1 ? `תיבות ${bars[0]}–${bars[bars.length - 1]}` : `תיבה ${bars[0]}`;
+};
+
+/** What sounds at each column, in words. */
+const sayAt = (piece: Piece, only?: number) => {
+  const at = soundingAt(piece);
+  return (c: number) => {
+    const v = at[c].findIndex((i) => i !== null);
+    const names = at[c].flatMap((i, w) => { const p = i === null || (only !== undefined && w !== only) ? null : piece.parts[w].notes[i]; return p ? [nameHeOf(p)] : []; });
+    return `תיבה ${v < 0 ? 1 : barAt(piece, v, at[c][v]!)}: ${names.join(", ") || "הפוגה"}`;
+  };
 };
 
 /** Columns in which the notes of a remark sound. */
@@ -117,7 +128,7 @@ function Shape({ durs, rest }: { durs: number[]; rest?: boolean }) {
     </svg>
   );
 }
-const SHAPE_WORD: Record<string, string> = { "3": "חצי מנוקדת", "2": "חצי", "1": "רבע", "0.5": "שמינית" };
+const SHAPE_WORD: Record<string, string> = { "3": "חצי מנוקד", "2": "חצי", "1": "רבע", "0.5": "שמינית" };
 
 export function PieceWrite({ item, saveKey, solved, markSolved }: ItemProps & { item: WriteItem; saveKey: string }) {
   const model = useMemo(() => readPiece(item), [item]);
@@ -205,6 +216,7 @@ export function PieceWrite({ item, saveKey, solved, markSolved }: ItemProps & { 
         meter={meterOf(piece)}
         clefs={clefs}
         tight
+        roomy={isClose(model)}
         bars={barsOf(piece)}
         fermatas={haltCols(piece)}
         tones={tones}
@@ -357,8 +369,9 @@ export function PieceLabel({ item, saveKey, solved, markSolved }: ItemProps & { 
     if (wrong) setFails((f) => f + 1);
     else markSolved();
   };
-  const shown = labels.map((l, c) => (byCol[c] ? (l ?? "?") : null));
-  const tone = labels.map((l, c) => (byCol[c] ? (l ? (marks?.[c] ?? null) : ("soft" as CellTone)) : null));
+  const open = reveal && !ok;
+  const shown = labels.map((l, c) => (byCol[c] ? (open ? byCol[c] : (l ?? "?")) : null));
+  const tone = labels.map((l, c) => (open ? (byCol[c] && !given[c] ? "ok" : null) : byCol[c] ? (l ? (marks?.[c] ?? null) : ("soft" as CellTone)) : null));
   return (
     <div>
       <Task keyName={piece.key.nameHe} prompt={item.prompt} solved={solved} />
@@ -372,14 +385,16 @@ export function PieceLabel({ item, saveKey, solved, markSolved }: ItemProps & { 
         meter={meterOf(piece)}
         clefs={clefs}
         tight={!inWords || once}
+        roomy={isClose(piece)}
         bars={barsOf(piece)}
         fermatas={haltCols(piece)}
-        {...(inWords ? { marks: shown, markTones: tone, chosen: labels } : { numerals: shown, numeralTones: tone })}
+        {...(inWords ? { marks: shown, markTones: tone, chosen: open ? byCol : labels } : { numerals: shown, numeralTones: tone })}
         palette={labelPalette(item)}
         paletteText={inWords ? (x) => (/^\d/.test(x) ? `\u2066${x}\u2069` : x) : undefined}
         onNumeral={(col, l) => {
           const next = labels.map((x, i) => (i === col ? l : x));
           setLabels(next);
+          setReveal(false);
           try {
             localStorage.setItem(saveKey, JSON.stringify(next));
           } catch {
@@ -413,7 +428,6 @@ export function PieceLabel({ item, saveKey, solved, markSolved }: ItemProps & { 
           note && <span className="wb-bad">{note}</span>
         )}
       </div>
-      {reveal && !ok && <p className="wb-feedback">{byCol.filter((x) => x).join(" · ")}</p>}
     </div>
   );
 }
@@ -430,6 +444,17 @@ export function PieceTap({ item, solved, markSolved }: ItemProps & { item: TapIt
   const [checked, setChecked] = useState(false);
   const [fails, setFails] = useState(0);
   const [reveal, setReveal] = useState(false);
+  const toggle = (c: number) => {
+    const i = at[c][item.voice];
+    if (i === null || !piece.parts[item.voice].notes[i]) return;
+    setPicked((old) => {
+      const next = new Set(old);
+      if (!next.delete(i)) next.add(i);
+      return next;
+    });
+    setChecked(false);
+    setReveal(false);
+  };
   const said = new Set([...picked].map((i) => sameAnswer(item, i)));
   const extra = [...said].filter((i) => !answer.includes(i)).length;
   const short = answer.filter((i) => !said.has(i)).length;
@@ -445,22 +470,9 @@ export function PieceTap({ item, solved, markSolved }: ItemProps & { item: TapIt
   return (
     <div>
       <Task keyName={piece.key.nameHe} prompt={item.prompt} solved={solved} />
-      <PieceView
-        piece={piece}
-        tones={tones}
-        numbers={ok ? "intervals" : false}
-        onTap={(c) => {
-          const i = at[c][item.voice];
-          if (i === null || !piece.parts[item.voice].notes[i]) return;
-          setPicked((old) => {
-            const next = new Set(old);
-            if (!next.delete(i)) next.add(i);
-            return next;
-          });
-          setChecked(false);
-          setReveal(false);
-        }}
-      />
+      <TapKeys count={at.length} onTap={toggle} say={sayAt(piece, item.voice)}>
+        {(cursor) => <PieceView piece={piece} tones={tones} activeCol={cursor} numbers={ok ? "intervals" : false} onTap={toggle} />}
+      </TapKeys>
       <div className="wb-actions">
         <button
           className="play-btn"
@@ -511,7 +523,14 @@ export function PieceHunt({ item, options, ...rest }: ItemProps & { item: HuntIt
       spots={spotsOf(piece, answer)}
       why={item.why}
       hint={answer ? placeIn(piece)(answer) : ""}
-      view={({ found, ...v }) => <><Above over={item.over} under={item.over?.under} /><PieceView piece={piece} {...v} numbers={found && "intervals"} tones={found && answer ? paintPiece(piece, [answer]) : undefined} /></>}
+      view={({ found, ...v }) => (
+        <>
+          <Above over={item.over} under={item.over?.under} />
+          <TapKeys count={soundingAt(piece).length} onTap={v.onTap} say={sayAt(piece)}>
+            {(cursor) => <PieceView piece={piece} {...v} activeCol={cursor ?? v.activeCol} numbers={found && "intervals"} tones={found && answer ? paintPiece(piece, [answer]) : undefined} />}
+          </TapKeys>
+        </>
+      )}
       fixed={fixed && <PieceView piece={fixed} numbers="intervals" caption="תיקון אפשרי" />}
       {...rest}
     />
@@ -538,7 +557,7 @@ export function PieceEar({ item, solved, markSolved }: ItemProps & { item: EarIt
       </p>
       <div className="wb-actions">
         <PlayButton label="האזנה" player={all} events={pieceSeq(piece)} bpm={slow} />
-        {piece.parts.map((_, v) => (
+        {n > 1 && piece.parts.map((_, v) => (
           <PlayButton key={v} ghost label={`קול ${voiceName(v, n)}`} player={players[v]} events={pieceSeq(piece, v)} bpm={slow} />
         ))}
       </div>
@@ -562,7 +581,7 @@ export function PieceEar({ item, solved, markSolved }: ItemProps & { item: EarIt
             <span className="wb-ok">נכון!</span> <Rich text={item.why} />
           </>
         )}
-        {state === "bad" && <span className="wb-bad">לא זה. האזינו לכל קול לבדו, ואז לכולם יחד.</span>}
+        {state === "bad" && <span className="wb-bad">{n > 1 ? "לא זה. האזינו לכל קול לבדו, ואז לכולם יחד." : "לא זה. האזינו שוב, ונסו לשיר את הקו."}</span>}
       </div>
       {state === "ok" && !item.scores && (
         <div className="wb-solution">

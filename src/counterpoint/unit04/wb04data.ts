@@ -12,20 +12,20 @@ export const CP04: CpWorkbook = {
       instructions: "האזינו פעם לשני הקולות, ופעם רק לקול הזז.",
       items: [
         {
-          kind: "ear", key: ["דו", "major"], starts: false, ends: false, voices: ["2 G4 F4 | E4 D4 | C4", "cf E4 C4 A3"],
+          kind: "ear", key: ["סי♭", "major"], starts: false, ends: false, voices: ["2 F4 Eb4 | D4 C4 | Bb3", "cf D4 Bb3 G3"],
           prompt: "מה שומעים על שתי הפעמות החלשות?", options: ["דיסוננס שעובר בצעד", "דיסוננס שקופצים אליו", "קונסוננס"], answer: 0,
-          why: "פה מול מי ורה מול דו הן סקונדות. הקו יורד ברצף, ולכן הן לא מפריעות.",
+          why: "מי♭ מול רה ודו מול סי♭ הן סקונדות. הקו יורד ברצף, ולכן הן לא מפריעות.",
         },
         {
-          kind: "ear", key: ["דו", "major"], starts: false, ends: false, voices: ["2 E4 E5 | D5 C5 | B4", "cf C4 B3 G3"],
+          kind: "ear", key: ["מי♭", "major"], starts: false, ends: false, voices: ["2 G4 G5 | F5 Eb5 | D5", "cf Eb4 D4 Bb3"],
           prompt: "באיזו תיבה הקו קופץ אוקטבה?", options: ["בראשונה", "בשנייה", "בשלישית"], answer: 0,
-          why: "מי עובר לאוקטבה שמעליו, ומשם הקו יורד בצעדים.",
+          why: "סול עובר לאוקטבה שמעליו, ומשם הקו יורד בצעדים.",
         },
         {
-          kind: "ear", key: ["דו", "major"], starts: false, ends: false, voices: ["2 C5 E4 | G4 F4 | E4", "cf A3 B3 C4"],
-          scores: [["2 C5 A4 | G4 F4 | E4", "cf A3 B3 C4"], ["2 C5 E4 | G4 F4 | E4", "cf A3 B3 C4"]],
+          kind: "ear", key: ["רה", "major"], starts: false, ends: false, voices: ["2 D5 F#4 | A4 G4 | F#4", "cf B3 C#4 D4"],
+          scores: [["2 D5 B4 | A4 G4 | F#4", "cf B3 C#4 D4"], ["2 D5 F#4 | A4 G4 | F#4", "cf B3 C#4 D4"]],
           prompt: "איזה קו שמעתם? הפעמות החזקות זהות בשניהם.", options: ["קו 1", "קו 2"], answer: 1,
-          why: "בקו 2 התו החלש יורד עד מי וחוזר לסול. בקו 1 הוא בדרך מדו לסול.",
+          why: "בקו 2 התו החלש יורד עד פה♯ וחוזר ללה. בקו 1 הוא בדרך מרה ללה.",
         },
         {
           kind: "ear", key: ["דו", "major"], voices: ["2 r C5 | B4 G5 | F5 E5 | D5 G4 | B4 A4 | G4 E4 | A4 B4 | C5", "cf C4 E4 D4 F4 G4 E4 D4 C4"], plant: "dissonance",
@@ -40,8 +40,8 @@ export const CP04: CpWorkbook = {
       instructions: "הסתכלו על שלושה תווים: הפעמה החזקה, החלשה, והחזקה הבאה.",
       items: [
         {
-          kind: "label", key: ["סול", "minor"], voices: ["cf G4 Bb4 A4 C5 Bb4 D5 C5 Bb4 A4 G4", "2 r G4 | Eb4 D4 | C4 Bb3 | A3 C4 | D4 Eb4 | F4 G4 | A4 A3 | Bb3 C4 | D4 F#3 | G3"], ask: "function", voice: 1,
-          prompt: "סמנו כל תו חלש.", why: "רוב התווים עוברים בצעד. לה–לה היא אוקטבה, ולפני הסיום פה♯ הוא עיקוף.",
+          kind: "label", key: ["לה", "minor"], voices: ["cf A4 C5 B4 D5 C5 E5 D5 C5 B4 A4", "2 r A4 | F4 E4 | D4 C4 | B3 D4 | E4 F4 | G4 A4 | B4 B3 | C4 D4 | E4 G#3 | A3"], ask: "function", voice: 1,
+          prompt: "סמנו כל תו חלש.", why: "רוב התווים עוברים בצעד. סי–סי היא אוקטבה, ולפני הסיום סול♯ הוא עיקוף.",
         },
         {
           kind: "label", key: ["דו", "major"], voices: ["2 r C5 | B4 E4 | F4 G4 | A4 F5 | E5 D5 | C5 G4 | A4 B4 | C5", "cf C4 E4 D4 F4 G4 E4 D4 C4"], ask: "function", voice: 0,
@@ -90,7 +90,7 @@ export const CP04: CpWorkbook = {
           why: "יש כאן קפיצות וכמה דיסוננסים, וכל אחד מהם עובר בצעד. הכול תקין.",
         },
         {
-          kind: "hunt", key: ["מי♭", "major"], voices: ["2 r Eb5 | D5 Eb5 | F5 Ab5 | Bb5 C6 | D6 Bb5 | G5 Ab5 | Bb5 F5 | G5 Bb4 | C5 D5 | Eb5", "cf Eb4 F4 Ab4 G4 Bb4 C5 Bb4 G4 F4 Eb4"], plant: "parallel-octaves", fix: ["2 r Eb5 | D5 Eb5 | F5 Ab5 | Bb5 C6 | D6 Bb5 | G5 Ab5 | G5 F5 | G5 Bb4 | C5 D5 | Eb5", "cf Eb4 F4 Ab4 G4 Bb4 C5 Bb4 G4 F4 Eb4"],
+          kind: "hunt", key: ["רה", "major"], voices: ["2 r D5 | C#5 D5 | E5 G5 | A5 B5 | C#6 A5 | F#5 G5 | A5 E5 | F#5 A4 | B4 C#5 | D5", "cf D4 E4 G4 F#4 A4 B4 A4 F#4 E4 D4"], plant: "parallel-octaves", fix: ["2 r D5 | C#5 D5 | E5 G5 | A5 B5 | C#6 A5 | F#5 G5 | F#5 E5 | F#5 A4 | B4 C#5 | D5", "cf D4 E4 G4 F#4 A4 B4 A4 F#4 E4 D4"],
           why: "אוקטבה על הפעמה החזקה של תיבה 7, ושוב בתיבה 8. התו שביניהן לא מסתיר אותן.",
         },
         {
@@ -98,8 +98,8 @@ export const CP04: CpWorkbook = {
           why: "רה–מי עולה יחד עם פה♯–לה, אל קווינטה. עם דו הקולות באים מכיוונים שונים.",
         },
         {
-          kind: "hunt", key: ["סול", "minor"], voices: ["cf G4 Bb4 A4 C5 Bb4 D5 C5 Bb4 A4 G4", "2 r G4 | Eb4 D4 | C4 Bb3 | A3 Bb3 | D4 Eb4 | F4 G4 | A4 A3 | Bb3 C4 | D4 F#3 | G3"], plant: "dissonance", fix: ["cf G4 Bb4 A4 C5 Bb4 D5 C5 Bb4 A4 G4", "2 r G4 | Eb4 D4 | C4 Bb3 | A3 C4 | D4 Eb4 | F4 G4 | A4 A3 | Bb3 C4 | D4 F#3 | G3"],
-          why: "סי♭ מול דו נכנס בצעד, אבל יוצא בקפיצה. צליל עובר חייב צעד גם אחריו.",
+          kind: "hunt", key: ["פה", "minor"], voices: ["cf F4 Ab4 G4 Bb4 Ab4 C5 Bb4 Ab4 G4 F4", "2 r F4 | Db4 C4 | Bb3 Ab3 | G3 Ab3 | C4 Db4 | Eb4 F4 | G4 G3 | Ab3 Bb3 | C4 E3 | F3"], plant: "dissonance", fix: ["cf F4 Ab4 G4 Bb4 Ab4 C5 Bb4 Ab4 G4 F4", "2 r F4 | Db4 C4 | Bb3 Ab3 | G3 Bb3 | C4 Db4 | Eb4 F4 | G4 G3 | Ab3 Bb3 | C4 E3 | F3"],
+          why: "לה♭ מול סי♭ נכנס בצעד, אבל יוצא בקפיצה. צליל עובר חייב צעד גם אחריו.",
         },
         {
           kind: "hunt", key: ["דו", "major"], voices: ["2 r C5 | B4 G5 | F5 E5 | D5 A4 | G4 B4 | G4 E4 | A4 B4 | C5", "cf C4 E4 D4 F4 G4 E4 D4 C4"], plant: "unison", fix: ["2 r C5 | B4 G5 | F5 E5 | D5 A4 | B4 A4 | G4 E4 | A4 B4 | C5", "cf C4 E4 D4 F4 G4 E4 D4 C4"],
@@ -121,7 +121,7 @@ export const CP04: CpWorkbook = {
           prompt: "מתחת לקאנטוס.",
         },
         {
-          kind: "write", key: ["רה", "major"], voices: ["2 r D5 | A4 B4 | C#5 D5 | E5 B5 | A5 B5 | C#6 A5 | G5 F#5 | E5 B4 | C#5 A4 | B4 C#5 | D5", "cf D4 F#4 E4 G4 F#4 A4 B4 G4 F#4 E4 D4"], open: [0],
+          kind: "write", key: ["דו", "major"], voices: ["2 r C5 | G4 A4 | B4 C5 | D5 A5 | G5 A5 | B5 G5 | F5 E5 | D5 A4 | B4 G4 | A4 B4 | C5", "cf C4 E4 D4 F4 E4 G4 A4 F4 E4 D4 C4"], open: [0],
           prompt: "מעל הקאנטוס, עם לפחות שלושה דיסוננסים עוברים.", ask: { passing: 3 },
         },
         {

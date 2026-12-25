@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { CellTone } from "../../components/Passage";
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Score, ScoreNote } from "../../components/Score";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
 import { words } from "../../workbook/notes";
+import { RichDrill } from "../drill";
+import { Levels, Tabs } from "../Choice";
 import { LineView } from "../LineView";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { BALANCE, CLIMAX, ENDINGS, Example, FLOW, LEAPS, MAIN, STAGES } from "./examples";
@@ -19,16 +21,8 @@ function Versions({ title, items }: { title: string; items: Example[] }) {
   return (
     <Widget
       title={title}
-      foot={
-        <div className="tabs" role="tablist" style={{ direction: "rtl" }}>
-          {items.map((x, i) => (
-            <button key={x.label} role="tab" aria-selected={at === i} onClick={() => setAt(i)}>
-              {x.label}
-            </button>
-          ))}
-        </div>
-      }
     >
+      <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} />
       <LineView key={at} line={e} tones={tonesOf(e)} label={e.label} />
       <p className="cp-note">{e.note}</p>
     </Widget>
@@ -41,16 +35,8 @@ function Stages() {
   return (
     <Widget
       title="קו אחד נבנה בארבעה שלבים (פה מז'ור)"
-      foot={
-        <div className="tabs" role="tablist" style={{ direction: "rtl" }}>
-          {STAGES.map((x, i) => (
-            <button key={x.label} role="tab" aria-selected={at === i} onClick={() => setAt(i)}>
-              {i + 1}. {x.label}
-            </button>
-          ))}
-        </div>
-      }
     >
+      <Levels name="שלבים" labels={STAGES.map((x, i) => `${i + 1}. ${x.label}`)} at={at} onPick={setAt} />
       <LineView key={at} line={{ key: ["פה", "major"], line: s.line }} label={s.label} />
       <p className="cp-note">{s.note}</p>
     </Widget>
@@ -85,18 +71,10 @@ function Intervals() {
     <Widget
       title="המרווחים שקו יכול להשתמש בהם"
       foot={
-        <>
-          <div className="tabs" role="tablist" style={{ direction: "rtl" }}>
-            {STEPS.map((x, i) => (
-              <button key={x.he} role="tab" aria-selected={at === i} onClick={() => setAt(i)}>
-                {x.he}
-              </button>
-            ))}
-          </div>
-          <PlayButton label="השמעה" player={player} bpm={72} events={s.notes.map((n, i) => ({ midi: n.midi, time: i, dur: 1, idx: i }))} />
-        </>
+        <PlayButton label="השמעה" player={player} bpm={72} events={s.notes.map((n, i) => ({ midi: n.midi, time: i, dur: 1, idx: i }))} />
       }
     >
+      <Tabs labels={STEPS.map((x) => x.he)} at={at} onPick={setAt} />
       <Score notes={s.notes} width={260} highlightIndex={player.index} ariaLabel={s.he} />
       <p className="cp-note">
         <b style={{ color: s.ok ? "var(--stable)" : "var(--accent)" }}>{s.ok ? "מותר. " : "אסור. "}</b>
@@ -108,10 +86,7 @@ function Intervals() {
 
 /* ---------------- drills ---------------- */
 
-const intervalQuestion = (): Question => {
-  const s = pick(STEPS);
-  return { prompt: `${s.he} בין שני צלילים סמוכים בקו:`, options: ["מותר", "אסור"], answer: s.ok ? "מותר" : "אסור", explain: s.why };
-};
+const STEP_QS: Question[] = STEPS.map((s) => ({ prompt: `${s.he} בין שני צלילים סמוכים בקו:`, options: ["מותר", "אסור"], answer: s.ok ? "מותר" : "אסור", explain: s.why }));
 
 const NEXT_MOVES: Question[] = [
   { prompt: "הקו קפץ קווינטה למעלה. מה הכי טוב עכשיו?", options: ["צעד למטה", "צעד למעלה", "טרצה למעלה"], answer: "צעד למטה", explain: "תנועה הפוכה, בצעד, מתחילה למלא את החלל." },
@@ -119,16 +94,17 @@ const NEXT_MOVES: Question[] = [
   { prompt: "הקו עלה כבר חמישה צלילים ברצף. מה עכשיו?", options: ["לפנות למטה", "להמשיך לעלות", "לחזור על הצליל האחרון"], answer: "לפנות למטה", explain: "חמישה צלילים באותו כיוון הם בערך הגבול." },
   { prompt: "הקו כבר הגיע לשיא פעם אחת. מה עושים בהמשך?", options: ["נשארים מתחתיו", "מגיעים אליו שוב", "עוברים אותו"], answer: "נשארים מתחתיו", explain: "השיא מופיע פעם אחת. אם עוברים אותו, הוא כבר לא השיא." },
   { prompt: "הקו קפץ פעמיים ברצף, למעלה ואז למטה. מה עכשיו?", options: ["צעד", "עוד קפיצה למעלה", "עוד קפיצה למטה"], answer: "צעד", explain: "שלוש קפיצות ברצף מפרקות את הקו." },
+  { prompt: "הקו קפץ אוקטבה למעלה. מה עכשיו?", options: ["לרדת בצעדים", "עוד קפיצה למעלה", "להישאר למעלה"], answer: "לרדת בצעדים", explain: "קפיצה גדולה צריכה איזון, והצעדים ממלאים אותה." },
 ];
-const nextQuestion = (): Question => pick(NEXT_MOVES);
 
 const ENDING_QS: Question[] = [
   { prompt: "דו מז'ור. איזה צליל לפני דו האחרון?", options: ["רה", "מי", "סול"], answer: "רה", explain: "ירידה בצעד. גם סי, שעולה בחצי טון, היה מתאים." },
   { prompt: "לה מינור, והסיום עולה. איזה צליל לפני לה?", options: ["סול♯", "סול", "פה♯"], answer: "סול♯", explain: "מלמטה נכנסים לטוניקה רק בחצי טון." },
   { prompt: "רה מינור, והקו מסתיים סי, דו♯, רה. איזה סי?", options: ["סי טבעי", "סי♭"], answer: "סי טבעי", explain: "מסי♭ לדו♯ יש סקונדה מוגדלת. לכן מגביהים גם את הצליל שלפני." },
   { prompt: "סול מינור, והקו יורד לסיום. איזה צליל לפני סול?", options: ["לה", "פה♯", "סי♭"], answer: "לה", explain: "ירידה בצעד, מהסופרטוניקה." },
+  { prompt: "פה מז'ור, והסיום עולה. איזה צליל לפני פה?", options: ["מי", "מי♭", "רה"], answer: "מי", explain: "במז'ור הצליל המוביל כבר נמצא בסולם." },
+  { prompt: "באיזה צליל הקו מתחיל ונגמר?", options: ["בטוניקה", "בדומיננטה", "בכל צליל של הסולם"], answer: "בטוניקה", explain: "יוצאים מהבית וחוזרים אליו." },
 ];
-const endingQuestion = (): Question => pick(ENDING_QS);
 
 /* ---------------- the lesson ---------------- */
 
@@ -248,9 +224,9 @@ export function Unit01() {
       </Section>
 
       <Section id="drills" num="1.10" title="תרגול מהיר">
-        <Drill title="מותר בקו?" generate={intervalQuestion} />
-        <Drill title="מה הצעד הבא?" generate={nextQuestion} />
-        <Drill title="סוגרים את הקו" generate={endingQuestion} />
+        <RichDrill title="מותר בקו?" list={STEP_QS} />
+        <RichDrill title="מה הצעד הבא?" list={NEXT_MOVES} />
+        <RichDrill title="סוגרים את הקו" list={ENDING_QS} />
       </Section>
 
       <CpWorkbookCta unitId="01" blurb="מקשיבים לקווים, מוצאים מה מפריע, ואז כותבים קאנטוסים שלמים משלכם. כל קו חוקי מתקבל." />

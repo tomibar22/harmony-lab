@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
-import { Drill, Question, pick } from "../../components/Drill";
+import type { Question } from "../../components/Drill";
 import { Callout, Deg, Section, Term } from "../../components/ui";
+import { RichDrill } from "../drill";
 import { Examples, WhatFits } from "../lesson";
 import { CpNextUnit, CpWorkbookCta } from "../links";
 import { ABOVE, BELOW, CHAINS, ENDINGS, FITS, FREE, MAIN, PERFECTS, STAGES } from "./examples";
@@ -15,6 +16,7 @@ const KIND: Question[] = [
   { prompt: "מתחת לקאנטוס: סקונדה, והקול התחתון יורד צעד.", options: ["2–3", "7–8", "4–5"].map(s), answer: "2–3", answerLabel: <S>2–3</S>, explain: "כשהקול התחתון יורד, המרווח נפתח." },
   { prompt: "דו נשאר, והקאנטוס מתחתיו זז לרה.", options: ["7–6", "4–3", "9–8"].map(s), answer: "7–6", answerLabel: <S>7–6</S>, explain: "רה–דו היא ספטימה, ודו יורד לסי." },
   { prompt: "פה נשאר, והקאנטוס מתחתיו זז לדו.", options: ["7–6", "4–3", "9–8"].map(s), answer: "4–3", answerLabel: <S>4–3</S>, explain: "דו–פה היא קוורטה, ופה יורד למי." },
+  { prompt: "מי נשאר, והקאנטוס מתחתיו זז לרה.", options: ["7–6", "4–3", "9–8"].map(s), answer: "9–8", answerLabel: <S>9–8</S>, explain: "רה–מי היא נונה, ומי יורד לרה." },
 ];
 const OK: Question[] = [
   { prompt: "השהיה שנפתרת בצעד למעלה.", options: ["מותר", "אסור"], answer: "אסור", explain: "הפתרון תמיד בצעד למטה." },
@@ -22,6 +24,7 @@ const OK: Question[] = [
   { prompt: "דיסוננס על פעמה חזקה בלי קשת.", options: ["מותר", "אסור"], answer: "אסור", explain: "חסרה ההכנה." },
   { prompt: "ארבע השהיות מאותו סוג ברצף.", options: ["עדיף לשבור", "אין בעיה"], answer: "עדיף לשבור", explain: "שלוש הן גבול טוב." },
   { prompt: "שני חצאים בלי קשת, פעם אחת באמצע תרגיל ארוך.", options: ["מותר", "אסור"], answer: "מותר", explain: "שוברים כשהקו או ההרמוניה מבקשים." },
+  { prompt: "השהיה שההכנה שלה דיסוננטית.", options: ["מותר", "אסור"], answer: "אסור", explain: "על הפעמה החלשה הצליל חייב להיות קונסוננטי." },
 ];
 
 export function Unit08() {
@@ -93,6 +96,7 @@ export function Unit08() {
       </Section>
 
       <Section id="try" num="8.9" title="נסו בעצמכם">
+        <p>הכנה, דיסוננס, פתרון. בכל דוגמה חסר שלב אחד.</p>
         <WhatFits title="התו החסר בהשהיה" items={FITS} />
       </Section>
 
@@ -118,8 +122,8 @@ export function Unit08() {
       </Section>
 
       <Section id="drills" num="8.12" title="תרגול מהיר">
-        <Drill title="איזו השהיה?" generate={() => pick(KIND)} />
-        <Drill title="מותר או אסור?" generate={() => pick(OK)} />
+        <RichDrill title="איזו השהיה?" list={KIND} />
+        <RichDrill title="מותר או אסור?" list={OK} />
       </Section>
 
       <CpWorkbookCta unitId="08" blurb="מזהים כל קשת, משלימים הכנות ופתרונות, מחליטים איפה לשבור, מוצאים שגיאות, וכותבים קולות שלמים." />

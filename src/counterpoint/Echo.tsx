@@ -3,7 +3,8 @@ import { CellTone, gridOf } from "../components/Passage";
 import { Player, Widget, usePlayer } from "../components/ui";
 import { Rich } from "../workbook/Rich";
 import { diaOf, midiOf } from "../workbook/pitch";
-import { Example, Tabs } from "./lesson";
+import { Levels, Tabs } from "./Choice";
+import { Example } from "./lesson";
 import { PieceView } from "./PieceView";
 import { Echo, From, Heard, echoOf, heard, shiftHe } from "./engine/imitation";
 import { Piece, readPiece } from "./engine/piece";
@@ -25,7 +26,8 @@ export type EchoItem = Example & {
 export function Echoes({ title, items }: { title: string; items: EchoItem[] }) {
   const [at, setAt] = useState(0);
   return (
-    <Widget title={title} foot={items.length > 1 ? <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} /> : undefined}>
+    <Widget title={title}>
+      <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} />
       <OneEcho key={at} e={items[at]} />
     </Widget>
   );
@@ -128,7 +130,8 @@ function Overlay({ piece, echo, lead, answer, over, player }: { piece: Piece; ec
 export function Weave({ title, items }: { title: string; items: Example[] }) {
   const [at, setAt] = useState(0);
   return (
-    <Widget title={title} foot={items.length > 1 ? <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} /> : undefined}>
+    <Widget title={title}>
+      <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} />
       <OneWeave key={at} e={items[at]} />
     </Widget>
   );
@@ -206,13 +209,7 @@ export function Stages({ title, item }: { title: string; item: StageItem }) {
   const tones = piece.parts.map((p, v) => p.notes.map((n, i): CellTone | null => (n && i >= before[v] && at < item.stages.length ? "ok" : null)));
   return (
     <Widget title={title}>
-      <div className="cp-levels" dir="rtl" role="radiogroup" aria-label="שלבים">
-        {item.stages.map((s, i) => (
-          <button key={s.label} role="radio" aria-checked={i === at} className={"wb-chip" + (i === at ? " sel" : "")} onClick={() => (player.stop(), setAt(i))}>
-            {i + 1}. {s.label}
-          </button>
-        ))}
-      </div>
+      <Levels name="שלבים" labels={item.stages.map((s, i) => `${i + 1}. ${s.label}`)} at={at} onPick={(i) => (player.stop(), setAt(i))} />
       <PieceView key={at} piece={piece} tones={tones} player={player} label={item.label} />
       <p className="cp-note">
         <Rich text={stage.note} />
