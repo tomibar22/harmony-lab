@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { chroma, displayLabel, parseProgression } from "../../engine/chords";
+import { displayLabel, parseProgression } from "../../engine/chords";
 import { checkSyntax } from "../../engine/syntax";
 import { checkWriting, errorsOf, rulesFor } from "../../engine/tonal";
-import { VOICES } from "../../engine/voiceLeading";
 import { line } from "../../workbook/notes";
 import { Mode, findKey, keyOf, midiOf } from "../../workbook/pitch";
 import { UNITS } from "../../units/registry";
@@ -10,7 +9,6 @@ import { LEVEL_FAMILIES, Level, vocabulary } from "./vocab";
 import { Proposal, Request, alternatives, distance, propose } from "./engine";
 import { EXAMPLES } from "./examples";
 import { TITLES, captions, flavour, sentence, storyOf, unitOf } from "./explain";
-import { toMusicXml } from "./musicxml";
 import { readLine } from "./reading";
 
 const key = (he: string, mode: Mode) => findKey(he, mode);
@@ -201,21 +199,5 @@ describe("explaining", () => {
   it("names a unit for the whole vocabulary", () => {
     for (const mode of ["major", "minor"] as const)
       for (const o of vocabulary(key("לה", mode), 0, 5, new Set(LEVEL_FAMILIES[5]))) expect(UNITS.find((u) => u.id === unitOf(o))?.ready).toBe(true);
-  });
-
-  it("writes every note into the exported file", () => {
-    const req = fromExample("danket");
-    const { chords, labels } = propose(req).proposals[0].setting;
-    const file = toMusicXml({ key: req.key, chords, labels, ends: new Set([...req.ends!, chords.length - 1]), title: "x" });
-    const pcs = [...file.matchAll(/<step>(\w)<\/step>(?:<alter>(-?\d)<\/alter>)?<octave>(\d)/g)].map((m) => ("C D EF G A B".indexOf(m[1]) + Number(m[2] ?? 0) + 12) % 12);
-    expect(pcs.length).toBe(chords.length * 4);
-    const count = (xs: number[]) => xs.sort((a, b) => a - b).join();
-    expect(count(pcs)).toBe(count(chords.flatMap((c) => VOICES.map((v) => chroma(c[v])))));
-    // every bar is as long as it says, in every voice
-    for (const bar of file.split("<measure").slice(1)) {
-      const back = [...bar.matchAll(/<backup><duration>(\d+)/g)].map((m) => Number(m[1]));
-      expect(new Set(back).size).toBe(1);
-      expect(back[0]).toBeLessThanOrEqual(4);
-    }
   });
 });

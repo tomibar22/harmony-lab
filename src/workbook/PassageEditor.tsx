@@ -64,6 +64,7 @@ export function PassageEditor({
   tight,
   label,
   playSlot,
+  extra,
 }: {
   voices: EditorVoice[];
   notes: Notes;
@@ -103,6 +104,8 @@ export function PassageEditor({
   tight?: boolean;
   label: string;
   playSlot?: ReactNode;
+  /** a row of the caller's own under the staff, for the active column */
+  extra?: (col: number) => ReactNode;
 }) {
   const pv: PVoice[] = useMemo(
     () =>
@@ -275,8 +278,8 @@ export function PassageEditor({
     const k = e.key.toLowerCase();
     if (k in LETTER_KEYS && !(k === "b" && e.shiftKey)) {
       if (!editable) return;
-      const next = { voice: focus.voice, note: focus.note + 1 };
-      const at = flow && typing.current && cur && next.note < notes[focus.voice].length && isOpen(next) ? next : focus;
+      const after = notes[focus.voice].findIndex((_, i) => i > focus.note && isOpen({ voice: focus.voice, note: i }));
+      const at = flow && typing.current && cur && after >= 0 ? { voice: focus.voice, note: after } : focus;
       typing.current = true;
       // the nearest such note that this voice can reach
       const near = diaOf(nearestTo(LETTER_KEYS[k], 0, cur ?? anchor(focus)));
@@ -354,6 +357,7 @@ export function PassageEditor({
       </div>
       {!disabled && (
         <div className="pe-bar" dir="rtl" ref={barRef}>
+          {extra?.(col)}
           {palette && (
             <div className="pe-palette" dir={paletteText ? "rtl" : "ltr"} role="radiogroup" aria-label={paletteText ? "סוג הצליל" : "דרגת האקורד"}>
               {palette.map((p) => (

@@ -677,6 +677,14 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 }
 @media (max-width: 480px) { .hz-stage { padding: 0.8rem 0.6rem 1rem; } }
 .hz-tip { margin: 0.9rem 0 0; }
+.hz-durs { display: flex; align-items: center; gap: 0.45rem 0.9rem; flex-wrap: wrap; }
+.hz-durs .play-btn { margin-inline-start: auto; padding: 0.4rem 0.95rem; }
+@media (max-width: 480px) { .hz-durs .pe-group { flex: 1 1 100%; } }
+.hz-noteicon { display: block; }
+.hz-dress { margin: 0.7rem 0 0.2rem; }
+.hz-kinds summary { cursor: pointer; font-size: 0.86rem; font-weight: 600; color: var(--ink-soft); width: fit-content; }
+.hz-kinds[open] { flex: 1 1 100%; }
+.hz-kinds[open] summary { margin-bottom: 0.5rem; }
 .hz-chord { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--card-line); display: grid; gap: 0.6rem; }
 .hz-chord p { margin: 0; max-width: 68ch; line-height: 1.65; }
 .hz-chord-head { display: flex; align-items: center; gap: 0.6rem; }
