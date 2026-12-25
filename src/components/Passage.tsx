@@ -220,7 +220,8 @@ export function Passage(props: Props) {
           const d = diaOf(n.p);
           const stem = n.dur >= 4 ? 0 : 33;
           const dir = v.stem ?? (d >= (BOTTOM[staff] + TOP[staff]) / 2 ? -1 : 1);
-          const reach = (d - TOP[staff]) * 5 + (dir === 1 ? stem : 0) + 6;
+          const arc = props.tight && props.marks && n.tie && dir === -1 ? 9 : 0; // words stand clear of a tie
+          const reach = (d - TOP[staff]) * 5 + (dir === 1 ? stem : 0) + 6 + arc;
           up = Math.max(up, vi === 0 && props.fermatas?.[cols[vi][ni]] ? Math.max(reach, 6) + 20 : reach);
           down = Math.max(down, (BOTTOM[staff] - d) * 5 + (dir === -1 ? stem : 0) + 6);
         });

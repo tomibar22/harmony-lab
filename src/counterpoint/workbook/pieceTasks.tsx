@@ -320,7 +320,7 @@ export function PieceLabel({ item, saveKey, solved, markSolved }: ItemProps & { 
   const [focus, setFocus] = useState<{ voice: number | null; col: number; stamp: number } | null>(null);
   const player = usePlayer();
   const ok = marks !== null && marks.every((m, c) => !byCol[c] || m === "ok");
-  const once = item.ask === "function" || item.ask === "harmony"; // one label a bar
+  const once = item.ask === "function" || item.ask === "harmony" || item.ask === "tie"; // one label a bar
   const inWords = item.ask === "role" || item.ask === "motion" || once;
   const look = layout(piece.parts);
   const clefs = useMemo(() => clefsOf(piece.parts), [piece]);
@@ -358,7 +358,7 @@ export function PieceLabel({ item, saveKey, solved, markSolved }: ItemProps & { 
         bars={barsOf(piece)}
         {...(inWords ? { marks: shown, markTones: tone, chosen: labels } : { numerals: shown, numeralTones: tone })}
         palette={labelPalette(item)}
-        paletteText={inWords ? (x) => x : undefined}
+        paletteText={inWords ? (x) => (/^\d/.test(x) ? `\u2066${x}\u2069` : x) : undefined}
         onNumeral={(col, l) => {
           const next = labels.map((x, i) => (i === col ? l : x));
           setLabels(next);
