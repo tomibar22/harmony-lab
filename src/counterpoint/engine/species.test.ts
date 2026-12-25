@@ -203,6 +203,17 @@ describe("chromatic lines", () => {
 });
 
 describe("chorale texture", () => {
+  it("lets the harmony start afresh after a fermata, but not the voices", () => {
+    const G = ["סול", "major"] as [string, "major"];
+    const rules = (tenor: string, halts?: number[]) =>
+      analyse(readPiece({ key: ["דו", "major"], chorale: true, pickup: 1, halts, voices: ["x E5q | D5 C5 D5 E5 | D5 C5 B4q C5q | D5 E5 F5 E5 | D5 D5 C5q", "x G4q | G4 A4 G4 G4 | G4 A4 G#4q A4q | G4 G4 F4 G4 | G4 F4 E4q", tenor, "x C3q | B2 A2 B2 C3 | B2 A2 E3q A2q | B2 C3 D3 E3 | F3 G3 C3q"] })).remarks.map((r) => r.rule);
+    expect(rules("x C4q | D4 E4 D4 C4 | D4 E4 E4q E4q | D4 C4 B3 C4 | B3 B3 C4q", [7, 15])).toEqual([]);
+    expect(rules("x C4q | D4 E4 D4 C4 | D4 E4 E4q F4q | D4 C4 B3 C4 | B3 B3 C4q", [7, 15])).toEqual(["parallel-fifths"]);
+    // a leading tone left hanging: a mistake inside a phrase, a breath at a fermata
+    const hang = (halts?: number[]) => analyse(readPiece({ key: G, chorale: true, pickup: 1, starts: false, ends: false, halts, voices: ["x F#5q | D5h D5h", "x D5q | B4h G4h", "x A4q | G4h B3h", "x D4q | G3h G3h"] })).remarks.map((r) => r.rule);
+    expect(hang()).toContain("leading-tone");
+    expect(hang([0])).not.toContain("leading-tone");
+  });
   const C = ["דו", "major"] as [string, "major"];
   const four = (...voices: string[]) => readPiece({ key: C, chorale: true, pickup: 1, voices });
   const good = ["x E5q | D5 C5 D5 E5 | F5 D5 C5h", "x G4q | G4 A4 G4 G4 | A4 B4 C5h", "x C4q | D4 E4 F4 E4 | D4 D4 E4h", "x C3q | B2 A2 B2 C3 | F3 G3 C3h"];

@@ -32,6 +32,8 @@ export type PieceText = {
   chromatic?: true;
   /** free music in chorale texture, to be judged: four voices, or soprano and bass */
   chorale?: true;
+  /** where the phrases come to rest, in quarters from the start: a fermata stands there */
+  halts?: number[];
   /** free music only: its meter, the length of an upbeat in quarters, its tempo */
   meter?: [number, number];
   pickup?: number;
@@ -47,9 +49,10 @@ export type Part = {
   ties?: boolean[];
 };
 
-export type Piece = { key: Key; parts: Part[]; bar: number; bars: number; starts: boolean; ends: boolean; light?: true; chromatic?: true; chorale?: true; meter?: [number, number]; pickup?: number; bpm?: number };
+export type Piece = { key: Key; parts: Part[]; bar: number; bars: number; starts: boolean; ends: boolean; light?: true; chromatic?: true; chorale?: true; halts?: number[]; meter?: [number, number]; pickup?: number; bpm?: number };
 
 const LEN: Record<string, number> = { w: 4, h: 2, q: 1, e: 0.5, s: 0.25 };
+const NAME: Record<number, string> = { 4: "w", 3: "h.", 2: "h", 1.5: "q.", 1: "q", 0.75: "e.", 0.5: "e", 0.25: "s" };
 const TOKEN = /^(r|[A-G](?:##|#|bb|b)?\d)(?:([whqes])(\.)?)?(~)?$/;
 const perBar: Record<Species, number> = { cf: 1, "1": 1, "2": 2, "3": 4, "3t": 3, "4": 2, "5": 0, x: 0 };
 
@@ -96,7 +99,7 @@ function readFree(p: PieceText): Piece {
       if (Math.abs(len - full) > 1e-6 && !(i === cells.length - 1 && len < full)) throw new Error(`bar ${i + 1} is ${len} quarters long, not ${full} (${v})`);
     });
   });
-  return { key: findKey(...p.key), parts, bar, bars: Math.ceil((long[0] - (p.pickup ?? 0)) / bar - 1e-6), starts: p.starts !== false, ends: p.ends !== false, light: p.light, chromatic: p.chromatic, chorale: p.chorale, meter: [n, d], pickup: p.pickup, bpm: p.bpm };
+  return { key: findKey(...p.key), parts, bar, bars: Math.ceil((long[0] - (p.pickup ?? 0)) / bar - 1e-6), starts: p.starts !== false, ends: p.ends !== false, light: p.light, chromatic: p.chromatic, chorale: p.chorale, halts: p.halts, meter: [n, d], pickup: p.pickup, bpm: p.bpm };
 }
 
 function readPart(text: string, bar: number, bars: number): Part {
@@ -121,6 +124,30 @@ function readPart(text: string, bar: number, bars: number): Part {
   if (Math.abs(t - bar * bars) > 1e-6) throw new Error(`the voice is ${t} quarters long, not ${bar * bars} (${text})`);
   if (part.rests.lastIndexOf(true) > 0) throw new Error(`a rest may only open a voice (${text})`);
   return part;
+}
+
+/** Part of a passage, cut at two moments (in quarters). */
+export function excerpt(p: PieceText, from: number, to: number): PieceText {
+  const pick = Math.max(0, (p.pickup ?? 0) - from);
+  const [n, d] = p.meter ?? [4, 4];
+  const bar = (n * 4) / d;
+  const lead = pick || (bar - ((((from - (p.pickup ?? 0)) % bar) + bar) % bar)) % bar;
+  const cut = (text: string) => {
+    let [t, held] = [0, 1];
+    const out: string[] = [];
+    for (const raw of text.replace(/^x\s+/, "").split(/\s+/)) {
+      if (raw === "|") {
+        if (t > from + 1e-6 && t < to - 1e-6) out.push("|");
+        continue;
+      }
+      const m = TOKEN.exec(raw)!;
+      if (m[2]) held = LEN[m[2]] * (m[3] ? 1.5 : 1);
+      if (t >= from - 1e-6 && t < to - 1e-6) out.push(m[1] + (m[2] ?? NAME[held]) + (m[3] ?? "") + (m[4] && t + held < to - 1e-6 ? "~" : ""));
+      t += held;
+    }
+    return `x ${out.join(" ")}`;
+  };
+  return { ...p, voices: p.voices.map(cut), pickup: lead || undefined, halts: p.halts?.filter((t) => t >= from && t < to).map((t) => t - from) };
 }
 
 export function readPiece(p: PieceText): Piece {

@@ -56,6 +56,10 @@ const weightOf = (piece: Piece, t: number): number => {
 const satb = (piece: Piece, at: (number | null)[]): SatbChord | null =>
   at.length === 4 && at.every((i) => i !== null) ? (Object.fromEntries(VOICES.map((v, k) => [v, piece.parts[k].notes[at[k]!]!])) as SatbChord) : null;
 
+/** Between a fermata and the next phrase the harmony may start afresh. */
+const rested = (piece: Piece, cols: { t: number }[], i: number) => i > 0 && !!piece.halts?.some((h) => near(h, cols[i - 1].t));
+const AFRESH: RuleId[] = ["leading-tone", "seventh-resolution", "seventh-preparation", "six-four", "cross-relation", "melodic", "melodic-leap", "overlap", "syntax", "borrowed", "hidden-fifths", "hidden-octaves", "direct"];
+
 /** The chords of the phrase, null where the notes make none. */
 export function chordsIn(piece: Piece): (ChordSpec | null)[] {
   const cols = columnsOf(piece);
@@ -77,8 +81,8 @@ export function chordsIn(piece: Piece): (ChordSpec | null)[] {
         const before = p.specs[i - 1] ?? null;
         let own = s && c ? cost(checkContent(c, s, i)) + (s.secondaryOf ? 1 : 0) + (/^(I|i|V|IV|iv)64$/.test(s.id) ? 3 : 0) : 0;
         if (s?.kind === "cad64" && weightOf(piece, cols[i].t) < 3) own += 4;
-        if (i && c && chords[i - 1]) own += cost(moveViolations(chords[i - 1]!, c, before, s, i));
-        if (before && s) {
+        if (i && c && chords[i - 1]) own += cost(moveViolations(chords[i - 1]!, c, before, s, i).filter((v) => !rested(piece, cols, i) || !AFRESH.includes(v.rule)));
+        if (before && s && !rested(piece, cols, i)) {
           const v = successionVerdict(before, s);
           own += v ? (v.severity === "error" ? 8 : 1) : 0;
         }
@@ -135,6 +139,7 @@ function four(piece: Piece, cols: Cols): Remark[] {
     // a chord that makes no sense has already been spoken of
     if (lame.has(v.chordIndex) || (lame.has(v.chordIndex - 1) && !["range", "spacing", "crossing", "parallel-fifths", "parallel-octaves"].includes(v.rule))) continue;
     const c = whole[v.chordIndex];
+    if (rested(piece, cols, c) && AFRESH.includes(v.rule)) continue;
     const voices = v.voices.length ? v.voices.map((x) => VOICES.indexOf(x)) : [3];
     const pair = ["parallel-fifths", "parallel-octaves", "hidden-fifths", "hidden-octaves", "unequal-fifths", "melodic", "melodic-leap", "leading-tone", "seventh-resolution", "seventh-preparation", "cross-relation", "overlap", "borrowed"].includes(v.rule);
     const at = [...(pair && v.chordIndex ? voices.map((x) => spot(x, whole[v.chordIndex - 1])) : []), ...voices.map((x) => spot(x, c))];
@@ -212,5 +217,5 @@ function outer(piece: Piece, cols: Cols): Remark[] {
     if (is(q, lt) && !(diaOf(q2) - diaOf(q) === 1 && is(q2, tonic)) && !(Math.abs(diaOf(q2) - diaOf(q)) <= 1 && !(piece.key.mode === "minor" && diaOf(q2) < diaOf(q))) && !is(q2, five))
       say("leading-tone", "error", col, [b(c), b(n)], `${nameHeOf(q)} בבס הוא צליל מוביל, ורוצה לעלות אל ${nameHeOf(tonic)}`);
   });
-  return tidy(out);
+  return tidy(out.filter((r) => !(rested(piece, cols, r.chordIndex) && r.at.length > 1 && AFRESH.includes(r.rule))));
 }

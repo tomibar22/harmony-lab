@@ -778,3 +778,17 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .cp-above .wb-actions { margin-bottom: 0.8rem; }
 
 .disclaimer a { color: inherit; }
+/* ---------- counterpoint: a whole chorale as a path between its cadences ---------- */
+.cp-plan { position: relative; height: 11.5rem; margin-bottom: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+.cp-plan svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cp-plan path { fill: none; stroke: var(--line); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.cp-plan path.on { stroke: var(--gold); stroke-width: 5; }
+.cp-plan-start { position: absolute; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--ink-soft); transform: translate(-50%, -50%); }
+.cp-plan button {
+  position: absolute; transform: translate(-50%, -1.35rem); display: grid; justify-items: center; gap: 0.15rem; font: inherit; color: var(--ink);
+  background: none; border: 0; padding: 0; cursor: pointer; min-width: 3.4rem;
+}
+.cp-plan button > :first-child { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; padding-top: 0.3rem; border-radius: 50%; background: var(--card); border: 2px solid var(--line); font-weight: 700; }
+.cp-plan button.on > :first-child { border-color: var(--gold); background: linear-gradient(var(--gold-soft), var(--gold-soft)), var(--card); }
+.cp-plan button.lit > :first-child { border-color: var(--stable); background: linear-gradient(var(--stable-soft), var(--stable-soft)), var(--card); }
+.cp-plan button small { font-size: 0.78rem; color: var(--ink-soft); direction: rtl; background: var(--paper); padding: 0 0.25rem; border-radius: 4px; }

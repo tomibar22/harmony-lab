@@ -6,7 +6,7 @@ import { EditorVoice, PassageEditor } from "../../workbook/PassageEditor";
 import { SpelledPitch, diaOf } from "../../workbook/pitch";
 import { Rich } from "../../workbook/Rich";
 import { HuntShell, ItemProps, Options, Remarks, Task, useChoice } from "../../workbook/writing";
-import { PieceView, paintPiece, pieceSeq, useNumbers } from "../PieceView";
+import { PieceView, haltCols, paintPiece, pieceSeq, useNumbers } from "../PieceView";
 import { Piece, readPiece, tieAfter, withNotes } from "../engine/piece";
 import { Remark } from "../engine/species";
 import {
@@ -205,6 +205,7 @@ export function PieceWrite({ item, saveKey, solved, markSolved }: ItemProps & { 
         clefs={clefs}
         tight
         bars={barsOf(piece)}
+        fermatas={haltCols(piece)}
         tones={tones}
         numerals={"numerals" in under ? under.numerals : undefined}
         figures={"figures" in under ? under.figures : undefined}
@@ -371,6 +372,7 @@ export function PieceLabel({ item, saveKey, solved, markSolved }: ItemProps & { 
         clefs={clefs}
         tight={!inWords || once}
         bars={barsOf(piece)}
+        fermatas={haltCols(piece)}
         {...(inWords ? { marks: shown, markTones: tone, chosen: labels } : { numerals: shown, numeralTones: tone })}
         palette={labelPalette(item)}
         paletteText={inWords ? (x) => (/^\d/.test(x) ? `\u2066${x}\u2069` : x) : undefined}
@@ -522,6 +524,7 @@ export function PieceHunt({ item, options, ...rest }: ItemProps & { item: HuntIt
 export function PieceEar({ item, solved, markSolved }: ItemProps & { item: EarItem }) {
   const piece = useMemo(() => readPiece(item), [item]);
   const n = piece.parts.length;
+  const all = usePlayer();
   const players = [usePlayer(), usePlayer(), usePlayer(), usePlayer()];
   const { picked, state, onPick } = useChoice(item.answer, markSolved);
   const flaw = useMemo(() => (item.plant ? checkWriting(item).filter((r) => r.rule === item.plant) : []), [item]);
@@ -533,7 +536,7 @@ export function PieceEar({ item, solved, markSolved }: ItemProps & { item: EarIt
         {solved && <span className="wb-solvedmark"> ✓ נפתר</span>}
       </p>
       <div className="wb-actions">
-        <PlayButton label="האזנה" player={players[3]} events={pieceSeq(piece)} bpm={slow} />
+        <PlayButton label="האזנה" player={all} events={pieceSeq(piece)} bpm={slow} />
         {piece.parts.map((_, v) => (
           <PlayButton key={v} ghost label={`קול ${voiceName(v, n)}`} player={players[v]} events={pieceSeq(piece, v)} bpm={slow} />
         ))}

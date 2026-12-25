@@ -17,6 +17,10 @@ export const pieceSeq = (piece: Piece, only?: number) => {
   return passageSeq(only === undefined ? v : [v[only]], onsets);
 };
 
+/** Columns that carry a fermata. */
+export const haltCols = (piece: Piece): boolean[] | undefined =>
+  piece.halts && gridOf(pieceVoices(piece), barsOf(piece)).onsets.map((o) => piece.halts!.some((h) => Math.abs(h - o) < 1e-6));
+
 /** Colours of the notes the remarks are about; an error wins over advice. */
 export const paintPiece = (piece: Piece, remarks: Remark[]): (CellTone | null)[][] => {
   const out = piece.parts.map((p) => p.notes.map((): CellTone | null => null));
@@ -107,7 +111,7 @@ export function PieceView({
         {...under}
         {...(marks ? { marks } : {})}
         {...above}
-        fermatas={fermatas}
+        fermatas={fermatas ?? haltCols(piece)}
         levelBeams={piece.parts.some((p) => p.durs.includes(0.25))}
         highlight={player.index}
         activeCol={activeCol}

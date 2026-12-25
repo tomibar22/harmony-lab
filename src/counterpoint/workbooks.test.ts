@@ -1,10 +1,11 @@
 /// <reference types="vite/client" />
 import { describe, expect, it } from "vitest";
 import { line as notesOf } from "../workbook/notes";
-import { midiOf } from "../workbook/pitch";
+import { degreePitch, midiOf } from "../workbook/pitch";
 import registry from "./registry.ts?raw";
 import * as lesson1 from "./unit01/examples";
 import { Example, Fit, Story, fillGap } from "./lesson";
+import { PlanItem, goalsOnly, phrasesOf } from "./Plan";
 import { PieceText, readPiece } from "./engine/piece";
 import { checkPiece } from "./engine/species";
 import { linksOf, strayNotes } from "./engine/surface";
@@ -188,7 +189,7 @@ const shown = import.meta.glob<Record<string, unknown>>("./unit*/examples.ts", {
 describe.each(Object.entries(shown).filter(([p]) => !p.includes("unit01")))("the passages of %s", (_, mod) => {
   for (const [group, list] of Object.entries(mod)) {
     if (!Array.isArray(list)) continue;
-    (list as Story[]).filter((e) => e && "music" in e).forEach((e, i) => {
+    (list as Story[]).filter((e) => e && "steps" in e).forEach((e, i) => {
       const music = readPiece(e.music);
       if (e.chords) it(`${group} ${i + 1}, ${e.label}: every note belongs`, () => expect(strayNotes(music, e.chords!)).toEqual([]));
       for (const s of e.steps)
@@ -199,6 +200,16 @@ describe.each(Object.entries(shown).filter(([p]) => !p.includes("unit01")))("the
           expect(e.note + s.note + e.credit).not.toMatch(/מושלמ|מושלם/);
         });
     });
+    (list as PlanItem[]).filter((e) => e && "goals" in e).forEach((e) =>
+      it(`${group}, ${e.label}: a clean chorale whose phrases land where the map says`, () => {
+        const piece = readPiece(e.music);
+        expect(checkPiece(piece).map((r) => `${r.rule} ${r.message}`)).toEqual([]);
+        expect(phrasesOf(e.music).length).toBe(e.goals.length);
+        const bass = readPiece(goalsOnly(e.music)).parts.slice(-1)[0].notes;
+        expect(bass.slice(1).map((p) => p!.letter)).toEqual(e.goals.map((g) => degreePitch(piece.key, g.d, 3).letter));
+        expect(bass[bass.length - 1]!.letter).toBe(piece.key.tonic.letter);
+      })
+    );
     (list as (Example | Fit)[]).filter((e) => e && "voices" in e).forEach((e, i) => {
       if ("gap" in e)
         it(`${group} ${i + 1}: some notes fit and some do not`, () => {
