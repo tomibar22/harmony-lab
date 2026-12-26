@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { note, noteText } from "../../workbook/notes";
 import { midiOf, pitchFromDia } from "../../workbook/pitch";
 import { BB_UNITS } from "../../bartok/registry";
+import { JZ_UNITS } from "../../jazz/registry";
+import { misfit, readSymbol } from "../../twentieth/engine/symbols";
 import { TC_UNITS } from "../../twentieth/registry";
 import { Meter, Q, barOf } from "../counterpoint/score";
 import { Ask, Climb, Piece, again, compose, nudge, others, put, sing, summit } from "./compose";
@@ -9,9 +11,10 @@ import { EXAMPLES, rhythmsOf } from "./examples";
 import { CLIMBS, levelText, missingText, saysOf, storyOf, textOf, titlesOf } from "./explain";
 import { toMidi, toMusicXml } from "./files";
 import { Under, handOf } from "./hands";
-import { KINDS, Kind, Motif, SCALES, ScaleId, familyOf, homeOf, isShape, midiOfTone } from "./motif";
+import { KINDS, Kind, Motif, SCALES, ScaleId, familyOf, homeOf, isShape, languageOf, midiOfTone, moveHome, octaveOf, pitchOfTone, toTone } from "./motif";
+import { symbolOf } from "./blues";
 import { captions, layPiece, perform } from "./page";
-import { CLIMAX, LENGTHS, Length, dice, pcOf, phrasesOf } from "./plan";
+import { BLUES, CLIMAX, LENGTHS, Length, dice, pcOf, phrasesOf } from "./plan";
 
 const motif = (notes: string, durs: string, upbeat = 0): Motif => {
   const d = durs.split(" ").map(Number);
@@ -125,7 +128,7 @@ describe("the plan", () => {
 describe("whole pieces", () => {
   it.each(EXAMPLES.map((e) => e.id))("%s", (id) => {
     CLIMBS.forEach((c, i) => {
-      const got = compose(askOf(id, { climb: c.id, length: ([13, 8, 21] as Length[])[i] }), 2);
+      const got = compose(askOf(id, { climb: c.id, length: ([languageOf(askOf(id).home.scale) === "jazz" ? BLUES : 13, 8, 21] as Length[])[i] }), 2);
       expect(got).toHaveLength(2);
       got.forEach((p) => { inspect(p); inspectHands(p); });
     });
@@ -147,7 +150,7 @@ describe("whole pieces", () => {
       const upbeat = roll() < 0.4 ? notes[0].dur : 0;
       if (upbeat >= barOf(meter) || total - upbeat > 2 * barOf(meter)) continue;
       made += 1;
-      const ask: Ask = { motif: { notes, upbeat }, home, meter, length: any<Length>([8, 13, 13, 21]), climb: any<Climb>(["steady", "waves", "sudden"]), kinds: KINDS.filter(() => roll() < 0.8) };
+      const ask: Ask = { motif: { notes, upbeat }, home, meter, length: any<Length>([8, 12, 13, 21]), climb: any<Climb>(["steady", "waves", "sudden"]), kinds: KINDS.filter(() => roll() < 0.8) };
       const what = `${notes.map((x) => `${noteText(x.p)}:${x.dur}`).join(" ")} up ${upbeat} ${home.nameHe} ${meter.join("/")} ${ask.length} ${ask.climb}`;
       const got = compose(ask, 1);
       expect(got.length, what).toBe(1);
@@ -160,6 +163,110 @@ describe("whole pieces", () => {
     const look = (p: Piece) => sing(p).map((n) => `${midiOf(n.p)}:${n.dur}`).join(" ");
     const all = [...compose(ask, 3, 0), ...compose(ask, 3, 3)].map(look);
     expect(new Set(all).size).toBe(all.length);
+  }, 20000);
+});
+
+/** the trio: a hand without roots, and a bass that walks */
+function inspectTrio(p: Piece) {
+  const bar = barOf(p.ask.meter);
+  const s = sing(p);
+  const all = handOf(p, "jazz");
+  const [comp, bass] = [all.filter((n) => !n.low), all.filter((n) => n.low)];
+  for (const line of [comp, bass]) {
+    expect(line[0].at).toBe(0);
+    line.forEach((n, i) => i && expect(n.at).toBe(line[i - 1].at + line[i - 1].dur));
+    const end = line[line.length - 1];
+    expect(end.at + end.dur).toBe(p.ask.length * bar);
+  }
+  for (const n of bass) {
+    const m = midiOf(n.ps[0]);
+    expect(m).toBeGreaterThanOrEqual(28);
+    expect(Math.abs(n.ps[0].alter)).toBeLessThanOrEqual(1);
+    for (const x of [...s, ...comp]) if (x.at < n.at + n.dur && x.at + x.dur > n.at) for (const q of "p" in x ? [x.p] : x.ps) expect(m).toBeLessThan(midiOf(q));
+  }
+  for (const n of comp) for (const x of s) if (x.at < n.at + n.dur && x.at + x.dur > n.at) for (const q of n.ps) expect(midiOf(q)).toBeLessThan(midiOf(x.p));
+  p.chords.forEach((c, b) => {
+    const sym = readSymbol(symbolOf(c));
+    const root = bass.find((n) => n.at === b * bar)!;
+    const hand = comp.find((n) => n.at === b * bar)!.ps.map(midiOf);
+    // the root, or the fifth of a chord that goes on
+    if (!b || pcOf(p.chords[b - 1].tones[0]) !== pcOf(c.tones[0])) expect(midiOf(root.ps[0]) % 12).toBe(midiOf(sym.root) % 12);
+    expect(misfit(sym, [...hand, 24 + (midiOf(sym.root) % 12)], true)).toBeNull();
+  });
+  const sheet = layPiece(p, all);
+  const total = sheet.bars.reduce((a, b) => a + b, 0);
+  expect(sheet.voices).toHaveLength(3);
+  sheet.voices.forEach((v) => expect(v.notes.reduce((a, n) => a + n.dur, 0)).toBeCloseTo(total));
+  expect((captions(p, sheet, "jazz") as { symbols: (string | null)[] }).symbols[sheet.barCols[0]]).toBeTruthy();
+  if (p.ask.meter[1] === 8) return;
+  const plain = perform(p, all, sheet, { song: true, hand: true }, { swing: true });
+  const play = perform(p, all, sheet, { song: true, hand: true }, { swing: true, count: true });
+  const lights = play.filter((e) => e.idx !== undefined);
+  expect(lights.map((e) => e.idx)).toEqual(sheet.onsets.map((_, i) => i));
+  lights.forEach((e, i) => i && expect(e.time).toBeGreaterThan(lights[i - 1].time));
+  // the first downbeat comes after whole bars of counting
+  const pre = p.ask.motif.upbeat / Q;
+  const down = play.filter((e) => !e.perc && e.idx === undefined)[p.ask.motif.upbeat ? s.findIndex((n) => n.at === 0) : 0];
+  expect(down.time % (bar / Q)).toBeCloseTo(0);
+  expect(down.time).toBeCloseTo((pre ? 2 : 1) * (bar / Q));
+  expect(plain.some((e) => e.perc)).toBe(false);
+}
+
+describe("jazz", () => {
+  it("counts every scale by its own steps", () => {
+    expect(SCALES.map((x) => octaveOf(homeOf(x.id, 0)))).toEqual([7, 7, 7, 7, 7, 7, 6, 5, 7, 8, 12]);
+    for (const { id } of SCALES) if (id !== "chromatic")
+      for (let k = -6; k <= 6; k++) {
+        const h = homeOf(id, k);
+        for (let m = 55; m < 80; m++) for (const alter of [-1, 0, 1]) for (let l = 0; l < 7; l++) {
+          const p = { letter: l, alter, octave: 4 };
+          if (midiOf(p) !== m) continue;
+          expect(midiOfTone(toTone(p, h), h), `${h.nameHe} ${noteText(p)}`).toBe(m);
+        }
+        expect(midiOf(pitchOfTone({ s: toTone({ ...h.tonic, octave: 4 }, h).s + octaveOf(h), a: 0 }, h))).toBe(midiOf({ ...h.tonic, octave: 5 }));
+      }
+    expect(heard(motif("F4 Ab4 Bb4 B4", "4"), "I", homeOf("blues", -1))).toBe("65:4 63:4 60:4 59:4");
+    expect(heard(motif("C5 D5 E5 G5", "4"), "wide", homeOf("pentatonic", 0))).toBe("72:4 76:4 81:4 86:4");
+  });
+  it("moves a scale to another root", () => {
+    for (const { id } of SCALES) if (id !== "chromatic") {
+      const h = homeOf(id, -1);
+      const root = { letter: (h.tonic.letter + 3) % 7, alter: midiOf(pitchFromDia(h.tonic.letter + 31, 0)) - midiOf({ ...h.tonic, octave: 4 }) === 6 ? -1 : 0 };
+      const up = moveHome(h, root);
+      const by = midiOf({ ...root, octave: 4 + (root.letter < h.tonic.letter ? 1 : 0) }) - midiOf({ ...h.tonic, octave: 4 });
+      const base = toTone({ ...h.tonic, octave: 4 }, h).s;
+      for (let k = 0; k < 9; k++) expect(midiOfTone({ s: base + k, a: 0 }, up) - midiOfTone({ s: base + k, a: 0 }, h), id).toBe(by);
+    }
+  });
+  const blues = SCALES.flatMap(({ id }) => [true, false].flatMap((follow) => {
+    const h = homeOf(id, -2);
+    const at = (s: number) => pitchOfTone({ s: toTone({ ...h.tonic, octave: 4 }, h).s + s, a: 0 }, h);
+    const notes = id === "chromatic" ? motif("Bb4 D5 C5 G4", "2 2 4 6").notes : [2, 3, 1, 0].map((s, i) => ({ p: at(s), dur: [2, 2, 4, 6][i] }));
+    return compose({ motif: { notes, upbeat: 0 }, home: h, meter: [4, 4], length: BLUES, climb: "waves", kinds: KINDS, follow }, 2);
+  }));
+  it("writes twelve bars in every language", () => {
+    expect(blues).toHaveLength(SCALES.length * 4);
+    for (const p of blues) {
+      inspect(p); inspectHands(p); inspectTrio(p);
+      expect(p.chords[4].symbol).not.toBe(p.chords[0].symbol);
+      // the second line begins like the first
+      const second = p.cells.find((c) => c.at === 64)!;
+      expect(second.shape.kind).toBe("O");
+      expect(second.shift % octaveOf(p.ask.home)).toBe(0);
+      const frame = p.chords[4].frame;
+      expect(!!frame).toBe(p.ask.follow && !["chromatic", "melodic"].includes(p.ask.home.scale));
+      if (!frame) continue;
+      const first = sing(p).filter((n) => n.cell === 0).map((n) => midiOf(n.p) % 12);
+      const tones = p.chords[4].tones.map(pcOf);
+      sing(p).filter((n) => n.at >= 64 && n.at < 80).slice(0, first.length).forEach((n, i) => {
+        const to = (first[i] + 5) % 12;
+        // a fourth higher, unless the chord has another sign on that letter
+        if (midiOf(n.p) % 12 !== to) expect(tones).toContain(midiOf(n.p) % 12);
+      });
+    }
+  }, 20000);
+  it("plays any other piece as a trio too", () => {
+    for (const id of ["question", "forty", "bach", "boat", "dance", "stairs", "night"]) compose(askOf(id), 1).forEach((p) => { inspect(p); inspectTrio(p); });
   }, 20000);
 });
 
@@ -193,10 +300,10 @@ describe("changes by hand", () => {
 });
 
 describe("files and words", () => {
-  const pieces = ["question", "fifth", "bach", "boat"].flatMap((id) => compose(askOf(id), 2));
+  const pieces = [...["question", "fifth", "bach", "boat"].flatMap((id) => compose(askOf(id), 2)), ...compose(askOf("riff", { length: BLUES }), 1), ...compose(askOf("five", { length: BLUES, follow: false }), 1)];
   it("writes full bars in MusicXML and a sound MIDI file", () => {
     for (const p of pieces)
-      for (const under of ["none", "chords", "echo"] as Under[]) {
+      for (const under of ["none", "chords", "echo", "jazz"] as Under[]) {
         const h = handOf(p, under);
         const sheet = layPiece(p, h);
         const x = toMusicXml(p, sheet, "Motif", 90);
@@ -227,6 +334,6 @@ describe("files and words", () => {
     expect(new Set(titlesOf(pieces)).size).toBe(pieces.length);
   });
   it("sends the reader to lessons that exist", () => {
-    for (const p of pieces) p.cells.forEach((_, i) => { const { link } = storyOf(p, i); expect((link.book === "bartok" ? BB_UNITS : TC_UNITS).find((u) => u.id === link.id)?.ready).toBe(true); });
+    for (const p of pieces) p.cells.forEach((_, i) => { const { link } = storyOf(p, i); expect((link.book === "bartok" ? BB_UNITS : link.book === "jazz" ? JZ_UNITS : TC_UNITS).find((u) => u.id === link.id)?.ready).toBe(true); });
   });
 });

@@ -3,9 +3,11 @@
  *  the chromatic language, in semitones; so that a change is the same arithmetic in both. */
 
 import { Meter, barOf } from "../counterpoint/score";
+import { simple } from "../../jazz/engine/voicings";
+import { spell } from "../../twentieth/engine/scales";
 import { SpelledPitch, degreePitch, diaOf, keyOf, midiOf, nameHeOf, pitchFromDia, spellScale } from "../../workbook/pitch";
 
-export type ScaleId = "major" | "minor" | "dorian" | "phrygian" | "lydian" | "mixolydian" | "chromatic";
+export type ScaleId = "major" | "minor" | "dorian" | "phrygian" | "lydian" | "mixolydian" | "blues" | "pentatonic" | "melodic" | "diminished" | "chromatic";
 export const SCALES: { id: ScaleId; he: string }[] = [
   { id: "major", he: "מז'ור" },
   { id: "minor", he: "מינור" },
@@ -13,10 +15,15 @@ export const SCALES: { id: ScaleId; he: string }[] = [
   { id: "phrygian", he: "פריגי" },
   { id: "lydian", he: "לידי" },
   { id: "mixolydian", he: "מיקסולידי" },
+  { id: "blues", he: "בלוז" },
+  { id: "pentatonic", he: "פנטטוני" },
+  { id: "melodic", he: "מינור מלודי" },
+  { id: "diminished", he: "מוקטן" },
   { id: "chromatic", he: "כרומטי" },
 ];
-export type Language = "tonal" | "modal" | "chromatic";
-export const languageOf = (id: ScaleId): Language => (id === "chromatic" ? "chromatic" : id === "major" || id === "minor" ? "tonal" : "modal");
+export type Language = "tonal" | "modal" | "jazz" | "chromatic";
+const JAZZ: ScaleId[] = ["blues", "pentatonic", "melodic", "diminished"];
+export const languageOf = (id: ScaleId): Language => (id === "chromatic" ? "chromatic" : JAZZ.includes(id) ? "jazz" : id === "major" || id === "minor" ? "tonal" : "modal");
 
 export type Home = {
   scale: ScaleId;
@@ -27,7 +34,14 @@ export type Home = {
   /** the sign of every letter in the scale */
   alters: number[];
   nameHe: string;
+  /** the notes of a scale that does not have one note to each letter, from the tonic of the fourth octave up */
+  steps?: SpelledPitch[];
+  /** a home that was moved to another root: so many letters away */
+  up?: number;
 };
+const STEPS = { blues: "blues", pentatonic: "pentatonic", diminished: "octatonic" } as const;
+const isStepped = (s: ScaleId): s is keyof typeof STEPS => s in STEPS;
+const stepsFrom = (scale: keyof typeof STEPS, tonic: SpelledPitch) => spell(tonic, STEPS[scale]).map(simple);
 const MODE_DEGREE: Partial<Record<ScaleId, number>> = { dorian: 2, phrygian: 3, lydian: 4, mixolydian: 5 };
 
 /** `sharps` is the signature; the chromatic language prints none, and there it only names the home note. */
@@ -35,22 +49,57 @@ export function homeOf(scale: ScaleId, sharps: number): Home {
   const he = SCALES.find((s) => s.id === scale)!.he;
   const major = keyOf(sharps, "major");
   if (scale === "chromatic") return { scale, tonic: major.tonic, sharps: 0, vex: "C", alters: Array(7).fill(0), nameHe: `${nameHeOf(major.tonic)} כרומטי` };
-  const key = scale === "minor" ? keyOf(sharps, "minor") : major;
+  const key = scale === "minor" || scale === "melodic" ? keyOf(sharps, "minor") : major;
   const alters: number[] = [];
   spellScale({ ...key.tonic, octave: 4 }, key.mode, "natural").slice(0, 7).forEach((p) => (alters[p.letter] = p.alter));
+  if (scale === "melodic") for (const k of [5, 6]) alters[(key.tonic.letter + k) % 7] += 1;
+  const steps = isStepped(scale) ? stepsFrom(scale, { ...key.tonic, octave: 4 }) : undefined;
+  // the first note on a letter gives the letter its sign
+  if (steps) [...steps].reverse().forEach((p) => (alters[p.letter] = p.alter));
   const degree = MODE_DEGREE[scale];
   const tonic = degree ? degreePitch(major, degree, 4) : key.tonic;
-  return { scale, tonic: { letter: tonic.letter, alter: tonic.alter }, sharps, vex: key.vex, alters, nameHe: `${nameHeOf(tonic)} ${he}` };
+  return { scale, tonic: { letter: tonic.letter, alter: tonic.alter }, sharps, vex: key.vex, alters, nameHe: `${nameHeOf(tonic)} ${he}`, ...(steps && { steps }) };
+}
+
+/** The same scale from another root, by the shorter way: a fourth up, and a fourth down to the fifth. */
+export function moveHome(h: Home, to: { letter: number; alter: number }): Home {
+  const from = midiOf({ ...h.tonic, octave: 4 });
+  const root = [3, 4, 5].map((octave) => ({ ...to, octave })).sort((a, b) => Math.abs(midiOf(a) - from) - Math.abs(midiOf(b) - from))[0];
+  if (isStepped(h.scale)) return { ...h, tonic: to, steps: stepsFrom(h.scale, root) };
+  const alters: number[] = [];
+  for (let k = 0; k < 7; k++) {
+    const old = pitchFromDia(diaOf({ ...h.tonic, octave: 4 }) + k, h.alters[(h.tonic.letter + k) % 7]);
+    const now = pitchFromDia(diaOf(root) + k, 0);
+    alters[now.letter] = midiOf(root) + midiOf(old) - from - midiOf(now);
+  }
+  return { ...h, tonic: to, alters, up: diaOf(root) - diaOf({ ...h.tonic, octave: 4 }) };
 }
 
 /** A note as a place in the scale, with what it adds to it. */
 export type Tone = { s: number; a: number };
 const mod = (x: number, n: number) => ((x % n) + n) % n;
 
-export const toTone = (p: SpelledPitch, h: Home): Tone => (h.scale === "chromatic" ? { s: midiOf(p), a: 0 } : { s: diaOf(p), a: p.alter - h.alters[p.letter] });
-export const midiOfTone = (t: Tone, h: Home): number => (h.scale === "chromatic" ? t.s : midiOf(pitchFromDia(t.s, h.alters[mod(t.s, 7)] + t.a)));
+export function toTone(p: SpelledPitch, h: Home): Tone {
+  if (h.scale === "chromatic") return { s: midiOf(p), a: 0 };
+  if (!h.steps) return { s: diaOf(p), a: p.alter - h.alters[p.letter] };
+  // the nearest note of the scale, and of two that are as near, the one on the same letter
+  const n = h.steps.length;
+  return [-2, -1, 0, 1, 2]
+    .flatMap((o) => h.steps!.map((q, i) => ({ s: i + n * (o + p.octave - 4), a: midiOf(p) - midiOf(q) - 12 * (o + p.octave - 4), other: q.letter === p.letter ? 0 : 0.5 })))
+    .sort((x, y) => Math.abs(x.a) + x.other - Math.abs(y.a) - y.other)
+    .map(({ s, a }) => ({ s, a }))[0];
+}
+/** The note itself; the chromatic language has no names of its own. */
+export function pitchOfTone(t: Tone, h: Home): SpelledPitch {
+  if (!h.steps) { const s = t.s + (h.up ?? 0); return pitchFromDia(s, h.alters[mod(s, 7)] + t.a); }
+  const q = h.steps[mod(t.s, h.steps.length)];
+  return simple({ ...q, alter: q.alter + t.a, octave: q.octave + Math.floor(t.s / h.steps.length) });
+}
+export const midiOfTone = (t: Tone, h: Home): number => (h.scale === "chromatic" ? t.s : midiOf(pitchOfTone(t, h)));
 /** steps in an octave */
-export const octaveOf = (h: Home) => (h.scale === "chromatic" ? 12 : 7);
+export const octaveOf = (h: Home) => (h.scale === "chromatic" ? 12 : h.steps?.length ?? 7);
+/** the place of the home note in the lowest octave that is asked for */
+export const tonicStep = (h: Home) => (h.scale === "chromatic" ? mod(midiOf({ ...h.tonic, octave: 4 }), 12) : h.steps ? -4 * h.steps.length : h.tonic.letter);
 
 export type MotifNote = { p: SpelledPitch; dur: number };
 export type Motif = { notes: MotifNote[]; /** how much of it stands before the first barline */ upbeat: number };

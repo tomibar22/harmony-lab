@@ -62,6 +62,28 @@ const url = `${value("url", "http://localhost:5176")}/#/tool/motif`;
     await shot(id);
   }
 
+  // a blues: the length comes with the example, the trio comes with the blues
+  for (const id of phone ? ["riff"] : ["riff", "five", "night", "stairs"]) {
+    await p.locator(".hz-examples").selectOption(id);
+    check((await chip(".hz-settings", "בלוז, 12").getAttribute("aria-pressed")) === "true", `${id}: twelve bars are chosen`);
+    await compose();
+    await p.waitForTimeout(400);
+    const stage = await p.locator(".hz-stage").innerText();
+    check(stage.includes("שלוש שורות") && (await chip(".hz-stage", "טריו ג'אז").getAttribute("aria-pressed")) === "true", `${id}: a blues with a trio`, await p.locator(".hz-idea").allInnerTexts());
+    await wide(`${id} trio`);
+    await shot(id);
+    await p.locator(".mt-cell").nth(4).click();
+    check((await p.locator(".hz-chord a[href*='#/jazz/']").count()) === 1, `${id}: a place in the second line`, await p.locator(".hz-chord").innerText());
+  }
+  await p.locator(".hz-examples").selectOption("riff");
+  await chip(".hz-settings", "נשאר במקום").click();
+  await compose();
+  check(await p.locator(".hz-stage svg").count() > 0, "the motif may stay where it is");
+  await chip(".hz-stage", "סווינג").click();
+  await p.locator(".hz-examples").selectOption("irae");
+  check((await chip(".hz-settings", "13 תיבות").getAttribute("aria-pressed")) === "true", "and back to the golden section");
+  await compose();
+
   // listening lights the map and the page
   await p.locator(".hz-stage .play-btn").click();
   await p.waitForFunction(() => document.querySelector(".mt-cell.on"), null, { timeout: 20000 });

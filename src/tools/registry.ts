@@ -32,7 +32,7 @@ export const TOOLS: ToolMeta[] = [
   {
     id: "motif",
     title: "סדנת המוטיב",
-    blurb: "כותבים 3 עד 6 צלילים, רואים מה אפשר לעשות מהם, ומקבלים קטע שלם שהשיא שלו בחתך הזהב.",
+    blurb: "כותבים 3 עד 6 צלילים, רואים מה אפשר לעשות מהם, ומקבלים קטע שלם: עם שיא בחתך הזהב, או בלוז של 12 תיבות.",
     ready: true,
     component: lazy(() => import("./motif/Workshop").then((m) => ({ default: m.Workshop }))),
   },

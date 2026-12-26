@@ -5,7 +5,7 @@ import { PlayButton, usePlayer } from "../../components/ui";
 import type { SeqEvent } from "../../engine/audio";
 import { EditorVoice, PassageEditor } from "../../workbook/PassageEditor";
 import { line as readNotes, note as readNote, noteText } from "../../workbook/notes";
-import { MAJOR_KEYS_WB, SpelledPitch, midiOf, nameHeOf, pitchFromDia, sigLabel } from "../../workbook/pitch";
+import { MAJOR_KEYS_WB, SpelledPitch, midiOf, nameHeOf, sigLabel } from "../../workbook/pitch";
 import { barsOf, write } from "../counterpoint/page";
 import { Meter, Q, barOf, lineOf } from "../counterpoint/score";
 import { spellLine } from "../../twentieth/engine/motif";
@@ -14,8 +14,8 @@ import { Ask, Climb, Piece } from "./compose";
 import { EXAMPLES, Example, rhythmsOf } from "./examples";
 import { CLIMBS, missingText, saysOf } from "./explain";
 import { order } from "./jobs";
-import { Family, Home, KINDS, KIND_HE, Kind, Motif, SCALES, ScaleId, Shape, familyOf, homeOf, isShape } from "./motif";
-import { CLIMAX, LENGTHS, Length } from "./plan";
+import { Family, Home, KINDS, KIND_HE, Kind, Motif, SCALES, ScaleId, Shape, familyOf, homeOf, isShape, languageOf, pitchOfTone } from "./motif";
+import { BLUES, CLIMAX, LENGTHS, Length } from "./plan";
 
 const MOST = 6;
 const LEAST = 3;
@@ -25,7 +25,7 @@ const UPBEATS: [number, string][] = [[0, "בלי קדמה"], [0.5, "קדמה: ש
 const DURS: [number, string][] = [[0.25, "חלק שש־עשרה"], [0.5, "שמינית"], [1, "רבע"], [1.5, "רבע ונקודה"], [2, "חצי"], [3, "חצי ונקודה"], [4, "שלם"]];
 
 type Entry = { scale: ScaleId; sharps: number; meter: Meter; upbeat: number; cells: { p: SpelledPitch | null; dur: number }[] };
-type Taste = { length: Length; climb: Climb; off: Kind[] };
+type Taste = { length: Length; climb: Climb; off: Kind[]; /** in a blues: the motif moves with the chords */ follow: boolean };
 type Round = { ask: Ask; pieces: Piece[]; id: number };
 
 const following = (dur = 1) => (dur < 1 ? dur : 1);
@@ -36,7 +36,7 @@ const fromExample = (e: Example): Entry => {
   const durs = rhythmsOf(e);
   return { scale: e.scale, sharps: e.sharps, meter: e.meter, upbeat: e.upbeat, cells: open(readNotes(e.notes).map((p, i) => ({ p, dur: durs[i] }))) };
 };
-const FIRST: Taste = { length: 13, climb: "waves", off: [] };
+const FIRST: Taste = { length: 13, climb: "waves", off: [], follow: true };
 
 function restore(): { entry: Entry; taste: Taste } {
   try {
@@ -45,8 +45,8 @@ function restore(): { entry: Entry; taste: Taste } {
       const { entry: e, taste: t } = s;
       const cells = (e.cells as [string | null, number][]).slice(0, MOST).map(([p, dur]) => ({ p: p ? readNote(p) : null, dur: DURS.some(([d]) => d === dur) ? dur : 1 }));
       const meter = METERS.find((m) => m.join() === String(e.meter)) ?? METERS[0];
-      if (SCALES.some((x) => x.id === e.scale) && Math.abs(e.sharps) <= 6 && LENGTHS.includes(t.length) && CLIMBS.some((c) => c.id === t.climb))
-        return { entry: { scale: e.scale, sharps: e.sharps, meter, upbeat: e.upbeat * Q < barOf(meter) ? e.upbeat : 0, cells: open(cells) }, taste: { length: t.length, climb: t.climb, off: KINDS.filter((k) => k !== "O" && t.off?.includes(k)) } };
+      if (SCALES.some((x) => x.id === e.scale) && Math.abs(e.sharps) <= 6 && (t.length === BLUES || LENGTHS.includes(t.length)) && CLIMBS.some((c) => c.id === t.climb))
+        return { entry: { scale: e.scale, sharps: e.sharps, meter, upbeat: e.upbeat * Q < barOf(meter) ? e.upbeat : 0, cells: open(cells) }, taste: { length: t.length, climb: t.climb, off: KINDS.filter((k) => k !== "O" && t.off?.includes(k)), follow: t.follow !== false } };
     }
   } catch {
     /* saved by an older version, or no storage at all */
@@ -111,6 +111,8 @@ export function Workshop() {
   const setHome = (nextScale: ScaleId, nextSharps: number) => {
     // the notes keep their lines and spaces and take the new signature; in the chromatic language they stay as they sound
     const h = homeOf(nextScale, nextSharps);
+    // whoever comes to a scale of jazz comes for a blues first
+    if (languageOf(nextScale) === "jazz" && languageOf(scale) !== "jazz") prefer({ length: BLUES });
     change({ scale: nextScale, sharps: nextSharps, cells: nextScale === "chromatic" ? cells : cells.map((c) => ({ ...c, p: c.p && { ...c.p, alter: h.alters[c.p.letter] } })) }, true);
   };
 
@@ -120,7 +122,7 @@ export function Workshop() {
 
   const run = async (more = false) => {
     if (!motif) return;
-    const ask: Ask = more && round ? round.ask : { motif, home, meter, length: taste.length, climb: taste.climb, kinds: KINDS.filter((k) => !taste.off.includes(k)) };
+    const ask: Ask = more && round ? round.ask : { motif, home, meter, length: taste.length, climb: taste.climb, kinds: KINDS.filter((k) => !taste.off.includes(k)), follow: taste.follow };
     const had = more && round ? round.pieces : [];
     if (!more) forget();
     setBusy(true);
@@ -184,6 +186,8 @@ export function Workshop() {
               const ex = EXAMPLES.find((x) => x.id === e.target.value);
               if (!ex) return;
               change(fromExample(ex), true);
+              if (ex.length) prefer({ length: ex.length });
+              else if (taste.length === BLUES) prefer({ length: FIRST.length });
               setAbout(ex.note ?? null);
             }}>
             <option value="">דוגמאות</option>
@@ -216,9 +220,27 @@ export function Workshop() {
                 {n} תיבות
               </button>
             ))}
+            <button className={"wb-chip" + (taste.length === BLUES ? " sel" : "")} aria-pressed={taste.length === BLUES} onClick={() => prefer({ length: BLUES })}>
+              בלוז, 12
+            </button>
           </div>
           <span className="hz-note">השיא אחרי {CLIMAX[taste.length]}</span>
         </div>
+        {taste.length === BLUES && scale !== "chromatic" && scale !== "melodic" && (
+          <>
+            <div className="hz-row">
+              <span className="wb-chips-label">המוטיב</span>
+              <div className="wb-chips" role="group" aria-label="מה עושה המוטיב כשהאקורד מתחלף">
+                {[true, false].map((f) => (
+                  <button key={String(f)} className={"wb-chip" + (taste.follow === f ? " sel" : "")} aria-pressed={taste.follow === f} onClick={() => prefer({ follow: f })}>
+                    {f ? "זז עם האקורדים" : "נשאר במקום"}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <p className="hz-note hz-hint">{taste.follow ? "כשהאקורד מתחלף, המוטיב מתחיל מהשורש החדש." : "אותו סולם לכל אורך הבלוז, והאקורדים מתחלפים מתחתיו."}</p>
+          </>
+        )}
         <div className="hz-row">
           <span className="wb-chips-label">העלייה</span>
           <div className="wb-chips" role="group" aria-label="איך עולים לשיא">
@@ -245,9 +267,10 @@ export function Workshop() {
       <details className="hz-details">
         <summary>איך זה עובד</summary>
         <ul>
-          <li>אורכי הקטע והמשפטים הם מספרי פיבונאצ'י, ולכן חתך הזהב נופל בדיוק על תחילת תיבה.</li>
+          <li>בבלוז יש שלוש שורות של ארבע תיבות. השורה השנייה חוזרת על הראשונה מעל האקורד הרביעי, והשלישית עונה לשתיהן.</li>
+          <li>בשאר הצורות אורכי הקטע והמשפטים הם מספרי פיבונאצ'י, ולכן חתך הזהב נופל בדיוק על תחילת תיבה.</li>
           <li>קודם נקבעת ההרמוניה, ואז המנגינה נבנית מההתחלה לסוף. כל אבן בה היא המוטיב באחת הצורות שלו.</li>
-          <li>הצליל הגבוה ביותר מופיע פעם אחת, בחתך הזהב.</li>
+          <li>הצליל הגבוה ביותר מופיע פעם אחת: בחתך הזהב, ובבלוז בתחילת השורה השלישית.</li>
           <li>בשפה הכרומטית המרווחים מדויקים, והקטע מתרחק מהבית עד הטריטון שמולו וחוזר.</li>
           <li>המוטיב שכתבתם פותח את הקטע בדיוק כמו שהוא.</li>
         </ul>
@@ -325,7 +348,7 @@ function MotifEditor({ entry, home, player, onChange }: { entry: Entry; home: Ho
 const pitchesOf = (s: Shape, motif: Motif, home: Home): SpelledPitch[] =>
   s.kind === "O" ? motif.notes.map((n) => n.p)
   : home.scale === "chromatic" ? spellLine(s.notes.map((n) => n.s)).map((p, i) => (!i && midiOf(p) === midiOf(motif.notes[0].p) ? motif.notes[0].p : p))
-  : s.notes.map((n) => pitchFromDia(n.s, home.alters[((n.s % 7) + 7) % 7] + n.a));
+  : s.notes.map((n) => pitchOfTone(n, home));
 
 /** The width that a few notes need to stand on one line, before they are made smaller. */
 const roomFor = (n: number, home: Home) => 84 + 12 * Math.abs(home.sharps) * (home.scale === "chromatic" ? 0 : 1) + n * (home.scale === "chromatic" ? 52 : 44);

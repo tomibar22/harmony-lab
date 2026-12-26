@@ -68,7 +68,7 @@ function shells(t: Tune, cs: Change[]): SpelledPitch[][] {
 /* ---------------- without a root ---------------- */
 
 const FORMS: Record<string, [string, string]> = {
-  maj7: ["3 5 7 9", "7 9 3 5"], maj9: ["3 5 7 9", "7 9 3 5"], maj13: ["3 13 7 9", "7 9 3 13"], "6": ["3 5 6 9", "6 9 3 5"], "69": ["3 5 6 9", "6 9 3 5"], "maj7#11": ["3 ♯11 7 9", "7 9 3 ♯11"],
+  maj7: ["3 5 7 9", "7 9 3 5"], maj9: ["3 5 7 9", "7 9 3 5"], maj13: ["3 13 7 9", "7 9 3 13"], "6": ["3 5 6 9", "6 9 3 5"], "69": ["3 5 6 9", "6 9 3 5"], "maj7#11": ["3 ♯11 7 9", "7 9 3 ♯11"], "maj7#5": ["3 ♯5 7 9", "7 9 3 ♯5"],
   m7: ["3 5 7 9", "7 9 3 5"], m9: ["3 5 7 9", "7 9 3 5"], m11: ["3 11 7 9", "7 9 3 11"], m6: ["3 5 6 9", "6 9 3 5"], mM7: ["3 5 7 9", "7 9 3 5"],
   "7": ["3 13 7 9", "7 9 3 13"], "9": ["3 5 7 9", "7 9 3 5"], "13": ["3 13 7 9", "7 9 3 13"], "7b9": ["3 5 7 ♭9", "7 ♭9 3 5"], "13b9": ["3 13 7 ♭9", "7 ♭9 3 13"], "7#9": ["3 5 7 ♯9", "7 ♯9 3 5"],
   "7#11": ["3 ♯11 7 9", "7 9 3 ♯11"], "13#11": ["3 ♯11 13 7", "7 3 ♯11 13"], "7b13": ["3 ♭13 7 9", "7 9 3 ♭13"], "7alt": ["3 ♭13 7 ♯9", "7 ♯9 3 ♭13"], "7sus": ["4 13 7 9", "7 9 4 13"],
@@ -176,7 +176,7 @@ function upperOf(t: Tune, c: Change, next: Change | undefined): Upper {
 }
 
 /** A passing chord is read by its keys: F and not E sharp. */
-const plain = (p: SpelledPitch): SpelledPitch => {
+export const plain = (p: SpelledPitch): SpelledPitch => {
   const by = p.alter === 1 && (p.letter === 2 || p.letter === 6) ? 1 : p.alter === -1 && (p.letter === 0 || p.letter === 3) ? -1 : 0;
   return by ? { letter: (p.letter + by + 7) % 7, alter: 0, octave: p.octave + (p.letter === 6 && by > 0 ? 1 : p.letter === 0 && by < 0 ? -1 : 0) } : p;
 };

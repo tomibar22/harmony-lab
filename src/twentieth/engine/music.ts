@@ -114,17 +114,21 @@ function feel(seq: SeqEvent[], m: Music, r: Read): SeqEvent[] {
  *  `lead` is what an upbeat leaves out of its bar. */
 export function groove(seq: SeqEvent[], g: { bar: number; total: number; lead: number; swing?: boolean; click?: boolean; count?: boolean }): SeqEvent[] {
   const { bar, total, lead } = g;
+  // the beats are counted from the barline, not from the upbeat
+  const at = (t: number) => (g.swing ? swung(t + lead) : t + lead);
   const out = !g.swing ? seq : seq.map((e) => {
-    const time = swung(e.time);
+    const time = at(e.time) - at(0);
     // the short note is the one that speaks
-    const lean = Array.isArray(e.midi) ? 1 : e.time % 1 ? 1.08 : 0.94;
-    return { ...e, time, dur: Math.max(0.1, swung(e.time + e.dur) - time), ...(e.vel !== undefined && { vel: Math.min(1, e.vel * lean) }) };
+    const lean = Array.isArray(e.midi) ? 1 : (e.time + lead) % 1 ? 1.08 : 0.94;
+    return { ...e, time, dur: Math.max(0.1, at(e.time + e.dur) - at(0) - time), ...(e.vel !== undefined && { vel: Math.min(1, e.vel * lean) }) };
   });
   const tick = (time: number, vel: number): SeqEvent => ({ midi: 0, time, dur: 0.05, vel, perc: true });
-  const foot = g.click ? Array.from({ length: Math.ceil(total + lead) }, (_, i) => i).filter((i) => (bar === 3 ? i % 3 > 0 : (i % bar) % 2 === 1) && i >= lead && i - lead < total).map((i) => tick(i - lead, 0.34)) : [];
+  const foot = g.click ? Array.from({ length: Math.ceil(total + lead) }, (_, i) => i).filter((i) => (bar === 3 ? i % 3 > 0 : (i % bar) % 2 === 1) && i >= lead && i - lead < total).map((i) => tick(i - at(0), 0.34)) : [];
   if (!g.count) return [...out, ...foot];
-  const count = Array.from({ length: bar }, (_, i) => tick(i, i ? 0.4 : 0.7));
-  return [...count, ...[...out, ...foot].map((e) => ({ ...e, time: e.time + bar }))];
+  // a whole bar, and then the beats that the upbeat leaves out of its own
+  const from = bar + at(0);
+  const count = Array.from({ length: Math.ceil(from - 1e-6) }, (_, i) => tick(i, i % bar ? 0.4 : 0.7));
+  return [...count, ...[...out, ...foot].map((e) => ({ ...e, time: e.time + from }))];
 }
 
 /** A chord on its own: "C3 G3 E4", one column, split between the two staves at middle C. */

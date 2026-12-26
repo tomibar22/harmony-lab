@@ -1,7 +1,7 @@
 import { midiOf } from "../../workbook/pitch";
 import { barOf } from "../counterpoint/score";
 import { Piece, sing } from "./compose";
-import { ROLE_HE, barAt } from "./explain";
+import { barAt, isBlues, roleHe } from "./explain";
 import { Extra, KIND_HE, Kind } from "./motif";
 
 /** the family each form belongs to, for its colour */
@@ -42,12 +42,12 @@ export function FormMap({ piece, at, picked, onPick }: { piece: Piece; at: numbe
         {piece.phrases.map((f, i) => (
           <span key={i} className={f.from >= piece.climax ? "down" : "up"} style={{ flex: `${f.bars} 1 0` }}>
             <b>{f.bars}</b>
-            {f.bars / piece.chords.length > 0.11 && <small dir="rtl">{ROLE_HE[f.role]}</small>}
+            {f.bars / piece.chords.length > 0.11 && <small dir="rtl">{roleHe(piece, f.role)}</small>}
           </span>
         ))}
       </div>
       <p className="hz-note" dir="rtl">
-        חתך הזהב: {piece.climax} תיבות עד השיא, {long} אחריו.
+        {isBlues(piece) ? "שלוש שורות של ארבע תיבות. השיא פותח את השלישית." : `חתך הזהב: ${piece.climax} תיבות עד השיא, ${long} אחריו.`}
       </p>
     </div>
   );
