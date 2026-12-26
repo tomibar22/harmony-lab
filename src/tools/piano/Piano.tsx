@@ -7,10 +7,12 @@ import { chroma, mod12 } from "../../engine/chords";
 import { PianoKeysButton, usePianoKeys } from "../../workbook/PianoKeys";
 import { NumeralText, Rich } from "../../workbook/Rich";
 import { Key, Mode, SpelledPitch, keyOf, midiOf, nameHeOf } from "../../workbook/pitch";
-import { DRILLS, Drill, TOPICS, keysOf, nextKey, textOf } from "./drills";
+import { DRILLS, Drill, keysOf, nextKey, textOf } from "./drills";
 import { Hands, Position, RIGHT, Step, bassLine, judge, read, readings, realize, saysChord, spell, wrongStart } from "./engine";
 import { Keys, Tone } from "./Keys";
-import { FEELS, Feel, PACE, perform } from "./play";
+import { Library } from "./Library";
+import { Entry, inMode, placeOf } from "./shelves";
+import { FEELS, Feel, PACE, loudOf, perform } from "./play";
 import { Option, TUNES, Tune, notesOf, optionsAt, recognize, wordsOf } from "./tunes";
 import { Wheel, keyId } from "./Wheel";
 import { POSITIONS, atPiano, fingerFor, wayTo } from "./words";
@@ -30,7 +32,7 @@ type Done = Record<string, string[]>;
 const drillOf = (id: string): Drill | undefined => DRILLS.find((d) => d.id === id);
 const tuneOf = (id: string): Tune | undefined => TUNES.find((t) => `tune-${t.id}` === id);
 
-function restore(): { set: Settings; done: Done } {
+function restore(): { set: Settings; done: Done; fresh?: boolean } {
   const first: Settings = { what: "three", sharps: 0, mode: "major", pos: 0, level: 0 };
   try {
     const s = JSON.parse(localStorage.getItem(STORE) ?? "null");
@@ -43,7 +45,7 @@ function restore(): { set: Settings; done: Done } {
   } catch {
     /* saved by an older version, or no storage at all */
   }
-  return { set: first, done: {} };
+  return { set: first, done: {}, fresh: true };
 }
 
 export function Piano() {
@@ -51,14 +53,19 @@ export function Piano() {
   const [set, setSet] = useState(start.set);
   const [done, setDone] = useState(start.done);
   const [run, setRun] = useState(0);
+  /** whoever comes for the first time begins by looking around */
+  const [browsing, setBrowsing] = useState(!!start.fresh);
   const stage = useRef<HTMLElement>(null);
+  const panel = useRef<HTMLElement>(null);
+  const untouched = !!start.fresh && run === 0;
   useEffect(() => {
+    if (untouched) return;
     try {
       localStorage.setItem(STORE, JSON.stringify({ set, done }));
     } catch {
       /* private mode: nothing is kept */
     }
-  }, [set, done]);
+  }, [set, done, untouched]);
 
   const drill = drillOf(set.what);
   const tune = tuneOf(set.what);
@@ -67,13 +74,14 @@ export function Piano() {
     setSet((s) => ({ ...s, ...patch }));
     setRun((r) => r + 1);
   };
-  const choose = (id: string) => {
-    const [d, t] = [drillOf(id), tuneOf(id)];
-    if (d) {
-      const home = d.home ?? (d[set.mode] ? { sharps: set.sharps, mode: set.mode } : { sharps: set.sharps, mode: (set.mode === "major" ? "minor" : "major") as Mode });
-      change({ what: id, ...home });
-    } else if (t) change({ what: id, sharps: t.home, mode: t.mode });
+  const choose = (e: Entry) => {
+    change({ what: e.id, ...(e.tune ? { sharps: e.tune.home, mode: e.tune.mode } : e.drill!.home ?? inMode(set, e.mode)), ...(e.drill?.pos !== undefined ? { pos: e.drill.pos } : {}) });
+    if (browsing) {
+      setBrowsing(false);
+      requestAnimationFrame(() => panel.current?.scrollIntoView({ block: "start" }));
+    }
   };
+  const place = placeOf(set.what, set.mode);
   const finished = (clean: boolean) => {
     if (clean) setDone((d) => ({ ...d, [set.what]: [...new Set([...(d[set.what] ?? []), keyId(set)])] }));
   };
@@ -93,27 +101,26 @@ export function Piano() {
       <h1>הרמוניה ליד הפסנתר</h1>
       <p className="lede">בס ביד שמאל, שלושה צלילים בימין. בוחרים מהלך, מנגנים אותו, ומעבירים אותו מסולם לסולם. אפשר על המסך, ואפשר בקלידים מחוברים.</p>
 
-      <section className="hz-panel pn-panel">
+      {browsing ? (
+        <Library at={set} what={untouched ? "" : set.what} done={done} onPick={choose} onClose={untouched ? undefined : () => setBrowsing(false)} />
+      ) : (
+      <>
+      <section className="hz-panel pn-panel" ref={panel}>
         <Wheel at={set} done={done[set.what] ?? []} can={(m) => (drill ? !!drill[m] : tune?.mode === m)} onPick={(k) => change(k)} />
         <div className="pn-choice">
-          <select className="hz-select pn-what" value={set.what} onChange={(e) => choose(e.target.value)} aria-label="מה מנגנים">
-            {TOPICS.map((t) => (
-              <optgroup key={t.name} label={t.name}>
-                {t.drills.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {d.name}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-            <optgroup label="מנגינות להרמון">
-              {TUNES.map((t) => (
-                <option key={t.id} value={`tune-${t.id}`}>
-                  {t.name}
-                </option>
-              ))}
-            </optgroup>
-          </select>
+          <nav className="pn-shelf" aria-label="בין המהלכים">
+            <button className="play-btn ghost pn-browse" onClick={() => setBrowsing(true)}><span aria-hidden>☰</span>כל המהלכים</button>
+            {place && (
+              <span className="pn-steps">
+                <button dir="ltr" disabled={!place.prev} onClick={() => choose(place.prev!)} aria-label={place.prev ? `הקודם: ${place.prev.name}` : "אין קודם"} title={place.prev?.name}>›</button>
+                <button dir="ltr" disabled={!place.next} onClick={() => choose(place.next!)} aria-label={place.next ? `הבא: ${place.next.name}` : "אין הבא"} title={place.next?.name}>‹</button>
+              </span>
+            )}
+          </nav>
+          <div className="pn-title">
+            {place && <p className="pn-where">{place.shelf.id === "mod" ? "מודולציות · " : ""}{place.group.goal && <><NumeralText n={place.group.goal} /> </>}<Rich text={place.group.name} />{` · ${place.at + 1} מתוך ${place.group.entries.length}`}</p>}
+            <h2>{drill?.name ?? tune!.name}</h2>
+          </div>
           <p className="pn-say">{drill ? <Rich text={drill.say} /> : `${tune!.credit}. המנגינה למעלה, ואתם מוצאים לה בס ואקורדים. כל אקורד שעובד מתקבל.`}</p>
           {drill && (
             <>
@@ -138,11 +145,13 @@ export function Piano() {
         {drill ? (
           <DrillBoard key={`${run}`} drill={drill} at={key} pos={set.pos} level={set.level} onDone={finished}
             next={{ key: nextKey(drill, set), go: (harder) => onward(harder ? { level: set.level + 1 } : { ...nextKey(drill, set), pos: ((set.pos + 1) % 3) as Position }) }}
-            again={() => change({})} />
+            after={place?.next && { name: place.next.name, go: () => { choose(place.next!); onward({}); } }} again={() => change({})} />
         ) : (
           <TuneBoard key={`${run}`} tune={tune!} at={key} onDone={finished} again={() => change({})} />
         )}
       </section>
+      </>
+      )}
     </div>
   );
 }
@@ -188,8 +197,7 @@ const plainBass = (m: number[]) => (m.length === 5 && m[1] - m[0] === 12 ? m.sli
 function After({ got, bpmOf = PACE, children }: { got: Got[]; bpmOf?: Record<Feel, number>; children: (index: number | null, bar: React.ReactNode) => React.ReactNode }) {
   const player = usePlayer();
   const [feel, setFeel] = useState<Feel>("block");
-  // the dominant leans forward, the tonic lets go
-  const loud = got.map((g) => (g.step.spec.resolvePc !== null || g.step.spec.kind === "cad64" || g.step.held !== undefined ? 1 : g.step.spec.degree === 1 ? 0 : 0.5));
+  const loud = loudOf(got.map((g) => g.step));
   return (
     <>
       {children(
@@ -207,11 +215,13 @@ const nameKey = (step: Step | null) => (m: number) => nameHeOf(step ? spell(m, s
 
 /* ================= a progression ================= */
 
-function DrillBoard({ drill, at, pos, level, onDone, next, again }: {
+function DrillBoard({ drill, at: asked, pos, level, onDone, next, after, again }: {
   drill: Drill; at: Key; pos: Position; level: number; onDone: (clean: boolean) => void;
-  next: { key: { sharps: number; mode: Mode }; go: (harder: boolean) => void }; again: () => void;
+  next: { key: { sharps: number; mode: Mode }; go: (harder: boolean) => void }; /** what stands next in the library */ after?: { name: string; go: () => void }; again: () => void;
 }) {
-  const keys = useMemo(() => keysOf(drill, at), [drill, at]);
+  const keys = useMemo(() => keysOf(drill, asked), [drill, asked]);
+  // a home far out may be written by its other name, for the sake of the key it leads to
+  const at = keys[0];
   const steps = useMemo(() => read(textOf(drill, at.mode)!, keys), [drill, at, keys]);
   const bass = useMemo(() => bassLine(steps), [steps]);
   const model = useMemo(() => realize(steps, pos, { sequence: drill.sequence, closes: !drill.open, bass })!, [steps, pos, drill, bass]);
@@ -225,6 +235,8 @@ function DrillBoard({ drill, at, pos, level, onDone, next, again }: {
   const [slips, setSlips] = useState(0);
   const [shown, setShown] = useState(false);
   const host = useRef<HTMLDivElement>(null);
+  /** the model, to be heard before it is played */
+  const sample = usePlayer();
   const given = level < 2;
   const i = got.length;
   useFollow(i);
@@ -281,8 +293,9 @@ function DrillBoard({ drill, at, pos, level, onDone, next, again }: {
   };
   const pcs = step ? step.spec.tones.map(chroma) : [];
   const onRight = (m: number) => {
-    if (!step) return void playNote(m);
+    sample.stop();
     void playNote(m);
+    if (!step) return;
     // whoever plays the keys that are shown moves the fingers that have to leave
     const leaving = hint === 2 && target?.r.includes(m) ? r.filter((x) => !target.r.includes(x)) : [];
     const rr = r.includes(m) ? r.filter((x) => x !== m) : r.length < 3 ? [...r, m] : [...r.filter((x) => x !== fingerFor(leaving.length ? leaving : r, m, pcs, theBass)), m];
@@ -291,6 +304,7 @@ function DrillBoard({ drill, at, pos, level, onDone, next, again }: {
     if (rr.length >= 2) look(rr, theBass, false);
   };
   const onLeft = (m: number) => {
+    sample.stop();
     void playNote(m);
     if (!step || given) return;
     const bb = b === m ? null : m;
@@ -301,6 +315,7 @@ function DrillBoard({ drill, at, pos, level, onDone, next, again }: {
   };
   const take = useRoll((midis) => {
     if (!step) return false;
+    sample.stop();
     const m = plainBass(midis);
     // with a given bass the right hand may come alone
     const alone = given && m.length === 3 && readings(bass[i], m).length && !(mod12(m[0]) === mod12(bass[i]) && m[0] < 55);
@@ -366,7 +381,8 @@ function DrillBoard({ drill, at, pos, level, onDone, next, again }: {
     <>
       <div className="pn-head">
         <h2>{drill.name}</h2>
-        <span className="hz-sub">{at.nameHe}</span>
+        <span className="hz-sub">{keys.map((k) => k.nameHe).join(" ← ")}</span>
+        {!over && <PlayButton label="לשמוע" ghost events={perform(model.hands, "block", loudOf(steps))} bpm={PACE.block} player={sample} />}
       </div>
       <Passage voices={voices} keySig={at.vex} spaced numerals={numerals} numeralKeys={keys.length > 1 ? keys.map((k) => k.nameHe) : undefined}
         figures={level < 3 ? steps.map((s) => (s.figs.length ? s.figs : null)) : undefined} tones={tones} highlight={index} activeCol={over ? null : i} label={`${drill.name}, ${at.nameHe}`} />
@@ -404,6 +420,7 @@ function DrillBoard({ drill, at, pos, level, onDone, next, again }: {
           <>
             <button className="play-btn" onClick={() => next.go(false)}>{`הלאה: ${nextName}`}</button>
             {level < 3 && <button className="play-btn ghost" onClick={() => next.go(true)}>{`אותו דבר, ${["רק עם הבס", "רק עם הדרגות", "מהזיכרון"][level]}`}</button>}
+            {after && <button className="play-btn ghost" onClick={after.go}>{`המהלך הבא: ${after.name}`}</button>}
             <button className="play-btn ghost" onClick={again}>שוב</button>
           </>
         )}
@@ -412,7 +429,7 @@ function DrillBoard({ drill, at, pos, level, onDone, next, again }: {
       </div>
     </>
   );
-  return over ? <After got={got}>{(index, bar) => board(index, bar)}</After> : board(null);
+  return over ? <After got={got}>{(index, bar) => board(index, bar)}</After> : board(sample.index);
 }
 
 /* ================= a melody ================= */

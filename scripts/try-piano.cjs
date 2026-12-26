@@ -67,11 +67,44 @@ const url = `${value("url", "http://localhost:5176")}/#/tool/piano`;
     return p.locator(".pn-end").count();
   };
 
+  /** opens something from the library, by the way a person looks for it */
+  const open = async (name) => {
+    if (await p.locator(".pn-browse").count()) await p.locator(".pn-browse").click();
+    await p.locator(".pn-search").fill(name);
+    await p.locator(".pn-open").filter({ has: p.locator(".pn-name", { hasText: name }) }).first().click();
+    await p.waitForSelector(".pn-hands");
+  };
   await p.goto(url);
+  await p.waitForSelector(".pn-library");
+  await shot("0-library");
+  await wide("library");
+  await p.locator(".cp-tabs button", { hasText: "מודולציות" }).click();
+  check((await p.locator(".pn-goal").count()) === 8, "eight places to go to from a major key");
+  await p.locator(".pn-library .cp-levels button", { hasText: "מינור" }).click();
+  await p.locator(".pn-goal", { hasText: "פה מינור" }).click();
+  check((await p.locator(".pn-row").count()) === 3, "three ways to the subdominant of a minor key", await p.locator(".pn-group h3").innerText());
+  await p.locator(".pn-hear").first().click();
+  await p.waitForSelector(".pn-degrees .on");
+  check((await p.locator(".pn-row.playing").count()) === 1, "it can be heard before it is chosen");
+  await shot("0-library-goal");
+  await wide("one goal");
+  await p.locator(".pn-hear").first().click();
+  await p.locator(".pn-search").fill("V43");
+  check(/נמצאו/.test(await p.locator(".pn-found").innerText()), "search by degrees", await p.locator(".pn-found").innerText());
+  await p.locator(".pn-search").fill("");
+  await p.locator(".pn-library .cp-levels button", { hasText: "מז'ור" }).click();
+  await open("שלושה אקורדים");
   await p.waitForSelector(".pn-hands");
   await p.waitForTimeout(400);
   await shot("1-start");
   await wide("start");
+
+  await p.locator(".pn-steps button").nth(1).click();
+  check((await p.locator(".pn-title h2").innerText()) === "הבס יורד בטרצות", "on to the next one, without the library", await p.locator(".pn-where").innerText());
+  await p.locator(".pn-steps button").first().click();
+  await p.locator(".pn-head .play-btn").click();
+  await p.waitForTimeout(700);
+  check((await p.locator(".pn-head .play-btn.playing").count()) === 1, "the model sounds");
 
   // a plain progression, clean
   for (const m of [64, 67, 72]) await tap(R, m);
@@ -112,9 +145,9 @@ const url = `${value("url", "http://localhost:5176")}/#/tool/piano`;
 
   // the progressions may be shared out between runs that go side by side: --part 1, --part 2
   const part = Number(value("part", 0));
-  const list = phone ? [["fifths", 1], ["tov", 3]] : [["deceptive", 1], ["fifths", 1], ["sus7", 1], ["v7inv", 2], ["dimsec", 1], ["tov", 2], ["torel", 1], ["ger", 1], ["moon", 0], ["bach", 1], ["lament", 3], ["folia", 1]];
+  const list = phone ? [["קווינטות יורדות", 1], ["חמישה אקורדים", 3], ["מעל בס מוחזק", 0]] : [["סיום מטעה", 1], ["קווינטות יורדות", 1], ["שרשרת 7-6", 1], ["כל ההיפוכים", 2], ["vii°7 משניים", 1], ["חמישה אקורדים", 2], ["מעל בס מוחזק", 1], ["הנפוליטני נעשה VI6", 0], ["עם דומיננטות משניות", 1], ["הבס יורד עד הקדנציה", 2], ["גרמנית וצרפתית", 1], ["אור ירח", 0], ["באך", 1], ["בס הקינה", 3], ["לה פוליה", 1]];
   for (const [id, level] of list.filter((_, k) => !part || k % 2 === part - 1)) {
-    await p.locator(".pn-what").selectOption(id);
+    await open(id);
     await p.locator(".pn-choice .cp-levels .wb-chip").nth(level).click();
     await p.waitForTimeout(150);
     await shot(`6-${id}-a`);
@@ -124,7 +157,7 @@ const url = `${value("url", "http://localhost:5176")}/#/tool/piano`;
   }
 
   // on a connected keyboard
-  await p.locator(".pn-what").selectOption("three");
+  await open("שלושה אקורדים");
   await p.locator('.pn-spot[aria-label^="דו מז"]').click();
   await p.locator(".pn-choice .cp-levels .wb-chip").nth(2).click();
   await p.locator(".pn-pos .wb-chip").first().click();
@@ -142,7 +175,7 @@ const url = `${value("url", "http://localhost:5176")}/#/tool/piano`;
   check((await p.locator(".pn-end").count()) === 1, "to the end, with an octave in the bass", await p.locator(".pn-end").innerText().catch(() => task()));
 
   // a melody
-  await p.locator(".pn-what").selectOption("tune-old");
+  await open("המנון ישן");
   await p.waitForTimeout(150);
   await tap(L, 43); await tap(R, 71); await tap(R, 67); await button("בדיקה").click();
   check((await task()).includes("2 מתוך 8"), "a chord under the melody is named", await task());
