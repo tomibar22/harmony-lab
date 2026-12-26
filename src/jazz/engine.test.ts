@@ -8,7 +8,8 @@ import { SCALES, scalePcs } from "../twentieth/engine/scales";
 import { SORTS, SortId, memberOf, misfit, readSymbol, showSymbol, sortOf } from "../twentieth/engine/symbols";
 import { note } from "../workbook/notes";
 import { midiOf } from "../workbook/pitch";
-import { guideMusic } from "./engine/build";
+import { colourSymbol, guideMusic, rootlessMusic, subMusic } from "./engine/build";
+import { bassName, slashOf } from "./engine/slash";
 import { KEYS, pile, toneOf, twoFiveOne } from "./engine/voicings";
 
 const midis = (t: string) => t.split(" ").map((x) => midiOf(note(x)));
@@ -42,7 +43,7 @@ describe("chord symbols", () => {
     expect(fits("Db/C", "C3 F4 Ab4 Db5")).toBe(true);
   });
   it("keeps every required and allowed note inside the scale of the chord, but for the passing sixths and sevenths", () => {
-    const free: Partial<Record<SortId, number[]>> = { "69": [6], maj7: [6], maj9: [6], "maj7#5": [], m7b5: [8], "7#9": [8], "7b13": [2, 7], m6: [], susb9: [9] };
+    const free: Partial<Record<SortId, number[]>> = { "69": [6], maj7: [6], maj9: [6], maj13: [6], "maj7#5": [], m7b5: [8], "7#9": [8], "7b13": [2, 7], m6: [], susb9: [9] };
     for (const [id, s] of Object.entries(SORTS)) for (const x of [...s.must, ...s.may, ...(s.some ?? [])]) if (!free[id as SortId]?.includes(x)) expect(SCALES[s.scale].semis as readonly number[], `${id} ${x}`).toContain(x);
   });
   it("names the members", () => {
@@ -153,5 +154,33 @@ describe("the labs, in every key", () => {
   const HOMES = KEYS.map((_, i) => i);
   it("1: two voices that fall in turns", () => {
     for (const h of HOMES) for (const f of [0, 1]) clean(guideMusic(h, f), [{ rule: "fits" }, { rule: "guide" }, { rule: "gaps", min: 4, voices: ["s"] }], `${KEYS[h]} ${f}`);
+  });
+  it("2: every tower of colours is what its symbol says", () => {
+    const pick = (l: string[][]): string[][] => l.reduce<string[][]>((a, g) => a.flatMap((x) => [x, ...g.map((y) => [...x, y])]), [[]]);
+    for (const [base, groups] of [["maj7", [["9"], ["♯11"], ["13"]]], ["m7", [["9"], ["11"], ["13"]]], ["7", [["9", "♭9", "♯9"], ["♯11"], ["13", "♭13"]]]] as const)
+      for (const on of pick(groups.map((g) => [...g]))) {
+        const sym = colourSymbol("C", base, on)!;
+        expect(misfit(readSymbol(sym), ["1", "3", "7", ...on].map((x) => midiOf(toneOf(`C${base}`, x, 48)))), `${sym} ${on}`).toBeNull();
+      }
+    expect(colourSymbol("C", "maj7", ["11"])).toBeNull();
+  });
+  it("3: names a triad over a bass", () => {
+    for (const t of [0, 5, 7, 10]) for (const b of HOMES) {
+      const as = slashOf(t, b).as;
+      if (!as || as === "/") continue;
+      const heard = [48 + b, 72 + t, 76 + t, 79 + t];
+      expect(misfit(readSymbol(bassName(t, b) + as), heard, true), `${KEYS[t]}/${bassName(t, b)}`).toBeNull();
+    }
+  });
+  it("4: a left hand without roots", () => {
+    for (const h of HOMES) for (const f of [0, 1]) for (const minor of [false, true]) {
+      const { music, low, high } = rootlessMusic(h, f, minor, true);
+      clean(music, [{ rule: "fits" }, { rule: "guide" }, { rule: "smooth", max: 3, voices: ["s"] }], `${KEYS[h]} ${f} ${minor}`);
+      expect(low).toBeGreaterThanOrEqual(43);
+      expect(high).toBeLessThanOrEqual(74);
+    }
+  });
+  it("5: any of the four dominants may be changed", () => {
+    for (let k = 0; k < 16; k++) clean(subMusic([0, 1, 2, 3].map((i) => !!(k & (1 << i)))), [{ rule: "fits" }], `${k}`);
   });
 });

@@ -26,6 +26,7 @@ const S = {
   "69": { must: [4, 9, 2], may: [0, 7, 6], scale: "ionian", he: "מז'ור עם סקסטה ו־9" },
   maj7: { must: [4, 11], may: [0, 7, 2, 9, 6], scale: "ionian", he: "ספטאקורד גדול" },
   maj9: { must: [4, 11, 2], may: [0, 7, 9, 6], scale: "ionian", he: "ספטאקורד גדול עם 9" },
+  maj13: { must: [4, 11, 9], may: [0, 7, 2, 6], scale: "ionian", he: "ספטאקורד גדול עם 13" },
   "maj7#11": { must: [4, 11, 6], may: [0, 7, 2, 9], scale: "lydian", he: "ספטאקורד גדול עם 11 מוגבהת" },
   "maj7#5": { must: [4, 11, 8], may: [0, 2, 6, 9], scale: "lydianAug", he: "ספטאקורד גדול עם קווינטה מוגדלת" },
   m: { must: [3], may: [0, 7, 2], scale: "dorian", he: "מינור" },
@@ -102,6 +103,9 @@ export function misfit(s: Sym, midis: number[], loose?: boolean): string | null 
   const heard = new Set(midis.map((m) => mod12(m - rootPc(s))));
   const over = s.bass ? mod12(midiOf(s.bass) - rootPc(s)) : null;
   const all = new Set([...must, ...may, ...(over === null ? [] : [over])]);
+  // over a fourth, the major third is welcome: the two are a major seventh apart
+  const fourth = midis.filter((m) => mod12(m - rootPc(s)) === 5);
+  if (s.sort === "7sus" && midis.every((m) => mod12(m - rootPc(s)) !== 4 || fourth.some((f) => f < m))) all.add(4);
   const out = [...heard].find((x) => !all.has(x));
   if (out !== undefined) return `הצליל שמעל השורש ב־${out} חצאי טונים לא שייך לאקורד`;
   if (loose) return null;

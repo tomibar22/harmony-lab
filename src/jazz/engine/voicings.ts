@@ -11,7 +11,7 @@ const semiOf = (s: Sym, name: string): number => {
   if (name === "3") return isMinor(s) ? 3 : 4;
   const flat5 = s.sort === "m7b5" || s.sort === "dim7";
   if (name === "5") return flat5 ? 6 : 7;
-  return s.sort === "dim7" ? 9 : ["maj7", "maj9", "maj7#11", "maj7#5", "mM7"].includes(s.sort) ? 11 : 10;
+  return s.sort === "dim7" ? 9 : ["maj7", "maj9", "maj13", "maj7#11", "maj7#5", "mM7"].includes(s.sort) ? 11 : 10;
 };
 
 const LETTER = [0, 2, 4, 5, 7, 9, 11];
