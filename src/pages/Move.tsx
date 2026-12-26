@@ -5,7 +5,8 @@ import { Pack, fromText, packUp, sizeOf, toText, unpack } from "../carry";
 const many = (n: number, one: string, more: string) => (n === 1 ? one : `${n} ${more}`);
 const said = (p: Pack) => {
   const s = sizeOf(p);
-  return `${many(s.units, "יחידה אחת", "יחידות")} ו־${many(s.solved, "תרגיל פתור אחד", "תרגילים פתורים")}`;
+  const units = many(s.units, "יחידה אחת", "יחידות");
+  return s.solved ? `${units} ו־${many(s.solved, "תרגיל פתור אחד", "תרגילים פתורים")}` : units;
 };
 
 /** Progress goes to another device as a link, and is added to what is already there. */

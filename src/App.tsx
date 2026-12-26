@@ -46,11 +46,21 @@ document.addEventListener("click", () => { back = false; }, true);
  *  the reader comes to the top, to the section that was asked for, or back to where they were. */
 function Arrived({ hash, first, sec }: { hash: string; first: boolean; sec: string | null }) {
   useEffect(() => {
-    const target = sec && document.getElementById(sec);
     const old = back ? scrolls.get(hash) : undefined;
     back = false;
-    if (target) target.scrollIntoView({ block: "start", behavior: "instant" });
-    else window.scrollTo({ top: old ?? 0, behavior: "instant" });
+    const go = () => {
+      const target = old === undefined && sec ? document.getElementById(sec) : null;
+      if (target) target.scrollIntoView({ block: "start", behavior: "instant" });
+      else window.scrollTo({ top: old ?? 0, behavior: "instant" });
+    };
+    go();
+    // the music is drawn a moment after the words and moves them: hold the place until it stands, or until the reader moves
+    const grows = new ResizeObserver(go);
+    const free = () => grows.disconnect();
+    if (old !== undefined || sec) grows.observe(document.body);
+    const hands = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    hands.forEach((h) => window.addEventListener(h, free, { passive: true, once: true }));
+    const settled = setTimeout(free, 2500);
     // a screen reader and the Tab key go on from the head of the new page
     if (!first) {
       const h1 = document.querySelector<HTMLElement>("h1");
@@ -59,7 +69,12 @@ function Arrived({ hash, first, sec }: { hash: string; first: boolean; sec: stri
     }
     const keep = () => scrolls.set(hash, window.scrollY);
     window.addEventListener("scroll", keep, { passive: true });
-    return () => window.removeEventListener("scroll", keep);
+    return () => {
+      free();
+      clearTimeout(settled);
+      hands.forEach((h) => window.removeEventListener(h, free));
+      window.removeEventListener("scroll", keep);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hash]);
   return null;
