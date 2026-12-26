@@ -16,6 +16,11 @@ describe("musical runs inside Hebrew text", () => {
     expect(isolateMusic("הטוניקה")).toBe("הטוניקה");
   });
 
+  it("keeps the tail of a chord symbol whole", () => {
+    expect(runs("13♯11, בהיר")).toEqual(["13♯11"]);
+    expect(runs("קחו 7♭9 והורידו")).toEqual(["7♭9"]);
+  });
+
   it("loses no character", () => {
     const t = "‏I–V7/V–V–I: עקבו אחרי הטנור, 4–3 ואז 9–8";
     expect(splitMusic(t).join("")).toBe(t);

@@ -378,7 +378,7 @@ function Scores({ scores, options, picked, state, onPick, silent }: { scores: Mu
     <div className="cp-scores" role="radiogroup" aria-label="הקטעים לבחירה">
       {scores.map((m, i) => (
         <div key={i} className={"cp-score" + (picked === i && state ? ` ${state}` : "")}>
-          <button role="radio" aria-checked={picked === i} className="wb-option" onClick={() => onPick(i)}>{options[i]}</button>
+          <button role="radio" aria-checked={picked === i} className="wb-option" onClick={() => onPick(i)}><Rich text={options[i]} /></button>
           <MusicView music={m} silent={silent} />
         </div>
       ))}
