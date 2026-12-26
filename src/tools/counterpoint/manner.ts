@@ -33,4 +33,6 @@ export const MANNERS: Record<Style, Manner> = {
   baroque: { leaps: 0.75, harmony: 1, chains: 0.8, suspension: 0.9, slowPassing: true, seventh: 1.6, appoggiatura: null, chromatic: null, raised: 0.1, sixths: true, direct: true },
   classical: { leaps: 0.7, harmony: 1.3, chains: 0.3, suspension: 0.3, slowPassing: true, seventh: 0.9, appoggiatura: 2.4, chromatic: null, raised: 0, sixths: true, direct: false },
   romantic: { leaps: 0.8, harmony: 0.9, chains: 0.5, suspension: 0.7, slowPassing: true, seventh: 0.6, appoggiatura: 1.3, chromatic: 0.1, raised: 0, sixths: true, direct: false },
+  // the twentieth century has an engine of its own (modern.ts); here only what is common to all
+  modern: { leaps: 0.6, harmony: 0, chains: 1, suspension: 0, slowPassing: true, seventh: 0, appoggiatura: 0, chromatic: 0, raised: 0, sixths: true, direct: false },
 };

@@ -2,6 +2,7 @@
 
 import { IV_NUMBER_HE, IV_QUALITY_HE, SpelledPitch, diaOf, intervalBetween, midiOf, nameHeOf } from "../../workbook/pitch";
 import type { Idea } from "./compose";
+import { bondStory, bondText } from "./modern";
 import { Reading, barNumber, unitOf } from "./judge";
 import { Kind, Line, Score, agrees, barOf, beatOf, degreeOf, soundingAt } from "./score";
 import type { Role } from "./search";
@@ -11,7 +12,7 @@ export const KIND_HE: Record<Kind, string> = { 1: "סוג ראשון", 2: "סו�
 
 const ROLE_NAME: Record<Role, string> = {
   free: "קונסוננס", passing: "צליל עובר", neighbour: "צליל שכן", double: "שכן כפול", cambiata: "קמביאטה", suspension: "השהיה",
-  seventh: "ספטימה מעל הבס", appoggiatura: "אפוג'טורה", chromatic: "מעבר כרומטי",
+  seventh: "ספטימה מעל הבס", appoggiatura: "אפוג'טורה", chromatic: "מעבר כרומטי", sharp: "דיסוננס חד",
 };
 const ROLE_TEXT: Record<Role, string> = {
   free: "",
@@ -23,6 +24,7 @@ const ROLE_TEXT: Record<Role, string> = {
   seventh: "דיסוננס של אקורד: הוא נכנס בחופשיות ויורד בצעד.",
   appoggiatura: "דיסוננס על הפעמה שנפתר בצעד למטה.",
   chromatic: "חצי טון בדרך בין שני צלילי הסולם.",
+  sharp: "חיכוך של חצי טון. כאן הוא חלק מהצבע, ולא חייבים לפתור אותו.",
 };
 
 /** The name of an interval, octaves left out. */
@@ -36,7 +38,7 @@ export function intervalHe(a: SpelledPitch, b: SpelledPitch): string {
 
 const MOTION: Record<string, string> = { contrary: "הקולות נעים בכיוונים מנוגדים", similar: "הקולות נעים באותו כיוון", parallel: "הקולות נעים במקביל" };
 
-export type Story = { name: string; role: string; lines: string[]; unit?: string };
+export type Story = { name: string; role: string; lines: string[]; unit?: string; /** the book the unit is in */ book?: "twentieth" };
 
 export function storyOf(s: Score, reading: Reading, voice: number, note: number): Story {
   const n = s.lines[voice][note];
@@ -60,6 +62,10 @@ export function storyOf(s: Score, reading: Reading, voice: number, note: number)
       const [x, y] = [Math.sign(midiOf(p) - midiOf(before)), Math.sign(midiOf(o.p) - midiOf(l[o.i - 1].p!))];
       if (x && y) lines.push(MOTION[x !== y ? "contrary" : diaOf(p) - diaOf(before) === diaOf(o.p) - diaOf(l[o.i - 1].p!) ? "parallel" : "similar"] + ".");
     }
+  }
+  if (s.bond) {
+    const b = bondStory(s, voice, note);
+    return { name: nameHeOf(p), role: b.role, lines: b.line ? [b.line, ...lines] : lines, unit: b.unit, book: "twentieth" };
   }
   // the clash may belong to somebody else: then this note is the one that stands
   const guest = role === "free" ? others.find((o) => reading.roles[o.v][o.i] !== "free" && reading.roles[o.v][o.i] && !agrees(p, o.p)) : undefined;
@@ -145,14 +151,14 @@ export function captions(ideas: Idea[], readings: Reading[]): { title: string; t
       ["עוד דרך", -6],
     ];
     const pick = names.filter(([n]) => !used.has(n)).sort((a, b) => b[1] - a[1])[0]?.[0] ?? `רעיון ${i + 1}`;
-    const echo = echoText(idea);
+    const echo = echoText(idea) ?? bondText(idea, VOICES_HE[idea.lines.length]);
     const title = echo?.title ?? pick;
-    if (!idea.echo) used.add(title);
+    if (!echo) used.add(title);
     const parts = [
       echo?.text,
       f.held && many(f.held, "השהיה אחת", "השהיות"),
       f.chroma && many(f.chroma, "מעבר כרומטי אחד", "מעברים כרומטיים"),
-      `${Math.round(f.steps * 100)}% צעדים`,
+      !idea.bond?.mirror && !idea.bond?.forms && `${Math.round(f.steps * 100)}% צעדים`,
       `שיא בתיבה ${Math.max(1, f.peak)}`,
     ].filter(Boolean);
     return { title, text: parts.join(" · ") };

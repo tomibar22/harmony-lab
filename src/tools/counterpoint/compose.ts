@@ -4,6 +4,7 @@ import { SpelledPitch, degreePitch, diaOf, midiOf } from "../../workbook/pitch";
 import { byTheBook, read } from "./judge";
 import { Beat, chance, lastUnit, rhythmOf } from "./rhythm";
 import { Density, Frame, Kind, Line, Score, barOf, lineOf, momentsOf, soundingAt } from "./score";
+import { Way, composeModern, turnBond } from "./modern";
 import { Task, Voice, search } from "./search";
 
 export type Melody = { p: SpelledPitch | null; dur: number }[];
@@ -21,6 +22,8 @@ export type Wish = Pick<Frame, "key" | "meter" | "upbeat" | "style" | "cantus"> 
   echo?: boolean;
   /** the two orders of the voices should both work */
   turn?: boolean;
+  /** in the style of the twentieth century: what holds the voices together */
+  way?: Way;
 };
 
 export type Idea = Score & { cost: number; seed: number; /** the voice that imitates, and how */ echo?: { voice: number; by: number; delay: number; notes: number } };
@@ -84,7 +87,7 @@ export function turned(s: Score): Score | null {
     if (!over) continue;
     // too high to sing: both come down together
     const down = Math.max(...lines[0].map((x) => (x.p ? diaOf(x.p) : 0))) > 41 ? 1 : 0;
-    const t: Score = { ...s, lines: lines.map((l) => l.map((x) => ({ ...x, p: x.p && { ...x.p, octave: x.p.octave - down } }))), given: 1 - s.given, kinds: [s.kinds[1], s.kinds[0]] };
+    const t: Score = { ...s, lines: lines.map((l) => l.map((x) => ({ ...x, p: x.p && { ...x.p, octave: x.p.octave - down } }))), given: 1 - s.given, kinds: [s.kinds[1], s.kinds[0]], ...(s.bond ? { bond: turnBond(s.bond, up - 2 * down) } : {}) };
     return read(t).remarks.some((r) => r.severity === "error") ? null : t;
   }
   return null;
@@ -162,7 +165,7 @@ export function plan(w: Wish, f: Frame & { line: Line }, ranges: [number, number
       out.push({ given: true, line: f.line });
       return;
     }
-    const ties = { book: 0.4, renaissance: 0.5, baroque: 0.4, classical: 0.15, romantic: 0.35 }[f.style];
+    const ties = { book: 0.4, renaissance: 0.5, baroque: 0.4, classical: 0.15, romantic: 0.35, modern: 0.4 }[f.style];
     const late = f.style === "baroque" || f.style === "renaissance" ? rand() < 0.5 : f.cantus ? kind !== 1 && rand() < 0.75 : rand() < 0.15;
     const beats = rhythmOf(kind, f, f.line, { density: w.density, ties: kind === 4 ? 1 - effort * 0.8 : ties, late, loose: effort >= 1, others: done }, rand);
     done.push(beats.map((b) => ({ p: b.rest ? null : f.line.find((x) => x.p)!.p, at: b.at, dur: b.dur })));
@@ -188,6 +191,7 @@ export const apart = (a: Score, b: Score): number => {
 
 /** `many` different ideas; `seen` are those already on the table. */
 export function compose(w: Wish, many = 3, seen: Idea[] = [], from = 1, patience = 5000): Outcome {
+  if (w.style === "modern") return composeModern(w, many, seen, from);
   const began = Date.now();
   const tired = () => Date.now() - began > patience;
   const f = frameOf(w);

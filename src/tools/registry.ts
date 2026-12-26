@@ -25,7 +25,7 @@ export const TOOLS: ToolMeta[] = [
   {
     id: "counterpoint",
     title: "סדנת הקונטרפונקט",
-    blurb: "כותבים מנגינה, והסדנה מלחינה לה קול נוסף או שלושה. בוחרים סוג, סגנון וכמה תנועה, ואפשר לשנות כל צליל.",
+    blurb: "כותבים מנגינה, והסדנה מלחינה לה קול נוסף או שלושה. בוחרים סוג וסגנון, מהרנסנס ועד המאה ה־20, ואפשר לשנות כל צליל.",
     ready: true,
     component: lazy(() => import("./counterpoint/Composer").then((m) => ({ default: m.Composer }))),
   },

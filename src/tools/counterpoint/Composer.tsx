@@ -11,6 +11,7 @@ import type { Rescue } from "./edit";
 import { EXAMPLES, Example, rhythmsOf } from "./examples";
 import { KIND_HE, VOICES_HE, stuckText } from "./explain";
 import { ask } from "./jobs";
+import { WAYS, WAY_HE, Way } from "./modern";
 import { barsOf, write } from "./page";
 import { openFile, readMusicXml } from "./readxml";
 import { Density, Kind, Meter, Q, Style, barOf, degreeOf, lineOf } from "./score";
@@ -36,7 +37,14 @@ const STYLES: { id: Style; label: string; hint: string }[] = [
   { id: "baroque", label: "בארוק", hint: "קווים נמרצים, מהלך הרמוני ברור וספטימות שנפתרות." },
   { id: "classical", label: "קלאסי", hint: "הרמוניה פשוטה, טרצות וסקסטות מקבילות, מעט אפוג'טורות." },
   { id: "romantic", label: "רומנטי", hint: "מעברים כרומטיים, אפוג'טורות והשהיות." },
+  { id: "modern", label: "המאה ה־20", hint: "" },
 ];
+const WAY_HINT: Record<Way, string> = {
+  free: "הדיסוננס לא חייב להיפתר. המתח עולה לאט עד השיא ונרגע לקראת הסוף.",
+  keys: "כל קול שומע בית משלו: המנגינה בסולם אחד, והקולות האחרים בסולמות אחרים.",
+  mirror: "קול אחד הוא המראה של המנגינה: כל עלייה הופכת לירידה באותו גודל, יחד איתה או קצת אחריה.",
+  row: "מהמנגינה נולדת סדרה של שנים־עשר צלילים, והקולות האחרים כתובים רק ממנה.",
+};
 const KIND_HINT: Record<Kind, string> = { 1: "צליל מול צליל", 2: "שניים מול אחד", 3: "ארבעה מול אחד", 4: "השהיות", 5: "הכול יחד" };
 const DENSITIES: { id: Density; label: string }[] = [{ id: 1, label: "רגועה" }, { id: 2, label: "זורמת" }, { id: 3, label: "ערה" }];
 const UNITS_OF: [number, string][] = [[0, "אוטומטי"], [4, "רבע"], [8, "חצי"], [16, "שלם"]];
@@ -46,7 +54,7 @@ const HOME: Record<number, number[]> = { 2: [33, 26], 3: [34, 29, 22], 4: [35, 3
 
 type Cell = { p: SpelledPitch | null; dur: number; rest?: boolean };
 type Entry = { sharps: number; mode: Mode; meter: Meter; upbeat: number; cantus: boolean; cells: Cell[] };
-type Taste = { n: number; place: number; /** the species of the added voices, from the top */ kinds: Kind[]; style: Style; density: Density; unit: number; echo: boolean; turn: boolean };
+type Taste = { n: number; place: number; /** the species of the added voices, from the top */ kinds: Kind[]; style: Style; density: Density; unit: number; echo: boolean; turn: boolean; way: Way };
 
 const full = (c?: Cell) => !!c && (!!c.p || !!c.rest);
 const following = (dur = 1) => (dur < 1 ? dur : 1);
@@ -58,7 +66,7 @@ const fromExample = (e: Example): Entry => {
   const durs = rhythmsOf(e);
   return { sharps: e.key[0], mode: e.key[1], meter: e.meter, upbeat: e.upbeat, cantus: e.cantus, cells: open(readNotes(e.notes).map((p, i) => ({ p, dur: durs[i] }))) };
 };
-const FIRST: Taste = { n: 2, place: 1, kinds: [1], style: "book", density: 2, unit: 0, echo: false, turn: false };
+const FIRST: Taste = { n: 2, place: 1, kinds: [1], style: "book", density: 2, unit: 0, echo: false, turn: false, way: "free" };
 
 const atHome = (cells: Cell[], n: number, place: number): Cell[] => {
   const d = cells.flatMap((c) => (c.p ? [diaOf(c.p)] : []));
@@ -80,7 +88,7 @@ function restore(): { entry: Entry; taste: Taste } {
       const cells = (e.cells as [string | null, number, boolean?][]).map(([p, dur, rest]): Cell => ({ p: p ? readNote(p) : null, dur: dur > 0 && dur <= 16 && Number.isInteger(dur * Q) ? dur : 1, rest: !p && !!rest }));
       const meter = METERS.find((m) => m.join() === String(e.meter)) ?? METERS[0];
       const good = Math.abs(e.sharps) <= 6 && cells.some((c) => c.p) && [2, 3, 4].includes(t.n) && t.place < t.n && t.kinds.length === t.n - 1 && t.kinds.every((k) => k in KIND_HE) && STYLES.some((x) => x.id === t.style);
-      if (good) return { entry: { sharps: e.sharps, mode: e.mode === "minor" ? "minor" : "major", meter, upbeat: e.upbeat * Q < barOf(meter) ? e.upbeat : 0, cantus: !!e.cantus, cells: open(cells) }, taste: { ...FIRST, ...t } };
+      if (good) return { entry: { sharps: e.sharps, mode: e.mode === "minor" ? "minor" : "major", meter, upbeat: e.upbeat * Q < barOf(meter) ? e.upbeat : 0, cantus: !!e.cantus, cells: open(cells) }, taste: { ...FIRST, ...t, way: WAYS.includes(t.way) ? t.way : "free" } };
     }
   } catch {
     /* saved by an older version, or no storage at all */
@@ -160,7 +168,7 @@ export function Composer() {
   const wishOf = (t: Taste, notes = line): Wish => ({
     key, meter, upbeat: cantus ? 0 : upbeat * Q, style: t.style, cantus,
     melody: notes.map((c) => ({ p: c.p, dur: c.dur * Q })),
-    place: t.place, kinds: kindsOf(t), density: t.density, unit: cantus ? 0 : t.unit, echo: t.echo, turn: t.turn && t.n === 2,
+    place: t.place, kinds: kindsOf(t), density: t.density, unit: cantus ? 0 : t.unit, ...(t.style === "modern" ? { way: t.way } : { echo: t.echo, turn: t.turn && t.n === 2 }),
   });
 
   const run = async (t: Taste = taste, notes = line) => {
@@ -217,9 +225,13 @@ export function Composer() {
   };
 
   const keys = (mode === "major" ? MAJOR_KEYS_WB : MINOR_KEYS_WB).filter((k) => Math.abs(k.sharps) <= 6);
-  const loose = taste.kinds.includes(5) && !cantus;
+  const modern = taste.style === "modern";
+  /** the mirror of a melody brings its own rhythm */
+  const mirror = modern && taste.way === "mirror" && taste.n === 2;
+  const measured = !mirror && !cantus && taste.kinds.some((k) => k < 5) && meter[1] !== 8;
+  const loose = taste.kinds.includes(5) && !cantus && !mirror;
   const kindName = (k: Kind) => (k === 5 && !cantus ? "חופשי" : KIND_HE[k]);
-  const kindHint = (k: Kind) => (k === 3 && !cantus && meter[1] === 8 ? "שלושה מול אחד" : KIND_HINT[k]);
+  const kindHint = (k: Kind) => (k === 3 && !cantus && meter[1] === 8 ? "שלושה מול אחד" : k === 4 && modern ? "הקולות נעים לסירוגין" : KIND_HINT[k]);
 
   return (
     <div className="tool-wrap">
@@ -356,7 +368,7 @@ export function Composer() {
           </div>
         </div>
         {kindsOf(taste).map((k, v) => {
-          if (k === null) return null;
+          if (k === null || mirror) return null;
           const at = v > taste.place ? v - 1 : v;
           return (
             <div className="hz-row" key={v}>
@@ -404,16 +416,29 @@ export function Composer() {
             ))}
           </div>
         </div>
-        <p className="hz-note hz-hint">{STYLES.find((s) => s.id === taste.style)!.hint}</p>
+        {modern && (
+          <div className="hz-row">
+            <span className="wb-chips-label">מה מחבר</span>
+            <div className="wb-chips" role="group" aria-label="מה מחבר בין הקולות">
+              {WAYS.map((x) => (
+                <button key={x} className={"wb-chip" + (taste.way === x ? " sel" : "")} aria-pressed={taste.way === x} onClick={() => prefer({ way: x })}>
+                  {WAY_HE[x]}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        <p className="hz-note hz-hint">{modern ? WAY_HINT[taste.way] : STYLES.find((s) => s.id === taste.style)!.hint}</p>
+        {(!modern || measured) && (
         <details className="hz-more" open={first.taste.echo || first.taste.turn}>
           <summary>עוד</summary>
-          <div className="hz-row">
+          {!modern && <div className="hz-row">
             <button className={"wb-chip" + (taste.echo ? " sel" : "")} aria-pressed={taste.echo} onClick={() => prefer({ echo: !taste.echo })}>
               חיקוי וקאנון
             </button>
             <span className="hz-note">קול שנכנס אחרי המנגינה וחוזר עליה, כמה שאפשר.</span>
-          </div>
-          {taste.n === 2 && (
+          </div>}
+          {!modern && taste.n === 2 && (
             <div className="hz-row">
               <button className={"wb-chip" + (taste.turn ? " sel" : "")} aria-pressed={taste.turn} onClick={() => prefer({ turn: !taste.turn })}>
                 קולות מתחלפים
@@ -421,7 +446,7 @@ export function Composer() {
               <span className="hz-note">הקול התחתון יכול לעבור למעלה, והכול עדיין נקי.</span>
             </div>
           )}
-          {!cantus && taste.kinds.some((k) => k < 5) && meter[1] !== 8 && (
+          {measured && (
             <div className="hz-row">
               <span className="wb-chips-label">הסוג נמדד מול</span>
               <div className="wb-chips compact" role="group" aria-label="הערך שמולו נמדד הסוג">
@@ -434,6 +459,7 @@ export function Composer() {
             </div>
           )}
         </details>
+        )}
         <div className="wb-actions">
           <button className="hz-go" onClick={() => void run()} disabled={!ready || busy}>
             {busy ? "מלחין…" : "להלחין"}
@@ -469,6 +495,7 @@ export function Composer() {
         <ul>
           <li>הסדנה קובעת קודם את הקצב של כל קול, ואז מחפשת צלילים לכל הקולות יחד, משמאל לימין.</li>
           <li>כל דיסוננס חייב סיבה: צליל עובר, שכן, השהיה, או מה שהסגנון מרשה. הקול חייב לקיים את הפתרון.</li>
+          <li>במאה ה־20 אין חובה כזאת. מה שמחבר בין הקולות הוא קו מתח אחד, סולם לכל קול, מראה או סדרה.</li>
           <li>כל הצעה נבדקת שוב מההתחלה. קאנטוס בסגנון "לפי הספר" עובר גם את הבודק של חוברות התרגול.</li>
           <li>המנגינה שכתבתם לא משתנה.</li>
         </ul>

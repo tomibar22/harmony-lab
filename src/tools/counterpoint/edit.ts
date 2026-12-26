@@ -5,6 +5,7 @@ import { SpelledPitch, degreePitch, diaOf, midiOf } from "../../workbook/pitch";
 import { Wish, apart, compose, errors, frameOf, plan, rangesOf } from "./compose";
 import { VOICES_HE } from "./explain";
 import { byTheBook, read } from "./judge";
+import { WAYS, WAY_HE, again as againModern, otherNotes } from "./modern";
 import type { Beat } from "./rhythm";
 import { chance } from "./rhythm";
 import { Kind, Score, Style, leadingTone } from "./score";
@@ -31,6 +32,7 @@ export function readAll(s: Score) {
 export function alternatives(s: Score, voice: number, note: number, many = 7): SpelledPitch[] {
   const now = s.lines[voice][note].p;
   if (!now || voice === s.given) return [];
+  if (s.bond) return otherNotes(s, voice, note, many);
   const before = errors(s);
   const out: { p: SpelledPitch; cost: number }[] = [];
   const lead = leadingTone(s.key);
@@ -54,6 +56,7 @@ export type Again = { /** voices that may change */ voices: number[]; from: numb
 
 /** Compose a stretch again. Whatever is not named stays as it is. */
 export function recompose(w: Wish, s: Score, { voices, from, to, seed }: Again): Score | null {
+  if (s.bond) return againModern(w, s, { voices, from, to, seed });
   const f = frameOf(w);
   const ranges = rangesOf(s.lines[s.given], s.given, s.lines.length);
   const before = errors(s);
@@ -98,17 +101,17 @@ export function recompose(w: Wish, s: Score, { voices, from, to, seed }: Again):
 
 /* ---- when nothing comes out ---- */
 
-export type Rescue = { text: string; patch: Partial<Pick<Wish, "kinds" | "place" | "style" | "echo" | "turn">> };
+export type Rescue = { text: string; patch: Partial<Pick<Wish, "kinds" | "place" | "style" | "echo" | "turn" | "way">> };
 const KIND_WORD: Record<Kind, string> = { 1: "סוג ראשון", 2: "סוג שני", 3: "סוג שלישי", 4: "סוג רביעי", 5: "סוג חמישי" };
 
 /** Small changes of the wish that do give a result. */
 export function rescues(w: Wish, many = 2): Rescue[] {
   const n = w.kinds.length;
-  const tries: Rescue[] = [];
+  const tries: Rescue[] = w.style === "modern" ? WAYS.filter((x) => x !== (w.way ?? "free")).map((way) => ({ text: WAY_HE[way], patch: { way } })) : [];
   if (w.turn) tries.push({ text: "בלי היפוך הקולות", patch: { turn: false } });
   if (w.echo) tries.push({ text: "בלי חיקוי", patch: { echo: false } });
   const added = w.kinds.flatMap((k) => (k === null ? [] : [k]));
-  for (const k of [5, 1, 2] as Kind[]) if (!added.includes(k) && !(k === 5 && !w.cantus)) tries.push({ text: KIND_WORD[k], patch: { kinds: w.kinds.map((x) => (x === null || x === 1 ? x : k)) } });
+  if (w.style !== "modern") for (const k of [5, 1, 2] as Kind[]) if (!added.includes(k) && !(k === 5 && !w.cantus)) tries.push({ text: KIND_WORD[k], patch: { kinds: w.kinds.map((x) => (x === null || x === 1 ? x : k)) } });
   for (let place = 0; place < n; place++) {
     if (place === w.place) continue;
     const kinds: (Kind | null)[] = [...added];

@@ -11,7 +11,7 @@ import { Manner, MANNERS } from "./manner";
 import type { Beat, Rand } from "./rhythm";
 import { Frame, Line, agrees, alike, barOf, beatOf, clashIn, consonant, degreeOf, leadingTone, momentsOf, onUnit, perfect, weightAt } from "./score";
 
-export type Role = "free" | "passing" | "neighbour" | "double" | "cambiata" | "suspension" | "seventh" | "appoggiatura" | "chromatic";
+export type Role = "free" | "passing" | "neighbour" | "double" | "cambiata" | "suspension" | "seventh" | "appoggiatura" | "chromatic" | /** a semitone or its kin, in a style that does not explain it away */ "sharp";
 
 export type Voice =
   | { given: true; line: Line }

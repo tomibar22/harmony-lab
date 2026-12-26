@@ -6,6 +6,7 @@ import { Piece } from "../../counterpoint/engine/piece";
 import { clefsOf, layout } from "../../counterpoint/workbook/pieceLogic";
 import { diaOf, midiOf } from "../../workbook/pitch";
 import type { Reading } from "./judge";
+import { numbersOf } from "./modern";
 import { Frame, Line, Meter, Q, Score, barOf, placeIn } from "./score";
 import type { Role } from "./search";
 
@@ -85,7 +86,7 @@ export function layOut(s: Score): Page {
   return { voices, clefs: clefsOf(piece.parts, look), bars, onsets, cols, owner: lines.map((l) => l.owner), first: lines.map((l) => l.first), piece };
 }
 
-export const ROLE_SHORT: Record<Role, string> = { free: "", passing: "עובר", neighbour: "שכן", double: "שכן", cambiata: "קמביאטה", suspension: "השהיה", seventh: "ספטימה", appoggiatura: "אפוג'", chromatic: "כרומטי" };
+export const ROLE_SHORT: Record<Role, string> = { free: "", passing: "עובר", neighbour: "שכן", double: "שכן", cambiata: "קמביאטה", suspension: "השהיה", seventh: "ספטימה", appoggiatura: "אפוג'", chromatic: "כרומטי", sharp: "" };
 
 /** Where the clash of a note is heard: a suspension clashes after it began. */
 function clashCol(s: Score, page: Page, v: number, i: number, role: Role): number {
@@ -99,8 +100,14 @@ export type Show = "none" | "intervals" | "roles";
 /** What stands under or over the notes. */
 export function rows(s: Score, page: Page, reading: Reading, show: Show) {
   if (show === "roles") {
+    // a row is followed by its numbers
+    if (s.bond?.forms) {
+      const count = s.lines.map((_, v) => numbersOf(s, v));
+      const at = page.onsets.map((_, c) => s.lines.flatMap((_l, v) => { const k = page.cols[v].indexOf(c); const i = k < 0 ? -1 : page.owner[v][k]; return i >= 0 && page.first[v][i] === k && count[v][i] ? [String(count[v][i])] : []; }));
+      return s.lines.length === 2 ? { numerals: at.map((l) => l[0] ?? null) } : { figures: at.map((l) => (l.length ? l : null)) };
+    }
     const marks: (string | null)[] = page.onsets.map(() => null);
-    reading.roles.forEach((l, v) => l.forEach((r, i) => r && r !== "free" && (marks[clashCol(s, page, v, i, r)] = ROLE_SHORT[r])));
+    reading.roles.forEach((l, v) => l.forEach((r, i) => r && r !== "free" && (marks[clashCol(s, page, v, i, r)] = ROLE_SHORT[r] || null)));
     // words that would run into each other: the colour of the note is enough
     return { marks: marks.map((x, c) => (x && marks[c - 1] && x.length + marks[c - 1]!.length > 8 ? null : x)) };
   }

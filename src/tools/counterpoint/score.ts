@@ -2,6 +2,7 @@
  *  Time is counted in sixteenths, so nothing is ever compared by fractions.
  *  Ties and barlines belong to the page (see `page.ts`), not to the music. */
 
+import type { Bond } from "./modern";
 import { Key, SpelledPitch, degreePitch, diaOf, midiOf } from "../../workbook/pitch";
 
 /** sixteenths in a quarter note */
@@ -18,7 +19,7 @@ export type Line = Sound[];
 
 /** the five species; the last mixes the others */
 export type Kind = 1 | 2 | 3 | 4 | 5;
-export type Style = "book" | "renaissance" | "baroque" | "classical" | "romantic";
+export type Style = "book" | "renaissance" | "baroque" | "classical" | "romantic" | "modern";
 /** how much a mixed line moves */
 export type Density = 1 | 2 | 3;
 
@@ -41,6 +42,8 @@ export type Score = Frame & {
   /** which of them was given */
   given: number;
   kinds: (Kind | null)[];
+  /** in the style of the twentieth century: what holds the voices together */
+  bond?: Bond;
 };
 
 export const placeIn = (t: number, f: Pick<Frame, "meter" | "upbeat">): number => {

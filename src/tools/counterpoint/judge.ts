@@ -10,6 +10,7 @@ import { intervalBetween, ivNameHe, midiOf, nameHeOf, diaOf, SpelledPitch, degre
 import { Part, Piece } from "../../counterpoint/engine/piece";
 import { Remark as BookRemark, checkPiece } from "../../counterpoint/engine/species";
 import { MANNERS } from "./manner";
+import { readModern } from "./modern";
 import { Role, excuses } from "./search";
 import { Line, Q, Score, agrees, alike, barOf, beatOf, clashIn, consonant, degreeOf, leadingTone, momentsOf, onUnit, perfect, soundingAt, weightAt } from "./score";
 
@@ -63,6 +64,7 @@ const HOME: Partial<Record<Role, string>> = { passing: "04", neighbour: "06", do
 export const unitOf = (r: Role) => HOME[r];
 
 export function read(s: Score): Reading {
+  if (s.bond) return readModern(s);
   const { lines, key } = s;
   const m = MANNERS[s.style];
   const n = lines.length;

@@ -12,6 +12,7 @@ import { VOICES_HE, captions, storyOf } from "./explain";
 import { toMidi, toMusicXml } from "./files";
 import { ask } from "./jobs";
 import { Reading, barNumber } from "./judge";
+import { rowText, stepIn } from "./modern";
 import { Show, layOut, paint, rows } from "./page";
 import { Q, Score, barOf, degreeOf, soundingAt } from "./score";
 
@@ -46,6 +47,7 @@ export function Workbench({ round, busy, player, onMore }: { round: Round; busy:
   const reading = useMemo(() => readAll(score), [score]);
   const under = useMemo(() => rows(score, page, reading, show), [score, page, reading, show]);
   const other = useMemo(() => (n === 2 ? turned(score) : null), [score, n]);
+  const row = rowText(score);
   const added = score.lines.map((_, v) => v).filter((v) => v !== score.given);
 
   const tones = useMemo(() => {
@@ -138,12 +140,17 @@ export function Workbench({ round, busy, player, onMore }: { round: Round; busy:
             <div className="wb-chips compact" role="group" aria-label="מה כתוב ליד התווים">
               {SHOWS.map((x) => (
                 <button key={x.id} className={"wb-chip" + (show === x.id ? " sel" : "")} aria-pressed={show === x.id} onClick={() => setShow(x.id)}>
-                  {x.label}
+                  {x.id === "roles" && row ? "מספרי הסדרה" : x.label}
                 </button>
               ))}
             </div>
           )}
         </div>
+        {row && (
+          <p className="hz-note">
+            הסדרה: {row}
+          </p>
+        )}
         {roll ? (
           <Roll piece={page.piece} player={player} />
         ) : (
@@ -327,10 +334,10 @@ function NotePanel({ score, reading, pick, working, onChange, onBar, onClose }: 
         </b>
         {mine && (
           <span className="ct-nudge" dir="ltr">
-            <button className="pe-key" onClick={() => onChange(stepFrom(score, now, 1))} aria-label="צעד למעלה">
+            <button className="pe-key" onClick={() => onChange(stepFrom(score, voice, now, 1))} aria-label="צעד למעלה">
               ▲
             </button>
-            <button className="pe-key" onClick={() => onChange(stepFrom(score, now, -1))} aria-label="צעד למטה">
+            <button className="pe-key" onClick={() => onChange(stepFrom(score, voice, now, -1))} aria-label="צעד למטה">
               ▼
             </button>
           </span>
@@ -342,7 +349,7 @@ function NotePanel({ score, reading, pick, working, onChange, onBar, onClose }: 
       <p>
         {story.lines.join(" ")}{" "}
         {story.unit && (
-          <a className="hz-link" href={`#/counterpoint/${story.unit}`}>
+          <a className="hz-link" href={`#/${story.book ?? "counterpoint"}/${story.unit}`}>
             יחידה {Number(story.unit)}
           </a>
         )}
@@ -362,18 +369,21 @@ function NotePanel({ score, reading, pick, working, onChange, onBar, onClose }: 
               })}
             </div>
           ) : (
-            <span className="hz-note">אין צליל אחר שמתאים בלי לשנות את הסביבה.</span>
+            <span className="hz-note">{score.bond?.mirror?.voice === voice ? "המראה נקבעת לפי המנגינה. אפשר להזיז צליל בחיצים, או להלחין שוב סביב ציר אחר." : "אין צליל אחר שמתאים בלי לשנות את הסביבה."}</span>
           )}
-          <button className="wb-chip" disabled={working} onClick={onBar}>
-            {working ? "מלחין…" : "להלחין שוב את התיבה"}
-          </button>
+          {score.bond?.mirror?.voice !== voice && (
+            <button className="wb-chip" disabled={working} onClick={onBar}>
+              {working ? "מלחין…" : "להלחין שוב את התיבה"}
+            </button>
+          )}
         </div>
       )}
     </div>
   );
 }
 /** The next note of the scale, by hand: here everything is allowed, and the remarks tell the rest. */
-const stepFrom = (s: Score, p: SpelledPitch, dir: 1 | -1): SpelledPitch => {
+const stepFrom = (s: Score, voice: number, p: SpelledPitch, dir: 1 | -1): SpelledPitch => {
+  if (s.bond) return stepIn(s, voice, p, dir);
   const d = diaOf(p) + dir;
   const letter = ((d % 7) + 7) % 7;
   return { letter, alter: degreePitch(s.key, degreeOf(s.key, { letter }), 4, "natural").alter, octave: Math.floor(d / 7) };
