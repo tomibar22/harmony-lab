@@ -131,6 +131,7 @@ button { font-family: var(--font-body); }
 .cover-jazz { --cover: linear-gradient(150deg, #b0763a, #7a4720); }
 .cover-counterpoint { --cover: linear-gradient(150deg, #37877a, #22594f); }
 .cover-rhythm { --cover: linear-gradient(150deg, #66778c, #3d4a5c); }
+.cover-structure { --cover: linear-gradient(150deg, #6d7a4a, #434e2c); }
 .cover-title { font-family: var(--font-display); font-size: 1.55rem; line-height: 1.25; }
 .cover-notes { width: 100%; direction: ltr; }
 .cover-notes line { stroke: #fdf8ee; stroke-opacity: 0.3; }
@@ -1214,3 +1215,30 @@ button.rh-cell:hover { border-color: var(--ink-soft); }
 .rh-key span { display: inline-flex; align-items: center; gap: 0.4rem; }
 .rh-key i { width: 0.7rem; height: 0.7rem; border-radius: 3px; }
 .rh-map ~ .cp-note { margin-bottom: 1rem; }
+
+/* ---------- the structure book: layers under the music ---------- */
+.st-box { width: 100%; margin: 0.6rem 0 0.2rem; }
+.st-graph { display: block; overflow: visible; }
+.st-graph .st-clef, .st-graph .st-glyph { font-family: Bravura; }
+.st-graph g text { user-select: none; }
+.st-line { stroke: var(--notation); stroke-opacity: 0.28; }
+.st-ledger { stroke: var(--notation); stroke-opacity: 0.55; }
+.st-bar { stroke: var(--notation); stroke-opacity: 0.16; }
+.st-bar.solid { stroke-opacity: 0.4; }
+.st-clef { fill: var(--notation); fill-opacity: 0.62; }
+.st-fade { transition: opacity 0.38s var(--ease); }
+.st-note { fill: var(--notation); outline: none; }
+.st-note.deep { fill: var(--accent); }
+.st-note.mark { fill: var(--stable); }
+.st-note.on { fill: var(--gold); }
+.st-note[role="button"] { cursor: pointer; }
+.st-note[role="button"]:focus-visible rect { stroke: var(--focus); stroke-width: 1.5; }
+.st-stem { stroke: var(--notation); stroke-width: 1.2; }
+.st-note.deep .st-stem { stroke: var(--accent); }
+.st-beam { fill: var(--accent); }
+.st-slur { fill: none; stroke: var(--ink-soft); stroke-width: 1.3; }
+.st-hold { stroke: var(--ink-soft); stroke-opacity: 0.5; stroke-dasharray: 1 4; stroke-linecap: round; stroke-width: 1.6; }
+.st-cut line { stroke: var(--accent); stroke-width: 2; }
+.st-cross line { stroke: var(--stable); stroke-width: 1.4; }
+.st-layers .cp-levels { margin-top: 0.7rem; }
+.st-ops { margin: 0.7rem 0; display: flex; flex-wrap: wrap; gap: 0.45rem; min-height: 2.4rem; align-items: center; }

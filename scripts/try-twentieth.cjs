@@ -1,7 +1,7 @@
-/** Goes through a unit of the twentieth-century book, of the Bartók book, of the jazz book, or of the rhythm book, in a real browser:
+/** Goes through a unit of the twentieth-century book, of the Bartók book, of the jazz book, of the rhythm book, or of the structure book, in a real browser:
  *  every tab and lab of the lesson, then the workbook, a wrong answer first and then the right one.
  *
- *    node scripts/try-twentieth.cjs 01 [--book bartok|jazz|rhythm] [--phone] [--dark] [--out DIR] [--only EXERCISE] [--still] [--lesson | --workbook] [--url http://localhost:5176] */
+ *    node scripts/try-twentieth.cjs 01 [--book bartok|jazz|rhythm|structure] [--phone] [--dark] [--out DIR] [--only EXERCISE] [--still] [--lesson | --workbook] [--url http://localhost:5176] */
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const os = require("os");
@@ -16,11 +16,12 @@ const phone = has("phone");
 // what is played needs a quiet machine: --still leaves it for a run of its own (--only drum)
 const still = process.argv.includes("--still");
 const rhythm = value("book", "") === "rhythm";
+const structure = value("book", "") === "structure";
 const out = value("out", null);
 const base = value("url", "http://localhost:5176");
 const only = value("only", null);
 const home = value("book", "twentieth");
-const short = { twentieth: "tc", bartok: "bb", jazz: "jz", rhythm: "rh" }[home];
+const short = { twentieth: "tc", bartok: "bb", jazz: "jz", rhythm: "rh", structure: "st" }[home];
 const root = path.join(__dirname, "..");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "tc-"));
 const store = path.join(root, "node_modules/.pnpm");
@@ -28,7 +29,7 @@ const esbuild = path.join(store, fs.readdirSync(store).find((d) => /^esbuild@/.t
 const src = (p) => JSON.stringify(path.join(root, "src", p));
 fs.writeFileSync(
   `${tmp}/e.ts`,
-  `export * from ${src(`${home}/unit${unit}/wb${unit}data.ts`)};\nexport * from ${src("twentieth/workbook/tasks.ts")};\nexport { readMusic } from ${src("twentieth/engine/music.ts")};\nexport { midiOf } from ${src("workbook/pitch.ts")};\nexport { note } from ${src("workbook/notes.ts")};${rhythm ? `\nexport * as own from ${src("rhythm/workbook/tasks.ts")};\nexport * as line from ${src("rhythm/engine/line.ts")};\nexport * as ear from ${src("rhythm/engine/judge.ts")};\nexport { sessionOf } from ${src("rhythm/Drum.tsx")};` : ""}`
+  `export * from ${src(`${home}/unit${unit}/wb${unit}data.ts`)};\nexport * from ${src("twentieth/workbook/tasks.ts")};\nexport { readMusic } from ${src("twentieth/engine/music.ts")};\nexport { midiOf } from ${src("workbook/pitch.ts")};\nexport { note } from ${src("workbook/notes.ts")};${rhythm ? `\nexport * as own from ${src("rhythm/workbook/tasks.ts")};\nexport * as line from ${src("rhythm/engine/line.ts")};\nexport * as ear from ${src("rhythm/engine/judge.ts")};\nexport { sessionOf } from ${src("rhythm/Drum.tsx")};` : ""}${structure ? `\nexport * as st from ${src("structure/workbook/tasks.ts")};\nexport * as grow from ${src("structure/engine/grow.ts")};` : ""}`
 );
 execFileSync(esbuild, [`${tmp}/e.ts`, "--bundle", "--platform=node", "--format=cjs", `--outfile=${tmp}/d.cjs`, "--jsx=automatic", "--define:import.meta.glob=Object", "--log-level=error"]);
 const mod = require(`${tmp}/d.cjs`);
@@ -192,14 +193,15 @@ const tag = `${phone ? "-m" : ""}${has("dark") ? "-d" : ""}`;
         await snap("1");
         await type(lastV, lastJ, r.voices[lastV].notes[lastJ].p);
         await press("בדיקה");
-      } else if (it.kind === "label") {
-        const want = mod.labelAnswer(it).flatMap((x, c) => (x && !it.fixed?.includes(c) ? [[c, x]] : []));
+      } else if (it.kind === "label" || it.kind === "name") {
+        const item = it.kind === "name" ? mod.st.asLabel(it) : it;
+        const want = mod.labelAnswer(item).flatMap((x, c) => (x && !it.fixed?.includes(c) ? [[c, x]] : []));
         const choose = async (c, x) => {
           await tap(c);
-          await card.locator(".pe-rn").nth(it.palette.indexOf(x)).click();
+          await card.locator(".pe-rn").nth(item.palette.indexOf(x)).click();
         };
         await snap("0");
-        for (const [j, [c, x]] of want.entries()) await choose(c, j ? x : it.palette.find((y) => y !== x));
+        for (const [j, [c, x]] of want.entries()) await choose(c, j ? x : item.palette.find((y) => y !== x));
         await press("בדיקה");
         a = await said();
         await choose(...want[0]);
@@ -214,6 +216,27 @@ const tag = `${phone ? "-m" : ""}${has("dark") ? "-d" : ""}`;
         await tap(wrong);
         for (const c of ans) await tap(c);
         await press("בדיקה");
+      } else if (it.kind === "peel") {
+        const ans = mod.st.peelAnswer(it);
+        const notes = mod.st.voiceOf(it);
+        const wrong = notes.find((n) => !ans.includes(n.n) && !(it.free ?? []).includes(n.n));
+        await tap(wrong.col);
+        await press("בדיקה");
+        a = await said();
+        await snap("0");
+        await tap(wrong.col);
+        for (const n of ans) await tap(notes[n].col);
+        await press("בדיקה");
+      } else if (it.kind === "grow") {
+        const { moves } = mod.grow.wayTo(it.seed, it.need);
+        a = await said();
+        await snap("0");
+        for (const { i, op } of moves) {
+          const cols = JSON.parse(await card.locator(".st-grow").getAttribute("data-cols"));
+          await tap(cols[i]);
+          await card.locator(`[data-op="${op}"]`).click();
+          await settle();
+        }
       } else if (it.kind === "hunt") {
         const plants = [...new Set(ex.items.map((x) => x.plant).filter(Boolean)), "none"];
         const chip = (r) => card.locator(".wb-chip").nth(plants.indexOf(r)).click();
@@ -293,7 +316,7 @@ const tag = `${phone ? "-m" : ""}${has("dark") ? "-d" : ""}`;
       } else {
         const choice = (j) => card.locator(".wb-option").nth(j).click();
         await snap("0");
-        await choice(it.options.findIndex((_, j) => j !== it.answer));
+        await choice(it.answer ? 0 : 1);
         a = await said();
         await choice(it.answer);
       }

@@ -269,11 +269,13 @@ export function Passage(props: Props) {
           // a high note under a beam goes with its lower neighbours, stem up
           const beamed = props.spaced && n.dur < 1 && v.notes.slice(Math.max(0, ni - 3), ni + 4).some((x) => x.p && x.dur < 1 && own(x) === 1);
           const dir = v.stem ?? (beamed ? 1 : own(n));
+          // and a low note under a beam that hangs from higher ones has it far below
+          const hung = props.spaced && !v.stem && n.dur < 1 && own(n) === 1 && v.notes.slice(Math.max(0, ni - 3), ni + 4).filter((x) => x.p && x.dur < 1 && own(x) === -1).length >= 2;
           const arc = dir === -1 && ((props.tight && props.marks && n.tie) || (props.spaced && (n.tie || v.notes[ni - 1]?.tie))) ? 9 : 0; // words stand clear of a tie
           const reach = (d - TOP[staff]) * 5 + (dir === 1 ? stem : 0) + 6 + arc;
           const above = n.trill || isTriplet(n.dur) || (vi === 0 && (props.fermatas?.[cols[vi][ni]] || props.accents?.[cols[vi][ni]]));
           up = Math.max(up, above ? Math.max(reach, 6) + 20 : reach);
-          down = Math.max(down, (BOTTOM[staff] - low) * 5 + (dir === -1 || props.levelBeams ? stem + (props.levelBeams ? 8 : 0) : 0) + (n.more ? 11 : 6));
+          down = Math.max(down, (BOTTOM[staff] - low) * 5 + (dir === -1 || props.levelBeams ? stem + (props.levelBeams ? 8 : 0) : 0) + (n.more ? 11 : 6), hung ? (BOTTOM[staff] - low) * 5 + 40 : 0);
         });
       });
       return { up, down };

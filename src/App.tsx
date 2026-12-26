@@ -5,6 +5,7 @@ import { TC_PARTS, TC_UNITS } from "./twentieth/registry";
 import { BB_PARTS, BB_UNITS } from "./bartok/registry";
 import { JZ_PARTS, JZ_UNITS } from "./jazz/registry";
 import { RH_PARTS, RH_UNITS } from "./rhythm/registry";
+import { ST_PARTS, ST_UNITS } from "./structure/registry";
 import { TOOLS } from "./tools/registry";
 import { FigText } from "./components/ui";
 
@@ -158,6 +159,18 @@ const BOOKS = {
     edition: " (Dworsky, Sansby), וגם ב־Hearing Rhythm and Meter (Matthew Santa) וב־Polyrhythms (Peter Magadini)",
     subject: "של מקצב ומשקל",
   },
+  structure: {
+    href: "#/structure",
+    unitHref: "#/structure/",
+    title: "שמיעה מבנית",
+    link: "ספר השמיעה המבנית",
+    cover: [[36, 6], [110, 5], [184, 4]] as [number, number][],
+    parts: ST_PARTS,
+    units: ST_UNITS,
+    source: "Structural Hearing",
+    edition: " (Felix Salzer)",
+    subject: "של שמיעה מבנית",
+  },
 };
 type Book = (typeof BOOKS)[keyof typeof BOOKS];
 
@@ -254,7 +267,7 @@ function BookPage({ book }: { book: Book }) {
 export default function App() {
   const route = useHashRoute();
   const { theme, cycle } = useTheme();
-  const unitMatch = route.match(/^#\/(unit|counterpoint|twentieth|bartok|jazz|rhythm)\/(\d+)(\/workbook)?/);
+  const unitMatch = route.match(/^#\/(unit|counterpoint|twentieth|bartok|jazz|rhythm|structure)\/(\d+)(\/workbook)?/);
   const book: Book | undefined = /^#\/(unit|harmony)\b/.test(route)
     ? BOOKS.harmony
     : /^#\/counterpoint\b/.test(route)
@@ -267,7 +280,9 @@ export default function App() {
             ? BOOKS.jazz
             : /^#\/rhythm\b/.test(route)
               ? BOOKS.rhythm
-              : undefined;
+              : /^#\/structure\b/.test(route)
+                ? BOOKS.structure
+                : undefined;
   // compare numerically so a typed "#/unit/8" matches the zero-padded id "08"
   const unit = unitMatch
     ? book?.units.find((u) => Number(u.id) === Number(unitMatch[2]) && u.ready)
