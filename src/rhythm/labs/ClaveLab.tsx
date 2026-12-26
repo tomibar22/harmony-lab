@@ -34,7 +34,7 @@ export function ClaveLab() {
       <BeatView beat={beat} ways={["ring", "grid", "staff"]} onCell={({ cell }) => touch(cell)} />
       <p className="cp-note" aria-live="polite">
         <Rich text={at >= 0 ? `*${NAMED[at].he}.* ${NAMED[at].say}` : `*דפוס משלכם:* ${n === 1 ? "הקשה אחת" : `${n} הקשות`}. ${n === 5 ? "עדיין חמש. איפה הוא נושם?" : "קלאבה היא חמש. מה תוסיפו או תורידו?"}`} />
-        {n > 1 && <> המרחקים: <span dir="ltr">{steps(shown).join("–")}</span>.</>}
+        {n > 1 && <> המרחקים: <span dir="ltr" className="rh-num">{steps(shown).join("–")}</span>.</>}
       </p>
     </Widget>
   );

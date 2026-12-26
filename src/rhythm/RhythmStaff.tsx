@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Articulation, Barline, Beam, Dot, Formatter, Modifier, Parenthesis, Renderer, Stave, StaveNote, TickContext, Tuplet, Voice } from "vexflow";
 import { cssVar, elementOf, useRoom, useThemeVersion } from "../components/engraveBase";
-import { Beat, Layer, ROLE_HE, barOf, layersOf, unitOf } from "./engine/line";
+import { Beat, Layer, ROLE_HE, barOf, countOf, layersOf, unitOf } from "./engine/line";
 import { UNIT_QUARTERS, writeLine } from "./engine/notes";
 
 const LEAD = 14;
@@ -87,6 +87,17 @@ export function RhythmStaff({ beat, at, label = "הדפוס בתווים" }: { b
           const run = made.slice(from, to + 1);
           if (from >= 0 && run.length > 1 && c.glyphs.slice(from, to + 1).every((_, i) => short(from + i))) beams.push(new Beam(run));
           if (c.tuplet && made.length > 1) tuplets.push(new Tuplet(made, { numNotes: c.tuplet.num, notesOccupied: c.tuplet.of, bracketed: !beams.some((x) => x.getNotes().length === made.length) }));
+        }
+        // short beats that are felt together hang together
+        if (beat.feel) {
+          const starts = countOf(beat);
+          const home = (t: number) => starts.filter((x) => x <= (t % bar) + 1e-6).length;
+          for (let i = 0; i < notes.length; ) {
+            let to = i;
+            while (to < notes.length && !notes[to].isRest() && notes[to].getDuration() === "8" && home(when[to].t) === home(when[i].t)) to++;
+            if (to - i > 1) beams.push(new Beam(notes.slice(i, to)));
+            i = Math.max(to, i + 1);
+          }
         }
         const voice = new Voice({ numBeats: 4, beatValue: 4 }).setMode(Voice.Mode.SOFT);
         voice.addTickables(notes);

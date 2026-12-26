@@ -15,6 +15,8 @@ export const HAYDN: Music = { meter: [2, 4], s: "e C5 C5 E5 E5 | G5 G5 q E5 | e 
 export const HAYDN_HE = "היידן, סימפוניה מס׳ 94, ״ההפתעה״, הנושא של הפרק השני עם האקורד הפתאומי";
 export const MOZART40: Music = { sig: -2, meter: [2, 2], s: "e Eb5 D5 | q D5 e Eb5 D5 q D5 e Eb5 D5 | q D5 Bb5 - e Bb5 A5 | q G5 e G5 F5 q Eb5 e Eb5 D5 | q C5 C5 -", bpm: 200 };
 export const MOZART40_HE = "מוצרט, סימפוניה מס׳ 40, תחילת הנושא של הפרק הראשון. קו הכינורות בלבד";
+export const PROMENADE: Music = { sig: -2, meters: [[5, 4], [6, 4]], s: "q G4 F4 Bb4 e C5 F5 q D5 | e C5 F5 q D5 Bb4 C5 G4 F4", bpm: 104, excerpt: true };
+export const PROMENADE_HE = "מוסורגסקי, ״תמונות בתערוכה״, שתי התיבות הראשונות של הטיול";
 
 /** Numbers over the first moment of every whole bar, for counting bars as if they were beats. */
 export function numbered(m: Music, list: (number | string | null)[]): Music {

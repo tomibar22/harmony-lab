@@ -42,10 +42,12 @@ export function Grid({ beat, at, onCell, touch, tones, label = "רשת הדפו�
   // a foot between the beats has a row of its own
   const rows = layers.filter((l) => l.role !== "pulse" || feet.some((t) => Math.abs(t - Math.round(t)) > 1e-6));
   const named = rows.length > 1;
+  // two rows of unlike boxes: a stroke stands where its box begins, so that what sounds together stands together
+  const unlike = named && rows.some((r) => r.line.groups.map((g) => g.cells.length / g.span).join() !== rows[0].line.groups.map((g) => g.cells.length / g.span).join());
   const hot = (t: number, len: number) => at !== null && at !== undefined && at >= t - 1e-6 && at < t + len - 1e-6;
   const can = (r: Role) => !!onCell && (touch ? touch.includes(r) : r !== "pulse" && r !== "time");
   return (
-    <div className="rh-grid" dir="ltr" role="group" aria-label={label} onKeyDown={walkCells}>
+    <div className={`rh-grid${unlike ? " unlike" : ""}`} dir="ltr" role="group" aria-label={label} onKeyDown={walkCells}>
       {systemsOf(layers, bar).map(({ from, to, short }) => (
         <div key={from} className="rh-sys">
           <div className="rh-row rh-beats" aria-hidden>
@@ -61,7 +63,7 @@ export function Grid({ beat, at, onCell, touch, tones, label = "רשת הדפו�
             <div key={role} className={`rh-row ${role}`}>
               {named && <span className="rh-name">{ROLE_HE[role]}</span>}
               {line.groups.filter((g) => g.t >= from - 1e-6 && g.t < to - 1e-6).map((g) => (
-                <span key={g.first} className={`rh-group${g.t % bar < 1e-6 ? " one" : ""}`} style={{ flexGrow: g.span } as CSSProperties}>
+                <span key={g.first} className={`rh-group${g.t % bar < 1e-6 ? " one" : ""}${beat.feel && !count.includes(g.t % bar) ? " weak" : ""}`} style={{ flexGrow: g.span } as CSSProperties}>
                   {g.cells.map((sign, i) => {
                     const cell = g.first + i;
                     const len = g.span / g.cells.length;

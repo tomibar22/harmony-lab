@@ -1106,6 +1106,7 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
   display: grid; place-items: center; position: relative; color: var(--ink); transition: background 0.08s, border-color 0.15s;
 }
 .rh-group .rh-cell:first-child { background: var(--paper-deep); }
+.rh-group.weak .rh-cell:first-child { background: var(--paper); }
 button.rh-cell { cursor: pointer; touch-action: manipulation; }
 button.rh-cell:hover { border-color: var(--ink-soft); }
 .rh-cell i { display: block; border-radius: 50%; width: 0; height: 0; transition: width 0.12s var(--ease), height 0.12s var(--ease); }
@@ -1113,6 +1114,7 @@ button.rh-cell:hover { border-color: var(--ink-soft); }
 .rh-cell.s-o i { width: min(0.95rem, 72%); height: auto; aspect-ratio: 1; border: 3px solid currentColor; }
 .rh-cell.loud i { width: min(1.35rem, 92%); }
 .rh-cell.s-g i { width: 0.35rem; height: 0.35rem; background: currentColor; opacity: 0.6; }
+.unlike .rh-cell { grid-template-columns: 100%; justify-items: start; padding-inline-start: 0.35rem; }
 .rh-cell.on { background: var(--gold-soft); border-color: var(--gold); }
 .rh-cell.on:not(.s-none) { background: var(--gold); }
 .rh-row.time .rh-cell { height: 1.7rem; color: var(--stable); }
@@ -1189,3 +1191,10 @@ button.rh-cell:hover { border-color: var(--ink-soft); }
 @media (max-width: 480px) { .rh-pulses text, .rh-pulses text.num { font-size: 19px; } }
 .rh-toggles { direction: rtl; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin-top: 0.6rem; font-size: 0.85rem; color: var(--ink-soft); }
 .rh-source { border-inline-start: 3px solid var(--line); padding-inline-start: 0.9rem; margin: 0.4rem 0 1.1rem; }
+.rh-num { white-space: nowrap; }
+.rh-pull { display: block; width: 100%; height: auto; max-height: 7rem; margin: 0.6rem 0 0.3rem; }
+.rh-pull polyline { fill: none; stroke: var(--gold); stroke-width: 2.5; stroke-linejoin: round; }
+.rh-pull circle { fill: var(--ink); }
+.rh-pull circle.on { fill: var(--gold); }
+.rh-steps { direction: ltr; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin-bottom: 0.9rem; }
+.rh-steps .wb-chip { padding-inline: 0.2rem; }
