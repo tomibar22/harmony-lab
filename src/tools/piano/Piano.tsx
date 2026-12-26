@@ -158,6 +158,20 @@ const right = (hands: Hands) => [...new Set(hands.r)];
 const chordOf = (p: SpelledPitch[]): Pick<PNote, "p" | "more"> => ({ p: p[p.length - 1] ?? null, more: p.length > 1 ? p.slice(0, -1) : undefined });
 const spelled = (ms: number[], step: Step) => [...ms].sort((a, b) => a - b).map((m) => spell(m, step.spec));
 
+/** On a phone the hands cover the bottom of the screen: the line that is played now is kept above them. */
+function useFollow(i: number) {
+  useEffect(() => {
+    if (!i) return;
+    const id = requestAnimationFrame(() => {
+      const now = document.querySelector('.pn-stage rect[data-on="1"]')?.getBoundingClientRect();
+      const dock = document.querySelector(".pn-dock");
+      if (!now || !dock || getComputedStyle(dock).position !== "sticky") return;
+      if (now.top < 70 || now.bottom > dock.getBoundingClientRect().top) window.scrollBy({ top: now.top - 100, behavior: "smooth" });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [i]);
+}
+
 /** Pieces of a chord that is rolled, or played hand after hand, are one chord, until one is taken. */
 function useRoll(take: (midis: number[]) => boolean) {
   const held = useRef<{ keys: number[]; at: number }>({ keys: [], at: 0 });
@@ -213,6 +227,7 @@ function DrillBoard({ drill, at, pos, level, onDone, next, again }: {
   const host = useRef<HTMLDivElement>(null);
   const given = level < 2;
   const i = got.length;
+  useFollow(i);
   const over = i === n;
   const from = i ? got[i - 1] : null;
   const step = over ? null : steps[i];
@@ -314,7 +329,7 @@ function DrillBoard({ drill, at, pos, level, onDone, next, again }: {
     else {
       setShown(true);
       const leave = r.filter((m) => !target.r.includes(m));
-      setWord({ text: `הקלידים מסומנים בזהב.${right(target).length === 2 ? " שני קולות נפגשים כאן על קליד אחד." : ""}${leave.length ? " האצבעות על הקלידים האדומים זזות." : ""}`, tone: "plain" });
+      setWord({ text: right(target).every((m) => r.includes(m)) && !leave.length ? "היד כבר במקום. לחצו על בדיקה." : `הקלידים מסומנים בזהב.${right(target).length === 2 ? " שני קולות נפגשים כאן על קליד אחד." : ""}${leave.length ? " האצבעות על הקלידים האדומים זזות." : ""}`, tone: "plain" });
     }
     setHint((h) => Math.min(2, h + 1));
   };
@@ -364,8 +379,8 @@ function DrillBoard({ drill, at, pos, level, onDone, next, again }: {
             <small>{`${i + 1} מתוך ${n}`}</small>
           </b>
           <p className={word ? word.tone : ""}>
-            {word ? word.text : i ? "היד עוד על האקורד הקודם. הקישו על קליד חדש, והאצבע הקרובה תעבור אליו." : `התחילו כש${POSITIONS[pos].say}.`}
-            {printed && !word && hint === 0 && i > 0 && " האקורד כתוב למעלה."}
+            {word ? word.text : i === 1 ? "היד עוד על האקורד הקודם. הקישו על קליד חדש, והאצבע הקרובה תעבור אליו." : i ? "מה זז עכשיו, ומה נשאר?" : `התחילו כש${POSITIONS[pos].say}.`}
+            {printed && !word && hint === 0 && i > 1 && " האקורד כתוב למעלה."}
           </p>
         </div>
       )}
@@ -415,6 +430,7 @@ function TuneBoard({ tune, at, onDone, again }: { tune: Tune; at: Key; onDone: (
   const [asked, setAsked] = useState(false);
   const host = useRef<HTMLDivElement>(null);
   const i = got.length;
+  useFollow(i);
   const over = i === n;
   const from = i ? got[i - 1] : null;
   const options = useMemo(() => (over || !asked ? [] : optionsAt(words, melody, i, from as Option | null)), [over, asked, words, melody, i, from]);

@@ -43,4 +43,11 @@ export const TOOLS: ToolMeta[] = [
     ready: true,
     component: lazy(() => import("./piano/Piano").then((m) => ({ default: m.Piano }))),
   },
+  {
+    id: "regions",
+    title: "מפת האזורים",
+    blurb: "כל 24 הסולמות סביב בית אחד. מסמנים דרך, והמפה כותבת את המודולציות: דרך אקורד משותף, דרך הצל, או באותם קלידים בשם אחר.",
+    ready: true,
+    component: lazy(() => import("./regions/Regions").then((m) => ({ default: m.Regions }))),
+  },
 ];

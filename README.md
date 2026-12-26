@@ -3,14 +3,16 @@
 עיבוד עברי אינטראקטיבי, יחידה אחר יחידה, של המהלך הפדגוגי בספר
 *Harmony & Voice Leading* (אלדוול, שכטר וקדוולדר, מהדורה 5).
 
-באפליקציה יש שישה ספרים, כל אחד עם מפת לימוד משלו: הרמוניה (`src/units`), קונטרפונקט
+באפליקציה יש שבעה ספרים, כל אחד עם מפת לימוד משלו: הרמוניה (`src/units`), קונטרפונקט
 (`src/counterpoint`, ‏[תוכנית](docs/counterpoint-plan.md)), הרמוניה של המאה העשרים
 (`src/twentieth`, ‏[תוכנית](docs/twentieth-plan.md)), השפה של ברטוק
-(`src/bartok`, ‏[תוכנית](docs/bartok-plan.md)), ג'אז (`src/jazz`, ‏[תוכנית](docs/jazz-plan.md))
-ומקצב ומשקל (`src/rhythm`, ‏[תוכנית](docs/rhythm-plan.md)).
+(`src/bartok`, ‏[תוכנית](docs/bartok-plan.md)), ג'אז (`src/jazz`, ‏[תוכנית](docs/jazz-plan.md)),
+מקצב ומשקל (`src/rhythm`, ‏[תוכנית](docs/rhythm-plan.md))
+ושמיעה מבנית (`src/structure`, ‏[תוכנית](docs/structure-plan.md)).
 
 לצד הספרים יש כלי עבודה (`src/tools`): סדנת ההרמוניזציה ([תיעוד](docs/harmonizer.md)),
-סדנת הקונטרפונקט ([תיעוד](docs/counterpoint-tool.md)) וסדנת המוטיב ([תיעוד](docs/motif.md)).
+סדנת הקונטרפונקט ([תיעוד](docs/counterpoint-tool.md)), סדנת המוטיב ([תיעוד](docs/motif.md)),
+הרמוניה ליד הפסנתר ([תיעוד](docs/piano.md)) ומפת האזורים ([תיעוד](docs/regions.md)).
 
 ## What the tool teaches
 Classical tonal harmony from the ground up — keys, scales, scale degrees,

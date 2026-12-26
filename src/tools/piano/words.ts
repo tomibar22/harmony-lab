@@ -35,6 +35,7 @@ export function wayTo(from: { step: Step; hands: Hands }, to: { step: Step; hand
   });
   const one = (xs: string[]) => [...new Set(xs)];
   const say = [bassMove(a.b, b.b)];
+  if (stay.length === 3) return `${say[0]} כל היד נשארת במקום. לחצו על בדיקה.`;
   if (one(stay).length) say.push(`${list(one(stay))} ${one(stay).length > 1 ? "נשארים" : "נשאר"} במקום.`);
   else say.push("אין צליל משותף, וכל היד זזה.");
   if (one(up).length) say.push(`${list(one(up))} ${one(up).length > 1 ? "עולים" : "עולה"}.`);

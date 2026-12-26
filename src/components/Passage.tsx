@@ -320,18 +320,18 @@ export function Passage(props: Props) {
       return upper.some((u) => lower.some((l) => Math.abs(u - l) === 1));
     };
     /** how far the signs before a chord, or its grace note, reach to the left */
-    const before = (c: number) => {
+    const before = (c: number, opens = c === 0) => {
       let need = 0;
       voices.forEach((v, vi) => {
         const n = v.notes[cols[vi].indexOf(c)];
-        if (n?.p && props.spaced && c === 0) {
+        if (n?.p && props.spaced && opens) {
           // the first signs of all stand clear of the clef
           const own = [n.p, ...(n.more ?? [])];
           const signs = own.filter((p) => p.alter !== signatureAlters(keySig)[p.letter] || own.some((q) => diaOf(q) === diaOf(p) && q.alter !== p.alter)).length;
           const step = own.some((p) => own.some((q) => diaOf(q) === diaOf(p) + 1));
           need = Math.max(need, signs > 2 ? (step ? 20 : 4) + signs * 13 : signs ? (step ? 16 : 8) + signs * 7 : 0);
         }
-        if (n?.p && props.spaced && c > 0) {
+        if (n?.p && props.spaced && !opens) {
           const signs = [n.p, ...(n.more ?? [])].filter((p) => p.alter !== signatureAlters(keySig)[p.letter]).length;
           need = Math.max(need, signs > 2 ? 14 : signs ? 7 : 0);
           // chords of two voices on one staff, both with signs: the signs stand side by side
@@ -387,6 +387,8 @@ export function Passage(props: Props) {
       for (let c = m.first; c <= m.last; c++) w += wide(c);
       return w;
     };
+    /** a chord with signs that opens a later line stands clear of the clef as well */
+    const clear = (m: Grid["measures"][number]) => (props.spaced && !barred && m.first > 0 ? Math.max(0, before(m.first, true) - before(m.first)) : 0);
     const systems: Grid["measures"][] = [];
     let row: Grid["measures"] = [];
     let used = X0 + begFirst;
@@ -409,7 +411,7 @@ export function Passage(props: Props) {
       if (row.length && (used + w > limit || m === turn)) {
         systems.push(row);
         row = [];
-        used = X0 + begRest;
+        used = X0 + begRest + clear(m);
       }
       row.push(m);
       used += w;
@@ -449,7 +451,7 @@ export function Passage(props: Props) {
       const downMost = Math.max(props.steady ? 30 : 12, r[staves[staves.length - 1]].down);
       const lowerBottom = lowerTop + 40;
 
-      const beg = si === 0 ? begFirst : begRest;
+      const beg = si === 0 ? begFirst : begRest + clear(sys[0]);
       const natTotal = sys.reduce((s, m) => s + natural(m), 0);
       const room = limit - X0 - beg;
       const isLast = si === systems.length - 1;
