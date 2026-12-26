@@ -8,7 +8,7 @@ import { SCALES, scalePcs } from "../twentieth/engine/scales";
 import { SORTS, SortId, memberOf, misfit, readSymbol, showSymbol, sortOf } from "../twentieth/engine/symbols";
 import { note } from "../workbook/notes";
 import { midiOf } from "../workbook/pitch";
-import { colourSymbol, guideMusic, rootlessMusic, subMusic } from "./engine/build";
+import { FOUR_ROOTS, MINOR_BASSES, colourSymbol, guideMusic, minorVoicing, placeOf, planeMusic, rootlessMusic, subMusic, thirdsMusic, upperOver } from "./engine/build";
 import { bassName, slashOf } from "./engine/slash";
 import { KEYS, pile, toneOf, twoFiveOne } from "./engine/voicings";
 
@@ -182,5 +182,36 @@ describe("the labs, in every key", () => {
   });
   it("5: any of the four dominants may be changed", () => {
     for (let k = 0; k < 16; k++) clean(subMusic([0, 1, 2, 3].map((i) => !!(k & (1 << i)))), [{ rule: "fits" }], `${k}`);
+  });
+  it("6: finds the note that rubs", () => {
+    expect(placeOf("Cmaj7", 65)).toBe("care");
+    expect(placeOf("G7", 72)).toBe("care");
+    expect(placeOf("Cmaj7#11", 66)).toBe("chord");
+    expect([62, 64, 65, 67, 69, 71, 72].map((m) => placeOf("Dm7", m)).join(" ")).toBe("chord scale chord scale chord scale chord");
+    expect(placeOf("Dm7", 61)).toBe("out");
+  });
+  it("7: four notes under six symbols", () => {
+    for (const t of HOMES) MINOR_BASSES.forEach((_, k) => {
+      const { music, sym } = minorVoicing(t, k);
+      clean(music, [{ rule: "fits", loose: true }, { rule: "scale", tonic: KEYS[t], scale: "melodicMinor" }], sym);
+      if (!sym.endsWith("m7b5")) clean(music, [{ rule: "fits" }], sym);
+    });
+  });
+  it("8: a shape that climbs inside one scale", () => {
+    FOUR_ROOTS.forEach((x, k) => clean(thirdsMusic(k), [{ rule: "scale", tonic: "G", scale: "octatonic" }, { rule: "fits", loose: true }, { rule: "parallel", voices: ["s"] }], x));
+  });
+  it("9: triads over a dominant", () => {
+    const yes = (minor: boolean) => HOMES.filter((x) => upperOver(x, minor).sym).map((x) => upperOver(x, minor).name);
+    expect(yes(false)).toEqual(["I", "II", "♭III", "♯IV", "♭VI", "VI"]);
+    expect(yes(true)).toEqual(["i", "♭ii", "♭iii", "♯iv", "v", "vi"]);
+    expect(["II", "♭VI", "VI"].map((n) => upperOver(HOMES.find((x) => upperOver(x, false).name === n)!, false).sym)).toEqual(["C13#11", "C7alt", "C13b9"]);
+    expect(upperOver(6, true).sym).toBe("C13b9");
+    for (const x of HOMES) for (const m of [false, true]) if (upperOver(x, m).sym) clean(upperOver(x, m).music, [{ rule: "fits" }, { rule: "upper", are: [upperOver(x, m).name], voices: ["s"] }], upperOver(x, m).name);
+  });
+  it("10: one shape in motion", () => {
+    for (const s of [0, 1, 2]) {
+      clean(planeMusic(s, 0), [{ rule: "scale", tonic: "D", scale: "dorian" }], `${s}`);
+      for (const w of [1, 2]) clean(planeMusic(s, w), [{ rule: "parallel", voices: ["s"] }], `${s} ${w}`);
+    }
   });
 });
