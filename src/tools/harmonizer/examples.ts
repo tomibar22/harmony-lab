@@ -20,6 +20,8 @@ export type Example = {
   /** notes that end a phrase, besides the last */
   ends: number[];
   level: Level;
+  /** the language it was written for, when it is not the tonal one */
+  language?: "jazz";
 };
 
 export const EXAMPLES: Example[] = [
@@ -31,6 +33,8 @@ export const EXAMPLES: Example[] = [
   { id: "chromatic", name: "קו שיורד בכרומטיקה", given: "s", key: [0, "major"], notes: "G4 C5 B4 Bb4 A4 Ab4 G4 F4 E4 D4 C4", rhythm: "1 1 1 1 1 1 1 1 1 2 1", upbeat: 1, ends: [], level: 4 },
   { id: "octave", name: "בס: סולם עולה ויורד", given: "b", key: [0, "major"], notes: "C3 D3 E3 F3 G3 A3 B3 C4 B3 A3 G3 F3 E3 D3 C3", rhythm: "1 1 1 1 1 1 1 1 1 1 1 1 1 1 2", ends: [], level: 2 },
   { id: "lament", name: "בס: הקינה", given: "b", key: [-1, "minor"], notes: "D3 C3 Bb2 A2 D3 C#3 D3 G2 A2 D3", rhythm: "1 1 1 1 1 1 1 1 2 2", ends: [3], level: 3 },
+  { id: "evening", name: "מנגינה לג'אז", given: "s", key: [0, "major"], notes: "A4 C5 E5 D5 B4 G4 B4 D5 C#5 A4 F4 A4 C5 B4 D5 F5 E5 D5 C5 G4", rhythm: "1 1 2 3 1 1 1 2 3 1 1 1 2 1 1 1 1 2 2 4", ends: [], level: 4, language: "jazz" },
+  { id: "waltz", name: "מנגינה לג'אז, במינור ובשלוש", given: "s", key: [-1, "minor"], notes: "A4 D5 F5 E5 C5 D5 E5 C5 A4 Bb4 D5 C5 Bb4 G4 A4 Bb4 A4 F4 E4 G4 Bb4 A4 G4 E4 F4 D4", rhythm: "1.5 0.5 1 2 1 1.5 0.5 1 3 1.5 0.5 1 2 1 1.5 0.5 1 3 1.5 0.5 1 1 1 1 1 2", meter: [3, 4], ends: [8], level: 4, language: "jazz" },
 ];
 
 /** Note lengths of an example, one per note. */

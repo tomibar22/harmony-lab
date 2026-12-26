@@ -686,6 +686,7 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .hz-settings { margin-top: 1.6rem; display: grid; gap: 0.8rem; }
 .hz-settings .wb-chips-label { min-width: 4.2rem; }
 .hz-hint { margin: -0.35rem 0 0; }
+.hz-stage > .hz-hint { margin: 0.4rem 0 0.6rem; }
 .hz-more[open] { display: grid; gap: 0.7rem; }
 .hz-more .hz-row { margin-top: 0.7rem; }
 .hz-jump { justify-self: start; }

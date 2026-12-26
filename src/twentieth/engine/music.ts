@@ -104,20 +104,25 @@ export function swung(t: number): number {
   return beat + (f === 0.5 ? LONG : f === 0.25 ? LONG / 2 : f === 0.75 ? (1 + LONG) / 2 : f);
 }
 
-/** Long and short eighths, the foot on two and four, and a bar counted in. */
 function feel(seq: SeqEvent[], m: Music, r: Read): SeqEvent[] {
   const bar = m.meter ? (m.meter[0] * 4) / m.meter[1] : 4;
-  const out = !m.swing ? seq : seq.map((e) => {
+  const total = Math.max(...r.voices.map((v) => v.notes.reduce((a, n) => a + n.dur, 0)));
+  return groove(seq, { bar, total, lead: r.bars && r.bars[0] < bar ? bar - r.bars[0] : 0, swing: m.swing, click: m.click, count: m.count });
+}
+
+/** Long and short eighths, the foot on two and four, and a bar counted in. All in quarters;
+ *  `lead` is what an upbeat leaves out of its bar. */
+export function groove(seq: SeqEvent[], g: { bar: number; total: number; lead: number; swing?: boolean; click?: boolean; count?: boolean }): SeqEvent[] {
+  const { bar, total, lead } = g;
+  const out = !g.swing ? seq : seq.map((e) => {
     const time = swung(e.time);
     // the short note is the one that speaks
     const lean = Array.isArray(e.midi) ? 1 : e.time % 1 ? 1.08 : 0.94;
     return { ...e, time, dur: Math.max(0.1, swung(e.time + e.dur) - time), ...(e.vel !== undefined && { vel: Math.min(1, e.vel * lean) }) };
   });
-  const total = Math.max(...r.voices.map((v) => v.notes.reduce((a, n) => a + n.dur, 0)));
-  const lead = r.bars && r.bars[0] < bar ? bar - r.bars[0] : 0;
   const tick = (time: number, vel: number): SeqEvent => ({ midi: 0, time, dur: 0.05, vel, perc: true });
-  const foot = m.click ? Array.from({ length: Math.ceil(total + lead) }, (_, i) => i).filter((i) => (i % bar) % 2 === 1 && i >= lead && i - lead < total).map((i) => tick(i - lead, 0.34)) : [];
-  if (!m.count) return [...out, ...foot];
+  const foot = g.click ? Array.from({ length: Math.ceil(total + lead) }, (_, i) => i).filter((i) => (bar === 3 ? i % 3 > 0 : (i % bar) % 2 === 1) && i >= lead && i - lead < total).map((i) => tick(i - lead, 0.34)) : [];
+  if (!g.count) return [...out, ...foot];
   const count = Array.from({ length: bar }, (_, i) => tick(i, i ? 0.4 : 0.7));
   return [...count, ...[...out, ...foot].map((e) => ({ ...e, time: e.time + bar }))];
 }

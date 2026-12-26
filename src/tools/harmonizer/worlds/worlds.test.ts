@@ -18,7 +18,7 @@ const pc = (p: SpelledPitch) => mod12(midiOf(p));
 
 type Case = { name: string; key: Key; given: VoiceName; time: Timed };
 /** the examples, and each soprano line again in the two middle voices */
-const CASES: Case[] = EXAMPLES.flatMap((e) => {
+const CASES: Case[] = EXAMPLES.filter((e) => !e.language).flatMap((e) => {
   const notes = line(e.notes);
   const make = (given: VoiceName, drop: number): Case => ({
     name: `${e.id} ${given}`, key: keyOf(...e.key), given,
