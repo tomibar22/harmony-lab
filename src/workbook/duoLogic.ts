@@ -1,6 +1,6 @@
 /** Two-voice passages of the counterpoint workbook: reading and checking. No UI. */
 
-import type { PVoice } from "../components/Passage";
+import type { PVoice } from "../components/grid";
 import { cantusAt, checkCounterpoint, intervalLabel, lineLength } from "../engine/counterpoint";
 import { Violation } from "../engine/voiceLeading";
 import { line as notesOf, note, words } from "./notes";

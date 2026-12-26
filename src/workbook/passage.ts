@@ -1,7 +1,7 @@
 /** Rhythm, metre and playback of a written passage. No UI here. */
 
 import { SeqEvent } from "../engine/audio";
-import type { PNote, PVoice } from "../components/Passage";
+import type { PNote, PVoice } from "../components/grid";
 import { SatbChord, VOICES, VoiceName } from "../engine/voiceLeading";
 import { SpelledPitch, midiOf } from "./pitch";
 

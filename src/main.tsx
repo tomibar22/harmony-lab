@@ -1,7 +1,9 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
+import "./styles/fonts.css";
 import "./styles/theme.css";
+import "./styles/home.css";
 
 /* A page left open across a deploy asks for files that are gone. Load the new
    version instead - once, so a file that is really missing cannot loop. */

@@ -1,12 +1,12 @@
 /** A passage written as text, and what sounds in every column of it. No UI here. */
 
 import { LessonExample, readExample } from "../../components/examples";
-import { PVoice, gridOf } from "../../components/Passage";
+import { PVoice, gridOf } from "../../components/grid";
 import type { SeqEvent } from "../../engine/audio";
 import type { VoiceName } from "../../engine/voiceLeading";
 import { passageSeq } from "../../workbook/passage";
 import { SpelledPitch, keyOf, midiOf } from "../../workbook/pitch";
-import type { CellTone } from "../../components/Passage";
+import type { CellTone } from "../../components/grid";
 
 /** Notation as in the lessons of the harmony book (see components/examples):
  *  "h C5 D5~ | q D5+F5+A5 -". The signature is given in sharps. */

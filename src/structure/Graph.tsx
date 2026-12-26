@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import "vexflow"; // brings the music font
 import { cssVar, signatureAlters, useRoom, useThemeVersion } from "../components/engraveBase";
 import { drawDegree, drawNumeral } from "../components/engraveText";
 import { diaOf } from "../workbook/pitch";

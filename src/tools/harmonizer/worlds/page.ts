@@ -1,7 +1,7 @@
 /** A setting of the new languages on paper: the given line in its own rhythm,
  *  and the hands around it, a chord for every place. */
 
-import { PNote, PVoice, gridOf } from "../../../components/Passage";
+import { PNote, PVoice, gridOf } from "../../../components/grid";
 import type { VoiceName } from "../../../engine/voiceLeading";
 import { SpelledPitch, midiOf } from "../../../workbook/pitch";
 import type { Page } from "../page";

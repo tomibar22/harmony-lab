@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { VoiceName } from "../../../engine/voiceLeading";
-import { gridOf } from "../../../components/Passage";
+import { gridOf } from "../../../components/grid";
 import { fnOf } from "../../../twentieth/engine/axis";
 import { spell } from "../../../twentieth/engine/scales";
 import { fourthsOf, mod12, triadOf } from "../../../twentieth/engine/sonority";

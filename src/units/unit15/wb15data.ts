@@ -16,13 +16,13 @@ export const WB15: WorkbookData = {
         {
           kind: "ear", key: ["סי♭", "major"], rhythm: "h h | h h | h h | h h", rn: "I IV vii° iii vi ii V I", sequence: [1, 6],
           lines: { s: "D5 Eb5 C5 D5 Bb4 C5 A4 Bb4", a: "Bb4 Bb4 A4 A4 G4 G4 F4 F4", t: "F4 G4 Eb4 F4 D4 Eb4 C4 D4", b: "Bb2 Eb3 A2 D3 G2 C3 F2 Bb2" },
-          prompt: "שמונה אקורדים.", options: ["[I IV vii° iii vi ii V I]", "[I V6 vi iii6 IV I6 V I]", "[I vi6 ii vii°6 iii ii6 V I]"], answer: 0,
+          prompt: "שמונה אקורדים. איזו תבנית?", options: ["[I IV vii° iii vi ii V I]", "[I V6 vi iii6 IV I6 V I]", "[I vi6 ii vii°6 iii ii6 V I]"], answer: 0,
           why: "הבס קופץ קוורטה למעלה וקווינטה למטה, שוב ושוב: שרשרת קווינטות יורדות שעוברת בכל הסולם.",
         },
         {
           kind: "ear", key: ["לה", "major"], rhythm: "h h | h h | w", rn: "I vi6 ii vii°6 iii", sequence: [1, 4], open: true,
           lines: { s: "A4 C#5 B4 D5 C#5", a: "E4 F#4 F#4 G#4 G#4", t: "C#4 C#4 D4 D4 E4", b: "A2 A2 B2 B2 C#3" },
-          prompt: "וכאן?", options: ["[I IV ii V iii]", "[I V43 I6 IV V]", "[I vi6 ii vii°6 iii]"], answer: 2,
+          prompt: "חמישה אקורדים. איזו תבנית?", options: ["[I IV ii V iii]", "[I V43 I6 IV V]", "[I vi6 ii vii°6 iii]"], answer: 2,
           why: "כל צליל בבס נשמע פעמיים, ומעליו הקווינטה מתחלפת בסקסטה. כך מטפסים בצעדים בלי קווינטות מקבילות.",
         },
         {

@@ -4,7 +4,7 @@
 import { displayLabel } from "../../engine/chords";
 import { readSymbol, showSymbol } from "../../twentieth/engine/symbols";
 import { Key, SpelledPitch, midiOf } from "../../workbook/pitch";
-import type { PNote } from "../../components/Passage";
+import type { PNote } from "../../components/grid";
 import type { Page } from "./page";
 
 const LETTERS = "CDEFGAB";

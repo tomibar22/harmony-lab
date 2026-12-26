@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Accidental, Formatter, GhostNote, Renderer, Stave, StaveNote, Voice, Barline } from "vexflow";
+import { Accidental, Formatter, GhostNote, Renderer, Stave, StaveNote, Voice, Barline } from "../components/vex";
 import { playNote } from "../engine/audio";
 import { SpelledPitch, diaOf, midiOf, pitchFromDia, vexKeyOf } from "./pitch";
 import { PianoKeysButton, usePianoKeys } from "./PianoKeys";

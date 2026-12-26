@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import { BarNote, Barline, Beam, Dot, Formatter, Renderer, Stave, StaveNote, StaveTie, Voice } from "vexflow";
+import { BarNote, Barline, Beam, Dot, Formatter, Renderer, Stave, StaveNote, StaveTie, Voice } from "./vex";
 import { playNote } from "../engine/audio";
 import { addAccidentals, cssVar, elementOf, fitWidth, useRoom, useThemeVersion } from "./engraveBase";
 import { drawDegree, drawFigures, drawNumeral, drawWord } from "./engraveText";

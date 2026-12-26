@@ -1,7 +1,7 @@
 /** From sounding notes to a written page: values cut at the barlines, tied, and
  *  the short last bar closed by the length of the music. */
 
-import { CellTone, Clefs, PNote, PVoice, gridOf } from "../../components/Passage";
+import { CellTone, Clefs, PNote, PVoice, gridOf } from "../../components/grid";
 import { Piece } from "../../counterpoint/engine/piece";
 import { clefsOf, layout } from "../../counterpoint/workbook/pieceLogic";
 import { diaOf, midiOf } from "../../workbook/pitch";

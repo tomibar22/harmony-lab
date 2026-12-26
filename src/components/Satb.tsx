@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Formatter, Renderer, Stave, StaveConnector, StaveNote, Voice } from "vexflow";
+import { Formatter, Renderer, Stave, StaveConnector, StaveNote, Voice } from "./vex";
 import { playNote, SeqEvent } from "../engine/audio";
 import { addAccidentals, cssVar, elementOf, fitWidth, useRoom, useThemeVersion } from "./engraveBase";
 import { drawNumeral } from "./engraveText";

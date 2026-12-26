@@ -2,7 +2,7 @@
  *  hand without roots, triads that hang from the melody, and a melody that draws four
  *  voices after it. Every way gives the page and the sound from the same notes. */
 
-import { PNote, PVoice, gridOf } from "../../../components/Passage";
+import { PNote, PVoice, gridOf } from "../../../components/grid";
 import { SeqEvent } from "../../../engine/audio";
 import { misfit, readSymbol } from "../../../twentieth/engine/symbols";
 import { pile, simple, toneOf } from "../../../jazz/engine/voicings";

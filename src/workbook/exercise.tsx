@@ -1,4 +1,6 @@
-import { ReactNode, useCallback, useEffect, useState } from "react";
+import { ReactNode, useCallback, useContext, useEffect, useState } from "react";
+import { logCount, touch } from "../progress";
+import { WhereContext } from "../where";
 
 /* ---------------- progress (localStorage) ---------------- */
 
@@ -25,7 +27,12 @@ export function useWbProgress(unitId: string) {
         if (arr[item]) return prev;
         arr[item] = true;
         const next = { ...prev, [exId]: arr };
-        localStorage.setItem(storeKey(unitId), JSON.stringify(next));
+        try {
+          localStorage.setItem(storeKey(unitId), JSON.stringify(next));
+        } catch {
+          /* no room: it still counts while the page is open */
+        }
+        queueMicrotask(touch);
         return next;
       });
     },
@@ -64,6 +71,9 @@ export function ExerciseCard({ exId, title, instructions, count, done, open, onT
     return firstOpen === -1 ? 0 : firstOpen;
   });
   const solvedCount = done.filter(Boolean).length;
+  const where = useContext(WhereContext);
+  // the map of the book shows how much of the whole was solved
+  useEffect(() => { if (where) logCount(where.key, exId, count); }, [where, exId, count]);
 
   // when opening a card, land on the first unsolved item
   useEffect(() => {

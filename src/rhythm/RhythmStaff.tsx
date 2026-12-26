@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import { Articulation, Barline, Beam, Dot, Formatter, Modifier, Parenthesis, Renderer, Stave, StaveNote, TickContext, Tuplet, Voice } from "vexflow";
+import { Articulation, Barline, Beam, Dot, Formatter, Modifier, Parenthesis, Renderer, Stave, StaveNote, TickContext, Tuplet, Voice } from "../components/vex";
 import { cssVar, elementOf, useRoom, useThemeVersion } from "../components/engraveBase";
 import { Beat, Layer, ROLE_HE, barOf, countOf, layersOf, unitOf } from "./engine/line";
 import { UNIT_QUARTERS, writeLine } from "./engine/notes";

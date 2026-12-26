@@ -54,7 +54,7 @@ export function LayersView({ music, start, score = true, player: given, extra, l
       {score && <MusicView music={surface} tones={tones} player={player} silent label={label} />}
       <Levels name="שכבה" labels={layerNames(deepest)} at={depth} onPick={(i) => { player.stop(); setDepth(i); }} />
       <Graph music={music} depth={depth} highlight={player.index} onNote={touch} marked={marked} />
-      <p className="tc-about" aria-live="polite">{touched && touched.lv <= depth ? <Rich text={tell(touched)} /> : "הקישו על צליל כדי לשאול מה הוא עושה."}</p>
+      <p className="tc-about" aria-live="polite">{touched && touched.lv <= depth && <Rich text={tell(touched)} />}</p>
       <div className="wb-actions">
         <PlayButton label={depth === deepest ? "השמעה" : "רק השכבה הזאת"} events={seq} bpm={depth === 0 ? bpm * 1.6 : bpm} player={player} />
         {depth < deepest && <button className="play-btn ghost" onClick={() => void player.play(over, bpm)}>הכול, והשכבה בולטת</button>}

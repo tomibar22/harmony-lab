@@ -1,6 +1,6 @@
 /** Figuration exercises: reading, checking, engraving data. No UI. */
 
-import { PVoice, gridOf } from "../components/Passage";
+import { PVoice, gridOf } from "../components/grid";
 import { FigureKind, Surface, checkFiguration, figuresOf } from "../engine/figuration";
 import { rulesFor } from "../engine/tonal";
 import { VOICES, Violation } from "../engine/voiceLeading";

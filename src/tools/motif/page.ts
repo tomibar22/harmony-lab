@@ -1,7 +1,7 @@
 /** The finished piece on paper and in the air: two staves, and a performance that
  *  grows towards the climax and slows down at the end. */
 
-import { PNote, PVoice, gridOf } from "../../components/Passage";
+import { PNote, PVoice, gridOf } from "../../components/grid";
 import { SeqEvent } from "../../engine/audio";
 import { groove } from "../../twentieth/engine/music";
 import { showSymbol } from "../../twentieth/engine/symbols";

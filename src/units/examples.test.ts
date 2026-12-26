@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gridOf } from "../components/Passage";
+import { gridOf } from "../components/grid";
 import { LessonExample, noteAt, readExample, soundingAt, tokens } from "../components/examples";
 import { chroma, mod12, parseProgression } from "../engine/chords";
 import { checkWriting, errorsOf, rulesFor } from "../engine/tonal";

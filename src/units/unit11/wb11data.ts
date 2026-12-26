@@ -16,13 +16,13 @@ export const WB11: WorkbookData = {
         {
           kind: "ear", key: ["רה", "major"], rhythm: "h h | h h | w", rn: "I ii6 Cad64 V I",
           lines: { s: "F#5 E5 D5 C#5 D5", a: "D5 B4 A4 A4 A4", t: "D4 E4 F#4 E4 F#4", b: "D3 G3 A3 A2 D3" },
-          prompt: "חמישה אקורדים.", options: ["[I ii6 V V7 I]", "[I ii6 Cad64 V I]", "[I V43 I6 V I]"], answer: 1,
+          prompt: "חמישה אקורדים. מה שמעתם?", options: ["[I ii6 V V7 I]", "[I ii6 Cad64 V I]", "[I V43 I6 V I]"], answer: 1,
           why: "הבס כבר הגיע אל לה, אבל רה ופה♯ עוד מחזיקים. רק באמצע התיבה הם יורדים ומגלים את V.",
         },
         {
           kind: "ear", key: ["פה", "major"], rhythm: "h h | h h | w", rn: "I IV V V7 I",
           lines: { s: "C5 Bb4 G4 Bb4 A4", a: "A4 F4 E4 E4 F4", t: "C4 D4 C4 C4 C4", b: "F3 Bb3 C4 C3 F3" },
-          prompt: "ועכשיו?", options: ["[I IV Cad64 V I]", "[I IV V V7 I]", "[I ii6 Cad64 V7 I]"], answer: 1,
+          prompt: "חמישה אקורדים. האם V מתעכב?", options: ["[I IV Cad64 V I]", "[I IV V V7 I]", "[I ii6 Cad64 V7 I]"], answer: 1,
           why: "‏V מופיע מיד, נקי, ורק הספטימה מצטרפת אליו. אין עיכוב.",
         },
         {

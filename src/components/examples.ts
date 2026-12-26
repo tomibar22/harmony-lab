@@ -1,7 +1,7 @@
 /** Notated examples for lessons: rhythm, ties and four voices, written as text.
  *  No UI here, so that a test can check every example of every unit. */
 
-import type { CellTone, Clefs, PNote, PVoice } from "./Passage";
+import type { CellTone, Clefs, PNote, PVoice } from "./grid";
 import { VOICES, VoiceName } from "../engine/voiceLeading";
 import { VOICE_STAFF } from "../workbook/passage";
 import { note } from "../workbook/notes";

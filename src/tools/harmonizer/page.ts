@@ -1,7 +1,7 @@
 /** From sounding notes to a written page: notes cut at the barlines and tied,
  *  columns that know their chord, and the figures of the suspensions. */
 
-import { CellTone, PNote, PVoice, gridOf } from "../../components/Passage";
+import { CellTone, PNote, PVoice, gridOf } from "../../components/grid";
 import { VOICES, VoiceName } from "../../engine/voiceLeading";
 import { SpelledPitch, midiOf } from "../../workbook/pitch";
 import { VOICE_STAFF } from "../../workbook/passage";

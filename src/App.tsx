@@ -1,15 +1,15 @@
-import { ReactNode, Suspense, useEffect, useState } from "react";
-import { PARTS, UNITS } from "./units/registry";
-import { CP_PARTS, CP_UNITS } from "./counterpoint/registry";
-import { TC_PARTS, TC_UNITS } from "./twentieth/registry";
-import { BB_PARTS, BB_UNITS } from "./bartok/registry";
-import { JZ_PARTS, JZ_UNITS } from "./jazz/registry";
-import { RH_PARTS, RH_UNITS } from "./rhythm/registry";
-import { ST_PARTS, ST_UNITS } from "./structure/registry";
-import { TOOLS } from "./tools/registry";
-import { FigText } from "./components/ui";
+import { ReactNode, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { keyOfUnit, unitHref } from "./books";
+import { Crash } from "./components/Crash";
+import { BackIcon, MoonIcon, SunIcon } from "./components/icons";
+import { FigText } from "./components/text";
+import { BookPage } from "./home/BookPage";
+import { Home } from "./home/Home";
+import { logUnit, setLast } from "./progress";
+import { APP, Place, placeOf, titleOf } from "./route";
+import { WhereContext } from "./where";
 
-function useHashRoute(): string {
+function useHash(): string {
   const [hash, setHash] = useState(window.location.hash);
   useEffect(() => {
     const on = () => setHash(window.location.hash);
@@ -30,34 +30,63 @@ function useTheme() {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("hl-theme", theme);
   }, [theme]);
-  const cycle = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
-  return { theme, cycle };
+  return { theme, turn: () => setTheme((t) => (t === "dark" ? "light" : "dark")) };
 }
 
-function Toc() {
-  const [items, setItems] = useState<{ id: string; title: string }[]>([]);
+/* ---------------- arriving at a page ---------------- */
+
+/** where every page of this visit was scrolled to, for the way back */
+const scrolls = new Map<string, number>();
+let back = false;
+window.history.scrollRestoration = "manual";
+window.addEventListener("popstate", () => { back = scrolls.has(window.location.hash); });
+document.addEventListener("click", () => { back = false; }, true);
+
+/** Stands beside the page inside Suspense, so it wakes when the page is really there:
+ *  the reader comes to the top, to the section that was asked for, or back to where they were. */
+function Arrived({ hash, first, sec }: { hash: string; first: boolean; sec: string | null }) {
+  useEffect(() => {
+    const target = sec && document.getElementById(sec);
+    const old = back ? scrolls.get(hash) : undefined;
+    back = false;
+    if (target) target.scrollIntoView({ block: "start", behavior: "instant" });
+    else window.scrollTo({ top: old ?? 0, behavior: "instant" });
+    // a screen reader and the Tab key go on from the head of the new page
+    if (!first) {
+      const h1 = document.querySelector<HTMLElement>("h1");
+      h1?.setAttribute("tabindex", "-1");
+      h1?.focus({ preventScroll: true });
+    }
+    const keep = () => scrolls.set(hash, window.scrollY);
+    window.addEventListener("scroll", keep, { passive: true });
+    return () => window.removeEventListener("scroll", keep);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hash]);
+  return null;
+}
+
+/* ---------------- the sections of a lesson ---------------- */
+
+type Sec = { id: string; title: string };
+/** The sections on the page, and the one being read. */
+function useSections(): { items: Sec[]; active: string } {
+  const [items, setItems] = useState<Sec[]>([]);
   const [active, setActive] = useState("");
   useEffect(() => {
     let io: IntersectionObserver | null = null;
     let sig = "";
     const scan = () => {
       const sections = Array.from(document.querySelectorAll<HTMLElement>("section.lesson-section"));
-      const nextSig = sections.map((s) => s.id).join(",");
-      if (nextSig === sig) return;
-      sig = nextSig;
+      const next = sections.map((s) => s.id).join(",");
+      if (next === sig) return;
+      sig = next;
       setItems(sections.map((s) => ({ id: s.id, title: s.dataset.toc ?? s.id })));
       io?.disconnect();
-      io = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
-        },
-        { rootMargin: "-20% 0px -70% 0px" }
-      );
+      io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: "-20% 0px -70% 0px" });
       sections.forEach((s) => io!.observe(s));
     };
     scan();
-    // the unit is lazy-loaded, and hash navigation can swap units under us -
-    // rescan whenever the lesson DOM actually changes (signature-guarded)
+    // a lesson arrives late: look again whenever the page changes
     const mo = new MutationObserver(scan);
     mo.observe(document.body, { childList: true, subtree: true });
     return () => {
@@ -65,18 +94,23 @@ function Toc() {
       io?.disconnect();
     };
   }, []);
+  return { items, active };
+}
+
+function Toc({ items, active }: { items: Sec[]; active: string }) {
   return (
     <nav className="toc" aria-label="תוכן היחידה">
       <div className="toc-title">בתוך היחידה</div>
       {items.map((it) => (
         <a
           key={it.id}
-          href={window.location.hash || "#/"}
+          href={`${window.location.hash.split("?")[0]}?s=${it.id}`}
           onClick={(e) => {
             e.preventDefault();
             document.getElementById(it.id)?.scrollIntoView({ behavior: "smooth" });
           }}
           className={active === it.id ? "active" : ""}
+          aria-current={active === it.id ? "true" : undefined}
         >
           <FigText text={it.title} />
         </a>
@@ -85,265 +119,109 @@ function Toc() {
   );
 }
 
-/** The books of the hub. Each keeps its own list of units and addresses. */
-const BOOKS = {
-  harmony: {
-    href: "#/harmony",
-    unitHref: "#/unit/",
-    title: "הרמוניה והולכת קולות",
-    link: "ספר ההרמוניה",
-    cover: [[34, 1], [34, 3], [34, 5], [84, 2], [84, 4], [84, 7], [134, 0], [134, 4], [134, 6], [184, 1], [184, 3], [184, 8]] as [number, number][],
-    parts: PARTS,
-    units: UNITS,
-    source: "Harmony & Voice Leading",
-    edition: " (מהד׳ 5)",
-    subject: "בהרמוניה",
-  },
-  counterpoint: {
-    href: "#/counterpoint",
-    unitHref: "#/counterpoint/",
-    title: "קונטרפונקט",
-    link: "ספר הקונטרפונקט",
-    cover: [[30, 7], [62, 6], [94, 8], [126, 7], [158, 5], [190, 7], [30, 0], [62, 1], [94, -1], [126, 2], [158, 3], [190, 0]] as [number, number][],
-    parts: CP_PARTS,
-    units: CP_UNITS,
-    source: "Counterpoint in Composition",
-    edition: "",
-    subject: "בקונטרפונקט",
-  },
-  twentieth: {
-    href: "#/twentieth",
-    unitHref: "#/twentieth/",
-    title: "הרמוניה של המאה העשרים",
-    link: "ספר המאה העשרים",
-    cover: [[34, -1], [34, 2], [34, 5], [34, 8], [84, 0], [84, 1], [97, 2], [97, 7], [140, 3], [186, -1], [186, 1], [186, 3], [186, 5], [186, 7]] as [number, number][],
-    parts: TC_PARTS,
-    units: TC_UNITS,
-    source: "Twentieth-Century Harmony",
-    edition: "",
-    subject: "בהרמוניה של המאה העשרים",
-  },
-  bartok: {
-    href: "#/bartok",
-    unitHref: "#/bartok/",
-    title: "השפה של ברטוק",
-    link: "ספר ברטוק",
-    cover: [[32, 4], [70, 3], [70, 5], [110, 1], [110, 7], [150, 3], [150, 5], [188, 4]] as [number, number][],
-    parts: BB_PARTS,
-    units: BB_UNITS,
-    source: "Béla Bartók: An Analysis of His Music",
-    edition: " (Ernő Lendvai)",
-    subject: "בשפה ההרמונית של ברטוק",
-  },
-  jazz: {
-    href: "#/jazz",
-    unitHref: "#/jazz/",
-    title: "ג׳אז בפסנתר",
-    link: "ספר הג׳אז",
-    cover: [[34, -1], [34, 5], [34, 8], [92, 2], [92, 5], [92, 7], [150, -2], [150, 4], [150, 7], [192, 3]] as [number, number][],
-    parts: JZ_PARTS,
-    units: JZ_UNITS,
-    source: "The Jazz Piano Book",
-    edition: " (Mark Levine) ובשיטה של בארי האריס",
-    subject: "בהרמוניה של הג׳אז",
-  },
-  rhythm: {
-    href: "#/rhythm",
-    unitHref: "#/rhythm/",
-    title: "מקצב ומשקל",
-    link: "ספר הקצב",
-    cover: [[24, 4], [58, 4], [93, 4], [138, 4], [161, 4]] as [number, number][],
-    parts: RH_PARTS,
-    units: RH_UNITS,
-    source: "A Rhythmic Vocabulary",
-    edition: " (Dworsky, Sansby), וגם ב־Hearing Rhythm and Meter (Matthew Santa) וב־Polyrhythms (Peter Magadini)",
-    subject: "של מקצב ומשקל",
-  },
-  structure: {
-    href: "#/structure",
-    unitHref: "#/structure/",
-    title: "שמיעה מבנית",
-    link: "ספר השמיעה המבנית",
-    cover: [[36, 6], [110, 5], [184, 4]] as [number, number][],
-    parts: ST_PARTS,
-    units: ST_UNITS,
-    source: "Structural Hearing",
-    edition: " (Felix Salzer)",
-    subject: "של שמיעה מבנית",
-  },
-};
-type Book = (typeof BOOKS)[keyof typeof BOOKS];
-
-function Card({ href, mark, title, blurb, badge }: { href?: string; mark: ReactNode; title: string; blurb: string; badge?: string }) {
-  const body = (
-    <>
-      <div className="u-num">{mark}</div>
-      <h3><FigText text={title} /></h3>
-      <p><FigText text={blurb} /></p>
-      {badge && <span className="badge">{badge}</span>}
-    </>
-  );
-  return href ? (
-    <a className={"unit-card ready"} href={href}>{body}</a>
-  ) : (
-    <div className={"unit-card soon"} aria-disabled>{body}</div>
-  );
-}
-
-/** Note heads on a staff: the only picture on a cover. [x, y] in staff steps. */
-function CoverNotes({ notes }: { notes: [number, number][] }) {
+function LessonPage({ place, children }: { place: Extract<Place, { at: "unit" }>; children: ReactNode }) {
+  const { items, active } = useSections();
+  const key = keyOfUnit(place.book, place.unit);
+  const main = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const sec = items.findIndex((s) => s.id === active);
+    setLast({ href: unitHref(place.book, place.unit), key, workbook: false, ...(sec > 0 && { sec: active, secTitle: items[sec].title }) });
+  }, [key, active, items, place]);
+  // the lesson was read when its last lines come into view
+  useEffect(() => {
+    const end = main.current?.querySelector(".next-unit");
+    if (!end) return;
+    const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && logUnit(key, { read: 1 }));
+    io.observe(end);
+    return () => io.disconnect();
+  }, [key, items]);
   return (
-    <svg className="cover-notes" viewBox="0 0 220 84" aria-hidden>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <line key={i} x1="0" x2="220" y1={18 + i * 12} y2={18 + i * 12} />
-      ))}
-      {notes.map(([x, y], i) => (
-        <ellipse key={i} cx={x} cy={66 - y * 6} rx="7.6" ry="5.4" transform={`rotate(-18 ${x} ${66 - y * 6})`} />
-      ))}
-    </svg>
-  );
-}
-
-function Home() {
-  return (
-    <div className="home hub">
-      <h1>מעבדת הרמוניה</h1>
-      <h2>ספרים</h2>
-      <div className="covers">
-        {Object.entries(BOOKS).map(([id, b]) => (
-          <a key={id} className={`cover cover-${id}`} href={b.href}>
-            <CoverNotes notes={b.cover} />
-            <span className="cover-title">{b.title}</span>
-          </a>
-        ))}
-      </div>
-      <h2>כלים</h2>
-      <div className="covers">
-        {TOOLS.filter((t) => t.ready).map((t) => (
-          <a key={t.id} className="hub-tool" href={`#/tool/${t.id}`}>
-            <span>{t.title}</span>
-            <span aria-hidden>←</span>
-          </a>
-        ))}
-      </div>
+    <div className="lesson-wrap">
+      <Toc items={items} active={active} />
+      <main id="main" ref={main}>{children}</main>
     </div>
   );
 }
 
-/** The learning map of one book. */
-function BookPage({ book }: { book: Book }) {
-  return (
-    <div className="home">
-      <h1>{book.title}</h1>
-      {book.parts.map((part) => (
-        <section key={part.num} className="home-part">
-          <h2 className="part-title"><FigText text={part.title} /></h2>
-          <p className="part-desc"><FigText text={part.desc} /></p>
-          <div className="units-grid">
-            {book.units.filter((u) => u.part === part.num).map((u) => (
-              <Card
-                key={u.id}
-                href={u.ready ? `${book.unitHref}${u.id}` : undefined}
-                mark={u.num}
-                title={u.title}
-                blurb={u.blurb}
-                badge={u.ready ? undefined : "בקרוב"}
-              />
-            ))}
-          </div>
-        </section>
-      ))}
-      <div className="disclaimer">
-        התוכן כאן הוא עיבוד פדגוגי מקורי בעברית של מושגי היסוד {book.subject}, בהשראת סדר ההוראה בספר{" "}
-        <span dir="ltr">{book.source}</span>
-        {book.edition}. לשון הספר אינה מתורגמת ואינה משוכפלת; הדוגמאות המוזיקליות הן יצירות בנחלת הכלל,
-        משורטטות ומנוגנות מחדש, או קטעים מקוריים שנכתבו לשיעור. צליל הפסנתר הוא עיבוד של{" "}
-        <span dir="ltr"><a href="https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html">Salamander Grand Piano</a>, Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></span>.
-      </div>
-    </div>
-  );
+/* ---------------- the page itself ---------------- */
+
+const Wait = ({ text }: { text: string }) => <p className="wait" role="status">{text}</p>;
+
+function Page({ place, arrived }: { place: Place; arrived: ReactNode }) {
+  switch (place.at) {
+    case "home":
+      return <main id="main"><Home />{arrived}</main>;
+    case "book":
+      return <main id="main"><BookPage book={place.book} />{arrived}</main>;
+    case "tool": {
+      const Tool = place.tool.component!;
+      return <main id="main" className="workbook-wrap"><Suspense fallback={<Wait text="טוען את הכלי…" />}><Tool />{arrived}</Suspense></main>;
+    }
+    case "page": {
+      const Its = place.page.component;
+      return <main id="main" className="workbook-wrap"><Suspense fallback={<Wait text="טוען…" />}><Its />{arrived}</Suspense></main>;
+    }
+    case "unit": {
+      if (place.workbook) {
+        const Book = place.unit.workbook!;
+        return <main id="main" className="workbook-wrap"><Suspense fallback={<Wait text="טוען את ספר העבודה…" />}><Book />{arrived}</Suspense></main>;
+      }
+      const Lesson = place.unit.component!;
+      return <LessonPage place={place}><Suspense fallback={<Wait text="טוען את היחידה…" />}><Lesson />{arrived}</Suspense></LessonPage>;
+    }
+    case "nowhere":
+      return (
+        <main id="main" className="lost">
+          <h1>אין כאן דף</h1>
+          <p>הכתובת לא מובילה לשום יחידה או כלי. אולי נפלה בה טעות.</p>
+          <p className="lost-ways">
+            {place.book && <a className="play-btn" href={place.book.href}>{place.book.link}</a>}
+            <a className={"play-btn" + (place.book ? " ghost" : "")} href="#/">לדף הבית</a>
+          </p>
+          {arrived}
+        </main>
+      );
+  }
 }
 
 export default function App() {
-  const route = useHashRoute();
-  const { theme, cycle } = useTheme();
-  const unitMatch = route.match(/^#\/(unit|counterpoint|twentieth|bartok|jazz|rhythm|structure)\/(\d+)(\/workbook)?/);
-  const book: Book | undefined = /^#\/(unit|harmony)\b/.test(route)
-    ? BOOKS.harmony
-    : /^#\/counterpoint\b/.test(route)
-      ? BOOKS.counterpoint
-      : /^#\/twentieth\b/.test(route)
-        ? BOOKS.twentieth
-        : /^#\/bartok\b/.test(route)
-          ? BOOKS.bartok
-          : /^#\/jazz\b/.test(route)
-            ? BOOKS.jazz
-            : /^#\/rhythm\b/.test(route)
-              ? BOOKS.rhythm
-              : /^#\/structure\b/.test(route)
-                ? BOOKS.structure
-                : undefined;
-  // compare numerically so a typed "#/unit/8" matches the zero-padded id "08"
-  const unit = unitMatch
-    ? book?.units.find((u) => Number(u.id) === Number(unitMatch[2]) && u.ready)
-    : undefined;
-  const wantsWorkbook = !!unitMatch?.[3];
-  const UnitComp = wantsWorkbook ? unit?.workbook : unit?.component;
-  const toolMatch = route.match(/^#\/tool\/([\w-]+)/);
-  const tool = toolMatch ? TOOLS.find((t) => t.id === toolMatch[1] && t.ready) : undefined;
-  const ToolComp = tool?.component;
+  const hash = useHash();
+  const { theme, turn } = useTheme();
+  const place = useMemo(() => placeOf(hash), [hash]);
+  const path = hash.split("?")[0];
+  const first = useRef(true);
+  const isFirst = first.current;
+  const unitKey = place.at === "unit" ? keyOfUnit(place.book, place.unit) : null;
 
+  useLayoutEffect(() => { document.title = titleOf(place); }, [place]);
+  useEffect(() => { first.current = false; }, []);
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [route]);
+    if (place.at !== "unit") return;
+    logUnit(unitKey!);
+    if (place.workbook) setLast({ href: `${unitHref(place.book, place.unit)}/workbook`, key: unitKey!, workbook: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [path]);
 
+  const where = useMemo(() => (place.at === "unit" ? { key: unitKey!, href: unitHref(place.book, place.unit), q: place.q } : null), [place, unitKey]);
+  const up = place.at === "unit" ? place.book : null;
   return (
     <div className="shell">
-      <header className="topbar">
-        {(book || tool) && (
-          <a className="brand" href="#/">
-            מעבדת הרמוניה<small>Harmony Lab</small>
-          </a>
-        )}
-        {unit && book && (
-          <a className="book-link" href={book.href}>
-            {book.link}
-          </a>
-        )}
+      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); const m = document.getElementById("main"); m?.setAttribute("tabindex", "-1"); m?.focus(); }}>
+        דילוג לתוכן
+      </a>
+      <header className={"topbar" + (place.at === "home" ? " bare" : "")}>
+        {place.at !== "home" && <a className="brand" href="#/">{APP}</a>}
+        {up && <a className="book-link" href={up.href}><BackIcon />{up.link}</a>}
         <span className="spacer" />
-        <button
-          className="icon-btn"
-          onClick={cycle}
-          title={theme === "dark" ? "מעבר למצב בהיר" : "מעבר למצב כהה"}
-          aria-label="החלפת ערכת נושא"
-        >
-          {theme === "dark" ? "☀️" : "🌙"}
+        <button className="icon-btn" onClick={turn} title={theme === "dark" ? "מצב בהיר" : "מצב כהה"} aria-label={theme === "dark" ? "מעבר למצב בהיר" : "מעבר למצב כהה"}>
+          {theme === "dark" ? <SunIcon /> : <MoonIcon />}
         </button>
       </header>
-      {ToolComp ? (
-        <main className="workbook-wrap">
-          <Suspense fallback={<p style={{ padding: "3rem", color: "var(--ink-soft)" }}>טוען את הכלי…</p>}>
-            <ToolComp />
-          </Suspense>
-        </main>
-      ) : UnitComp && wantsWorkbook ? (
-        <main className="workbook-wrap">
-          <Suspense fallback={<p style={{ padding: "3rem", color: "var(--ink-soft)" }}>טוען את ספר העבודה…</p>}>
-            <UnitComp />
-          </Suspense>
-        </main>
-      ) : UnitComp ? (
-        <div className="lesson-wrap">
-          <Toc key={route} />
-          <main>
-            <Suspense fallback={<p style={{ padding: "3rem", color: "var(--ink-soft)" }}>טוען את היחידה…</p>}>
-              <UnitComp />
-            </Suspense>
-          </main>
-        </div>
-      ) : (
-        <main>{book ? <BookPage book={book} /> : <Home />}</main>
-      )}
+      <Crash at={hash}>
+        <WhereContext.Provider value={where}>
+          <Page key={path} place={place} arrived={<Arrived key={hash} hash={hash} first={isFirst} sec={place.q.get("s")} />} />
+        </WhereContext.Provider>
+      </Crash>
     </div>
   );
 }

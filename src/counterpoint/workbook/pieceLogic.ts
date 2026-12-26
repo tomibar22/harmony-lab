@@ -1,7 +1,7 @@
 /** Exercises in two and three voices: reading and checking. No UI. */
 
-import type { Clefs, PVoice } from "../../components/Passage";
-import { gridOf } from "../../components/Passage";
+import type { Clefs, PVoice } from "../../components/grid";
+import { gridOf } from "../../components/grid";
 import { RuleId } from "../../engine/voiceLeading";
 import { vertical } from "../../engine/counterpoint";
 import { note } from "../../workbook/notes";

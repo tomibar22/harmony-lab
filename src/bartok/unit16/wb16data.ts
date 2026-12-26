@@ -13,7 +13,7 @@ export const BB16: TcWorkbook = {
       instructions: "אקורד שבור, ואז יחד.",
       items: [
         { kind: "ear", prompt: "המשולש שלמטה מז׳ורי או מינורי? הספטימה גדולה בשניהם.", meter: [4, 4], s: "q G4 Bb4 D5 F#5 | w G4+Bb4+D5+F#5", bpm: 92, options: ["מז׳ורי", "מינורי"], answer: 1, is: [{ rule: "kinds", are: ["mM7"], cols: [4] }], why: "סול, סי♭, רה, פה♯: 3, 4, 4." },
-        { kind: "ear", prompt: "ועכשיו?", meter: [4, 4], s: "q E4 G#4 B4 D#5 | w E4+G#4+B4+D#5", bpm: 92, options: ["מז׳ורי", "מינורי"], answer: 0, is: [{ rule: "kinds", are: ["M7"], cols: [4] }], why: "מי, סול♯, סי, רה♯: 4, 3, 4." },
+        { kind: "ear", prompt: "המשולש שלמטה מז׳ורי או מינורי?", meter: [4, 4], s: "q E4 G#4 B4 D#5 | w E4+G#4+B4+D#5", bpm: 92, options: ["מז׳ורי", "מינורי"], answer: 0, is: [{ rule: "kinds", are: ["M7"], cols: [4] }], why: "מי, סול♯, סי, רה♯: 4, 3, 4." },
         { kind: "ear", prompt: "שלושה אקורדים. מה הם?", meter: [4, 4], s: "h Bb3+D4+F#4 A3+C#4+F4 | w Bb3+D4+F#4", bpm: 72, options: ["מז׳וריים", "מוגדלים", "מוקטנים"], answer: 1, is: [{ rule: "kinds", are: ["A", "A", "A"] }], why: "רק טרצות גדולות. אף אחד מהם לא נשמע כמו בית." },
       ],
     },
