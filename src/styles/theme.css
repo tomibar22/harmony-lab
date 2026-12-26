@@ -1168,11 +1168,11 @@ button.rh-cell:hover { border-color: var(--ink-soft); }
 .st-graph { display: block; overflow: visible; }
 .st-graph .st-clef, .st-graph .st-glyph { font-family: "HL Music"; }
 .st-graph g text { user-select: none; }
-.st-line { stroke: var(--notation); stroke-opacity: 0.28; }
-.st-ledger { stroke: var(--notation); stroke-opacity: 0.55; }
-.st-bar { stroke: var(--notation); stroke-opacity: 0.16; }
-.st-bar.solid { stroke-opacity: 0.4; }
-.st-clef { fill: var(--notation); fill-opacity: 0.62; }
+.st-line { stroke: var(--notation); stroke-opacity: 0.5; stroke-width: 0.9; }
+.st-ledger { stroke: var(--notation); stroke-opacity: 0.8; }
+.st-bar { stroke: var(--notation); stroke-opacity: 0.38; }
+.st-bar.solid { stroke-opacity: 0.6; }
+.st-clef { fill: var(--notation); fill-opacity: 0.85; }
 .st-fade { transition: opacity 0.38s var(--ease); }
 .st-note { fill: var(--notation); outline: none; }
 .st-note.deep { fill: var(--accent); }

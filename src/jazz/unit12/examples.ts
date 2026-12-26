@@ -25,7 +25,7 @@ export const EVEN: Example[] = [
 ];
 
 export const MAJOR: Example[] = [
-  { label: "על דו מז׳ור", ...SW, s: "e C5 B4 A4 G#4 G4 F4 E4 D4 | w C4", b: "w C3+E3+A3 | C3+E3+A3", changes: "C6 | .", mark: BEATS, markIn: "s", is: [{ rule: "lands", tones: "1 3 5 6", voices: TOP }], note: "באקורד הבית אין ספטימה קטנה, ולכן חצי הטון עובר למקום אחר: בין 6 ל־5. זכרו את סול♯ הזה, הוא יחזור ביחידה הבאה." },
+  { label: "על דו מז׳ור", ...SW, s: "e C5 B4 A4 Ab4 G4 F4 E4 D4 | w C4", b: "w C3+E3+A3 | C3+E3+A3", changes: "C6 | .", mark: BEATS, markIn: "s", is: [{ rule: "lands", tones: "1 3 5 6", voices: TOP }], note: "באקורד הבית אין ספטימה קטנה, ולכן חצי הטון עובר למקום אחר: בין 6 ל־5. זכרו את לה♭ הזה, הוא יחזור ביחידה הבאה." },
 ];
 
 export const ENTRY: Example[] = [

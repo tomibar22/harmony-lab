@@ -55,7 +55,9 @@ export function Graph({ music, depth, highlight = null, marked, onNote, label = 
 
   /* ---- columns and lines ---- */
   const lead = 36 + signs * 9 + 14;
-  const width = Math.max(room, 280);
+  // on a wide card everything is drawn larger
+  const zoom = room >= 520 ? 1.22 : 1;
+  const width = Math.max(room / zoom, 280);
   const altered = (c: number) => notes.some((n) => n.col === c && n.p.alter !== sig[n.p.letter]);
   // a long numeral reaches to the right, so the column after it stands further
   const wide = (c: number) => 25 + (altered(c) ? 9 : 0) + Math.max(0, ...roots.filter((r) => r.col === cols[cols.indexOf(c) - 1]).map((r) => (r.label.length > 3 ? 7 + (r.label.length - 4) * 3.5 : 0)));
@@ -63,22 +65,24 @@ export function Graph({ music, depth, highlight = null, marked, onNote, label = 
   const long = cols.reduce((a, c) => a + wide(c), 0) > width - lead - 10;
   const there = (c: number) => notes.some((n) => n.col === c && n.lv <= depth) || roots.some((r) => r.col === c && r.lv <= depth);
   const need = cols.map((c) => (long && !there(c) ? 2.5 : wide(c)));
-  const total = need.reduce((a, b) => a + b, 0);
-  const lines = Math.max(1, Math.ceil(total / (width - lead - 10)));
-  // a new line begins at a barline when one is near
+  // few lines, evenly filled, each opening at a barline when one is near and none of them empty
   const starts = new Set<number>([cols[0]]);
   if (read.bars) { let t = 0; for (const b of read.bars) { const c = read.onsets.findIndex((o) => Math.abs(o - t) < 1e-6); if (c >= 0) starts.add(c); t += b; } }
-  const cuts = [0];
-  for (let l = 1; l < lines; l++) {
-    const goal = (cols.length * l) / lines;
-    const room = width - lead - 10;
-    const fits = (k: number) => { const from = cuts[cuts.length - 1]; return k > from && need.slice(from, k).reduce((a, b) => a + b, 0) <= room; };
-    const near = cols.map((_, k) => k).filter((k) => k > 0 && fits(k)).sort((p, q) => Math.abs(p - goal) - (starts.has(cols[p]) ? cols.length / lines / 2.2 : 0) - (Math.abs(q - goal) - (starts.has(cols[q]) ? cols.length / lines / 2.2 : 0)));
-    cuts.push(near[0] ?? Math.round(goal));
+  const space = width - lead - 10;
+  const best: { cost: number; from: number }[] = [{ cost: 0, from: 0 }];
+  for (let to = 1; to <= cols.length; to++) {
+    best[to] = { cost: Infinity, from: to - 1 };
+    let sum = 0;
+    for (let from = to - 1; from >= 0; from--) {
+      sum += need[from];
+      if (sum > space && from < to - 1) break;
+      const slack = Math.max(0, 1 - sum / space);
+      const cost = best[from].cost + 1 + slack * slack * (to === cols.length ? 0.6 : 1) + (starts.has(cols[from]) ? 0 : 0.3) + (cols.slice(from, to).some(there) ? 0 : 5);
+      if (cost < best[to].cost) best[to] = { cost, from };
+    }
   }
-  // whatever did not fit moves on to one more line
-  for (;;) { const from = cuts[cuts.length - 1]; let k = from; let w = 0; while (k < cols.length && w + need[k] <= width - lead - 6) w += need[k++]; if (k >= cols.length || k === from) break; cuts.push(k); }
-  cuts.push(cols.length);
+  const cuts = [cols.length];
+  while (cuts[0] > 0) cuts.unshift(best[cuts[0]].from);
   const place = new Map<number, { x: number; line: number }>();
   const ends: number[] = [];
   cuts.slice(0, -1).forEach((from, l) => {
@@ -181,7 +185,7 @@ export function Graph({ music, depth, highlight = null, marked, onNote, label = 
     const marks = roots.filter((r) => place.get(r.col)!.line === l && r.lv <= deepest);
     const shown = roots.filter((r) => r.lv <= depth);
     return (
-      <svg key={l} viewBox={`0 0 ${width} ${H}`} width={width} height={H} className="st-graph" role="group" aria-label={label}>
+      <svg key={l} viewBox={`${cuts.length === 2 ? -Math.max(0, width - right) / 2 : 0} 0 ${width} ${H}`} width={width * zoom} height={H * zoom} className="st-graph" role="group" aria-label={label}>
         {staves.map((b, s) => [0, 1, 2, 3, 4].map((i) => <line key={`${s}${i}`} x1="0" x2={right} y1={b - i * SP} y2={b - i * SP} className="st-line" />))}
         {both && <line x1="0.5" x2="0.5" y1={treble - 4 * SP} y2={bass} className="st-bar solid" />}
         <text x="5" y={treble - SP} fontSize={FONT} className="st-clef">{G.treble}</text>
@@ -221,8 +225,9 @@ export function Graph({ music, depth, highlight = null, marked, onNote, label = 
           const next = shown[i + 1];
           const [p, q] = [place.get(r.col)!, next && place.get(next.col)!];
           if (!next || p.line > l || q.line < l) return null;
-          const x1 = p.line < l ? lead - 18 : p.x + 12 + r.label.length * 4;
-          const x2 = q.line > l ? width - 4 : q.x - 12;
+          const half = (s: string) => (s.replace(/[^IViv]/g, "").length * 6.4 + (/\d/.test(s) ? 7 : 0) + (/[°ø+]/.test(s) ? 5 : 0)) / 2 + 7;
+          const x1 = p.line < l ? lead - 18 : p.x + 4 + half(r.label);
+          const x2 = q.line > l ? width - 4 : q.x + 4 - half(next.label);
           return x2 - x1 > 14 ? <line key={`e${r.col}`} x1={x1} x2={x2} y1={romanY - 4} y2={romanY - 4} className="st-hold" /> : null;
         })}
       </svg>

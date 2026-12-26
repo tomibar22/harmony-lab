@@ -11,5 +11,5 @@ export const FIGS: BeatExample[] = [
   { label: "עם קדמה", play: "x... xx.. .xx. ...x", bpm: 80, ways: ["grid", "ring", "staff"], note: "לפני כל קבוצה נכנסת הקשה מכינה. *השלד עדיין 5-5-6*, ועכשיו הוא מתגלגל." },
 ];
 export const CHORDS: Example[] = [
-  { label: "אקורדים", meter: [4, 4], s: "e E4+G4+C5 - s - e. E4+G4+C5 e - E4+G4+C5 q - | e E4+A4+C5 - s - e. E4+A4+C5 e - E4+A4+C5 q - | e F4+A4+C5 - s - e. F4+A4+C5 e - F4+A4+C5 q - | e D4+G4+B4 - s - e. D4+G4+B4 e - D4+G4+B4 q - | w E4+G4+C5", b: "q C3 G3 C3 G3 | A2 E3 A2 E3 | F2 C3 F2 C3 | G2 D3 G2 D3 | w C3", bpm: 92, note: "ארבעה אקורדים רגילים לגמרי. הבס על כל פעמה, והיד הימנית *שלוש פעמים בתיבה*. זה כל ההבדל בין תרגיל לגרוב." },
+  { label: "אקורדים", meter: [4, 4], s: "q E4+G4+C5 s - e. E4+G4+C5 e - E4+G4+C5 q - | q E4+A4+C5 s - e. E4+A4+C5 e - E4+A4+C5 q - | q F4+A4+C5 s - e. F4+A4+C5 e - F4+A4+C5 q - | q D4+G4+B4 s - e. D4+G4+B4 e - D4+G4+B4 q - | w E4+G4+C5", b: "q C3 G3 C3 G3 | A2 E3 A2 E3 | F2 C3 F2 C3 | G2 D3 G2 D3 | w C3", bpm: 92, note: "ארבעה אקורדים רגילים לגמרי. הבס על כל פעמה, והיד הימנית *שלוש פעמים בתיבה*. זה כל ההבדל בין תרגיל לגרוב." },
 ];

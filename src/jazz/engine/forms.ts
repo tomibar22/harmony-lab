@@ -177,7 +177,7 @@ export const FIVE: { he: string; say: string; music: Music }[] = [
     he: "אקורדי בלוק", say: "כל צליל של המנגינה מביא איתו שלושה קולות. הידיים שרות יחד.",
     music: {
       meter: [4, 4], bpm: 92,
-      s: "q C4+D4+F4+A4 D4+F4+A4+C5 h F4+A4+C5+E5 | h. F4+A4+B4+D5 q D4+F4+A4+B4 | q A3+C4+E4+G4 D4+E4+G4+B4 h E4+G4+B4+D5 | h. E4+G4+B4+C#5 q C#4+E4+G4+A4 | q A3+C4+D4+F4 C4+D4+F4+A4 h D4+F4+A4+C5 | q D4+F4+A4+B4 F4+A4+B4+D5 A4+B4+D5+F5 G4+Bb4+C#5+E5 | h F4+G#4+B4+D5 E4+G4+A4+C5 | w A3+C4+E4+G4",
+      s: "q C4+D4+F4+A4 D4+F4+A4+C5 h F4+A4+C5+E5 | h. F4+A4+B4+D5 q D4+F4+A4+B4 | q A3+C4+E4+G4 D4+E4+G4+B4 h E4+G4+B4+D5 | h. E4+G4+B4+C#5 q C#4+E4+G4+A4 | q A3+C4+D4+F4 C4+D4+F4+A4 h D4+F4+A4+C5 | q D4+F4+A4+B4 F4+A4+B4+D5 A4+B4+D5+F5 G4+Bb4+C#5+E5 | h F4+Ab4+B4+D5 E4+G4+A4+C5 | w A3+C4+E4+G4",
       b: "w D3 | G2 | C3 | A2 | D3 | G2 | C3 | C3", changes: FIVE_CHANGES,
     },
   },

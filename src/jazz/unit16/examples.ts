@@ -23,6 +23,6 @@ export const STRIDE: Example[] = [
 ];
 
 export const ROOM: Example[] = [
-  { label: "צפוף", ...SW, sig: -3, s: "e - D4 F4 Ab4 G4 F4 Eb4 C4 | D4 F4 Ab4 G4 h F4 | w G4", b: "w F3+Ab3+C4+Eb4 | F3+Ab3+D4+G4 | G3+Bb3+D4+F4", clefs: ["treble", "treble"], changes: "Fm7 | Bb13 | Ebmaj9", breaks: "clear", is: [{ rule: "clear", min: 1 }], note: "הקו נמוך, ויד שמאל יושבת בדיוק עליו. שתי הידיים מתחרות על אותם קלידים." },
+  { label: "צפוף", ...SW, sig: -3, s: "e - D4 F4 Ab4 G4 F4 Eb4 C4 | D4 F4 Ab4 G4 h F4 | w G4", b: "w F3+Ab3+C4+Eb4 | F3+Ab3+D4+G4 | G3+Bb3+D4+F4", changes: "Fm7 | Bb13 | Ebmaj9", breaks: "clear", is: [{ rule: "clear", min: 1 }], note: "הקו נמוך, ויד שמאל יושבת בדיוק עליו. שתי הידיים מתחרות על אותם קלידים." },
   { label: "עם מקום", ...SW, sig: -3, s: "e - D4 F4 Ab4 G4 F4 Eb4 C4 | D4 F4 Ab4 G4 h F4 | w G4", b: "w F2+Eb3 | Bb2+D3 | Eb2+D3", changes: "Fm7 | Bb7 | Ebmaj7", is: [{ rule: "clear", min: 1 }, ...SHELL], note: "אותו קו, עם shells. כשהמנגינה יורדת, יד שמאל עוברת לשני צלילים ויורדת גם היא." },
 ];

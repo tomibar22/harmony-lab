@@ -55,7 +55,7 @@ export const JZ15: TcWorkbook = {
       instructions: "הקישו על אקורד שלא עושה מה שכולם עושים, או קבעו שהכול תקין.",
       items: [
         { kind: "hunt", key: "דו מינור", prompt: "Cm6 ו־B°7, צפוף.", want: [{ rule: "fits", to: "Cm6 Bdim7 Cm6 Bdim7 Cm6", voices: TOP }], plant: "fits", ...C, sig: -3, s: "q Eb4+G4+A4+C5 D4+G4+Ab4+B4 C4+Eb4+G4+A4 B3+D4+F4+Ab4 | w A3+C4+Eb4+G4", b: "w C3 | C3", fix: { s: "q Eb4+G4+A4+C5 D4+F4+Ab4+B4 C4+Eb4+G4+A4 B3+D4+F4+Ab4 | w A3+C4+Eb4+G4", b: "w C3 | C3" }, why: "באקורד של סי צריך פה, ולא סול." },
-        { kind: "hunt", key: "מי♭ מז׳ור", prompt: "כל האקורדים ב־drop 2.", want: [{ rule: "drop", how: "drop2" }], plant: "drop", ...C, sig: -3, s: "q G4+Bb4+Eb5 F4+Ab4+D5 Eb4+G4+C5 D4+F4+B4 | w C4+Eb4+Bb4", b: "q C4 B3 Bb3 G#4 | w G3", fix: { s: "q G4+Bb4+Eb5 F4+Ab4+D5 Eb4+G4+C5 D4+F4+B4 | w C4+Eb4+Bb4", b: "q C4 B3 Bb3 G#3 | w G3" }, why: "סול♯ נשאר למעלה, במקום לרדת ליד שמאל." },
+        { kind: "hunt", key: "מי♭ מז׳ור", prompt: "כל האקורדים ב־drop 2.", want: [{ rule: "drop", how: "drop2" }], plant: "drop", ...C, sig: -3, s: "q G4+Bb4+Eb5 F4+Ab4+D5 Eb4+G4+C5 D4+F4+B4 | w C4+Eb4+Bb4", b: "q C4 B3 Bb3 Ab4 | w G3", fix: { s: "q G4+Bb4+Eb5 F4+Ab4+D5 Eb4+G4+C5 D4+F4+B4 | w C4+Eb4+Bb4", b: "q C4 B3 Bb3 Ab3 | w G3" }, why: "לה♭ נשאר למעלה, במקום לרדת ליד שמאל." },
         { kind: "hunt", key: "רה מז׳ור", prompt: "D6 ו־C♯°7, צפוף.", want: [{ rule: "drop", how: "close", voices: TOP }, { rule: "fits", to: "D6 C#dim7 D6 C#dim7 D6", voices: TOP }], plant: null, ...C, sig: 2, s: "q F#4+A4+B4+D5 E4+G4+Bb4+C#5 D4+F#4+A4+B4 E4+G4+Bb4+C#5 | w F#4+A4+B4+D5", b: "w D3 | D3", why: "שני אקורדים, וגוש אחד." },
       ],
     },

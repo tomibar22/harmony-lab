@@ -36,6 +36,8 @@ export type Layered = Music & {
   ends?: "open" | "free";
   /** columns before which the skeleton is cut and begins again */
   cut?: number[];
+  /** from column to column the bass stands still under chords that are not built on it */
+  pedal?: [number, number];
   /** two voices trade their notes between these columns */
   cross?: [number, number][];
   /** the same figure in several places: notes of one voice, by their numbers */
@@ -278,6 +280,7 @@ export function quarrels(x: Layered): string[] {
       const cell = r.voices[i].notes[k];
       if (!cell?.p) return;
       const here = [cell.p, ...(cell.more ?? [])];
+      if (v === "b" && x.pedal && root.col >= x.pedal[0] && root.col <= x.pedal[1]) return;
       if (v === "b") { const low = here.reduce((p, q) => (midiOf(q) < midiOf(p) ? q : p)); if (pc(low) !== pc(bassTone(spec))) out.push(`${root.label} at ${root.col}: bass is ${noteText(low)}`); }
       for (const p of here) {
         if (tones.has(pc(p))) continue;
