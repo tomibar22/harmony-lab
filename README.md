@@ -7,6 +7,7 @@
 (`src/counterpoint`, ‏[תוכנית](docs/counterpoint-plan.md)), הרמוניה של המאה העשרים
 (`src/twentieth`, ‏[תוכנית](docs/twentieth-plan.md)) והשפה של ברטוק
 (`src/bartok`, ‏[תוכנית](docs/bartok-plan.md)).
+ספר חמישי, ג'אז, מתוכנן ועוד לא נבנה (‏[תוכנית](docs/jazz-plan.md)).
 
 לצד הספרים יש כלי עבודה (`src/tools`): סדנת ההרמוניזציה ([תיעוד](docs/harmonizer.md)),
 סדנת הקונטרפונקט ([תיעוד](docs/counterpoint-tool.md)) וסדנת המוטיב ([תיעוד](docs/motif.md)).
