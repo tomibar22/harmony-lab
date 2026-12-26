@@ -229,3 +229,57 @@
 .trail .done .trail-dot { background: var(--stable-soft); border-color: var(--stable); color: var(--stable); }
 .trail .now .trail-dot { background: var(--lead); border-color: var(--lead); color: var(--paper); }
 .sources .sources-move { margin-bottom: 1rem; font-size: 0.95rem; }
+
+/* ---------- the end of a lesson: elsewhere in the lab, and out in the world ---------- */
+.after { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.6rem 2.5rem; margin-top: 3rem; padding-top: 1.8rem; border-top: 1px solid var(--line); }
+.tool-wrap + .after { max-width: calc(860px - 3rem); margin: 0 auto 4rem; }
+.after h2 { margin: 0 0 0.4rem; font: 700 0.85rem/1.4 var(--font-body); letter-spacing: 0.04em; color: var(--gold-ink); }
+.after ul { list-style: none; margin: 0; padding: 0; }
+.after li + li { border-top: 1px solid var(--line); }
+.after a { display: flex; gap: 0.75rem; padding: 0.65rem 0; color: var(--ink); text-decoration: none; }
+.after a .icon { flex: none; width: 1.3rem; height: 1.3rem; margin-top: 0.15rem; color: var(--gold-ink); }
+.after a > span { display: grid; gap: 0.1rem; min-width: 0; }
+.after b { font-weight: 600; }
+.after a > span > span { font-size: 0.9rem; color: var(--ink-soft); }
+.after a:hover b { color: var(--lead); }
+.after-print { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 0.45rem; }
+
+/* ---------- on paper ---------- */
+@media print {
+  :root, :root[data-theme="dark"] {
+    --paper: #fff; --paper-deep: #f3f3f1; --card: #fff; --ink: #000; --ink-soft: #3d3d3d; --line: #c9c9c9; --notation: #000;
+    --accent: #94434a; --accent-soft: #94434a1c; --stable: #2c7063; --stable-soft: #2c70631c; --gold: #a3834c; --gold-soft: #a3834c26; --gold-ink: #6f5a37; --lead: #4d6783;
+  }
+  @page { margin: 16mm 14mm; }
+  html { font-size: 11.5pt; }
+  body { background: #fff; }
+  .topbar, .toc, .skip, .after, .next-unit, .wb-cta, .wb-back, .wb-share, .wb-nav, .wb-dots, .play-row, .play-btn, .play-opt, .wb-quiet, .tabs, .cp-tabs, .cp-levels, .wb-chips, .drill, .tip, .pe-bar, .wb-actions { display: none !important; }
+  .lesson-section:has(.drill):not(:has(.passage, .score)) { display: none; }
+  /* the notes take their colour when they are drawn: on paper those of the dark page turn black */
+  [data-theme="dark"] :is(.passage, .score, .st-graph) svg { filter: brightness(0); }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .lesson-wrap { display: block; max-width: none; padding: 0; margin: 0; }
+  .workbook-wrap, .tool-wrap { max-width: none; padding: 0; }
+  .widget, .callout, .review-chip { box-shadow: none; break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+
+/* ---------- search and the glossary ---------- */
+.find { display: flex; align-items: center; gap: 0.7rem; margin: 1.2rem 0 1.6rem; padding: 0.2rem 1rem; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); }
+.find:focus-within { border-color: var(--lead); }
+.find .icon { flex: none; width: 1.3rem; height: 1.3rem; color: var(--ink-soft); }
+.find input { flex: 1; min-width: 0; padding: 0.7rem 0; border: none; outline: none; background: none; color: var(--ink); font: 1.1rem var(--font-body); }
+.words h2 { margin: 1.8rem 0 0.2rem; font: 700 0.9rem/1.4 var(--font-body); color: var(--gold-ink); }
+.words .review-list { margin-top: 0.4rem; }
+.letters { display: flex; flex-wrap: wrap; gap: 0.15rem; margin: 0 -0.3rem; }
+.letters button { min-width: 2.3rem; height: 2.3rem; border: none; border-radius: 8px; background: none; color: var(--lead); font: 500 1.15rem var(--font-display); cursor: pointer; }
+.letters button:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.letter { scroll-margin-top: 4.5rem; }
+.words .letter h2 { font: 500 1.7rem/1.2 var(--font-display); }
+.word-list { list-style: none; margin: 0.4rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+.word { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+.word p { margin: 0.15rem 0 0.3rem; max-width: 62ch; }
+.word-en { margin-inline-start: 0.35rem; font-size: 0.88rem; color: var(--ink-soft); }
+.word-at { display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; font-size: 0.86rem; }
+.word-at a { color: var(--lead); }

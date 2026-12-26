@@ -1,9 +1,10 @@
 import { ReactNode, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { keyOfUnit, unitHref } from "./books";
 import { Crash } from "./components/Crash";
-import { BackIcon, MoonIcon, SunIcon } from "./components/icons";
+import { BackIcon, MoonIcon, SearchIcon, SunIcon } from "./components/icons";
 import { FigText } from "./components/text";
 import { BookPage } from "./home/BookPage";
+import { After } from "./home/After";
 import { Home } from "./home/Home";
 import { logUnit, setLast } from "./progress";
 import { APP, Place, placeOf, titleOf } from "./route";
@@ -153,7 +154,7 @@ function LessonPage({ place, children }: { place: Extract<Place, { at: "unit" }>
   return (
     <div className="lesson-wrap">
       <Toc items={items} active={active} />
-      <main id="main" ref={main}>{children}</main>
+      <main id="main" ref={main}>{children}{items.length > 0 && <After of={key} lesson />}</main>
     </div>
   );
 }
@@ -170,7 +171,7 @@ function Page({ place, arrived }: { place: Place; arrived: ReactNode }) {
       return <main id="main"><BookPage book={place.book} />{arrived}</main>;
     case "tool": {
       const Tool = place.tool.component!;
-      return <main id="main" className="workbook-wrap"><Suspense fallback={<Wait text="טוען את הכלי…" />}><Tool />{arrived}</Suspense></main>;
+      return <main id="main" className="workbook-wrap"><Suspense fallback={<Wait text="טוען את הכלי…" />}><Tool /><After of={`tool:${place.tool.id}`} />{arrived}</Suspense></main>;
     }
     case "page": {
       const Its = place.page.component;
@@ -228,6 +229,7 @@ export default function App() {
         {place.at !== "home" && <a className="brand" href="#/">{APP}</a>}
         {up && <a className="book-link" href={up.href}><BackIcon />{up.link}</a>}
         <span className="spacer" />
+        <a className="icon-btn" href="#/words" aria-label="חיפוש ומילון" title="חיפוש ומילון"><SearchIcon /></a>
         <button className="icon-btn" onClick={turn} title={theme === "dark" ? "מצב בהיר" : "מצב כהה"} aria-label={theme === "dark" ? "מעבר למצב בהיר" : "מעבר למצב כהה"}>
           {theme === "dark" ? <SunIcon /> : <MoonIcon />}
         </button>
