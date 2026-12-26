@@ -51,8 +51,8 @@ export const RH_UNITS: RhUnitMeta[] = [
   },
   {
     id: "05", num: 5, part: 1, ready: true,
-    title: "להאריך משפט",
-    blurb: "חמש דרכים למתוח ארבע תיבות לחמש, לשש ולשבע.",
+    title: "משפטים שמתארכים",
+    blurb: "איך ארבע תיבות נמתחות לחמש, לשש ולשבע.",
     component: lazy(() => import("./unit05/Unit05").then((m) => ({ default: m.Unit05 }))),
     workbook: lazy(() => import("./unit05/Workbook05").then((m) => ({ default: m.Workbook05 }))),
   },
