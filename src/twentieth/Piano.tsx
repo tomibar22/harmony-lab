@@ -10,12 +10,12 @@ export function Piano({ from, to, tones, names, onKey, say, label }: { from: num
   const w = 100 / whites.length;
   const key = (m: number) => {
     const black = !WHITE.has(mod12(m));
-    const x = black ? (whites.indexOf(m - 1) + 1) * w - w * 0.3 : whites.indexOf(m) * w;
+    const x = black ? (whites.indexOf(m - 1) + 1) * w - w * 0.33 : whites.indexOf(m) * w;
     return (
       <button
         key={m}
         className={`tc-key-${black ? "b" : "w"}${tones[m] ? ` ${tones[m]}` : ""}`}
-        style={{ left: `${x}%`, width: `${black ? w * 0.6 : w}%` }}
+        style={{ left: `${x}%`, width: `${black ? w * 0.66 : w}%` }}
         aria-pressed={tones[m] === "on" || tones[m] === "given"}
         aria-label={say(m)}
         data-midi={m}
@@ -27,7 +27,7 @@ export function Piano({ from, to, tones, names, onKey, say, label }: { from: num
   };
   return (
     <div className="tc-piano-room" dir="ltr">
-      <div className="tc-piano" style={{ minWidth: `${whites.length * 1.65}rem`, maxWidth: `${whites.length * 2.7}rem` }} role="group" aria-label={label}>
+      <div className="tc-piano" style={{ minWidth: `${whites.length * 2.2}rem`, maxWidth: `${whites.length * 2.7}rem` }} role="group" aria-label={label}>
         {whites.map(key)}
         {all.filter((m) => !WHITE.has(mod12(m))).map(key)}
       </div>

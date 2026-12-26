@@ -687,7 +687,7 @@ function LineEditor({ entry, musicKey, remarks, jump, player, onChange, onClear 
         label={`קו ה${VOICE_HE[given]}`}
       />
       <div className="hz-row hz-foot">
-        <span className="hz-note">לחצו על החמשה כדי לכתוב, או הקלידו שמות צלילים (C, D, E…). אחרי כל צליל נפתח מקום לבא אחריו.</span>
+        <span className="hz-note">לחצו על החמשה כדי לכתוב, או הקלידו שמות צלילים (<bdi dir="ltr">C, D, E…</bdi>). אחרי כל צליל נפתח מקום לבא אחריו.</span>
         <button className="wb-chip" onClick={onClear}>
           קו חדש
         </button>

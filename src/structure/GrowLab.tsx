@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { CellTone } from "../components/Passage";
-import { PlayButton, usePlayer } from "../components/ui";
+import { PlayRow, usePlayer } from "../components/ui";
 import { MusicView, bpmOf } from "../twentieth/View";
 import { readMusic, seqOf } from "../twentieth/engine/music";
 import { Rich } from "../workbook/Rich";
@@ -40,7 +40,7 @@ export function Grower({ seed, tune, onChange, picture = true }: { seed: Seed; t
       </div>
       {picture && <Graph music={music} depth={depthOf(music)} highlight={player.index} />}
       <div className="wb-actions">
-        <PlayButton label="השמעה" events={seqOf(surface)} bpm={bpmOf(seed)} player={player} />
+        <PlayRow label="השמעה" events={seqOf(surface)} bpm={bpmOf(seed)} player={player} />
         <button className="play-btn ghost" onClick={() => void player.play(layerSeq(music, 0), bpmOf(seed))}>רק השלד</button>
         <button className="wb-quiet" onClick={surprise}>הפתיעו אותי</button>
         {past.length > 0 && <button className="wb-quiet" onClick={() => { onChange(past[past.length - 1]); setPast(past.slice(0, -1)); }}>צעד אחורה</button>}

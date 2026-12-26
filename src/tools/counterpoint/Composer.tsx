@@ -311,7 +311,7 @@ export function Composer() {
 
         <LineEditor key={stamp} entry={entry} low={taste.place === taste.n - 1} musicKey={key} player={player} onChange={(c) => change({ cells: c })} />
         <div className="hz-row hz-foot">
-          <span className="hz-note">לחצו על החמשה כדי לכתוב, או הקלידו C, D, E…</span>
+          <span className="hz-note">לחצו על החמשה כדי לכתוב, או הקלידו <bdi dir="ltr">C, D, E…</bdi></span>
           <span className="hz-row">
             <label className="wb-chip ct-file">
               פתיחת MusicXML

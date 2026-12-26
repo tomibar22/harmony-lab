@@ -15,6 +15,7 @@ export const SunIcon = () => (
 );
 export const MoonIcon = () => <Icon><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" /></Icon>;
 export const PlayIcon = () => <Icon fill><path d="M7.5 4.9v14.2c0 .8.9 1.3 1.6.9l11.2-7.1c.6-.4.6-1.4 0-1.8L9.1 4c-.7-.4-1.6.1-1.6.9Z" /></Icon>;
+export const LoopIcon = () => <Icon><path d="M17 3.6 20 6.6l-3 3M20 6.6H8.2A4.2 4.2 0 0 0 4 10.8v1.4M7 20.4l-3-3 3-3M4 17.4h11.8a4.2 4.2 0 0 0 4.2-4.2v-1.4" /></Icon>;
 export const StopIcon = () => <Icon fill><rect x="6" y="6" width="12" height="12" rx="1.6" /></Icon>;
 export const SearchIcon = () => <Icon><circle cx="10.8" cy="10.8" r="6.3" /><line x1="15.6" y1="15.6" x2="20.5" y2="20.5" /></Icon>;
 /** onward, which in Hebrew is to the left */

@@ -1,7 +1,7 @@
 import { ReactNode, createContext, useContext, useMemo, useState } from "react";
 import { CellTone, Passage } from "../components/Passage";
 import { tokens } from "../components/examples";
-import { PlayButton, Player, usePlayer } from "../components/ui";
+import { PlayButton, PlayRow, Player, usePlayer } from "../components/ui";
 import { playNote } from "../engine/audio";
 import { Rich } from "../workbook/Rich";
 import { SpelledPitch, midiOf, nameHeOf } from "../workbook/pitch";
@@ -33,6 +33,7 @@ export function MusicView({
   about,
   curve,
   extra,
+  paced,
   label = "קטע מוזיקלי",
   play = "השמעה",
 }: {
@@ -49,6 +50,8 @@ export function MusicView({
   about?: boolean;
   curve?: boolean;
   extra?: ReactNode;
+  /** the speed and the loop beside the play button */
+  paced?: boolean;
   label?: string;
   play?: string;
 }) {
@@ -114,7 +117,8 @@ export function MusicView({
       )}
       {(!silent || extra) && (
         <div className="wb-actions">
-          {!silent && <PlayButton ghost={!!onTap} label={play} events={seq} bpm={bpmOf(music)} player={player} />}
+          {!silent && paced && <PlayRow ghost={!!onTap} label={play} events={seq} bpm={bpmOf(music)} player={player} />}
+          {!silent && !paced && <PlayButton ghost={!!onTap} label={play} events={seq} bpm={bpmOf(music)} player={player} />}
           {extra}
         </div>
       )}

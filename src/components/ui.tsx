@@ -1,6 +1,7 @@
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { SeqEvent, useSequencePlayer } from "../engine/audio";
-import { PlayIcon, StopIcon } from "./icons";
+import { RATES, paceNow, setPace, usePace } from "../engine/pace";
+import { LoopIcon, PlayIcon, StopIcon } from "./icons";
 import { FigText, bidi } from "./text";
 
 export { Deg, Fig, FigText, Rn, bidi } from "./text";
@@ -29,6 +30,31 @@ export function PlayButton({
       {player.playing ? <StopIcon /> : <PlayIcon />}
       {player.playing ? "עצרו" : label}
     </button>
+  );
+}
+
+/** The play button of an example, with two small companions: slower, and round and round. */
+export function PlayRow({ label, events, bpm = 100, player, ghost }: { label: ReactNode; events: SeqEvent[]; bpm?: number; player: Player; ghost?: boolean }) {
+  const { rate, loop } = usePace();
+  const start = () => void player.play(events, bpm * paceNow().rate, () => paceNow().loop);
+  return (
+    <span className="play-row">
+      <button className={`play-btn${ghost ? " ghost" : ""}${player.playing ? " playing" : ""}`} onClick={() => (player.playing ? player.stop() : start())}>
+        {player.playing ? <StopIcon /> : <PlayIcon />}
+        {player.playing ? "עצרו" : label}
+      </button>
+      <button
+        className={"play-opt" + (rate < 1 ? " on" : "")}
+        aria-label={`מהירות ${Math.round(rate * 100)} אחוז`}
+        title="מהירות"
+        onClick={() => { setPace({ rate: RATES[(RATES.indexOf(rate) + 1) % RATES.length] }); if (player.playing) start(); }}
+      >
+        <span dir="ltr">{Math.round(rate * 100)}%</span>
+      </button>
+      <button className={"play-opt" + (loop ? " on" : "")} aria-pressed={loop} aria-label="שוב ושוב" title="שוב ושוב" onClick={() => setPace({ loop: !loop })}>
+        <LoopIcon />
+      </button>
+    </span>
   );
 }
 

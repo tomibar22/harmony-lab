@@ -35,10 +35,15 @@ export function Examples({ title, items, curve, about = true }: { title: string;
     const r = readMusic(e);
     return e.mark ? r.voices.map((v, vi) => v.notes.map((_, i): CellTone | null => (e.mark!.includes(r.cols[vi][i]) && (!e.markIn || r.names[vi] === e.markIn) ? (e.breaks ? "bad" : "ok") : null))) : undefined;
   }, [e]);
+  // colour alone does not reach every eye: the notes it points at carry a sign as well
+  const marks = useMemo(() => {
+    if (!e.mark || e.words) return undefined;
+    return readMusic(e).onsets.map((_, c) => (e.mark!.includes(c) ? (e.breaks ? "✕" : "•") : null));
+  }, [e]);
   return (
     <Widget title={title}>
       <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} />
-      <MusicView key={at} music={e} tones={tones} caption={e.credit} about={about && !e.beat} curve={curve && e.level !== false} label={e.label} />
+      <MusicView key={at} music={e} tones={tones} marks={marks} markTones={marks?.map((m) => m && (e.breaks ? "bad" : "ok"))} paced caption={e.credit} about={about && !e.beat} curve={curve && e.level !== false} label={e.label} />
       <p className="cp-note"><Rich text={e.note} /></p>
     </Widget>
   );

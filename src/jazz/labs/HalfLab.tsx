@@ -35,7 +35,7 @@ export function HalfLab() {
           </button>
         ))}
       </div>
-      <MusicView music={music} player={player} tones={tones} label="סולם יורד בשמיניות" />
+      <MusicView music={music} player={player} tones={tones} marks={beats.map((c) => (good[c] ? "✓" : "✕")).flatMap((m, i) => (i < 4 ? [m, null] : [m]))} markTones={beats.map((c) => (good[c] ? "ok" as const : "bad" as const)).flatMap((m, i) => (i < 4 ? [m, null] : [m]))} paced label="סולם יורד בשמיניות" />
       <p className="cp-note" aria-live="polite">
         <Rich text={`*${hits} מתוך 5 פעמות על צלילי ${showSymbol(h.sym)}.* ${hits === 5 ? "הכול במקום. הקשיבו כמה ברור האקורד, גם בלי יד שמאל." : n ? "עדיין לא. נסו להוסיף או להוריד אחד." : "שבעה צלילים בשמונה שמיניות: משהו חייב לזוז. איפה תוסיפו חצי טון?"}`} />
       </p>

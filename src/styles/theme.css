@@ -200,6 +200,16 @@ section.lesson-section { margin-bottom: 4rem; scroll-margin-top: 5rem; }
 .play-btn.playing { background: var(--gold); color: #1d1607; }
 .play-btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
 .play-btn.ghost:hover { border-color: var(--ink-soft); }
+/* beside it: slower, and round and round */
+.play-row { display: inline-flex; align-items: center; gap: 0.15rem; }
+.play-row .play-btn { margin-inline-end: 0.35rem; }
+.play-opt {
+  display: inline-grid; place-items: center; min-width: 2.5rem; height: 2.4rem; padding: 0 0.45rem; border: none; border-radius: 999px;
+  background: none; color: var(--ink-soft); font: 600 0.8rem/1 var(--font-body); font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.play-opt .icon { width: 1.15rem; height: 1.15rem; }
+.play-opt:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.play-opt.on { color: var(--gold-ink); background: var(--gold-soft); }
 
 /* score (VexFlow) */
 .score { position: relative; }
@@ -337,6 +347,7 @@ section.lesson-section { margin-bottom: 4rem; scroll-margin-top: 5rem; }
 .next-unit .next-link:hover, .wb-cta .next-link:hover { transform: translateY(-1px); opacity: 0.95; box-shadow: var(--shadow-lift); }
 
 /* ---------- workbook ---------- */
+.workbook-wrap:has(> .tool-wrap) { padding-top: 0; padding-inline: 0; }
 .workbook-wrap { max-width: 780px; margin: 0 auto; padding: 2.5rem 1.5rem 7rem; display: block; }
 .workbook .wb-back {
   display: inline-block; margin-top: 0.4rem; color: var(--lead);
@@ -415,6 +426,7 @@ section.lesson-section { margin-bottom: 4rem; scroll-margin-top: 5rem; }
 .wb-chips-group { display: flex; gap: 0.6rem; align-items: baseline; margin-top: 0.7rem; flex-wrap: wrap; }
 .wb-chips-label { font-size: 0.88rem; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
 .wb-chips { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+@media (min-width: 600px) { .wb-chips-label + .wb-chips { flex: 1 1 0; min-width: 0; } }
 .wb-chip {
   border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
   border-radius: 999px; padding: 0.28rem 0.8rem; font-size: 0.88rem; font-weight: 600;
@@ -521,6 +533,17 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
   background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(8px);
   border-top: 1px solid var(--card-line);
 }
+/* the workshops, one line to write: everything shares two rows, and the bar follows the
+   screen only while someone is writing */
+.pe-bar.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.6rem; }
+.pe-bar.rest { position: static; }
+.pe-bar.flow .hz-durs, .pe-bar.flow .pe-row:not(.pe-keys) { display: contents; }
+.pe-bar.flow .hz-said { flex: 1 1 100%; }
+.pe-bar.flow .pe-name, .pe-bar.flow .mk-button, .pe-bar.flow .mk-rename { order: 1; }
+.pe-bar.flow .pe-name:empty { display: none; }
+.pe-bar.flow .play-btn { order: 2; margin-inline-start: auto; }
+.pe-bar.flow .mk-panel, .pe-bar.flow .hz-note { order: 3; flex: 1 1 100%; }
+.pe-bar.flow .pe-keys { order: 4; flex: 1 1 100%; }
 .pe-row { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
 .pe-row .play-btn { margin-inline-start: auto; padding: 0.4rem 0.95rem; }
 .pe-voices { display: flex; gap: 0.3rem; }
@@ -591,7 +614,8 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .wb-cta-text p { margin: 0.25rem 0 0; color: var(--ink-soft); font-size: 0.9rem; max-width: 52ch; }
 
 /* ---------- tools (harmonizer & friends) ---------- */
-.tool-wrap { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.5rem 7rem; }
+.tool-wrap { max-width: 860px; margin: 0 auto; padding: 1.4rem 1.5rem 7rem; }
+.tool-wrap bdi { white-space: nowrap; }
 .tool-wrap .kicker { color: var(--gold-ink); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.12em; margin: 0.8rem 0 0.4rem; }
 .tool-wrap h1 { margin: 0 0 0.8rem; font-size: clamp(1.9rem, 4.5vw, 2.6rem); }
 .tool-wrap .lede { color: var(--ink-soft); max-width: 64ch; margin: 0 0 1.8rem; }
@@ -913,6 +937,9 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .tc-piano .tc-key-b span { color: var(--paper); font-size: 0.64rem; }
 .tc-key-w.on { background: color-mix(in srgb, var(--gold) 38%, var(--card)); }
 .tc-key-b.on { background: var(--gold); }
+/* a chord tone carries a dot as well as its shade */
+.tc-piano .given::after { content: ""; position: absolute; bottom: 1.55rem; left: 50%; width: 0.42rem; height: 0.42rem; margin-left: -0.21rem; border-radius: 50%; background: var(--ink); }
+.tc-piano .tc-key-b.given::after { background: var(--paper); bottom: 0.5rem; }
 .tc-key-w.given { background: color-mix(in srgb, var(--ink-soft) 30%, var(--card)); }
 .tc-key-b.given { background: var(--ink-soft); }
 .tc-key-w.ok { background: color-mix(in srgb, var(--stable) 40%, var(--card)); }
@@ -1172,7 +1199,7 @@ button.rh-cell:hover { border-color: var(--ink-soft); }
 .st-ledger { stroke: var(--notation); stroke-opacity: 0.8; }
 .st-bar { stroke: var(--notation); stroke-opacity: 0.38; }
 .st-bar.solid { stroke-opacity: 0.6; }
-.st-clef { fill: var(--notation); fill-opacity: 0.85; }
+.st-clef { fill: var(--ink-soft); }
 .st-fade { transition: opacity 0.38s var(--ease); }
 .st-note { fill: var(--notation); outline: none; }
 .st-note.deep { fill: var(--accent); }
@@ -1202,7 +1229,7 @@ button.rh-cell:hover { border-color: var(--ink-soft); }
 .pn-spot.here circle { fill: var(--ink); stroke: var(--ink); }
 .pn-spot.here text { fill: var(--paper); }
 .pn-spot.here.done circle { stroke: var(--stable); stroke-width: 3.5; }
-.pn-spot.off { opacity: 0.28; cursor: default; }
+.pn-spot.off { opacity: 0.4; cursor: default; }
 .pn-spot:focus-visible circle { stroke: var(--focus); stroke-width: 3.5; }
 .pn-count { fill: var(--ink-soft); font-family: var(--font-body); font-weight: 600; }
 .pn-choice { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; justify-items: start; min-width: 0; }
@@ -1236,9 +1263,9 @@ button.rh-cell:hover { border-color: var(--ink-soft); }
 .pn-goal.sel small { color: inherit; opacity: 0.8; }
 .pn-found { font-size: 0.9rem; color: var(--ink-soft); }
 .pn-group { margin-top: 1.4rem; }
-.pn-group h3 { display: flex; align-items: baseline; gap: 0.5rem; margin: 0 0 0.25rem; font-size: 1.02rem; font-family: var(--font-body); font-weight: 700; }
-.pn-group h3 .rn { color: var(--accent); }
-.pn-group h3 small { font-size: 0.82rem; font-weight: 500; color: var(--ink-soft); }
+.pn-group h2 { display: flex; align-items: baseline; gap: 0.5rem; margin: 0 0 0.25rem; font-size: 1.02rem; font-family: var(--font-body); font-weight: 700; }
+.pn-group h2 .rn { color: var(--accent); }
+.pn-group h2 small { font-size: 0.82rem; font-weight: 500; color: var(--ink-soft); }
 .pn-group ul { list-style: none; margin: 0; padding: 0; }
 .pn-row { display: grid; grid-template-columns: 1fr auto 2.3rem; align-items: center; gap: 0.7rem; padding-inline: 0.5rem; margin-inline: -0.5rem; border-top: 1px solid var(--card-line); transition: background 0.15s; }
 .pn-row:hover, .pn-row.playing { background: var(--paper-deep); }
@@ -1327,7 +1354,7 @@ button.rh-cell:hover { border-color: var(--ink-soft); }
 }
 .rg-spot.minor { border-radius: 50%; }
 .rg-spot b { font-size: clamp(0.82rem, 2.6vw, 1.12rem); font-weight: 600; }
-.rg-spot small { font-size: clamp(0.62rem, 1.9vw, 0.8rem); color: var(--ink-soft); }
+.rg-spot small { font-size: clamp(0.62rem, 1.9vw, 0.8rem); color: color-mix(in srgb, var(--ink) 35%, var(--ink-soft)); }
 .rg-spot:hover { border-color: var(--ink-soft); }
 .rg-spot.ring0 { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .rg-spot.ring0 small { color: inherit; opacity: 0.75; }

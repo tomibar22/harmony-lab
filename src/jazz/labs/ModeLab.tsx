@@ -41,7 +41,7 @@ export function ModeLab() {
         <Piano from={62} to={77} tones={tones} names={at === null ? {} : { [at]: FLAT[at % 12] }} say={(m) => FLAT[m % 12]} label="מקלדת. האקורד נשמע יחד עם כל צליל" onKey={(m) => { setAt(m); void playNote([...hand, m]); }} />
       </div>
       <p className="cp-note" aria-live="polite">
-        <Rich text={at === null ? `*${showSymbol(sym)}: ${SCALES[scale].he}.* ${names.join(", ")}. האפורים הם צלילי האקורד, והירוקים הם שאר הסולם. הקישו על קליד.` : `*${FLAT[at % 12]} הוא ${memberOf(s, at)} של ${showSymbol(sym)}.* ${SAY[place!]}`} />
+        <Rich text={at === null ? `*${showSymbol(sym)}: ${SCALES[scale].he}.* ${names.join(", ")}. הנקודה מסמנת את צלילי האקורד, והירוקים בלי נקודה הם שאר הסולם. הקישו על קליד.` : `*${FLAT[at % 12]} הוא ${memberOf(s, at)} של ${showSymbol(sym)}.* ${SAY[place!]}`} />
       </p>
     </Widget>
   );

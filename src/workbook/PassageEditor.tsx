@@ -158,6 +158,15 @@ export function PassageEditor({
   const aimed = useRef(false);
   const hostRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
+  /** someone is writing here: from the first touch until a touch elsewhere */
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    if (!live) return;
+    const off = (e: PointerEvent) => { if (!rootRef.current?.contains(e.target as Node)) setLive(false); };
+    document.addEventListener("pointerdown", off);
+    return () => document.removeEventListener("pointerdown", off);
+  }, [live]);
   const col = grid.cols[focus.voice][focus.note];
   const cur = notes[focus.voice][focus.note];
   const editable = !disabled && openVoices.length > 0 && isOpen(focus);
@@ -408,7 +417,7 @@ export function PassageEditor({
   ];
 
   return (
-    <div className="pe">
+    <div className="pe" ref={rootRef} onPointerDown={() => setLive(true)} onKeyDown={() => setLive(true)}>
       <div
         className="pe-staff"
         ref={hostRef}
@@ -445,7 +454,7 @@ export function PassageEditor({
         />
       </div>
       {!disabled && (
-        <div className="pe-bar" dir="rtl" ref={barRef}>
+        <div className={"pe-bar" + (flow ? " flow" : "") + (flow && !live ? " rest" : "")} dir="rtl" ref={barRef}>
           {extra?.(col)}
           {palette && (
             <div className="pe-palette" dir={paletteText ? "rtl" : "ltr"} role="radiogroup" aria-label={paletteText ? "סוג הצליל" : "דרגת האקורד"}>

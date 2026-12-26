@@ -61,7 +61,7 @@ const main = async () => {
   check((await p.locator(".so-keys .pn-key.down, .so-keys .pn-key.lock").count()) > 0, "the keys follow");
   await p.locator(".so-play .play-btn").click();
   await p.waitForTimeout(200);
-  check((await key()) === "דו מז'ור", "and home again after a stop", await key());
+  check((await key()) === "דו מז׳ור", "and home again after a stop", await key());
 
   // every progression in every style
   const roads = await p.locator(".so-what option").evaluateAll((els) => els.map((e) => e.value));

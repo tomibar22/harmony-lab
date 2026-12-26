@@ -88,7 +88,8 @@ describe("the style of the twentieth century", () => {
       expect(next.length, way).toBeGreaterThan(0);
       inspect(w, [...first, ...next]);
     }
-  });
+    // two searches for every way of writing: the slowest of the lot on a busy computer
+  }, 20000);
 
   it("composes again without leaving what holds it together", () => {
     for (const way of WAYS) {

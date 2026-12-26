@@ -129,7 +129,7 @@ export function useSequencePlayer() {
   useEffect(() => stop, [stop]);
 
   const play = useCallback(
-    async (events: SeqEvent[], bpm = 100) => {
+    async (events: SeqEvent[], bpm = 100, /** asked near the end of every round: once more? */ again?: () => boolean) => {
       enterStage(stop);
       stop();
       enterStage(stop);
@@ -139,37 +139,50 @@ export function useSequencePlayer() {
       const c = events.some((e) => e.perc) ? await ensureClick() : null;
       if (mine !== turn.current) return;
       const spb = 60 / bpm;
-      const now = Tone.now() + 0.08;
-      let end = 0;
-      for (const ev of events) {
-        const at = now + ev.time * spb;
-        const dur = ev.dur * spb * 0.95;
-        end = Math.max(end, ev.time * spb + ev.dur * spb);
-        if (ev.perc) {
-          // non-pitched tick; a fixed short duration reads cleaner than the note's length
-          c?.triggerAttackRelease(0.03, at, ev.vel ?? 0.8);
-        } else {
-          const midis = Array.isArray(ev.midi) ? ev.midi : [ev.midi];
-          midis.forEach((m) =>
-            s.triggerAttackRelease(
-              Tone.Frequency(m, "midi").toFrequency(),
-              dur,
-              at,
-              (ev.vel ?? 0.8) / Math.sqrt(midis.length)
-            )
-          );
+      const round = (now: number) => {
+        const wait = (now - Tone.now()) * 1000;
+        let end = 0;
+        for (const ev of events) {
+          const at = now + ev.time * spb;
+          const dur = ev.dur * spb * 0.95;
+          end = Math.max(end, ev.time * spb + ev.dur * spb);
+          if (ev.perc) {
+            // non-pitched tick; a fixed short duration reads cleaner than the note's length
+            c?.triggerAttackRelease(0.03, at, ev.vel ?? 0.8);
+          } else {
+            const midis = Array.isArray(ev.midi) ? ev.midi : [ev.midi];
+            midis.forEach((m) =>
+              s.triggerAttackRelease(
+                Tone.Frequency(m, "midi").toFrequency(),
+                dur,
+                at,
+                (ev.vel ?? 0.8) / Math.sqrt(midis.length)
+              )
+            );
+          }
+          if (ev.idx !== undefined) {
+            const i = ev.idx;
+            timeouts.current.push(setTimeout(() => setIndex(i), ev.time * spb * 1000 + wait));
+          }
         }
-        if (ev.idx !== undefined) {
-          const i = ev.idx;
-          timeouts.current.push(setTimeout(() => setIndex(i), ev.time * spb * 1000 + 80));
-        }
-      }
-      timeouts.current.push(
-        setTimeout(() => {
-          setPlaying(false);
-          setIndex(null);
-        }, end * 1000 + 250)
-      );
+        // the next round begins on a beat
+        const whole = Math.ceil(end / spb - 1e-6) * spb;
+        timeouts.current.push(
+          setTimeout(() => {
+            if (again?.()) {
+              timeouts.current = timeouts.current.slice(-24);
+              return round(Math.max(now + whole, Tone.now() + 0.05));
+            }
+            timeouts.current.push(
+              setTimeout(() => {
+                setPlaying(false);
+                setIndex(null);
+              }, 420)
+            );
+          }, Math.max(0, end * 1000 + wait - 250))
+        );
+      };
+      round(Tone.now() + 0.08);
     },
     [stop]
   );

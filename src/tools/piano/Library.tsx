@@ -136,11 +136,11 @@ export function Library({ at, what, done, onPick, onClose }: { at: At; what: str
       <div aria-live="polite" className="pn-found">{searching && (found.length ? `נמצאו ${found.reduce((n, g) => n + g.entries.length, 0)}` : "לא נמצא. נסו מילה אחרת, או דרגות כמו V43.")}</div>
       {groups.map((g) => (
         <div key={g.id} className="pn-group">
-          <h3>
+          <h2>
             {g.goal && <NumeralText n={g.goal} />}
             <Rich text={g.name} />
             {g.goal && <small>{keyOfGroup(g)}</small>}
-          </h3>
+          </h2>
           <ul>{g.entries.map(row)}</ul>
         </div>
       ))}

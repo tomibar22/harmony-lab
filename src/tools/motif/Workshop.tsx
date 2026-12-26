@@ -200,7 +200,7 @@ export function Workshop() {
         </div>
         <MotifEditor key={stamp} entry={entry} home={home} player={player} onChange={(c) => change({ cells: c })} />
         <div className="hz-row hz-foot">
-          <span className="hz-note">{about ?? "לחצו על החמשה כדי לכתוב, או הקלידו C, D, E…"}</span>
+          <span className="hz-note">{about ?? <>לחצו על החמשה כדי לכתוב, או הקלידו <bdi dir="ltr">C, D, E…</bdi></>}</span>
           <button className="wb-chip" onClick={() => change({ cells: [{ p: null, dur: 1 }] }, true)}>
             מוטיב חדש
           </button>

@@ -1,6 +1,6 @@
 import { ReactNode, useMemo, useState } from "react";
 import { CellTone } from "../components/Passage";
-import { PlayButton, Player, usePlayer } from "../components/ui";
+import { PlayRow, Player, usePlayer } from "../components/ui";
 import { playNote } from "../engine/audio";
 import { midiOf } from "../workbook/pitch";
 import { Rich } from "../workbook/Rich";
@@ -56,7 +56,7 @@ export function LayersView({ music, start, score = true, player: given, extra, l
       <Graph music={music} depth={depth} highlight={player.index} onNote={touch} marked={marked} />
       <p className="tc-about" aria-live="polite">{touched && touched.lv <= depth && <Rich text={tell(touched)} />}</p>
       <div className="wb-actions">
-        <PlayButton label={depth === deepest ? "השמעה" : "רק השכבה הזאת"} events={seq} bpm={depth === 0 ? bpm * 1.6 : bpm} player={player} />
+        <PlayRow label={depth === deepest ? "השמעה" : "רק השכבה הזאת"} events={seq} bpm={depth === 0 ? bpm * 1.6 : bpm} player={player} />
         {depth < deepest && <button className="play-btn ghost" onClick={() => void player.play(over, bpm)}>הכול, והשכבה בולטת</button>}
         {extra}
       </div>

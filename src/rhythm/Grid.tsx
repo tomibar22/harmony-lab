@@ -1,4 +1,4 @@
-import { CSSProperties, KeyboardEvent } from "react";
+import { CSSProperties, KeyboardEvent, useSyncExternalStore } from "react";
 import { Beat, Layer, ROLE_HE, Role, barOf, countOf, layersOf } from "./engine/line";
 
 export type Tone = "ok" | "bad" | "active" | "soft" | "given";
@@ -9,16 +9,27 @@ const SIGN_HE = { x: "הקשה", o: "הקשה נמוכה", X: "הקשה מודג
 /** the most places that stand on one line of a phone */
 const MOST = 16;
 
-/** Bars that go together on one line. */
-function systemsOf(layers: Layer[], bar: number): { from: number; to: number; /** beats missing at the end of the last line */ short: number }[] {
+/** Bars that go together on one line. Half a bar, when fingers need room for sixteen boxes. */
+function systemsOf(layers: Layer[], bar: number, wide = false): { from: number; to: number; /** beats missing at the end of the last line */ short: number }[] {
   const beats = layers[0].line.beats;
   const bars = Math.ceil(beats / bar - 1e-6);
   const inBar = (l: Layer, i: number) => l.line.groups.filter((g) => g.t >= i * bar - 1e-6 && g.t < (i + 1) * bar - 1e-6).reduce((n, g) => n + g.cells.length, 0);
   const most = Math.max(1, ...layers.filter((l) => l.role !== "pulse").flatMap((l) => Array.from({ length: bars }, (_, i) => inBar(l, i))));
+  const mid = bar / 2;
+  const splits = layers.every((l) => l.line.groups.every((g) => Math.floor(g.t / mid + 1e-6) === Math.floor((g.t + g.span) / mid - 1e-6)));
+  if (wide && most > 10 && Number.isInteger(mid) && splits)
+    return Array.from({ length: bars * 2 }, (_, i) => ({ from: i * mid, to: Math.min(beats, (i + 1) * mid), short: 0 })).filter((s) => s.to > s.from + 1e-6);
   let per = Math.max(1, Math.min(Math.floor(MOST / most), Math.floor(8 / bar)));
   while (per > 1 && bars % per) per--;
   return Array.from({ length: Math.ceil(bars / per) }, (_, i) => ({ from: i * per * bar, to: Math.min(beats, (i + 1) * per * bar), short: bars > per ? Math.max(0, (i + 1) * per * bar - beats) : 0 }));
 }
+
+const NARROW = "(max-width: 480px)";
+const usePhone = () => useSyncExternalStore(
+  (f) => { const m = matchMedia(NARROW); m.addEventListener("change", f); return () => m.removeEventListener("change", f); },
+  () => matchMedia(NARROW).matches,
+  () => false,
+);
 
 /** Arrows walk along the places of a line, over the ends of beats. */
 function walkCells(e: KeyboardEvent<HTMLElement>) {
@@ -36,6 +47,7 @@ function walkCells(e: KeyboardEvent<HTMLElement>) {
 export function Grid({ beat, at, onCell, touch, tones, label = "רשת הדפוס" }: { beat: Beat; at?: number | null; onCell?: (x: CellAt) => void; /** the rows that can be touched; what is played, unless said */ touch?: Role[]; tones?: Tones; label?: string }) {
   const layers = layersOf(beat);
   const bar = barOf(beat);
+  const phone = usePhone();
   const count = countOf(beat);
   const foot = layers.find((l) => l.role === "pulse");
   const feet = foot?.line.strokes.map((s) => s.t) ?? [];
@@ -48,7 +60,7 @@ export function Grid({ beat, at, onCell, touch, tones, label = "רשת הדפו�
   const can = (r: Role) => !!onCell && (touch ? touch.includes(r) : r !== "pulse" && r !== "time");
   return (
     <div className={`rh-grid${unlike ? " unlike" : ""}`} dir="ltr" role="group" aria-label={label} onKeyDown={walkCells}>
-      {systemsOf(layers, bar).map(({ from, to, short }) => (
+      {systemsOf(layers, bar, phone && !!onCell).map(({ from, to, short }) => (
         <div key={from} className="rh-sys">
           <div className="rh-row rh-beats" aria-hidden>
             {named && <span className="rh-name" />}

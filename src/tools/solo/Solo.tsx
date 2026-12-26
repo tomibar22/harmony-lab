@@ -364,7 +364,7 @@ function Listen({ bars, home, name, set, tune, at, onAt, onNow, onSet, onColour 
           {want !== "none" && <button className={"wb-chip" + (right ? " sel" : "")} aria-pressed={right} onClick={() => setRight(!right)}>יד ימין</button>}
         </div>
       </div>
-      <div className="so-keys"><Keys from={28} to={71} tones={tones} label="יד שמאל על הקלידים" names={nameIn(shown, page.hands.voiced[place ?? picked ?? 0]?.ps)} /></div>
+      <div className="so-keys"><p className="hz-note">הקלידים של יד שמאל</p><Keys from={28} to={71} tones={tones} label="יד שמאל על הקלידים" names={nameIn(shown, page.hands.voiced[place ?? picked ?? 0]?.ps)} /></div>
       {story && picked !== null ? (
         <div className="hz-chord so-story">
           <div className="hz-chord-head">
