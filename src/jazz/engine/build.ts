@@ -168,3 +168,138 @@ export function planeMusic(shape: number, way: number): Music {
   const line = (i: 0 | 1) => { const x = chords.map((c) => text(split(c)[i])); return `q ${x[0]} ${x[1]} ${x[2]} ${x[3]} | w ${x[4]}`; };
   return { meter: [4, 4], s: line(0), ...(low && { t: line(1) }), b: "w D2 | D2", bpm: 84 };
 }
+
+/* ---------- one diminished chord, four dominants ---------- */
+
+export const DIMS = ["B", "C", "C#"];
+/** A diminished chord, and the dominant that comes when one of its notes falls a semitone. */
+export function dimMusic(dim: number, low: number): { music: Music; sym: string; names: string[] } {
+  const shape = [["B3", "D4", "F4", "Ab4"], ["C4", "Eb4", "Gb4", "A4"], ["C#4", "E4", "G4", "Bb4"]][dim].map(note);
+  const down = shape.map((p, i) => (i === low ? KEYS[(midiOf(p) - 1) % 12] : null));
+  const root = down[low]!;
+  const moved = shape.map((p, i) => (i === low ? { ...note(`${root}4`), octave: Math.floor((midiOf(p) - 1) / 12) - 1 } : p));
+  // the root is the note that moved: the bass takes it too
+  return {
+    music: { meter: [4, 4], s: `h ${text(shape)} ${text(moved)}`, b: `h ${bassOf(`${DIMS[dim]}dim7`, 36)} ${bassOf(root, 36)}`, changes: `${DIMS[dim]}dim7 ${root}7`, bpm: 60 },
+    sym: `${root}7`,
+    names: shape.map((p) => KEYS[midiOf(p) % 12]),
+  };
+}
+
+/* ---------- semitones that put the chord on the beat ---------- */
+
+export type HalfScale = { sym: string; /** the degrees, from the top down */ names: string[]; /** where a semitone may be added: after which degree */ gaps: number[]; rest: string[] };
+export const HALVES: HalfScale[] = [
+  { sym: "G7", names: ["G", "F", "E", "D", "C", "B", "A"], gaps: [0, 5, 6], rest: ["1", "3", "5", "7"] },
+  { sym: "C6", names: ["C", "B", "A", "G", "F", "E", "D"], gaps: [2], rest: ["1", "3", "5", "6"] },
+];
+const HALF_NAME: Record<string, string> = { G: "F#", B: "Bb", A: "Ab" };
+/** A scale that goes down for a bar from any of its notes, with semitones added in the places that were chosen. */
+export function halfMusic(which: number, from: number, adds: boolean[]): { music: Music; good: boolean[] } {
+  const h = HALVES[which];
+  const line: SpelledPitch[] = [];
+  let ceiling = 82;
+  const put = (name: string) => {
+    const p = note(`${name}5`);
+    while (midiOf(p) >= ceiling) p.octave -= 1;
+    ceiling = midiOf(p);
+    line.push(p);
+  };
+  for (let i = from; line.length < 9; i++) {
+    const k = i % 7;
+    put(h.names[k]);
+    if (adds[h.gaps.indexOf(k)] && line.length < 9) put(HALF_NAME[h.names[k]]);
+  }
+  const t = line.map((p) => text([p]));
+  const s = readSymbol(h.sym);
+  const own = h.sym === "G7" ? [0, 4, 7, 10] : [0, 4, 7, 9];
+  return {
+    music: { meter: [4, 4], s: `e ${t.slice(0, 8).join(" ")} | w ${t[8]}`, b: which ? "w C3+E3+A3 | C3+E3+A3" : "w G2+F3+B3 | G2+F3+B3", changes: `${h.sym} | .`, bpm: 112, swing: true, click: true, count: true },
+    good: line.map((p) => own.includes((midiOf(p) - rootPc(s) + 120) % 12)),
+  };
+}
+
+/* ---------- the scale of the sixth and the diminished chord ---------- */
+
+export const SIX_KEYS = [0, 3, 5, 7, 8, 10];
+const sixScale = (tonic: number, minor: boolean) => spell(`${KEYS[tonic]}4`, minor ? "minorSixthDim" : "sixthDim").map(simple);
+/** The step of the scale `k` places above its first note, in any octave. */
+export function sixStep(tonic: number, minor: boolean, k: number): SpelledPitch {
+  const n = ((k % 8) + 8) % 8;
+  const p = sixScale(tonic, minor)[n];
+  return { ...p, octave: p.octave + Math.floor(k / 8) };
+}
+/** Four voices, each two steps above the one under it: a sixth chord on every even step, a diminished one between. */
+export const sixChord = (tonic: number, minor: boolean, k: number) => [0, 2, 4, 6].map((x) => sixStep(tonic, minor, k + x));
+/** The chord on one step, or the whole way up; or two hands that move apart along the scale. */
+export function sixMusic(tonic: number, minor: boolean, view: "step" | "up" | "apart", at = 0): Music {
+  const shift = tonic > 5 ? -8 : 0;
+  const c = (k: number) => text(sixChord(tonic, minor, k + shift));
+  const bass = bassOf(KEYS[tonic], 36);
+  const [six, dim] = [`${KEYS[tonic]}${minor ? "m6" : "6"}`, `${KEYS[(tonic + 11) % 12]}dim7`];
+  const turns = `${six} ${dim} ${six} ${dim}`;
+  const changes = `${turns} | ${turns} | ${six}`;
+  if (view === "step") return { s: `w ${c(at)}`, changes: at % 2 ? dim : six, bpm: 60 };
+  if (view === "up") return { meter: [4, 4], s: `q ${[0, 1, 2, 3].map(c).join(" ")} | ${[4, 5, 6, 7].map(c).join(" ")} | w ${c(8)}`, b: `w ${bass} | ${bass} | ${bass}`, changes, bpm: 92 };
+  const one = (k: number) => text([sixStep(tonic, minor, k + shift)]);
+  const [hi, lo] = [[8, 7, 6, 5, 4, 5, 6, 7, 8], [-8, -7, -6, -5, -4, -5, -6, -7, -8]];
+  const row = (l: number[]) => `q ${l.slice(0, 4).map(one).join(" ")} | ${l.slice(4, 8).map(one).join(" ")} | w ${one(l[8])}`;
+  return { meter: [4, 4], s: row(hi), b: row(lo), changes, bpm: 92 };
+}
+
+/* ---------- chords that move ---------- */
+
+export const MOVERS: { sym: string; six: string; tonic: number; minor: boolean; /** the step the voicing starts on */ from: number }[] = [
+  { sym: "Dm7", six: "F6", tonic: 5, minor: false, from: -4 },
+  { sym: "Am7", six: "C6", tonic: 0, minor: false, from: 0 },
+  { sym: "Am7b5", six: "Cm6", tonic: 0, minor: true, from: 0 },
+  { sym: "G7alt", six: "Abm6", tonic: 8, minor: true, from: -6 },
+];
+/** One voicing that climbs the scale of its sixth chord and comes back. `borrow` holds one voice
+ *  a step too high at every place, and lets it fall. */
+export function moveMusic(which: number, borrow: number | null): Music {
+  const m = MOVERS[which];
+  const at = (k: number, lift = false) => text([0, 2, 4, 6].map((x, v) => sixStep(m.tonic, m.minor, m.from + k + x + (lift && v === borrow ? 1 : 0))));
+  const b = bassOf(m.sym, 36);
+  const steps = [0, 1, 2, 1, 0];
+  const s = borrow === null
+    ? `h ${at(0)} ${at(1)} | ${at(2)} ${at(1)} | w ${at(0)}`
+    : `q ${[0, 1].map((i) => `${at(steps[i], true)} ${at(steps[i])}`).join(" ")} | ${[2, 3].map((i) => `${at(steps[i], true)} ${at(steps[i])}`).join(" ")} | h ${at(0, true)} ${at(0)}`;
+  return { meter: [4, 4], s, b: `w ${b} | ${b} | ${b}`, bpm: 80 };
+}
+
+/* ---------- a melody that draws four voices after it ---------- */
+
+export type Block = "melody" | "close" | "octave" | "drop2";
+/** The four voices under a melody note: the sixth chord when the note belongs to it, the diminished one when it does not. */
+export function blockChord(top: string, tonic: string, minor: boolean): SpelledPitch[] {
+  const [p, t] = [note(top), KEYS.indexOf(tonic)];
+  const k = Array.from({ length: 33 }, (_, i) => i - 16).find((i) => midiOf(sixStep(t, minor, i)) === midiOf(p));
+  if (k === undefined) throw new Error(`${top} is not in the scale of ${tonic}6`);
+  return [-6, -4, -2, 0].map((x) => sixStep(t, minor, k + x));
+}
+export type Phrase = { he: string; sig?: number; tune: string; /** a scale for every note */ homes: string[]; roots: string; changes: string };
+export const PHRASES: Phrase[] = [
+  { he: "על אקורד אחד", tune: "q G4 A4 B4 C5 | D5 B4 h C5", homes: ["C"], roots: "w C3 | C3", changes: "C6 | ." },
+  { he: "ii–V–I", tune: "q A4 G4 A4 C5 | B4 A4 G4 F4 | w E4", homes: ["F", "F", "F", "F", "Dm", "Dm", "Dm", "Dm", "C"], roots: "w D3 | G2 | C3", changes: "Dm7 | G7 | C6" },
+  { he: "במינור", sig: -3, tune: "q C5 B4 A4 G4 | F4 G4 h Eb4", homes: ["Cm"], roots: "w C3 | C3", changes: "Cm6 | ." },
+];
+export function blockMusic(which: number, how: Block): Music {
+  const x = PHRASES[which];
+  const parts: string[] = x.tune.split(/\s+/);
+  let i = 0;
+  const upper: string[] = [];
+  const lower: string[] = [];
+  for (const w of parts) {
+    if (!/^[A-G]/.test(w)) { upper.push(w); lower.push(w); continue; }
+    const home = x.homes[x.homes.length === 1 ? 0 : i++];
+    const c = blockChord(w, home.replace("m", ""), home.endsWith("m"));
+    const down = (p: SpelledPitch) => ({ ...p, octave: p.octave - 1 });
+    if (how === "melody") upper.push(w);
+    else if (how === "drop2") { upper.push(text([c[0], c[1], c[3]])); lower.push(text([down(c[2])])); }
+    else { upper.push(text(c)); lower.push(text([down(c[3])])); }
+  }
+  const s = upper.join(" ");
+  const under = how === "octave" || how === "drop2";
+  return { meter: [4, 4], ...(x.sig && { sig: x.sig }), s, ...(under ? { t: lower.join(" ") } : {}), b: how === "melody" || how === "close" ? x.roots : x.roots.replace(/([A-G])(\d)/g, (_, n, o) => `${n}${n === "G" ? o : o - 1}`), changes: x.changes, bpm: 88 };
+}

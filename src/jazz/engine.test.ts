@@ -8,7 +8,7 @@ import { SCALES, scalePcs } from "../twentieth/engine/scales";
 import { SORTS, SortId, memberOf, misfit, readSymbol, showSymbol, sortOf } from "../twentieth/engine/symbols";
 import { note } from "../workbook/notes";
 import { midiOf } from "../workbook/pitch";
-import { FOUR_ROOTS, MINOR_BASSES, colourSymbol, guideMusic, minorVoicing, placeOf, planeMusic, rootlessMusic, subMusic, thirdsMusic, upperOver } from "./engine/build";
+import { DIMS, FOUR_ROOTS, HALVES, MOVERS, PHRASES, SIX_KEYS, blockMusic, dimMusic, halfMusic, moveMusic, sixMusic, MINOR_BASSES, colourSymbol, guideMusic, minorVoicing, placeOf, planeMusic, rootlessMusic, subMusic, thirdsMusic, upperOver } from "./engine/build";
 import { bassName, slashOf } from "./engine/slash";
 import { KEYS, pile, toneOf, twoFiveOne } from "./engine/voicings";
 
@@ -213,5 +213,47 @@ describe("the labs, in every key", () => {
       clean(planeMusic(s, 0), [{ rule: "scale", tonic: "D", scale: "dorian" }], `${s}`);
       for (const w of [1, 2]) clean(planeMusic(s, w), [{ rule: "parallel", voices: ["s"] }], `${s} ${w}`);
     }
+  });
+  it("11: a diminished chord opens to four dominants", () => {
+    const got = DIMS.map((_, d) => [0, 1, 2, 3].map((k) => dimMusic(d, k)));
+    for (const x of got.flat()) clean(x.music, [{ rule: "fits" }, { rule: "count", n: 4 }], x.sym);
+    expect(got[0].map((x) => x.sym)).toEqual(["Bb7", "Db7", "E7", "G7"]);
+    expect(new Set(got.flat().map((x) => x.sym)).size).toBe(12);
+  });
+  it("12: how many semitones bring the chord to the beat", () => {
+    const five = (w: number, from: number, adds: boolean[]) => [0, 2, 4, 6, 8].every((c) => halfMusic(w, from, adds).good[c]);
+    // G7: one, between the root and the seventh, from every note of the chord
+    for (const from of [0, 1, 3, 5]) {
+      expect(five(0, from, [true, false, false]), HALVES[0].names[from]).toBe(true);
+      expect(five(0, from, [false, false, false])).toBe(false);
+    }
+    // from the others nothing is added, and the next bar begins on the chord
+    for (const from of [2, 4, 6]) expect(halfMusic(0, from, [false, false, false]).good[8], HALVES[0].names[from]).toBe(true);
+    // the major scale: one, between the sixth and the fifth
+    for (const from of [0, 2, 3, 5]) expect(five(1, from, [true]), HALVES[1].names[from]).toBe(true);
+  });
+  it("13: a sixth chord and a diminished one, by turns", () => {
+    for (const t of SIX_KEYS) for (const minor of [false, true]) {
+      const six = `${KEYS[t]}${minor ? "m6" : "6"}`;
+      const dim = `${KEYS[(t + 11) % 12]}dim7`;
+      for (let k = 0; k < 8; k++) clean(sixMusic(t, minor, "step", k), [{ rule: "fits", to: k % 2 ? dim : six }, { rule: "count", n: 4 }, { rule: "drop", how: "close" }], `${six} ${k}`);
+      clean(sixMusic(t, minor, "up"), [{ rule: "slide", tonic: KEYS[t], scale: minor ? "minorSixthDim" : "sixthDim", voices: ["s"] }], six);
+      clean(sixMusic(t, minor, "apart"), [{ rule: "contrary" }, { rule: "fits", loose: true, to: [six, dim, six, dim, six, dim, six, dim, six].join(" ") }], six);
+    }
+  });
+  it("14: voicings that walk", () => {
+    MOVERS.forEach((m, k) => {
+      const w = { tonic: KEYS[m.tonic], scale: (m.minor ? "minorSixthDim" : "sixthDim") as "sixthDim" };
+      clean(moveMusic(k, null), [{ rule: "slide", ...w, voices: ["s"] }, { rule: "fits", to: m.sym, cols: [0, 2, 4], loose: true }], m.sym);
+      clean(moveMusic(k, null), [{ rule: "fits", to: m.six, voices: ["s"], cols: [0, 2, 4] }], m.sym);
+      for (const b of [0, 1, 2, 3]) clean(moveMusic(k, b), [{ rule: "scale", ...w, voices: ["s"] }, { rule: "count", n: 4, voices: ["s"] }], `${m.sym} ${b}`);
+    });
+  });
+  it("15: a melody in blocks", () => {
+    PHRASES.forEach((p, k) => {
+      clean(blockMusic(k, "close"), [{ rule: "drop", how: "close", voices: ["s"] }, { rule: "count", n: 4, voices: ["s"] }], p.he);
+      clean(blockMusic(k, "drop2"), [{ rule: "drop", how: "drop2", voices: ["s", "t"] }], p.he);
+      clean(blockMusic(k, "octave"), [{ rule: "apart", semis: 0, voices: ["s", "t"] }], p.he);
+    });
   });
 });

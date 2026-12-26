@@ -31,14 +31,14 @@ export function ModeLab() {
   const scale = sortOf(s).scale;
   const names = spell(s.root, scale).map(nameHeOf);
   const tones: Record<number, KeyTone> = {};
-  for (let m = 62; m <= 81; m++) if (placeOf(sym, m) !== "out") tones[m] = placeOf(sym, m) === "chord" ? "given" : "soft";
+  for (let m = 62; m <= 77; m++) if (placeOf(sym, m) !== "out") tones[m] = placeOf(sym, m) === "chord" ? "given" : "soft";
   const place = at === null ? null : placeOf(sym, at);
   if (at !== null) tones[at] = TONE[place!];
   return (
     <Widget title="להחזיק אקורד, לנסות כל צליל">
       <Levels name="האקורד" labels={CHORDS.map(showSymbol)} at={k} onPick={(i) => { setK(i); setAt(null); }} />
       <div style={{ marginTop: "1rem" }}>
-        <Piano from={62} to={81} tones={tones} names={at === null ? {} : { [at]: FLAT[at % 12] }} say={(m) => FLAT[m % 12]} label="מקלדת. האקורד נשמע יחד עם כל צליל" onKey={(m) => { setAt(m); void playNote([...hand, m]); }} />
+        <Piano from={62} to={77} tones={tones} names={at === null ? {} : { [at]: FLAT[at % 12] }} say={(m) => FLAT[m % 12]} label="מקלדת. האקורד נשמע יחד עם כל צליל" onKey={(m) => { setAt(m); void playNote([...hand, m]); }} />
       </div>
       <p className="cp-note" aria-live="polite">
         <Rich text={at === null ? `*${showSymbol(sym)}: ${SCALES[scale].he}.* ${names.join(", ")}. האפורים הם צלילי האקורד, והירוקים הם שאר הסולם. הקישו על קליד.` : `*${FLAT[at % 12]} הוא ${memberOf(s, at)} של ${showSymbol(sym)}.* ${SAY[place!]}`} />
