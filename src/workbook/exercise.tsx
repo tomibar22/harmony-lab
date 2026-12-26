@@ -3,6 +3,7 @@ import { CheckIcon, LinkIcon } from "../components/icons";
 import { logCount, touch } from "../progress";
 import { dueNow, logMiss, logRight } from "../review";
 import { WhereContext } from "../where";
+import { useMiss } from "./miss";
 import { cleanSheet } from "./saved";
 
 /* ---------------- progress (localStorage) ---------------- */
@@ -100,14 +101,7 @@ export function ExerciseCard({ exId, title, instructions, count, done, open, onT
     return () => { clearTimeout(t); shut?.(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [asked]);
-  // whatever the task, a miss is said in the same words' clothes: from there it goes to the review
-  useEffect(() => {
-    if (!open || !where || !body.current) return;
-    const el = body.current;
-    const mo = new MutationObserver(() => el.querySelector(".wb-bad") && logMiss(where.key, exId, item));
-    mo.observe(el, { childList: true, subtree: true });
-    return () => mo.disconnect();
-  }, [open, where, exId, item, again]);
+  useMiss(body, open && where ? () => logMiss(where.key, exId, item) : null, `${exId}-${item}-${!!again}`);
   const right = (i: number) => {
     if (where) logRight(where.key, exId, i);
     if (again?.item === i) setAgain({ item: i, done: true });

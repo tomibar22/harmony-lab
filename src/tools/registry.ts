@@ -82,4 +82,13 @@ export const TOOLS: ToolMeta[] = [
     ready: true,
     component: lazy(() => import("./solo/Solo").then((m) => ({ default: m.Solo }))),
   },
+  {
+    id: "ear",
+    title: "מבחן שמיעה",
+    line: "שאלות מכל הספרים, בסדר מעורב.",
+    does: "explore",
+    blurb: "מקשיבים ועונים, בלי לראות תווים: אקורדים, מהלכים, השהיות, מודוסים, קלאבות ושלדים. בוחרים מאיזה ספרים, ומה שלא הצליח חוזר מחר.",
+    ready: true,
+    component: lazy(() => import("./ear/Ear").then((m) => ({ default: m.Ear }))),
+  },
 ];
