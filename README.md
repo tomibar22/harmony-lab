@@ -7,6 +7,7 @@
 (`src/counterpoint`, ‏[תוכנית](docs/counterpoint-plan.md)), הרמוניה של המאה העשרים
 (`src/twentieth`, ‏[תוכנית](docs/twentieth-plan.md)) והשפה של ברטוק
 (`src/bartok`, ‏[תוכנית](docs/bartok-plan.md)).
+ספר חמישי, ג'אז, מתוכנן ועוד לא נבנה (‏[תוכנית](docs/jazz-plan.md)).
 
 ## What the tool teaches
 Classical tonal harmony from the ground up — keys, scales, scale degrees,
