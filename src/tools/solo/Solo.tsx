@@ -175,7 +175,7 @@ export function Solo() {
         <div className="so-top">
           <Wheel at={home} done={done[set.what] ?? []} can={(m) => m === base.home.mode} onPick={(k) => { change1(k); setRun((r) => r + 1); }} />
           <div className="pn-choice">
-            <select className="hz-select pn-what" value={set.what} onChange={(e) => choose(e.target.value)} aria-label="המהלך">
+            <select className="hz-select so-what" value={set.what} onChange={(e) => choose(e.target.value)} aria-label="המהלך">
               {mine.length > 0 && (
                 <optgroup label="המהלכים שלי">
                   {mine.map((m) => <option key={m.id} value={m.id}>{m.name || "בלי שם"}</option>)}

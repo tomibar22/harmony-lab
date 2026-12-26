@@ -64,10 +64,10 @@ const main = async () => {
   check((await key()) === "דו מז'ור", "and home again after a stop", await key());
 
   // every progression in every style
-  const roads = await p.locator(".pn-what option").evaluateAll((els) => els.map((e) => e.value));
+  const roads = await p.locator(".so-what option").evaluateAll((els) => els.map((e) => e.value));
   let fine = 0;
   for (const [i, id] of roads.entries()) {
-    await p.locator(".pn-what").selectOption(id);
+    await p.locator(".so-what").selectOption(id);
     await styles.nth(i % 7).click();
     if ((await p.locator(".so-score svg").count()) && (await narrow())) fine++;
     if (["rhythm", "saints", "blues"].includes(id)) await shot(`road-${id}`);
@@ -107,7 +107,7 @@ const main = async () => {
   const before = await chart();
   await p.reload();
   await p.waitForSelector(".so-score svg");
-  check((await chart()) === before && (await p.locator(".pn-what option").first().textContent()) === "בדיקה", "it is kept");
+  check((await chart()) === before && (await p.locator(".so-what option").first().textContent()) === "בדיקה", "it is kept");
   await p.goto(`${base}/#/tool/solo?k=-3M&n=From&c=Fm7_Bb7|Ebmaj7`);
   await p.waitForTimeout(300);
   check((await chart()) === "Fm7 B♭7 E♭maj7" && !(await p.evaluate(() => location.hash)).includes("?"), "a link opens a progression", await chart());

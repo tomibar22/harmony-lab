@@ -1419,6 +1419,7 @@ button.rh-cell:hover { border-color: var(--ink-soft); }
 .so-panel { gap: 1.1rem; }
 .so-top { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: 1.6rem; align-items: center; }
 .so-top .pn-say { min-height: 0; }
+.so-what { font-size: 1.05rem; padding: 0.5rem 0.8rem; max-width: 100%; }
 .so-new { border-style: dashed; }
 .so-sent { margin: 0; width: 100%; }
 .so-sent input { width: 100%; font: inherit; padding: 0.4rem 0.6rem; border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
