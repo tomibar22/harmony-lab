@@ -1,7 +1,7 @@
-/** Goes through a unit of the twentieth-century book, of the Bartók book, or of the jazz book, in a real browser:
+/** Goes through a unit of the twentieth-century book, of the Bartók book, of the jazz book, or of the rhythm book, in a real browser:
  *  every tab and lab of the lesson, then the workbook, a wrong answer first and then the right one.
  *
- *    node scripts/try-twentieth.cjs 01 [--book bartok|jazz] [--phone] [--dark] [--out DIR] [--only EXERCISE] [--lesson | --workbook] [--url http://localhost:5176] */
+ *    node scripts/try-twentieth.cjs 01 [--book bartok|jazz|rhythm] [--phone] [--dark] [--out DIR] [--only EXERCISE] [--lesson | --workbook] [--url http://localhost:5176] */
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const os = require("os");
@@ -13,11 +13,12 @@ const unit = argv[0].padStart(2, "0");
 const has = (n) => argv.includes(`--${n}`);
 const value = (n, d) => (has(n) ? argv[argv.indexOf(`--${n}`) + 1] : d);
 const phone = has("phone");
+const rhythm = value("book", "") === "rhythm";
 const out = value("out", null);
 const base = value("url", "http://localhost:5176");
 const only = value("only", null);
 const home = value("book", "twentieth");
-const short = { twentieth: "tc", bartok: "bb", jazz: "jz" }[home];
+const short = { twentieth: "tc", bartok: "bb", jazz: "jz", rhythm: "rh" }[home];
 const root = path.join(__dirname, "..");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "tc-"));
 const store = path.join(root, "node_modules/.pnpm");
@@ -25,7 +26,7 @@ const esbuild = path.join(store, fs.readdirSync(store).find((d) => /^esbuild@/.t
 const src = (p) => JSON.stringify(path.join(root, "src", p));
 fs.writeFileSync(
   `${tmp}/e.ts`,
-  `export * from ${src(`${home}/unit${unit}/wb${unit}data.ts`)};\nexport * from ${src("twentieth/workbook/tasks.ts")};\nexport { readMusic } from ${src("twentieth/engine/music.ts")};\nexport { midiOf } from ${src("workbook/pitch.ts")};\nexport { note } from ${src("workbook/notes.ts")};`
+  `export * from ${src(`${home}/unit${unit}/wb${unit}data.ts`)};\nexport * from ${src("twentieth/workbook/tasks.ts")};\nexport { readMusic } from ${src("twentieth/engine/music.ts")};\nexport { midiOf } from ${src("workbook/pitch.ts")};\nexport { note } from ${src("workbook/notes.ts")};${rhythm ? `\nexport * as own from ${src("rhythm/workbook/tasks.ts")};\nexport * as line from ${src("rhythm/engine/line.ts")};\nexport * as ear from ${src("rhythm/engine/judge.ts")};\nexport { sessionOf } from ${src("rhythm/Drum.tsx")};` : ""}`
 );
 execFileSync(esbuild, [`${tmp}/e.ts`, "--bundle", "--platform=node", "--format=cjs", `--outfile=${tmp}/d.cjs`, "--jsx=automatic", "--define:import.meta.glob=Object", "--log-level=error"]);
 const mod = require(`${tmp}/d.cjs`);
@@ -76,6 +77,15 @@ const tag = `${phone ? "-m" : ""}${has("dark") ? "-d" : ""}`;
         if (cut > 2) report(false, `widget ${i + 1} tab ${t + 1}`, `cut by ${cut}px`);
         else report(true, `widget ${i + 1} tab ${t + 1}`, "drawn");
         if (out) await w.screenshot({ path: path.join(out, `${unit}-w${i + 1}-${t + 1}${tag}.png`) });
+        // a groove has other shapes: the ring and the staff
+        const shapes = w.locator(".rh-beatview > .cp-levels [role=radio]");
+        for (let k = 1; k < (await shapes.count()); k++) {
+          await shapes.nth(k).click();
+          await p.waitForTimeout(80);
+          const by = await w.evaluate((e) => { const b = e.querySelector(".w-body"); return b.scrollWidth - b.clientWidth; });
+          if (by > 2) report(false, `widget ${i + 1} tab ${t + 1} shape ${k + 1}`, `cut by ${by}px`);
+          if (out) await w.screenshot({ path: path.join(out, `${unit}-w${i + 1}-${t + 1}-${k}${tag}.png`) });
+        }
       }
     }
     await wide(p, "lesson");
@@ -86,13 +96,15 @@ const tag = `${phone ? "-m" : ""}${has("dark") ? "-d" : ""}`;
     await p.close();
   };
 
-  const run = async (ex, k) => {
+  const run = async (ex, k, one = null) => {
     const p = await open(`${unit}/workbook`);
     await p.waitForSelector(".wb-card");
     const card = p.locator(".wb-card").nth(k);
     if (!(await card.locator(".wb-cardbody").count())) await card.locator(".wb-cardhead").click();
     for (const [i, it] of ex.items.entries()) {
       const name = `${ex.id} ${i + 1}`;
+      // what is played takes its own time, so each has a page of its own
+      if (one === null ? it.kind === "drum" : one !== i) continue;
       if (await card.locator(".wb-dot").count()) await card.locator(".wb-dot").nth(i).click();
       await p.waitForTimeout(150);
       const snap = async (when) => out && (await card.screenshot({ path: path.join(out, `${unit}-${ex.id}-${i + 1}-${when}${tag}.png`) }));
@@ -211,6 +223,71 @@ const tag = `${phone ? "-m" : ""}${has("dark") ? "-d" : ""}`;
         if (it.plant && mod.huntAnswer(it).cols.length) await tap(mod.huntAnswer(it).cols[0]);
         await chip(it.plant ?? "none");
         await press("בדיקה");
+      } else if (it.kind === "build") {
+        const { own, line } = mod;
+        const role = typeof it.play === "string" ? "play" : it.hand ? "left" : "right";
+        const [start, model] = [line.signsOf(it.start), line.signsOf(own.modelOf(it))];
+        const cell = (c) => card.locator(`button.rh-cell[data-role="${role}"][data-cell="${c}"]`).first().click();
+        await snap("0");
+        await press("בדיקה");
+        a = await said();
+        for (let c = 0; c < model.length; c++) {
+          const turns = it.low ? [".", "x", "o"] : [".", "x"];
+          const n = (turns.indexOf(model[c]) - turns.indexOf(start[c]) + turns.length) % turns.length;
+          for (let k = 0; k < n; k++) await cell(c);
+        }
+        await press("בדיקה");
+      } else if (it.kind === "spot") {
+        const role = typeof it.play === "string" ? "play" : "right";
+        const cell = (c) => card.locator(`button.rh-cell[data-role="${role}"][data-cell="${c}"]`).first().click();
+        const ans = mod.own.spotAnswer(it);
+        const wrong = "cells" in it.find ? [0, 1, 2, 3, 4, 5].find((c) => !ans.includes(c)) : mod.line.hits(mod.line.linesOf(it)[0]).find((c) => !ans.includes(c));
+        await cell(wrong);
+        await press("בדיקה");
+        a = await said();
+        await cell(wrong);
+        for (const c of ans) await cell(c);
+        await press("בדיקה");
+      } else if (it.kind === "slip") {
+        const role = typeof it.play === "string" ? "play" : "right";
+        const cell = (c) => card.locator(`button.rh-cell[data-role="${role}"][data-cell="${c}"]`).first().click();
+        const names = mod.own.slipOptions(ex.items);
+        const chip = (r) => card.locator(".wb-chip").nth(names.indexOf(r)).click();
+        await cell(0);
+        await chip(it.plant ? "none" : names[0]);
+        await press("בדיקה");
+        a = await said();
+        await snap("0");
+        if (it.plant) await cell(mod.own.slipAnswer(it).cells[0]);
+        await chip(it.plant ?? "none");
+        await press("בדיקה");
+      } else if (it.kind === "drum") {
+        const beat = mod.own.beatOf(it);
+        const session = it.session ?? mod.sessionOf(beat);
+        const targets = mod.ear.targetsOf(beat, session.bars).map(({ t, hand }) => ({ t, hand }));
+        const [spb, bar, second] = [60 / mod.line.bpmOf(beat), mod.line.barOf(beat), mod.line.countOf(beat)[1]];
+        await snap("0");
+        await press("ספירה, ומתחילים");
+        const place = card.locator(".rh-play");
+        await place.waitFor();
+        // the second number of the count tells when the first downbeat comes
+        const mid = place.evaluate((el, { targets, spb, bar, second }) => new Promise((done, fail) => {
+          const text = () => (el.querySelector(".rh-phase") ?? el.querySelector(".rh-pad")).textContent.trim();
+          const look = () => {
+            if (text() !== "2") return requestAnimationFrame(look);
+            const zero = performance.now() + (bar - second) * spb * 1000;
+            const last = targets[targets.length - 1].t * spb * 1000 + zero;
+            for (const { t, hand } of targets) setTimeout(() => window.dispatchEvent(new KeyboardEvent("keydown", { code: hand ? "KeyF" : "KeyJ", bubbles: true, cancelable: true })), Math.max(0, zero + t * spb * 1000 - performance.now()));
+            setTimeout(done, last - performance.now());
+          };
+          setTimeout(() => fail(new Error("no count was seen")), 60000);
+          look();
+        }), { targets, spb, bar, second });
+        await p.waitForTimeout(((bar + bar / 2) * spb) * 1000 + 400);
+        await snap("1");
+        await mid;
+        await card.locator(".rh-verdict").waitFor({ timeout: 20000 });
+        a = "(played)";
       } else {
         const choice = (j) => card.locator(".wb-option").nth(j).click();
         await snap("0");
@@ -218,7 +295,7 @@ const tag = `${phone ? "-m" : ""}${has("dark") ? "-d" : ""}`;
         a = await said();
         await choice(it.answer);
       }
-      const b = await said();
+      const b = (await said()) + (it.kind === "drum" ? ` ${await card.locator(".rh-verdict").innerText()}` : "");
       await p.waitForTimeout(200);
       await snap("2");
       report(a !== "" && !a.includes("נכון!") && !a.includes("נכון,") && /נכון[!,]/.test(b), name, `${a} // ${b}`);
@@ -228,7 +305,7 @@ const tag = `${phone ? "-m" : ""}${has("dark") ? "-d" : ""}`;
   };
   const jobs = [];
   if (!has("workbook") && !only) jobs.push(lesson().catch((e) => report(false, "lesson", e.message)));
-  if (!has("lesson")) book.exercises.forEach((ex, k) => (!only || ex.id === only) && jobs.push(run(ex, k).catch((e) => report(false, ex.id, e.message))));
+  if (!has("lesson")) book.exercises.forEach((ex, k) => (!only || ex.id === only) && [null, ...ex.items.flatMap((it, i) => (it.kind === "drum" ? [i] : []))].forEach((one) => jobs.push(run(ex, k, one).catch((e) => report(false, ex.id, e.message)))));
   await Promise.all(jobs);
   console.log(`${home} ${unit}${tag}: ${good} good, ${bad} bad`);
   if (errors.length) console.log("page errors:", [...new Set(errors)].slice(0, 5));

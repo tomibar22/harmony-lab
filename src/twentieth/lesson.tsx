@@ -28,7 +28,7 @@ export type Example = Music & {
 };
 
 /** One idea in several versions, side by side under tabs. */
-export function Examples({ title, items, curve }: { title: string; items: Example[]; curve?: boolean }) {
+export function Examples({ title, items, curve, about = true }: { title: string; items: Example[]; curve?: boolean; /** says what a tapped chord is */ about?: boolean }) {
   const [at, setAt] = useState(0);
   const e = items[at];
   const tones = useMemo(() => {
@@ -38,7 +38,7 @@ export function Examples({ title, items, curve }: { title: string; items: Exampl
   return (
     <Widget title={title}>
       <Tabs labels={items.map((x) => x.label)} at={at} onPick={setAt} />
-      <MusicView key={at} music={e} tones={tones} caption={e.credit} about={!e.beat} curve={curve && e.level !== false} label={e.label} />
+      <MusicView key={at} music={e} tones={tones} caption={e.credit} about={about && !e.beat} curve={curve && e.level !== false} label={e.label} />
       <p className="cp-note"><Rich text={e.note} /></p>
     </Widget>
   );

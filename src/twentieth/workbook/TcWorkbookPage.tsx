@@ -1,20 +1,25 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { ExerciseCard, useWbProgress } from "../../workbook/exercise";
 import { Rich } from "../../workbook/Rich";
 import type { RuleId } from "../engine/rules";
-import { TcExercise, TcWorkbook } from "./tasks";
+import type { TcItem } from "./tasks";
 import { EarTask, HuntTask, KeysTask, LabelTask, OpenTask, QuizTask, TapTask, WriteTask } from "./taskViews";
 
 const LETTERS = ["א", "ב", "ג", "ד", "ה", "ו", "ז", "ח"];
 
-export const huntOptions = (ex: TcExercise): (RuleId | "none")[] => [...new Set(ex.items.flatMap((it) => (it.kind === "hunt" && it.plant ? [it.plant] : []))), "none"];
+/** A workbook whose tasks are those of this book, and perhaps a few of its own. */
+export type Tasks<X> = { unit: number; title: string; lede: string; exercises: { id: string; title: string; instructions: string; items: (TcItem | X)[] }[] };
+type Other = { kind: string };
+const isHunt = (it: TcItem | Other): it is Extract<TcItem, { kind: "hunt" }> => it.kind === "hunt";
+
+export const huntOptions = (ex: { items: (TcItem | Other)[] }): (RuleId | "none")[] => [...new Set(ex.items.flatMap((it) => (isHunt(it) && it.plant ? [it.plant] : []))), "none"];
 
 /** The book a workbook belongs to: its name, where its units live, and where its progress is kept. */
 export type Home = { label: string; href: string; store: string };
 const TWENTIETH: Home = { label: "המאה העשרים", href: "#/twentieth/", store: "tc" };
 
 /** A workbook made of these tasks: one exercise open at a time. */
-export function TcWorkbookPage({ data, home = TWENTIETH }: { data: TcWorkbook; home?: Home }) {
+export function TcWorkbookPage<X extends Other = never>({ data, home = TWENTIETH, own }: { data: Tasks<X>; home?: Home; /** draws the tasks that only this workbook has; nothing for all the others */ own?: (item: TcItem | X, on: { solved: boolean; markSolved: () => void; saveKey: string }, ex: { items: (TcItem | X)[] }) => ReactNode }) {
   const unitId = String(data.unit).padStart(2, "0");
   const store = `${home.store}${unitId}`; // apart from the units of the same number in the other books
   const { progress, mark } = useWbProgress(store);
@@ -66,9 +71,12 @@ export function TcWorkbookPage({ data, home = TWENTIETH }: { data: TcWorkbook; h
           }
         >
           {(i, isSolved, markSolved) => {
-            const item = ex.items[i];
+            const some = ex.items[i];
             const common = { solved: isSolved, markSolved };
             const saveKey = `hl-wb-${store}-work-${ex.id}-${i}`;
+            const drawn = own?.(some, { ...common, saveKey }, ex);
+            if (drawn) return drawn;
+            const item = some as TcItem;
             switch (item.kind) {
               case "keys": return <KeysTask item={item} {...common} />;
               case "write": return <WriteTask item={item} saveKey={saveKey} {...common} />;

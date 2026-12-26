@@ -80,6 +80,17 @@ export function register(r: Receiver): () => void {
   };
 }
 
+/** While someone plays along in time, every key counts at the moment it is struck, and not as a chord. */
+type Strike = (midi: number, vel: number, at: number) => void;
+let striker: Strike | null = null;
+export function strikes(f: Strike): () => void {
+  striker = f;
+  if (!receivers.size) remember();
+  return () => {
+    if (striker === f) striker = null;
+  };
+}
+
 /* ---- the keyboard ---- */
 
 let access: MIDIAccess | null = null;
@@ -94,6 +105,10 @@ function hear(e: MIDIMessageEvent) {
     return;
   }
   if (state.sound) void pressNote(x.midi, 0.25 + 0.7 * x.vel);
+  if (striker) {
+    striker(x.midi, x.vel, e.timeStamp);
+    return;
+  }
   if (!pending.includes(x.midi)) pending.push(x.midi);
   clearTimeout(timer);
   timer = setTimeout(() => {

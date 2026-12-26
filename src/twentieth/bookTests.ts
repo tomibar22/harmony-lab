@@ -11,11 +11,11 @@ import { TcItem, TcWorkbook, checkKeys, checkWritten, fixOf, keysNotes, labelAns
  * remark, and a hunt breaks exactly the rule it says it breaks. The book gives
  * its own files, so that every book stays apart from the others. */
 
-const isMusic = (x: object): x is Music => ["s", "a", "t", "b"].some((k) => typeof (x as Record<string, unknown>)[k] === "string");
-const all = (x: unknown): object[] => (!x || typeof x !== "object" ? [] : [x, ...Object.values(x).flatMap(all)]);
-const print = (m: Music) => ["s", "a", "t", "b"].map((k) => (m as Record<string, string>)[k] ?? "").join(" / ");
+export const isMusic = (x: object): x is Music => ["s", "a", "t", "b"].some((k) => typeof (x as Record<string, unknown>)[k] === "string");
+export const all = (x: unknown): object[] => (!x || typeof x !== "object" ? [] : [x, ...Object.values(x).flatMap(all)]);
+export const print = (m: Music) => ["s", "a", "t", "b"].map((k) => (m as Record<string, string>)[k] ?? "").join(" / ");
 const DATA = new Set(["s", "a", "t", "b", "rn", "dyn", "kind", "id", "rule", "given", "model", "notes", "tonic", "scale", "range", "credit", "changes", "to", "tones"]);
-const strings = (x: unknown): string[] => (typeof x === "string" ? [x] : x && typeof x === "object" ? Object.entries(x).flatMap(([k, v]) => (DATA.has(k) ? [] : strings(v))) : []);
+export const strings = (x: unknown): string[] => (typeof x === "string" ? [x] : x && typeof x === "object" ? Object.entries(x).flatMap(([k, v]) => (DATA.has(k) ? [] : strings(v))) : []);
 
 /** Every bar is as long as its meter says, in every voice. */
 function sound(m: Music, name: string) {
@@ -46,14 +46,7 @@ export function testBook({ name: bookName, files, lessons, texts, registry }: Bo
     const found = Object.entries(m).flatMap(([name, v]) => (Array.isArray(v) ? v.map((x, i) => [`${name} ${i + 1}`, x] as const) : []));
     it("holds music that can be played, and says only true things about it", () => {
       for (const [name, x] of found) {
-        for (const y of all(x).filter(isMusic)) sound(y, `${file} ${name}`);
-        const e = x as Example;
-        if (e.is) {
-          const bad = checkMusic(e, e.is);
-          expect(bad.filter((r) => r.rule !== e.breaks).map((r) => `${r.rule} ${r.cols}: ${r.message}`), `${file} ${name}`).toEqual([]);
-          if (e.breaks) expect(bad.length, `${file} ${name} breaks nothing`).toBeGreaterThan(0);
-        }
-        e.mark?.forEach((c) => expect(readMusic(e).chords[c], `${file} ${name}`).toBeDefined());
+        testExample(`${file} ${name}`, x as Example);
         const c = x as Chord;
         if (typeof c.notes === "string" && typeof c.note === "string") expect(new Set(c.notes.split(/\s+/)).size).toBeGreaterThan(1);
       }
@@ -63,22 +56,7 @@ export function testBook({ name: bookName, files, lessons, texts, registry }: Bo
     });
   });
 
-  it("asks quick questions that can be answered, each of them once", () => {
-    for (const [file, text] of Object.entries(lessons)) {
-      const lists = [...text.matchAll(/const (\w+): Question\[\] = \[\n([\s\S]*?)\n\];/g)];
-      expect(lists.length, file).toBeGreaterThan(0);
-      for (const [, name, body] of lists) {
-        const qs = body.split("\n").map((l) => ({ prompt: l.match(/prompt: (.*?), options:/)?.[1], options: [...(l.match(/options: \[(.*?)\]/)?.[1] ?? "").matchAll(/"([^"]*)"/g)].map((m) => m[1]), answer: l.match(/answer: "([^"]*)"/)?.[1] }));
-        expect(qs.length, `${file} ${name}`).toBeGreaterThanOrEqual(5);
-        expect(new Set(qs.map((q) => q.prompt)).size, `${file} ${name}`).toBe(qs.length);
-        for (const q of qs) {
-          expect(q.options, `${file} ${name} ${q.prompt}`).toContain(q.answer);
-          expect(new Set(q.options).size).toBe(q.options.length);
-        }
-      }
-      expect(text, file).not.toMatch(/\u0302|מושלמ|מושלם|—/);
-    }
-  });
+  testQuestions(lessons);
 
   describe.each(books.map((b) => [b.unit, b] as const))(`${bookName} workbook %i`, (unit, book) => {
     const id = String(unit).padStart(2, "0");
@@ -111,70 +89,104 @@ export function testBook({ name: bookName, files, lessons, texts, registry }: Bo
       for (const s of strings(book)) expect(s).not.toMatch(/\u0302|מושלמ|מושלם|—/);
     });
 
-    it.each(items)("%s", (name, item) => {
-      for (const m of all(item).filter(isMusic)) sound({ ...item, ...m } as Music, name);
-      const say = (m: Music, w: Parameters<typeof checkMusic>[1]) => checkMusic(m, w).map((r) => `${r.rule} ${r.cols}: ${r.message}`);
-      if (item.kind === "keys") {
-        const { given, model } = keysNotes(item);
-        expect(checkKeys(item, model.map(midiOf)).map((r) => r.message)).toEqual([]);
-        const g = given.map(midiOf);
-        for (const x of g) expect(model.map(midiOf)).toContain(x);
-        expect(model.length).toBeGreaterThan(g.length);
-        const [from, to] = item.range.map((t) => midiOf(keysNotes({ ...item, model: t }).model[0]));
-        for (const x of model.map(midiOf)) expect(x).toSatisfy((y: number) => y >= from && y <= to);
-        if (g.length) expect(checkKeys(item, g).length).toBeGreaterThan(0);
-        for (const t of item.range) expect(t).toMatch(/^[A-G]\d$/);
-      }
-      if (item.kind === "write") {
-        expect(say(item, item.want)).toEqual([]);
-        const r = readMusic(item);
-        const start = startOf(item);
-        const model = r.voices.map((v) => v.notes.map((n) => n.p));
-        expect(checkWritten(item, model)).toEqual([]);
-        for (const v of item.open) {
-          expect(r.names).toContain(v);
-          expect(start[r.names.indexOf(v)].filter((p) => !p).length).toBeGreaterThanOrEqual(3);
-          for (const n of r.voices[r.names.indexOf(v)].notes) expect(n.more).toBeUndefined();
-        }
-        // the rules ask for something: raising every open note by a semitone does not pass
-        const off = model.map((l, v) => l.map((p) => (p && item.open.includes(r.names[v]) ? { ...p, alter: p.alter + (p.alter < 1 ? 1 : -1) } : p)));
-        expect(checkWritten(item, off).length, "everything passes").toBeGreaterThan(0);
-      }
-      if (item.kind === "label") {
-        const a = labelAnswer(item);
-        expect(a.length).toBe(readMusic(item).onsets.length);
-        const asked = a.filter((x, c) => x && !item.fixed?.includes(c));
-        expect(asked.length).toBeGreaterThanOrEqual(3);
-        for (const x of a) if (x) expect(item.palette).toContain(x);
-        expect(new Set(asked).size).toBeGreaterThan(1);
-        expect(new Set(item.palette).size).toBe(item.palette.length);
-      }
-      if (item.kind === "tap") {
-        const a = tapAnswer(item);
-        expect(a.length).toBeGreaterThan(0);
-        expect(a.length).toBeLessThan(readMusic(item).onsets.length);
-      }
-      if (item.kind === "hunt") {
-        const found = checkMusic(item, item.want);
-        expect(found.map((r) => r.rule), say(item, item.want).join("; ")).toEqual(item.plant ? [item.plant] : []);
-        expect(!!item.fix).toBe(!!item.plant);
-        if (item.fix) expect(say(fixOf(item), item.want)).toEqual([]);
-      }
-      if (MANY.has(item.kind) && "options" in item) {
-        expect(item.options[item.answer]).toBeDefined();
-        expect(new Set(item.options).size).toBe(item.options.length);
-        if (item.scores) expect(item.scores.length).toBe(item.options.length);
-        if (item.is) expect(say(item.kind === "ear" ? item : (item.music ?? item.scores![item.answer]), item.is)).toEqual([]);
-      }
-      if (item.kind === "ear" && item.scores) {
-        expect(print(item.scores[item.answer])).toBe(print(item));
-        expect(new Set(item.scores.map(print)).size).toBe(item.scores.length);
-        // every one of them can be engraved, with its bars and its symbols
-        for (const m of scoresOf(item)!) {
-          expect(() => shownSymbols(m)).not.toThrow();
-          expect(readMusic(m).bars).toEqual(readMusic(item).bars);
-        }
-      }
-    });
+    it.each(items)("%s", testItem);
   });
+}
+
+/** A passage of a lesson: it can be played, and what is said of it is true. */
+export function testExample(name: string, e: Example) {
+  for (const y of all(e).filter(isMusic)) sound(y, name);
+  if (e.is) {
+    const bad = checkMusic(e, e.is);
+    expect(bad.filter((r) => r.rule !== e.breaks).map((r) => `${r.rule} ${r.cols}: ${r.message}`), name).toEqual([]);
+    if (e.breaks) expect(bad.length, `${name} breaks nothing`).toBeGreaterThan(0);
+  }
+  e.mark?.forEach((c) => expect(readMusic(e).chords[c], name).toBeDefined());
+}
+
+/** The quick questions of every lesson. */
+export function testQuestions(lessons: Record<string, string>) {
+  it("asks quick questions that can be answered, each of them once", () => {
+    for (const [file, text] of Object.entries(lessons)) {
+      const lists = [...text.matchAll(/const (\w+): Question\[\] = \[\n([\s\S]*?)\n\];/g)];
+      expect(lists.length, file).toBeGreaterThan(0);
+      for (const [, name, body] of lists) {
+        const qs = body.split("\n").map((l) => ({ prompt: l.match(/prompt: (.*?), options:/)?.[1], options: [...(l.match(/options: \[(.*?)\]/)?.[1] ?? "").matchAll(/"([^"]*)"/g)].map((m) => m[1]), answer: l.match(/answer: "([^"]*)"/)?.[1] }));
+        expect(qs.length, `${file} ${name}`).toBeGreaterThanOrEqual(5);
+        expect(new Set(qs.map((q) => q.prompt)).size, `${file} ${name}`).toBe(qs.length);
+        for (const q of qs) {
+          expect(q.options, `${file} ${name} ${q.prompt}`).toContain(q.answer);
+          expect(new Set(q.options).size).toBe(q.options.length);
+        }
+      }
+      expect(text, file).not.toMatch(/\u0302|מושלמ|מושלם|—/);
+    }
+  });
+}
+
+/** One exercise: its answer is right, and is needed. */
+export function testItem(name: string, item: TcItem) {
+  for (const m of all(item).filter(isMusic)) sound({ ...item, ...m } as Music, name);
+  const say = (m: Music, w: Parameters<typeof checkMusic>[1]) => checkMusic(m, w).map((r) => `${r.rule} ${r.cols}: ${r.message}`);
+  if (item.kind === "keys") {
+    const { given, model } = keysNotes(item);
+    expect(checkKeys(item, model.map(midiOf)).map((r) => r.message)).toEqual([]);
+    const g = given.map(midiOf);
+    for (const x of g) expect(model.map(midiOf)).toContain(x);
+    expect(model.length).toBeGreaterThan(g.length);
+    const [from, to] = item.range.map((t) => midiOf(keysNotes({ ...item, model: t }).model[0]));
+    for (const x of model.map(midiOf)) expect(x).toSatisfy((y: number) => y >= from && y <= to);
+    if (g.length) expect(checkKeys(item, g).length).toBeGreaterThan(0);
+    for (const t of item.range) expect(t).toMatch(/^[A-G]\d$/);
+  }
+  if (item.kind === "write") {
+    expect(say(item, item.want)).toEqual([]);
+    const r = readMusic(item);
+    const start = startOf(item);
+    const model = r.voices.map((v) => v.notes.map((n) => n.p));
+    expect(checkWritten(item, model)).toEqual([]);
+    for (const v of item.open) {
+      expect(r.names).toContain(v);
+      expect(start[r.names.indexOf(v)].filter((p) => !p).length).toBeGreaterThanOrEqual(3);
+      for (const n of r.voices[r.names.indexOf(v)].notes) expect(n.more).toBeUndefined();
+    }
+    // the rules ask for something: raising every open note by a semitone does not pass
+    const off = model.map((l, v) => l.map((p) => (p && item.open.includes(r.names[v]) ? { ...p, alter: p.alter + (p.alter < 1 ? 1 : -1) } : p)));
+    expect(checkWritten(item, off).length, "everything passes").toBeGreaterThan(0);
+  }
+  if (item.kind === "label") {
+    const a = labelAnswer(item);
+    expect(a.length).toBe(readMusic(item).onsets.length);
+    const asked = a.filter((x, c) => x && !item.fixed?.includes(c));
+    expect(asked.length).toBeGreaterThanOrEqual(3);
+    for (const x of a) if (x) expect(item.palette).toContain(x);
+    expect(new Set(asked).size).toBeGreaterThan(1);
+    expect(new Set(item.palette).size).toBe(item.palette.length);
+  }
+  if (item.kind === "tap") {
+    const a = tapAnswer(item);
+    expect(a.length).toBeGreaterThan(0);
+    expect(a.length).toBeLessThan(readMusic(item).onsets.length);
+  }
+  if (item.kind === "hunt") {
+    const found = checkMusic(item, item.want);
+    expect(found.map((r) => r.rule), say(item, item.want).join("; ")).toEqual(item.plant ? [item.plant] : []);
+    expect(!!item.fix).toBe(!!item.plant);
+    if (item.fix) expect(say(fixOf(item), item.want)).toEqual([]);
+  }
+  if (MANY.has(item.kind) && "options" in item) {
+    expect(item.options[item.answer]).toBeDefined();
+    expect(new Set(item.options).size).toBe(item.options.length);
+    if (item.scores) expect(item.scores.length).toBe(item.options.length);
+    if (item.is) expect(say(item.kind === "ear" ? item : (item.music ?? item.scores![item.answer]), item.is)).toEqual([]);
+  }
+  if (item.kind === "ear" && item.scores) {
+    expect(print(item.scores[item.answer])).toBe(print(item));
+    expect(new Set(item.scores.map(print)).size).toBe(item.scores.length);
+    // every one of them can be engraved, with its bars and its symbols
+    for (const m of scoresOf(item)!) {
+      expect(() => shownSymbols(m)).not.toThrow();
+      expect(readMusic(m).bars).toEqual(readMusic(item).bars);
+    }
+  }
 }
