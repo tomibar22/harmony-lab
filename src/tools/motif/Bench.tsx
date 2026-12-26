@@ -2,17 +2,19 @@ import { useMemo, useState } from "react";
 import { CellTone, Passage } from "../../components/Passage";
 import { PlayButton, usePlayer } from "../../components/ui";
 import { BB_UNITS } from "../../bartok/registry";
+import { JZ_UNITS } from "../../jazz/registry";
 import { TC_UNITS } from "../../twentieth/registry";
 import { Rich } from "../../workbook/Rich";
 import { Cell, Piece, again, nudge, others, put, summit } from "./compose";
-import { ROLE_HE, barAt, levelText, storyOf, textOf, titlesOf } from "./explain";
+import { againHe, barAt, isBlues, levelText, storyOf, textOf, titlesOf } from "./explain";
 import { toMidi, toMusicXml } from "./files";
 import { FormMap } from "./FormMap";
 import { Under, handOf } from "./hands";
-import { KIND_HE } from "./motif";
+import { KIND_HE, languageOf } from "./motif";
 import { captions, layPiece, perform } from "./page";
 
 const UNDERS: { id: Under; label: string }[] = [
+  { id: "jazz", label: "טריו ג'אז" },
   { id: "echo", label: "קול שעונה" },
   { id: "chords", label: "אקורדים" },
   { id: "broken", label: "אקורדים שבורים" },
@@ -24,9 +26,14 @@ export function Bench({ pieces, busy, player, onMore }: { pieces: Piece[]; busy:
   /** every version of every idea: the last one is on the page */
   const [versions, setVersions] = useState<Record<number, Piece[]>>({});
   const [pick, setPick] = useState<number | null>(null);
-  const [under, setUnder] = useState<Under>("echo");
+  const jazzy = isBlues(pieces[0]) || languageOf(pieces[0].ask.home.scale) === "jazz";
+  const [under, setUnder] = useState<Under>(jazzy ? "jazz" : "echo");
+  /** eighths can swing only when a beat has two of them */
+  const canSwing = pieces[0].ask.meter[1] === 4;
+  const [swinging, setSwing] = useState(jazzy);
+  const swing = canSwing && swinging;
   const [heard, setHeard] = useState({ song: true, hand: true });
-  const [bpm, setBpm] = useState(pieces[0].ask.meter[1] === 8 ? 84 : 92);
+  const [bpm, setBpm] = useState(pieces[0].ask.meter[1] === 8 ? 84 : jazzy ? 116 : 92);
   const [said, setSaid] = useState<string | null>(null);
 
   const titles = useMemo(() => titlesOf(pieces), [pieces]);
@@ -35,9 +42,9 @@ export function Bench({ pieces, busy, player, onMore }: { pieces: Piece[]; busy:
   const hand = useMemo(() => handOf(piece, under), [piece, under]);
   const sheet = useMemo(() => layPiece(piece, hand), [piece, hand]);
   const words = useMemo(() => captions(piece, sheet, under), [piece, sheet, under]);
-  const events = useMemo(() => perform(piece, hand, sheet, heard), [piece, hand, sheet, heard]);
+  const events = useMemo(() => perform(piece, hand, sheet, heard, { swing, count: swing }), [piece, hand, sheet, heard, swing]);
   const tones = useMemo(
-    (): (CellTone | null)[][] => [sheet.owner.map((o) => (o === pick ? "active" : null)), ...(sheet.voices.length > 1 ? [sheet.voices[1].notes.map((_, k): CellTone | null => (sheet.echoes[k] ? "ok" : null))] : [])],
+    (): (CellTone | null)[][] => [sheet.owner.map((o) => (o === pick ? "active" : null)), ...sheet.voices.slice(1).map((v, i) => v.notes.map((_, k): CellTone | null => (!i && sheet.echoes[k] ? "ok" : null)))],
     [sheet, pick]
   );
   const top = summit(piece);
@@ -54,7 +61,7 @@ export function Bench({ pieces, busy, player, onMore }: { pieces: Piece[]; busy:
     // the place that was changed is heard at once, with the end of what comes before it
     const h = handOf(next, under);
     const s = layPiece(next, h);
-    const all = perform(next, h, s, { song: true, hand: true });
+    const all = perform(next, h, s, { song: true, hand: true }, { swing });
     const cols = [s.spans[Math.max(0, from - 1)][0], s.spans[from][1]];
     const [a, b] = [all.find((e) => e.idx === cols[0])!.time, all.find((e) => e.idx === cols[1] + 1)?.time ?? Infinity];
     void player.play(all.filter((e) => e.time >= a - 1e-6 && e.time < b - 1e-6).map((e) => ({ ...e, time: e.time - a, dur: Math.min(e.dur, b - e.time) })), bpm);
@@ -97,6 +104,11 @@ export function Bench({ pieces, busy, player, onMore }: { pieces: Piece[]; busy:
             <span>מהירות</span>
             <input type="range" dir="ltr" min={48} max={176} step={2} value={bpm} onChange={(e) => setBpm(Number(e.target.value))} aria-valuetext={`${bpm} רבעים בדקה`} />
           </label>
+          {canSwing && (
+            <button className={"wb-chip" + (swing ? " sel" : "")} aria-pressed={swing} onClick={() => { player.stop(); setSwing(!swing); }}>
+              סווינג
+            </button>
+          )}
         </div>
         <div className="hz-row">
           <span className="wb-chips-label">ליווי</span>
@@ -108,6 +120,12 @@ export function Bench({ pieces, busy, player, onMore }: { pieces: Piece[]; busy:
             ))}
           </div>
         </div>
+
+        {under === "jazz" && (
+          <p className="hz-note hz-hint">
+            הבס הולך ברבעים, ויד שמאל נכנסת ביניהם בלי שורש. <a className="hz-link" href="#/jazz/17">{JZ_UNITS.find((u) => u.id === "17")!.title}</a>
+          </p>
+        )}
 
         <Passage
           voices={sheet.voices}
@@ -130,7 +148,7 @@ export function Bench({ pieces, busy, player, onMore }: { pieces: Piece[]; busy:
         {sheet.echoes.some(Boolean) && <p className="hz-note mt-key">בירוק: הליווי עונה בצורות של המוטיב.</p>}
         {!(top.alone && top.inPlace) && (
           <p className="hz-note" role="status">
-            {top.inPlace ? "הצליל הגבוה ביותר מופיע יותר מפעם אחת, והשיא מאבד מכוחו." : `עכשיו הצליל הגבוה ביותר נמצא בתיבה ${barAt(piece, top.at)}, ולא בחתך הזהב.`}
+            {top.inPlace ? "הצליל הגבוה ביותר מופיע יותר מפעם אחת, והשיא מאבד מכוחו." : `עכשיו הצליל הגבוה ביותר נמצא בתיבה ${barAt(piece, top.at)}${isBlues(piece) ? ", ולא בתחילת השורה השלישית" : ", ולא בחתך הזהב"}.`}
           </p>
         )}
 
@@ -193,7 +211,7 @@ export function Bench({ pieces, busy, player, onMore }: { pieces: Piece[]; busy:
 function Place({ piece, i, onSwap, onNudge, onAgain, onClose }: { piece: Piece; i: number; onSwap: (c: Cell) => void; onNudge: (by: 1 | -1) => void; onAgain: (phrase: number) => void; onClose: () => void }) {
   const story = storyOf(piece, i);
   const swaps = useMemo(() => others(piece, i), [piece, i]);
-  const unit = (story.link.book === "bartok" ? BB_UNITS : TC_UNITS).find((u) => u.id === story.link.id);
+  const unit = (story.link.book === "bartok" ? BB_UNITS : story.link.book === "jazz" ? JZ_UNITS : TC_UNITS).find((u) => u.id === story.link.id);
   const bar = barAt(piece, piece.cells[i].at) - 1;
   const phrase = piece.phrases.findIndex((f) => bar < f.from + f.bars);
   const { kind } = piece.cells[i].shape;
@@ -239,7 +257,7 @@ function Place({ piece, i, onSwap, onNudge, onAgain, onClose }: { piece: Piece; 
       )}
       <div className="hz-row">
         <button className="wb-chip" onClick={() => onAgain(phrase)}>
-          להלחין שוב את ה{ROLE_HE[piece.phrases[phrase].role]}
+          {againHe(piece, piece.phrases[phrase].role)}
         </button>
       </div>
     </div>

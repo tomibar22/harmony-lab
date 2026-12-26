@@ -3,10 +3,10 @@
  *  one of its forms. Many roads are followed at once, and the cheapest one is kept. */
 
 import { spellLine } from "../../twentieth/engine/motif";
-import { SpelledPitch, midiOf, pitchFromDia } from "../../workbook/pitch";
+import { SpelledPitch, midiOf } from "../../workbook/pitch";
 import { Meter, barOf } from "../counterpoint/score";
-import { Extra, Family, Home, Kind, Motif, Shape, familyOf, isShape, languageOf, midiOfTone, octaveOf, peakOf } from "./motif";
-import { CLIMAX, Chord, Length, Phrase, Role, dice, harmonyOf, pcOf, phrasesOf, signIn } from "./plan";
+import { Extra, Family, Home, Kind, Motif, Shape, familyOf, isShape, languageOf, midiOfTone, octaveOf, peakOf, pitchOfTone, tonicStep } from "./motif";
+import { BLUES, CLIMAX, Chord, Length, Phrase, Role, dice, harmonyOf, pcOf, phrasesOf, signIn } from "./plan";
 
 /** how the melody climbs to its highest note */
 export type Climb = "steady" | "waves" | "sudden";
@@ -15,7 +15,7 @@ export type Lean = "chain" | "mirror" | "widen" | "bits" | "song";
 export const LEANS: Lean[] = ["chain", "mirror", "widen", "bits", "song"];
 const LIKES: Record<Lean, Kind[]> = { chain: ["O", "orn"], mirror: ["I", "R", "RI"], widen: ["wide", "aug"], bits: ["head", "tail", "dim"], song: ["O", "orn", "narrow"] };
 
-export type Ask = { motif: Motif; home: Home; meter: Meter; length: Length; climb: Climb; /** the forms that may be used; the motif itself always may */ kinds: Kind[] };
+export type Ask = { motif: Motif; home: Home; meter: Meter; length: Length; climb: Climb; /** the forms that may be used; the motif itself always may */ kinds: Kind[]; /** in a blues: whether the motif moves with the roots */ follow?: boolean };
 /** One stone: a form of the motif, moved so many steps, that fills so much time from a barline or the middle of a bar. */
 export type Cell = { at: number; len: number; shape: Shape; shift: number };
 export type Piece = { ask: Ask; lean: Lean; phrases: Phrase[]; /** the bar of the highest note */ climax: number; chords: Chord[]; cells: Cell[] };
@@ -30,14 +30,16 @@ const leastOf = (s: Shape) => {
 };
 export const barsNeeded = (m: Motif, meter: Meter) => Math.ceil((m.notes.reduce((a, n) => a + n.dur, 0) - m.upbeat) / barOf(meter));
 
-/** A tone over its chord: a letter that the chord raises or lowers is raised or lowered here too. */
-function soundOf(s: number, a: number, h: Home, c: Chord): SpelledPitch | null {
-  if (h.scale === "chromatic") return null;
-  const letter = mod(s, 7);
-  const sign = a === 0 ? signIn(c, letter) : null;
-  return pitchFromDia(s, sign ?? h.alters[letter] + a);
+/** A tone over its chord: a letter that the chord raises or lowers is raised or lowered here too.
+ *  `from` is the chord under which the form began: when that chord has a scale of its own, the whole form is read in it. */
+export function soundOf(s: number, a: number, home: Home, c: Chord, from: Chord = c): SpelledPitch | null {
+  if (home.scale === "chromatic") return null;
+  const p = pitchOfTone({ s, a }, from.frame ?? home);
+  // scales with a taste of their own keep it over every chord
+  const sign = a === 0 && !home.steps ? signIn(c, p.letter) : null;
+  return sign === null ? p : { ...p, alter: sign };
 }
-const midiIn = (s: number, a: number, h: Home, c: Chord): number => { const p = soundOf(s, a, h, c); return p ? midiOf(p) : s; };
+const midiIn = (s: number, a: number, h: Home, c: Chord, from: Chord): number => { const p = soundOf(s, a, h, c, from); return p ? midiOf(p) : s; };
 
 /* ================= the melody as it sounds ================= */
 
@@ -58,7 +60,7 @@ export function sing(p: Pick<Piece, "ask" | "chords" | "cells">): Sung[] {
     c.shape.notes.forEach((n, k) => {
       const end = k === c.shape.notes.length - 1 ? stop : t + n.dur;
       const tone = { s: n.s + c.shift, a: n.a };
-      out.push({ p: soundOf(tone.s, tone.a, home, chordAt(t)) ?? { letter: 0, alter: 0, octave: 0 }, at: t, dur: end - t, cell: i, tone });
+      out.push({ p: soundOf(tone.s, tone.a, home, chordAt(t), chordAt(c.at)) ?? { letter: 0, alter: 0, octave: 0 }, at: t, dur: end - t, cell: i, tone });
       t = end;
     });
   });
@@ -172,11 +174,12 @@ type Stone = Cell & { cost: number; first: number; last: number; /** sounding on
 function weigh(x: Context, shape: Shape, at: number, len: number, shift: number, free = false): Stone | null {
   const { home } = x.ask;
   const notes: { m: number; at: number; dur: number }[] = [];
+  const from = x.chords[Math.min(x.chords.length - 1, Math.floor(at / x.bar))];
   let t = at - shape.pre;
   shape.notes.forEach((n, i) => {
     const dur = i === shape.notes.length - 1 ? Math.max(1, at + len - t) : n.dur;
     const b = Math.max(0, Math.min(x.chords.length - 1, Math.floor(t / x.bar)));
-    notes.push({ m: midiIn(n.s + shift, n.a, home, x.chords[b]), at: t, dur });
+    notes.push({ m: midiIn(n.s + shift, n.a, home, x.chords[b], from), at: t, dur });
     t += n.dur;
   });
   const ms = notes.map((n) => n.m);
@@ -219,7 +222,7 @@ function stonesAt(x: Context, at: number): Stone[] {
   }
   if (at === climax * bar) {
     const climb = (shapes: Shape[]) => shapes.flatMap((s) => {
-      const shift = [...Array(61).keys()].map((k) => k - 30).filter((k) => midiIn(s.notes[0].s + k, s.notes[0].a, ask.home, x.chords[climax]) === x.peak);
+      const shift = [...Array(61).keys()].map((k) => k - 30).filter((k) => midiIn(s.notes[0].s + k, s.notes[0].a, ask.home, x.chords[climax], x.chords[climax]) === x.peak);
       return lens(s).filter((l) => l >= bar).flatMap((l) => shift.flatMap((k) => weigh(x, s, at, l, k) ?? []));
     });
     const whole = peakOf(fam, ask.home);
@@ -281,7 +284,9 @@ function lay(x: Context, lean: Lean, roll: () => number, kept: Cell[] = []): { c
             same = r!.same + 1;
             const d = s.shift - prev.shift;
             const step = Math.abs(d) >= 1 && Math.abs(d) <= (octaveOf(x.ask.home) === 12 ? 4 : 2);
-            if (d === 0) cost += 1.4;
+            // in a blues the same thing over another chord is what everybody waits for
+            const moves = x.ask.length === BLUES && bassAt(s.at) !== bassAt(prev.at);
+            if (d === 0) cost += moves ? -0.7 : 1.4;
             else if (step && s.len === prev.len) {
               // a chain of two or three; the fourth link is one too many
               run = r!.run + 1;
@@ -303,7 +308,7 @@ function lay(x: Context, lean: Lean, roll: () => number, kept: Cell[] = []): { c
   // home: the tonic nearest to where the line has come, and not above the motif
   const { home } = x.ask;
   const own = octaveOf(home);
-  const tonic = home.scale === "chromatic" ? pcOf(home.tonic) : home.tonic.letter;
+  const tonic = tonicStep(home);
   const homes = Array.from({ length: 11 }, (_, o) => tonic + o * own).map((s) => ({ s, m: midiOfTone({ s, a: 0 }, home) })).filter((h) => h.m >= x.low && h.m < x.peak);
   const ends = rank(at.get(x.end) ?? []).flatMap((r) => homes.map((h) => ({ r, h, cost: r.cost + joinCost(r.stone.last, h.m, false) + (h.m > x.top ? 2 : 0) }))).sort((a, b) => a.cost - b.cost);
   if (!ends.length) return null;
@@ -316,18 +321,45 @@ function lay(x: Context, lean: Lean, roll: () => number, kept: Cell[] = []): { c
 /** Notes of the climax chord that may be the highest of all, the best first. */
 function peaksFor(ask: Ask, chord: Chord, roll: () => number): number[] {
   const top = Math.max(...ask.motif.notes.map((n) => midiOf(n.p)));
-  const aim = top + { 8: 7, 13: 9, 21: 10, 34: 12 }[ask.length];
+  const aim = top + { 8: 7, 12: 7, 13: 9, 21: 10, 34: 12 }[ask.length];
   const pcs = chord.tones.map(pcOf);
-  return Array.from({ length: 11 }, (_, i) => top + 4 + i).filter((m) => pcs.includes(mod(m, 12))).map((m) => ({ m, c: Math.abs(m - aim) + roll() * 3 })).sort((a, b) => a.c - b.c).map((x) => x.m);
+  // a motif that moves up a fourth in the second line has to stay under the highest note there
+  const least = ask.length === BLUES && ask.follow !== false && !["chromatic", "melodic"].includes(ask.home.scale) ? 6 : 4;
+  const all = Array.from({ length: 15 - least }, (_, i) => top + least + i);
+  // a scale with few notes may not have every note of the chord
+  const own = ask.home.steps ? new Set(Array.from({ length: octaveOf(ask.home) }, (_, s) => mod(midiIn(s, 0, ask.home, chord, chord), 12))) : null;
+  const shared = all.filter((m) => pcs.includes(mod(m, 12)) && (!own || own.has(mod(m, 12))));
+  return (shared.length ? shared : all.filter((m) => own?.has(mod(m, 12)))).map((m) => ({ m, c: Math.abs(m - aim) + roll() * 3 })).sort((a, b) => a.c - b.c).map((x) => x.m);
+}
+
+/** The second line of a blues is the first one again, over other chords: all of it, or its beginning. */
+function restate(x: Context, lean: Lean, roll: () => number, first: { cells: Cell[]; cost: number }) {
+  const four = 4 * x.bar;
+  const line = first.cells.filter((c) => c.at < four);
+  const own = octaveOf(x.ask.home);
+  const said = line.flatMap((c): Cell[] => {
+    // an octave lower it may go a little under the line of the rest
+    const again = [c.shift, c.shift - own].map((shift) => weigh({ ...x, low: 50 }, c.shape, c.at + four, c.len, shift)).find((s) => !!s);
+    return again ? [{ at: again.at, len: again.len, shape: again.shape, shift: again.shift }] : [];
+  });
+  const short = said.filter((c) => c.at < four + 2 * x.bar);
+  for (const kept of lean === "chain" || lean === "bits" ? [said, short, said.slice(0, 1)] : [short, said.slice(0, 1)]) {
+    if (!kept.length || kept[0].at !== four) continue;
+    const out = lay(x, lean, roll, [...line, ...kept]);
+    if (out) return out;
+  }
+  return first;
 }
 
 function one(ask: Ask, lean: Lean, seed: number): { piece: Piece; cost: number } | null {
   const phrases = phrasesOf(ask.length, barsNeeded(ask.motif, ask.meter) > 1);
   const climax = CLIMAX[ask.length];
-  const chords = harmonyOf(ask.home, phrases, climax, seed);
+  const chords = harmonyOf(ask.home, phrases, climax, seed, ask.follow);
   const roll = dice(seed);
   for (const peak of peaksFor(ask, chords[climax], roll).slice(0, 3)) {
-    const out = lay(contextOf(ask, phrases, climax, chords, peak), lean, roll);
+    const x = contextOf(ask, phrases, climax, chords, peak);
+    const first = lay(x, lean, roll);
+    const out = first && ask.length === BLUES ? restate(x, lean, roll, first) : first;
     if (out) return { piece: { ask, lean, phrases, climax, chords, cells: out.cells }, cost: out.cost };
   }
   return null;

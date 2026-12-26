@@ -3,7 +3,10 @@
 
 import { PNote, PVoice, gridOf } from "../../components/Passage";
 import { SeqEvent } from "../../engine/audio";
+import { groove } from "../../twentieth/engine/music";
+import { showSymbol } from "../../twentieth/engine/symbols";
 import { SpelledPitch, midiOf } from "../../workbook/pitch";
+import { symbolOf } from "./blues";
 import { barsOf, pieces } from "../counterpoint/page";
 import { Q, barOf } from "../counterpoint/score";
 import { Piece, sing } from "./compose";
@@ -24,13 +27,17 @@ export type Sheet = {
   echoes: boolean[];
   /** which stone every written note of the melody belongs to */
   owner: number[];
+  /** chord symbols, one to a bar of the plan, where the piece is read from them */
+  symbols: string[] | null;
   /** sixteenths before the first barline */
   pre: number;
 };
 
 type Placed = { ps: SpelledPitch[]; at: number; dur: number };
 
-export function layPiece(p: Piece, hand: Struck[]): Sheet {
+export function layPiece(p: Piece, all: Struck[]): Sheet {
+  const hand = all.filter((n) => !n.low);
+  const bass = all.filter((n) => n.low);
   const { meter } = p.ask;
   const pre = p.cells[0].shape.pre;
   const song = sing(p);
@@ -48,8 +55,10 @@ export function layPiece(p: Piece, hand: Struck[]): Sheet {
     return { notes, owner };
   };
   const up = cut(song.map((n) => ({ ps: [n.p], at: n.at, dur: n.dur })));
-  const low = hand.length ? cut([...(pre ? [{ ps: [], at: -pre, dur: pre }] : []), ...hand]) : null;
-  const voices: PVoice[] = [{ staff: 0, notes: up.notes }, ...(low ? [{ staff: 1 as const, notes: low.notes }] : [])];
+  const wait = pre ? [{ ps: [], at: -pre, dur: pre }] : [];
+  const low = hand.length ? cut([...wait, ...hand]) : null;
+  const lowest = bass.length ? cut([...wait, ...bass]) : null;
+  const voices: PVoice[] = [{ staff: 0, notes: up.notes }, ...(low ? [{ staff: 1 as const, ...(lowest && { stem: 1 as const }), notes: low.notes }] : []), ...(lowest ? [{ staff: 1 as const, stem: -1 as const, notes: lowest.notes }] : [])];
   const bars = barsOf(p.chords.length * barOf(meter) + pre, meter, pre).map((x) => x / Q);
   const { onsets, cols } = gridOf(voices, bars);
   const owner = up.owner.map((i) => song[i].cell);
@@ -59,14 +68,14 @@ export function layPiece(p: Piece, hand: Struck[]): Sheet {
   });
   const cellOf = onsets.map((t) => { const at = t * Q - pre; const n = song.find((x) => x.at <= at && x.at + x.dur > at); return n ? n.cell : 0; });
   const barCols = p.chords.map((_, b) => onsets.findIndex((t) => Math.abs(t * Q - pre - b * barOf(meter)) < 1e-6));
-  return { voices, bars, onsets, spans, cellOf, barCols, owner, pre, echoes: low ? low.owner.map((i) => !!hand[pre ? i - 1 : i]?.echo) : [] };
+  return { voices, bars, onsets, spans, cellOf, barCols, owner, pre, symbols: bass.length || p.chords[0].symbol ? p.chords.map(symbolOf) : null, echoes: low ? low.owner.map((i) => !!hand[pre ? i - 1 : i]?.echo) : [] };
 }
 
 /** What is written over the stones, and under the bars. */
 export function captions(p: Piece, sheet: Sheet, under: Under) {
   return {
     brackets: p.cells.map((c, i) => ({ from: sheet.spans[i][0], to: sheet.spans[i][1], text: KIND_HE[c.shape.kind] })),
-    ...(under === "chords" || under === "broken" ? { numerals: sheet.onsets.map((_, c) => { const b = sheet.barCols.indexOf(c); return b < 0 ? null : p.chords[b].label; }) } : {}),
+    ...(sheet.symbols ? { symbols: sheet.onsets.map((_, c) => { const b = sheet.barCols.indexOf(c); return b < 0 || (b > 0 && sheet.symbols![b] === sheet.symbols![b - 1]) ? null : showSymbol(sheet.symbols![b]); }) } : under === "chords" || under === "broken" ? { numerals: sheet.onsets.map((_, c) => { const b = sheet.barCols.indexOf(c); return b < 0 ? null : p.chords[b].label; }) } : {}),
   };
 }
 
@@ -89,14 +98,17 @@ function clock(p: Piece): (t: number) => number {
   return (t) => (t + stretch.reduce((a, [from, to, by]) => a + Math.max(0, Math.min(t, to) - from) * (by - 1), 0)) / Q;
 }
 
-export function perform(p: Piece, hand: Struck[], sheet: Sheet, heard: { song: boolean; hand: boolean }): SeqEvent[] {
-  const time = clock(p);
+export function perform(p: Piece, hand: Struck[], sheet: Sheet, heard: { song: boolean; hand: boolean }, feel: { swing?: boolean; count?: boolean } = {}): SeqEvent[] {
+  // in swing the time is steady, up to the last note
+  const time = feel.swing ? (t: number) => t / Q : clock(p);
   const from = time(-sheet.pre);
   const at = (t: number) => time(t) - from;
   const out: SeqEvent[] = sheet.onsets.map((t, idx) => ({ midi: [], time: at(t * Q - sheet.pre), dur: 0.1, idx }));
   if (heard.song) for (const n of sing(p)) out.push({ midi: midiOf(n.p), time: at(n.at), dur: at(n.at + n.dur) - at(n.at), vel: loudAt(p, n.at) });
   if (heard.hand)
     for (const n of hand)
-      for (const q of n.ps) out.push({ midi: midiOf(q), time: at(n.at), dur: at(n.at + n.dur) - at(n.at), vel: loudAt(p, n.at) * (n.echo ? 0.78 : n.ps.length > 1 ? 0.48 : 0.6) });
-  return out;
+      for (const q of n.ps) out.push({ midi: midiOf(q), time: at(n.at), dur: at(n.at + n.dur) - at(n.at), vel: loudAt(p, n.at) * (n.low ? 0.62 : n.echo ? 0.78 : n.ps.length > 2 ? 0.4 : n.ps.length > 1 ? 0.48 : 0.6) });
+  if (!feel.swing) return out;
+  const bar = barOf(p.ask.meter) / Q;
+  return groove(out, { bar, total: sheet.bars.reduce((a, b) => a + b, 0), lead: sheet.pre ? bar - sheet.pre / Q : 0, swing: true, click: feel.count, count: feel.count });
 }

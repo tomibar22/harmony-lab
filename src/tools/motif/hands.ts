@@ -1,15 +1,20 @@
 /** What the left hand does under the melody: still chords, moving ones, or an answer. */
 
+import { simple } from "../../jazz/engine/voicings";
 import { spellLine } from "../../twentieth/engine/motif";
-import { SpelledPitch, midiOf, pitchFromDia } from "../../workbook/pitch";
-import { barOf } from "../counterpoint/score";
-import { Piece, Sung, sing } from "./compose";
+import { memberOf, readSymbol } from "../../twentieth/engine/symbols";
+import { SpelledPitch, keyOf, midiOf } from "../../workbook/pitch";
+import { Q, barOf } from "../counterpoint/score";
+import { Change, Family as Sound, SORTS_OF } from "../harmonizer/jazz/changes";
+import { plain, rootless } from "../harmonizer/jazz/ways";
+import { symbolOf } from "./blues";
+import { Piece, Sung, sing, soundOf } from "./compose";
 import { Kind, Shape, familyOf, isShape } from "./motif";
-import { Chord, pcOf, signIn } from "./plan";
+import { Chord, pcOf } from "./plan";
 
-export type Under = "none" | "chords" | "broken" | "echo";
+export type Under = "none" | "jazz" | "chords" | "broken" | "echo";
 /** a silent place has no notes */
-export type Struck = { ps: SpelledPitch[]; at: number; dur: number; /** part of an answer to the melody */ echo?: Kind };
+export type Struck = { ps: SpelledPitch[]; at: number; dur: number; /** part of an answer to the melody */ echo?: Kind; /** the walking bass, a voice of its own */ low?: boolean };
 
 const mod = (x: number, n: number) => ((x % n) + n) % n;
 
@@ -82,10 +87,6 @@ function answer(p: Piece, song: Sung[]): Struck[] {
   const half = meter[0] === 3 ? null : bar / 2;
   const fam = familyOf(motif, home, meter);
   const forms = (["O", "I", "head", "dim", "tail"] as Kind[]).flatMap((k): Shape[] => { const s = fam[k]; return isShape(s) ? [s] : []; });
-  const flat = (s: number, a: number, c: Chord): SpelledPitch => {
-    const letter = mod(s, 7);
-    return pitchFromDia(s, (a === 0 ? signIn(c, letter) : null) ?? home.alters[letter] + a);
-  };
   type Voice = { m: number; p: SpelledPitch | null; at: number; dur: number; echo?: Kind };
   type Option = { notes: Voice[]; cost: number; kind: Kind | "bass" };
   const above = (t: number) => song.find((n) => n.at <= t && n.at + n.dur > t);
@@ -110,7 +111,7 @@ function answer(p: Piece, song: Sung[]): Struck[] {
         for (let shift = -40; shift <= 10; shift++) {
           let t = from + off - s.pre;
           const notes = s.notes.map((n, i): Voice => {
-            const q = home.scale === "chromatic" ? null : flat(n.s + shift, n.a, c);
+            const q = soundOf(n.s + shift, n.a, home, c);
             const dur = i === s.notes.length - 1 ? from + bar - t : n.dur;
             const v = { m: q ? midiOf(q) : n.s + shift, p: q, at: t, dur, echo: s.kind as Kind };
             t += n.dur;
@@ -165,10 +166,95 @@ function answer(p: Piece, song: Sung[]): Struck[] {
   return line.map((n, i) => ({ ps: [names ? names[i] : n.p!], at: n.at, dur: n.dur, ...(n.echo && { echo: n.echo }) }));
 }
 
+/* ---------------- a trio: the bass walks, the left hand comes in between ---------------- */
+
+/** One note to a beat: the root when the chord comes in, chord notes on the way, and a step into the next root. */
+function walk(p: Piece, roof: (from: number, to: number) => number): Struck[] {
+  const { meter } = p.ask;
+  const bar = barOf(meter);
+  const beat = meter[1] === 8 ? 6 : 4;
+  const beats = bar / beat;
+  type N = { m: number; q: SpelledPitch };
+  const range = (c: Chord, i: number): N[] => placesOf(c, i, 28, 47).map((q) => ({ q, m: midiOf(q) }));
+  const under = (n: N, b: number, k: number) => n.m < roof(b * bar + k * beat, b * bar + (k + 1) * beat);
+  type Road = { cost: number; notes: N[] };
+  let roads: Road[] = [{ cost: 0, notes: [] }];
+  const last = p.chords.length - 1;
+  p.chords.forEach((c, b) => {
+    const next = p.chords[b + 1];
+    const same = b > 0 && pcOf(c.tones[0]) === pcOf(p.chords[b - 1].tones[0]);
+    const tones = c.tones.flatMap((_, i) => range(c, i).map((n) => ({ ...n, i })));
+    const step = (from: number, to: number) => { const d = Math.abs(to - from); return d === 0 ? 1.6 : d <= 2 ? 0 : d <= 4 ? 0.25 : d <= 7 ? 0.5 : d === 12 ? 0.9 : 1.6; };
+    for (let k = 0; k < (b === last ? 1 : beats); k++) {
+      const into: N[] = [];
+      if (k === beats - 1 && k > 0) for (const r of range(next, 0)) for (const d of [-2, -1, 1, 2]) {
+        const n = { letter: mod(r.q.letter + Math.sign(d), 7), alter: 0, octave: r.q.octave + (d > 0 && r.q.letter === 6 ? 1 : d < 0 && r.q.letter === 0 ? -1 : 0) };
+        into.push({ m: r.m + d, q: plain(simple({ ...n, alter: r.m + d - midiOf(n) })) });
+      }
+      const options = k === 0
+        ? tones.filter((x) => x.i === 0 || (same && x.i === 2)).map((n) => ({ n, own: n.i ? 0.5 : 0 }))
+        : [...tones.map((n) => ({ n, own: k === beats - 1 ? 0.5 : n.i === 0 ? 0.35 : 0 })), ...into.filter((n) => n.m >= 28 && n.m <= 48).map((n) => ({ n, own: 0 }))];
+      const best = new Map<string, Road>();
+      for (const r of roads) for (const { n, own } of options) {
+        const [a, z] = r.notes.slice(-2);
+        const from = z ?? a;
+        const turn = z && a && Math.sign(z.m - a.m) !== Math.sign(n.m - z.m) ? 0.15 : 0;
+        // over a chord that stays, one bar goes up and the next one down
+        const way = k === 1 && beats > 2 && from && Math.sign(n.m - from.m) !== (b % 2 ? -1 : 1) ? 0.6 : 0;
+        const back = z && a && a.m === n.m ? 0.7 : 0;
+        // the last beat leans on the root that comes
+        const lean = k === 0 && b && beats > 1 && from ? (Math.abs(n.m - from.m) <= 2 ? -0.5 : 0) : 0;
+        const cost = r.cost + own + (from ? step(from.m, n.m) : Math.abs(n.m - 38) * 0.05) + turn + way + back + lean + Math.abs(n.m - 38) * 0.03 + (under(n, b, k) ? 0 : 20);
+        const id = `${n.m} ${from?.m}`;
+        if (!best.has(id) || best.get(id)!.cost > cost) best.set(id, { cost, notes: [...r.notes, n] });
+      }
+      roads = [...best.values()].sort((x, y) => x.cost - y.cost).slice(0, 60);
+    }
+  });
+  return roads[0].notes.map((n, i) => ({ ps: [n.q], at: i * beat, dur: i === last * beats ? bar : beat, low: true }));
+}
+
+/** Where the left hand comes in and for how long, in sixteenths; the rest is air. The first is
+ *  on the bar, so that the chord is heard with its symbol. */
+const HITS: Record<number, [number, number][][]> = {
+  16: [[[0, 6], [6, 2]], [[0, 6], [6, 2]], [[0, 4], [10, 2]], [[0, 6], [6, 2], [14, 2]]],
+  12: [[[0, 6], [6, 2]], [[0, 8]], [[0, 4], [10, 2]]],
+  8: [[[0, 6], [6, 2]], [[0, 4]]],
+};
+
+function trio(p: Piece, song: Sung[]): Struck[] {
+  const { home, meter } = p.ask;
+  const bar = barOf(meter);
+  const minor = home.scale === "minor" || home.scale === "melodic";
+  const inside = song.filter((n) => n.at + n.dur > 0);
+  const tune = { key: keyOf(home.sharps, minor ? "minor" : "major"), notes: inside.map((n) => ({ p: n.p, at: Math.max(0, n.at) / Q, dur: (n.dur + Math.min(0, n.at)) / Q })), meter, upbeat: 0, total: (p.chords.length * bar) / Q, ends: [] };
+  const changes = p.chords.map((c, b): Change => {
+    const s = readSymbol(symbolOf(c));
+    const q = (Object.keys(SORTS_OF) as Sound[]).find((k) => SORTS_OF[k].includes(s.sort)) ?? "maj";
+    return { start: (b * bar) / Q, dur: bar / Q, rel: mod(midiOf(s.root) - pcOf(home.tonic), 12), q, root: symbolOf(c).slice(0, symbolOf(c).length - s.sort.length), sort: s.sort };
+  });
+  const hands = rootless(tune, changes);
+  // the last chord is open: of two neighbours only the one that the chord cannot do without
+  const [end, sym] = [hands[hands.length - 1], readSymbol(symbolOf(p.chords[p.chords.length - 1]))];
+  const needed = (q: SpelledPitch) => ["3", "6", "7"].includes(memberOf(sym, midiOf(q)));
+  hands[hands.length - 1] = end.filter((q) => needed(q) || !end.some((x) => needed(x) && Math.abs(midiOf(x) - midiOf(q)) <= 2));
+  const comp = hands.flatMap((ps, b): Struck[] => {
+    const quiet = b === hands.length - 1 || b === p.climax || !ps.length;
+    const hits: [number, number][] = quiet ? [[0, bar]] : meter[1] === 8 ? [[0, 6], [6, 6]] : HITS[bar][(b * 3 + p.cells.length) % HITS[bar].length];
+    return hits.flatMap(([at, dur], k): Struck[] => {
+      const next = hits[k + 1]?.[0] ?? bar;
+      return [{ ps, at: b * bar + at, dur }, ...(at + dur < next ? [{ ps: [], at: b * bar + at + dur, dur: next - at - dur }] : [])];
+    });
+  });
+  const roof = (from: number, to: number) => Math.min(...song.filter((n) => n.at < to && n.at + n.dur > from).map((n) => midiOf(n.p)), ...(hands[Math.floor(from / bar)] ?? []).map(midiOf));
+  return [...comp, ...walk(p, roof)];
+}
+
 export function handOf(p: Piece, under: Under): Struck[] {
   if (under === "none") return [];
   const song = sing(p);
   if (under === "echo") return answer(p, song);
+  if (under === "jazz") return trio(p, song);
   const hands = voicings(p, song);
   return under === "chords" ? still(p, hands) : moving(p, hands);
 }

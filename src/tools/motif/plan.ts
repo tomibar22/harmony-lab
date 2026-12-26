@@ -5,15 +5,20 @@ import { numeral, scaleTriads } from "../../twentieth/engine/scales";
 import { mod12 } from "../../twentieth/engine/sonority";
 import { spellMidi } from "../../twentieth/engine/rows";
 import { midiOf, nameOf } from "../../workbook/pitch";
-import { Home, languageOf } from "./motif";
+import { bluesOf, inScale } from "./blues";
+import { Home, homeOf, languageOf } from "./motif";
 
 export type Role = "open" | "answer" | "grow" | "fall" | "close";
 export type Phrase = { from: number; bars: number; role: Role };
-export type Length = 8 | 13 | 21 | 34;
+export type Length = 8 | 12 | 13 | 21 | 34;
+/** the lengths that have a golden section */
 export const LENGTHS: Length[] = [8, 13, 21, 34];
+/** and the one that has a form of its own */
+export const BLUES = 12;
 
 const PLANS: Record<Length, [number, Role][]> = {
   8: [[3, "open"], [2, "grow"], [1, "fall"], [2, "close"]],
+  12: [[4, "open"], [4, "answer"], [4, "close"]],
   13: [[5, "open"], [3, "grow"], [2, "fall"], [3, "close"]],
   21: [[5, "open"], [3, "answer"], [5, "grow"], [3, "fall"], [5, "close"]],
   34: [[5, "open"], [3, "answer"], [5, "grow"], [8, "grow"], [5, "fall"], [3, "fall"], [5, "close"]],
@@ -28,8 +33,9 @@ export function phrasesOf(length: Length, wide = false): Phrase[] {
     return p;
   });
 }
-/** The bar that opens with the highest note, counted from 0: the longer part of the golden section. */
-export const CLIMAX: Record<Length, number> = { 8: 5, 13: 8, 21: 13, 34: 21 };
+/** The bar that opens with the highest note, counted from 0: the longer part of the golden section;
+ *  in the blues, the third line, where the dominant comes. */
+export const CLIMAX: Record<Length, number> = { 8: 5, 12: 8, 13: 8, 21: 13, 34: 21 };
 
 export type Class = { letter: number; alter: number };
 export type Chord = {
@@ -40,6 +46,10 @@ export type Chord = {
   bass: number;
   /** sounds that belong without being chord notes */
   mild?: number[];
+  /** a chord of jazz: "Bb7" */
+  symbol?: string;
+  /** the scale moved to the root of this chord, when the motif moves with it */
+  frame?: Home;
 };
 export const pcOf = (c: Class): number => mod12(midiOf({ ...c, octave: 4 }));
 
@@ -201,13 +211,16 @@ function axis(home: Home, phrases: Phrase[], climax: number, bars: number, roll:
   });
 }
 
-export function harmonyOf(home: Home, phrases: Phrase[], climax: number, seed: number): Chord[] {
+export function harmonyOf(home: Home, phrases: Phrase[], climax: number, seed: number, follow = true): Chord[] {
   const end = phrases[phrases.length - 1];
   const bars = end.from + end.bars;
   const roll = dice(seed + 17);
   const language = languageOf(home.scale);
+  if (bars === BLUES) return bluesOf(home, follow, roll);
   if (language === "chromatic") return axis(home, phrases, climax, bars, roll);
   const roleAt = (bar: number) => phrases.find((p) => bar >= p.from && bar < p.from + p.bars)!.role;
+  if (home.scale === "pentatonic") return road(tonal(homeOf("major", home.sharps), climax, bars - 1, phrases), bars, roleAt, roll);
+  if (language === "jazz") return road(inScale(home, climax, bars - 1), bars, roleAt, roll);
   return road(language === "tonal" ? tonal(home, climax, bars - 1, phrases) : modal(home, climax, bars - 1), bars, roleAt, roll);
 }
 

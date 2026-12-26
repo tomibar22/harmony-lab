@@ -6,9 +6,10 @@ import { ModeId, primaries, scaleOf, spell } from "../../../twentieth/engine/sca
 import { describe } from "../../../twentieth/engine/describe";
 import { TRIAD_HE, mod12 } from "../../../twentieth/engine/sonority";
 import { Key, SpelledPitch, midiOf, nameHeOf } from "../../../workbook/pitch";
+import { JAZZ_HINT } from "../jazz/explain";
 import { BASS_HE, Bite, Chord, Offer, World, apart } from "./engine";
 
-export type Language = "tonal" | World | "all";
+export type Language = "tonal" | World | "jazz" | "all";
 
 export const LANGUAGES: { id: Language; label: string; /** a fuller name, for a title */ name?: string; hint: string }[] = [
   { id: "tonal", label: "טונלי", hint: "" },
@@ -17,11 +18,12 @@ export const LANGUAGES: { id: Language; label: string; /** a fuller name, for a 
   { id: "planing", label: "מקבילה", name: "הרמוניה מקבילה", hint: "צורה אחת של אקורד מחליקה יחד עם הקו, כאילו המנגינה עצמה התעבתה." },
   { id: "poly", label: "פוליאקורדים", hint: "משולש בכל יד, ושניהם נשמעים יחד." },
   { id: "axis", label: "צירים", name: "הצירים של ברטוק", hint: "הדרך של ברטוק: טוניקה, סובדומיננטה ודומיננטה, ולכל תפקיד ארבעה שורשים במרחק טרצה קטנה." },
+  { id: "jazz", label: "ג'אז", hint: JAZZ_HINT },
   { id: "all", label: "כל השפות", hint: "אותו קו פעם אחת בכל שפה, כדי לשמוע מה משתנה ומה נשאר." },
 ];
 
 /** The same three steps of sharpness, in the words of each language. */
-export const BITES: Record<Exclude<Language, "tonal">, Record<Bite, string>> = {
+export const BITES: Record<Exclude<Language, "tonal" | "jazz">, Record<Bite, string>> = {
   modal: { 1: "משולשים", 2: "ספטאקורדים", 3: "גם נונאקורדים" },
   fourths: { 1: "שלושה צלילים", 2: "ארבעה צלילים", 3: "חמישה צלילים" },
   planing: { 1: "משולשים", 2: "ספטאקורדים", 3: "צורות חריפות" },

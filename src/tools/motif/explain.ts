@@ -1,10 +1,10 @@
 /** What is said of the motif's family, of a whole piece, and of one place in it. */
 
-import { nameHeOf } from "../../workbook/pitch";
+import { nameHeOf, nameOf } from "../../workbook/pitch";
 import { barOf } from "../counterpoint/score";
 import { Climb, Lean, Piece, summit } from "./compose";
 import { Extra, Kind, KIND_HE, Missing, octaveOf } from "./motif";
-import { Role } from "./plan";
+import { BLUES, Role } from "./plan";
 
 export const saysOf = (k: Kind, chromatic: boolean): string =>
   ({
@@ -39,6 +39,17 @@ const ROLE_SAYS: Record<Role, string> = {
 };
 
 const TITLES: Record<Lean, string> = { chain: "סקוונצות", mirror: "מראות", widen: "התרחבות", bits: "שברים", song: "קישוטים" };
+/** The three lines of a blues have names of their own. */
+const LINE_HE: Partial<Record<Role, string>> = { open: "שורה ראשונה", answer: "שורה שנייה", close: "שורה שלישית" };
+const LINE_SAYS: Partial<Record<Role, string>> = {
+  open: "השורה הראשונה אומרת את הרעיון.",
+  answer: "השורה השנייה אומרת אותו שוב, מעל האקורד הרביעי.",
+  close: "השורה השלישית עונה לשתי הראשונות.",
+};
+export const isBlues = (p: Piece) => p.ask.length === BLUES;
+export const roleHe = (p: Piece, r: Role): string => (isBlues(p) ? LINE_HE[r] ?? ROLE_HE[r] : ROLE_HE[r]);
+export const againHe = (p: Piece, r: Role): string => `להלחין שוב את ה${isBlues(p) ? (LINE_HE[r] ?? "").replace(" ", " ה") : ROLE_HE[r]}`;
+
 /** Places where the same form comes at once from another step. */
 export const links = (p: Piece): number[] =>
   p.cells.flatMap((c, i) => {
@@ -97,8 +108,10 @@ export function storyOf(p: Piece, i: number): Story {
   const bar = barAt(p, c.at);
   const f = p.phrases.find((x) => bar - 1 < x.from + x.bars)!;
   const chromatic = octaveOf(p.ask.home) === 12;
+  const blues = isBlues(p);
+  const chord = p.chords[bar - 1];
   const sixteen = { book: "twentieth", id: "16" };
-  if (kind === "home") return { name: KIND_HE.home, where: `תיבה ${bar}`, lines: ["צליל הבית, ארוך ושקט. כאן הקטע נח."], link: { book: "bartok", id: "06" } };
+  if (kind === "home") return { name: KIND_HE.home, where: `תיבה ${bar}`, lines: ["צליל הבית, ארוך ושקט. כאן הקטע נח."], link: blues ? { book: "jazz", id: "18" } : { book: "bartok", id: "06" } };
   if (kind === "hold") return { name: KIND_HE.hold, where: `תיבה ${bar}`, lines: ["נשימה: צליל אחד במקום המוטיב."], link: sixteen };
   if (kind === "peak") {
     const from = { O: "המוטיב", I: "ההיפוך", R: "המוטיב מהסוף", RI: "ההיפוך מהסוף" }[c.shape.from ?? "O"];
@@ -107,15 +120,16 @@ export function storyOf(p: Piece, i: number): Story {
       name: KIND_HE.peak, where: `תיבה ${bar}`,
       lines: [
         `${from}, מהצליל הגבוה שלו והלאה${c.shape.slow ? ", איטי פי שניים" : ""}.`,
-        top.inPlace && top.alone ? `זה הצליל הגבוה ביותר בקטע. הוא מגיע אחרי ${p.climax} תיבות מתוך ${p.chords.length}, בחתך הזהב.` : "חתך הזהב נמצא כאן, אבל הצליל הגבוה ביותר כבר לא רק כאן.",
+        blues ? (top.inPlace && top.alone ? "זה הצליל הגבוה ביותר בקטע. הוא פותח את השורה השלישית." : "השורה השלישית נפתחת כאן, אבל הצליל הגבוה ביותר כבר לא רק כאן.") : top.inPlace && top.alone ? `זה הצליל הגבוה ביותר בקטע. הוא מגיע אחרי ${p.climax} תיבות מתוך ${p.chords.length}, בחתך הזהב.` : "חתך הזהב נמצא כאן, אבל הצליל הגבוה ביותר כבר לא רק כאן.",
       ],
-      link: { book: "bartok", id: "05" },
+      link: blues ? { book: "jazz", id: "18" } : { book: "bartok", id: "05" },
     };
   }
-  const chain = links(p).includes(i);
+  const moved = chord.frame && kind === "O" && c.shift % octaveOf(p.ask.home) === 0;
+  const chain = !moved && links(p).includes(i);
   return {
-    name: KIND_HE[kind], where: `תיבה ${bar} · ${levelText(p, i)}`,
-    lines: [saysOf(kind, chromatic), ...(chain ? ["אותה צורה כמו קודם, מצליל אחר: סקוונצה."] : []), ROLE_SAYS[f.role]],
-    link: sixteen,
+    name: KIND_HE[kind], where: `תיבה ${bar} · ${chord.frame ? `מהסולם של ${nameOf(chord.frame.tonic)}` : levelText(p, i)}`,
+    lines: [moved ? `אותו מוטיב, מהשורש של האקורד: הוא זז יחד עם ההרמוניה אל ${nameOf(chord.frame!.tonic)}.` : saysOf(kind, chromatic), ...(chain ? ["אותה צורה כמו קודם, מצליל אחר: סקוונצה."] : []), (blues ? LINE_SAYS[f.role] : null) ?? ROLE_SAYS[f.role]],
+    link: blues ? { book: "jazz", id: "18" } : sixteen,
   };
 }

@@ -14,10 +14,15 @@ import type { Timed } from "../time";
 import { Ask, Chord, Offer, others } from "./engine";
 import { LANGUAGES, sayOffer, storyOf } from "./explain";
 import { Sheet, layWorld } from "./page";
+import { showSymbol } from "../../../twentieth/engine/symbols";
+import { Load, Tune, charts } from "../jazz/changes";
+import { layJazz } from "../jazz/ways";
 
 const BPM = 72;
 /** A tonal setting among the others: the same shape of data, its numerals as names. */
 export type Home = Omit<Offer, "world"> & { world: "tonal" };
+/** The jazz setting: its chords have bars of their own, and so it brings its page along. */
+export type Jazz = Omit<Offer, "world"> & { world: "jazz"; sheet: Sheet; time: Timed; symbols: string[] };
 type Shown = Offer | Home;
 
 export function inTonal(s: Setting, given: VoiceName): Offer {
@@ -27,16 +32,29 @@ export function inTonal(s: Setting, given: VoiceName): Offer {
   }));
   return { world: "tonal", idea: "tonal", title: "", chords, round: 0 } satisfies Home as unknown as Offer;
 }
-const isTonal = (o: Shown) => o.world === "tonal";
+export function inJazz(tune: Tune, load: Load): Offer[] {
+  const chart = charts(tune, load)[0];
+  if (!chart) return [];
+  const sheet = layJazz(tune, chart.changes, "rootless");
+  const slots = chart.changes.map((c) => ({ start: c.start, dur: c.dur, note: 0, p: tune.notes[0].p, held: false, weight: 3, inside: [] }));
+  const chords = chart.changes.map((c, i): Chord => ({
+    notes: sheet.sounds.filter((s) => s.at <= c.start + 1e-6 && s.at + s.dur > c.start + 1e-6).flatMap((s) => s.ps), low: 0, at: 0,
+    id: `jazz:${i}`, label: showSymbol(sheet.symbols[i]), root: 0, bass: 0, kind: "jazz", tension: 0,
+  }));
+  return [{ world: "jazz", idea: "jazz", title: "", chords, round: 0, sheet, symbols: sheet.symbols, time: { meter: tune.meter, upbeat: tune.upbeat, bars: sheet.bars, slots, ends: [] } } satisfies Jazz as unknown as Offer];
+}
+const jazzOf = (o: Shown): Jazz | null => ((o.world as string) === "jazz" ? (o as unknown as Jazz) : null);
+/** settings of another workshop, shown here only beside the others */
+const isTonal = (o: Shown) => o.world === "tonal" || !!jazzOf(o);
 
-const languageName = (id: Shown["world"]) => {
+const languageName = (id: string) => {
   const l = LANGUAGES.find((x) => x.id === id)!;
   return l.name ?? l.label;
 };
 
 type Part = "line" | "chords";
 
-export function WorldBench({ time, ask, offers, all, dry, busy, player, onMore, onAround }: {
+export function WorldBench({ time: written, ask, offers, all, dry, busy, player, onMore, onAround }: {
   time: Timed;
   ask: Omit<Ask, "world">;
   offers: Offer[];
@@ -57,8 +75,10 @@ export function WorldBench({ time, ask, offers, all, dry, busy, player, onMore, 
   const history = versions[at] ?? [];
   const base: Shown = offers[at];
   const now = useMemo<Offer>(() => ({ ...offers[at], chords: (versions[at] ?? []).slice(-1)[0] ?? offers[at].chords }), [offers, versions, at]);
+  const jazz = jazzOf(offers[at]);
+  const time = jazz?.time ?? written;
   const held = locks[at] ?? [];
-  const page = useMemo(() => layWorld(now.chords, time, ask.given), [now, time, ask.given]);
+  const page = useMemo(() => jazzOf(now)?.sheet ?? layWorld(now.chords, time, ask.given), [now, time, ask.given]);
   const swaps = useMemo(() => (col == null || isTonal(now) ? [] : others({ ...ask, world: now.world }, now, col)), [now, col, ask]);
   const n = now.chords.length;
 
@@ -87,7 +107,7 @@ export function WorldBench({ time, ask, offers, all, dry, busy, player, onMore, 
   const perCol = <T,>(xs: (T | null)[]): (T | null)[] => page.slotOf.map((i, c) => (page.colOf[i] === c ? xs[i] : null));
   const ends = new Set([...time.ends, n - 1]);
   const titleOf = (o: Shown) => (all ? languageName(o.world) : o.title);
-  const textOf = (o: Shown) => (isTonal(o) ? "ארבעה קולות, עם דומיננטה שמובילה הביתה." : `${all ? `${o.title}. ` : ""}${sayOffer(o as Offer)}`);
+  const textOf = (o: Shown) => (jazzOf(o) ? "סימני אקורדים מעל המנגינה, ויד שמאל בלי שורש." : isTonal(o) ? "ארבעה קולות, עם דומיננטה שמובילה הביתה." : `${all ? `${o.title}. ` : ""}${sayOffer(o as Offer)}`);
 
   return (
     <>
@@ -116,9 +136,9 @@ export function WorldBench({ time, ask, offers, all, dry, busy, player, onMore, 
           bars={page.bars}
           roomy
           spaced
-          numerals={perCol(now.chords.map((c) => c.label))}
+          {...(jazz ? { symbols: perCol(now.chords.map((c) => c.label)) } : { numerals: perCol(now.chords.map((c) => c.label)) })}
           numeralTones={perCol(now.chords.map((c, i) => (c.id !== base.chords[i].id ? ("active" as const) : null)))}
-          fermatas={page.slotOf.map((i, c) => page.colOf[i] === c && ends.has(i) && i < n - 1)}
+          fermatas={jazz ? undefined : page.slotOf.map((i, c) => page.colOf[i] === c && ends.has(i) && i < n - 1)}
           marks={held.some(Boolean) ? perCol(now.chords.map((_, i) => (held[i] ? "נעול" : null))) : undefined}
           highlight={player.index}
           activeCol={col == null ? null : page.colOf[col]}
@@ -151,7 +171,7 @@ export function WorldBench({ time, ask, offers, all, dry, busy, player, onMore, 
           )}
           <button
             className="wb-chip"
-            onClick={() => saveMusicXml({ key: ask.key, meter: time.meter, page, labels: now.chords.map((c) => c.label), ends, title: titleOf(base), part: "Piano" }, `harmony-${base.world}-${at + 1}`)}
+            onClick={() => saveMusicXml({ key: ask.key, meter: time.meter, page, labels: now.chords.map((c) => c.label), symbols: jazz?.symbols, ends: jazz ? new Set() : ends, title: titleOf(base), part: "Piano" }, `harmony-${base.world}-${at + 1}`)}
           >
             הורדה כ־MusicXML
           </button>
@@ -187,9 +207,9 @@ function Panel({ ask, offer, at, swaps, locked, onLock, onSwap, onClose }: {
     <div className="hz-chord">
       <div className="hz-chord-head">
         <span className="hz-chord-name">
-          <NumeralText n={c.label} />
+          {jazzOf(offer) ? <span dir="ltr">{c.label}</span> : <NumeralText n={c.label} />}
         </span>
-        <b>{story ? <Rich text={story.role} /> : "האקורד הטונלי"}</b>
+        <b>{story ? <Rich text={story.role} /> : jazzOf(offer) ? "אקורד ג'אז" : "האקורד הטונלי"}</b>
         {locked !== null && (
           <button className={"wb-chip" + (locked ? " sel" : "")} aria-pressed={locked} onClick={onLock}>
             {locked ? "נעול" : "נעילה"}
@@ -200,7 +220,7 @@ function Panel({ ask, offer, at, swaps, locked, onLock, onSwap, onClose }: {
         </button>
       </div>
       <p>
-        {story ? <Rich text={story.lines.join(" ")} /> : "כדי לראות מה תפקידו ולהחליף אותו, בחרו למעלה בשפה הטונלית."}{" "}
+        {story ? <Rich text={story.lines.join(" ")} /> : `כדי לראות מה תפקידו ולהחליף אותו, בחרו למעלה ${jazzOf(offer) ? "בג'אז" : "בשפה הטונלית"}.`}{" "}
         {unit?.ready && (
           <a className="hz-link" href={`#/${story!.unit.book}/${unit.id}`}>
             {unit.title}
