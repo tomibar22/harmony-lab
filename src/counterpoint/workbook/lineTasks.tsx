@@ -1,3 +1,4 @@
+import { keepWork, readWork } from "../../workbook/saved";
 import { useMemo, useState } from "react";
 import { CellTone } from "../../components/Passage";
 import { PlayButton, usePlayer } from "../../components/ui";
@@ -33,7 +34,7 @@ function useSavedLine(key: string, item: LineWriteItem, fits: (n: number) => boo
   const fresh = useMemo(() => startLine(item), [item]);
   const [cells, setCells] = useState<Cells>(() => {
     try {
-      const old = JSON.parse(localStorage.getItem(key) ?? "null") as Cells | null;
+      const old = JSON.parse(readWork(key) ?? "null") as Cells | null;
       // printed notes always come from the exercise itself
       if (Array.isArray(old) && fits(old.length)) return old.map((p, i) => (item.hints?.includes(i) ? fresh[i] : p));
     } catch {
@@ -43,11 +44,7 @@ function useSavedLine(key: string, item: LineWriteItem, fits: (n: number) => boo
   });
   const save = (c: Cells) => {
     setCells(c);
-    try {
-      localStorage.setItem(key, JSON.stringify(c));
-    } catch {
-      /* storage full or blocked: the exercise still works */
-    }
+    keepWork(key, JSON.stringify(c));
   };
   return [cells, save, () => save(fresh)];
 }

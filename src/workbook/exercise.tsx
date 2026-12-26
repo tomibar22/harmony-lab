@@ -1,6 +1,9 @@
-import { ReactNode, useCallback, useContext, useEffect, useState } from "react";
+import { ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { CheckIcon, LinkIcon } from "../components/icons";
 import { logCount, touch } from "../progress";
+import { dueNow, logMiss, logRight } from "../review";
 import { WhereContext } from "../where";
+import { cleanSheet } from "./saved";
 
 /* ---------------- progress (localStorage) ---------------- */
 
@@ -72,12 +75,52 @@ export function ExerciseCard({ exId, title, instructions, count, done, open, onT
   });
   const solvedCount = done.filter(Boolean).length;
   const where = useContext(WhereContext);
+  // the address may ask for one item (x=<exercise>.<number>), and for review it is asked anew
+  const asked = useMemo(() => {
+    const m = where?.q.get("x")?.match(/^(.+)\.(\d+)$/);
+    return m && m[1] === exId && Number(m[2]) >= 1 && Number(m[2]) <= count ? { item: Number(m[2]) - 1, again: where!.q.get("r") === "1" } : null;
+  }, [where, exId, count]);
+  const [again, setAgain] = useState<{ item: number; done: boolean } | null>(null);
+  const card = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+  const turned = useRef<typeof asked>(null); // the request that was already followed
+  const landed = useRef(false);
+  useEffect(() => {
+    setAgain(asked?.again ? { item: asked.item, done: false } : null);
+    if (!asked) return;
+    if (turned.current !== asked) {
+      turned.current = asked;
+      landed.current = true;
+      setItem(asked.item);
+      if (!open) onToggle();
+    }
+    // once the page has come to its top
+    const t = setTimeout(() => card.current?.scrollIntoView({ block: "start", behavior: "instant" }), 60);
+    const shut = asked.again && where ? cleanSheet(`hl-wb-${where.key}-work-${exId}-${asked.item}`) : undefined;
+    return () => { clearTimeout(t); shut?.(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [asked]);
+  // whatever the task, a miss is said in the same words' clothes: from there it goes to the review
+  useEffect(() => {
+    if (!open || !where || !body.current) return;
+    const el = body.current;
+    const mo = new MutationObserver(() => el.querySelector(".wb-bad") && logMiss(where.key, exId, item));
+    mo.observe(el, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, [open, where, exId, item, again]);
+  const right = (i: number) => {
+    if (where) logRight(where.key, exId, i);
+    if (again?.item === i) setAgain({ item: i, done: true });
+    markSolved(i);
+  };
+  const fresh = again?.item === item && !again.done;
   // the map of the book shows how much of the whole was solved
   useEffect(() => { if (where) logCount(where.key, exId, count); }, [where, exId, count]);
 
   // when opening a card, land on the first unsolved item
   useEffect(() => {
-    if (open) {
+    if (open && landed.current) landed.current = false;
+    else if (open) {
       const firstOpen = done.findIndex((d) => !d);
       setItem((cur) => (done[cur] === false ? cur : firstOpen === -1 ? 0 : firstOpen));
     }
@@ -85,7 +128,7 @@ export function ExerciseCard({ exId, title, instructions, count, done, open, onT
   }, [open]);
 
   return (
-    <div className={"widget wb-card" + (open ? " open" : "")}>
+    <div className={"widget wb-card" + (open ? " open" : "")} ref={card}>
       <button className="wb-cardhead" onClick={onToggle} aria-expanded={open}>
         <span className="wb-cardtitle">{title}</span>
         <span className={"wb-count" + (solvedCount === count ? " full" : "")}>
@@ -110,9 +153,10 @@ export function ExerciseCard({ exId, title, instructions, count, done, open, onT
             ))}
           </div>}
           {/* key remounts the item body so per-item state never leaks between items */}
-          <div className="wb-itembody" key={`${exId}-${item}`}>
-            {children(item, done[item] ?? false, () => markSolved(item))}
+          <div className="wb-itembody" ref={body} key={`${exId}-${item}${again?.item === item ? "-again" : ""}`}>
+            {children(item, (done[item] ?? false) && !fresh, () => right(item))}
           </div>
+          {again?.item === item && again.done && <NextReview />}
           <div className="wb-nav">
             {(count > 1 || onNext === undefined) && (
               <button className="play-btn ghost" disabled={item === 0} onClick={() => setItem((i) => i - 1)}>
@@ -135,9 +179,33 @@ export function ExerciseCard({ exId, title, instructions, count, done, open, onT
               </button>
             )}
           </div>
+          {where && <ItemLink href={`${where.href}/workbook?x=${exId}.${item + 1}`} key={`${exId}.${item}`} />}
         </div>
       )}
     </div>
+  );
+}
+
+/** Copies an address that opens this very item, for a student or a friend. */
+function ItemLink({ href }: { href: string }) {
+  const [done, setDone] = useState(false);
+  const url = `${window.location.origin}${window.location.pathname}${href}`;
+  return (
+    <div className="wb-share">
+      <button className="wb-quiet" onClick={() => void navigator.clipboard.writeText(url).then(() => setDone(true))}>
+        {done ? <CheckIcon /> : <LinkIcon />} {done ? "הקישור הועתק" : "קישור לתרגיל הזה"}
+      </button>
+    </div>
+  );
+}
+
+/** After an item that came back for review went well: on to the next. */
+function NextReview() {
+  const next = dueNow()[0];
+  return (
+    <p className="wb-again">
+      <a className="play-btn" href={next ? next.href : "#/review"}>{next ? "לתרגיל הבא בחזרה ←" : "סיימתם את החזרה להיום ←"}</a>
+    </p>
   );
 }
 

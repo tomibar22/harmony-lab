@@ -1,3 +1,4 @@
+import { keepWork, readWork } from "../../workbook/saved";
 import { useMemo, useState } from "react";
 import type { CellTone } from "../../components/Passage";
 import { PlayButton, usePlayer } from "../../components/ui";
@@ -192,7 +193,7 @@ export function LabelTask({ item, saveKey, solved, markSolved }: ItemProps & { i
   const given = answers.map((a, c) => (a && item.fixed?.includes(c) ? a : null));
   const [labels, setLabels] = useState<(string | null)[]>(() => {
     try {
-      const old = JSON.parse(localStorage.getItem(saveKey) ?? "null") as (string | null)[] | null;
+      const old = JSON.parse(readWork(saveKey) ?? "null") as (string | null)[] | null;
       if (Array.isArray(old) && old.length === answers.length) return old.map((x, c) => given[c] ?? x);
     } catch {
       /* start clean */
@@ -250,11 +251,7 @@ export function LabelTask({ item, saveKey, solved, markSolved }: ItemProps & { i
           setReveal(false);
           setText(null);
           setState((s) => s?.map((x, i) => (i === col ? null : x)) ?? null);
-          try {
-            localStorage.setItem(saveKey, JSON.stringify(next));
-          } catch {
-            /* storage full or blocked */
-          }
+          keepWork(saveKey, JSON.stringify(next));
         }}
         numeralLocked={answers.map((a, c) => !a || !!given[c])}
         highlight={player.index}

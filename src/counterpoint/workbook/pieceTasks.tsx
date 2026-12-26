@@ -1,3 +1,4 @@
+import { keepWork, readWork } from "../../workbook/saved";
 import { useMemo, useState } from "react";
 import { CellTone, gridOf } from "../../components/Passage";
 import { PlayButton, usePlayer } from "../../components/ui";
@@ -81,7 +82,7 @@ function useWork(key: string, item: WriteItem): [Piece, (p: Piece) => void, () =
   const fresh = useMemo(() => startPiece(item), [item]);
   const [piece, setPiece] = useState<Piece>(() => {
     try {
-      const old = JSON.parse(localStorage.getItem(key) ?? "null") as { notes: (SpelledPitch | null)[]; durs: number[] }[] | null;
+      const old = JSON.parse(readWork(key) ?? "null") as { notes: (SpelledPitch | null)[]; durs: number[] }[] | null;
       const total = fresh.parts[0].durs.reduce((a, b) => a + b, 0);
       const fits =
         Array.isArray(old) &&
@@ -97,11 +98,7 @@ function useWork(key: string, item: WriteItem): [Piece, (p: Piece) => void, () =
   });
   const save = (p: Piece) => {
     setPiece(p);
-    try {
-      localStorage.setItem(key, JSON.stringify(p.parts.map(({ notes, durs }) => ({ notes, durs }))));
-    } catch {
-      /* storage full or blocked: the exercise still works */
-    }
+    keepWork(key, JSON.stringify(p.parts.map(({ notes, durs }) => ({ notes, durs }))));
   };
   return [piece, save, () => save(fresh)];
 }
@@ -335,7 +332,7 @@ export function PieceLabel({ item, saveKey, solved, markSolved }: ItemProps & { 
   const given = useMemo(() => byCol.map((a, c) => (a && item.fixed?.includes(cols.indexOf(c)) ? a : null)), [byCol, item, cols]);
   const [labels, setLabels] = useState<(string | null)[]>(() => {
     try {
-      const old = JSON.parse(localStorage.getItem(saveKey) ?? "null") as (string | null)[] | null;
+      const old = JSON.parse(readWork(saveKey) ?? "null") as (string | null)[] | null;
       if (Array.isArray(old) && old.length === n) return old.map((x, c) => given[c] ?? x);
     } catch {
       /* start clean */
@@ -395,11 +392,7 @@ export function PieceLabel({ item, saveKey, solved, markSolved }: ItemProps & { 
           const next = labels.map((x, i) => (i === col ? l : x));
           setLabels(next);
           setReveal(false);
-          try {
-            localStorage.setItem(saveKey, JSON.stringify(next));
-          } catch {
-            /* storage full or blocked */
-          }
+          keepWork(saveKey, JSON.stringify(next));
           setMarks((ms) => ms?.map((x, i) => (i === col ? null : x)) ?? null);
           setNote(null);
         }}

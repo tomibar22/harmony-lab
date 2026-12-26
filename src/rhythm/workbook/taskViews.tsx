@@ -1,3 +1,4 @@
+import { keepWork, readWork } from "../../workbook/saved";
 import { StopIcon } from "../../components/icons";
 import { useCallback, useMemo, useState } from "react";
 import { Chips } from "../../workbook/exercise";
@@ -42,7 +43,7 @@ const Source = ({ beat }: { beat?: Beat }) =>
 export function BuildTask({ item, saveKey, solved, markSolved }: ItemProps & { item: BuildItem; saveKey: string }) {
   const [text, setText] = useState<string>(() => {
     try {
-      const old = localStorage.getItem(saveKey);
+      const old = readWork(saveKey);
       if (old && old.replace(/[^\s|]/g, ".") === item.start.replace(/[^\s|]/g, ".")) return old;
     } catch {
       /* start clean */
@@ -63,11 +64,7 @@ export function BuildTask({ item, saveKey, solved, markSolved }: ItemProps & { i
   const put = (t: string) => {
     setText(t);
     setRemarks(null);
-    try {
-      localStorage.setItem(saveKey, t);
-    } catch {
-      /* storage full or blocked */
-    }
+    keepWork(saveKey, t);
   };
   const check = () => {
     const r = checkBuild(item, text);

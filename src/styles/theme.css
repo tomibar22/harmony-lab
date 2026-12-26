@@ -375,6 +375,9 @@ section.lesson-section { margin-bottom: 4rem; scroll-margin-top: 5rem; }
 .wb-instructions { margin: 0 0 1rem; color: var(--ink-soft); font-size: 0.95rem; max-width: 62ch; }
 
 /* item dots */
+.wb-share { margin-top: 0.9rem; text-align: center; }
+.wb-share .wb-quiet { display: inline-flex; align-items: center; gap: 0.4rem; }
+.wb-again { margin: 1rem 0 0; }
 .wb-dots { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
 .wb-dot {
   width: 2rem; height: 2rem; border-radius: 50%; border: 1.5px solid var(--line);

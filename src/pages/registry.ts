@@ -5,5 +5,6 @@ export type PageMeta = { id: string; title: string; component: ComponentType };
 
 export const PAGES: PageMeta[] = [
   { id: "paths", title: "שלושה מסלולים", component: lazy(() => import("./Paths").then((m) => ({ default: m.Paths }))) },
+  { id: "review", title: "חזרה", component: lazy(() => import("./Review").then((m) => ({ default: m.Review }))) },
   { id: "move", title: "למכשיר אחר", component: lazy(() => import("./Move").then((m) => ({ default: m.Move }))) },
 ];

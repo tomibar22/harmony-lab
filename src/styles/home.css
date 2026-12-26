@@ -211,6 +211,14 @@
 .page a.play-btn { text-decoration: none; }
 .page-note { margin-top: 1.5rem; color: var(--ink-soft); font-size: 0.92rem; }
 .paths-line { margin: 1.5rem 0 1rem; font-size: 1.08rem; }
+.review-list { list-style: none; margin: 1.6rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+.review-list li { display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--line); }
+.review-list a { flex: 1; min-width: 0; display: grid; gap: 0.1rem; padding: 0.75rem 0; color: var(--ink); text-decoration: none; }
+.review-list a b { font-weight: 600; }
+.review-list a span { font-size: 0.86rem; color: var(--ink-soft); }
+.review-list a:hover b { color: var(--lead); }
+.review-none { font-size: 1.05rem; }
+
 .trail { list-style: none; margin: 0; padding: 0; position: relative; }
 .trail::before { content: ""; position: absolute; inset-inline-start: 1.12rem; top: 1.6rem; bottom: 1.6rem; width: 2px; background: var(--line); }
 .trail a { position: relative; display: flex; align-items: center; gap: 1.1rem; padding: 0.6rem 0; color: inherit; text-decoration: none; }

@@ -1,3 +1,4 @@
+import { keepWork, readWork } from "./saved";
 import { ReactNode, useMemo, useState } from "react";
 import { CellTone, Passage, gridOf } from "../components/Passage";
 import { PlayButton, usePlayer } from "../components/ui";
@@ -70,7 +71,7 @@ export function useSaved(key: string, init: () => Saved): [Saved, (s: Saved) => 
   const [value, setValue] = useState<Saved>(() => {
     const fresh = init();
     try {
-      const old = JSON.parse(localStorage.getItem(key) ?? "null") as Saved | null;
+      const old = JSON.parse(readWork(key) ?? "null") as Saved | null;
       if (old && old.notes.length === fresh.notes.length && old.notes[0].length === fresh.notes[0].length)
         // printed notes always come from the exercise itself
         return {
@@ -84,11 +85,7 @@ export function useSaved(key: string, init: () => Saved): [Saved, (s: Saved) => 
   });
   const save = (s: Saved) => {
     setValue(s);
-    try {
-      localStorage.setItem(key, JSON.stringify(s));
-    } catch {
-      /* storage full or blocked: the exercise still works */
-    }
+    keepWork(key, JSON.stringify(s));
   };
   return [value, save];
 }

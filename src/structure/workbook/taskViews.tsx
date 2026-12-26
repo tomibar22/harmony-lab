@@ -1,3 +1,4 @@
+import { keepWork, readWork } from "../../workbook/saved";
 import { useMemo, useState } from "react";
 import { CellTone } from "../../components/Passage";
 import { playNote } from "../../engine/audio";
@@ -91,7 +92,7 @@ export function SkelTask({ item, solved, markSolved }: ItemProps & { item: SkelI
 export function GrowTask({ item, saveKey, solved, markSolved }: ItemProps & { item: GrowItem; saveKey: string }) {
   const [tune, setTune] = useState<Tune>(() => {
     try {
-      const old = JSON.parse(localStorage.getItem(saveKey) ?? "null") as Tune | null;
+      const old = JSON.parse(readWork(saveKey) ?? "null") as Tune | null;
       if (old && Array.isArray(old) && old.length >= planted(item.seed).length) return old;
     } catch {
       /* start clean */
@@ -106,11 +107,7 @@ export function GrowTask({ item, saveKey, solved, markSolved }: ItemProps & { it
     setTune(t);
     setMoves((n) => n + 1);
     if (!missing(item.seed, t, item.need).length) markSolved();
-    try {
-      localStorage.setItem(saveKey, JSON.stringify(t));
-    } catch {
-      /* storage full or blocked */
-    }
+    keepWork(saveKey, JSON.stringify(t));
   };
   return (
     <div>
