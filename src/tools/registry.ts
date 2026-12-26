@@ -50,4 +50,11 @@ export const TOOLS: ToolMeta[] = [
     ready: true,
     component: lazy(() => import("./regions/Regions").then((m) => ({ default: m.Regions }))),
   },
+  {
+    id: "solo",
+    title: "לבד ליד הפסנתר",
+    blurb: "בוחרים מהלך ג'אז או כותבים אחד משלכם, והכלי כותב לו יד שמאל: סטרייד, בס הולך, ארפג'ים ועוד. מנגנים איתו בכל הסולמות, או מתרגלים את המצבים לבד.",
+    ready: true,
+    component: lazy(() => import("./solo/Solo").then((m) => ({ default: m.Solo }))),
+  },
 ];

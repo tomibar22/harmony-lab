@@ -1359,3 +1359,69 @@ button.rh-cell:hover { border-color: var(--ink-soft); }
 .rg-answer { min-height: 3.2em; line-height: 1.6; }
 .rg-answer.ok { color: var(--stable); }
 @media (max-width: 480px) { .rg-spot { margin: 6%; border-radius: 9px; } .rg-spot i { min-width: 1rem; height: 1rem; line-height: 1rem; font-size: 0.62rem; } .rg-home { margin-inline-start: 0; } }
+
+/* ---------- alone at the piano ---------- */
+.so-panel { gap: 1.1rem; }
+.so-top { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: 1.6rem; align-items: center; }
+.so-top .pn-say { min-height: 0; }
+.so-new { border-style: dashed; }
+.so-sent { margin: 0; width: 100%; }
+.so-sent input { width: 100%; font: inherit; padding: 0.4rem 0.6rem; border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
+.so-chart { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1.5px solid var(--line); border-inline-start: 1.5px solid var(--line); border-radius: 4px; }
+.so-bar { display: flex; min-width: 0; border-inline-end: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); }
+.so-sym { flex: 1 1 0; min-width: 0; min-height: 2.9rem; padding: 0.3rem 0.15rem; border: 0; background: none; color: var(--ink); font-family: var(--font-body); font-weight: 600; font-size: 1.05rem; cursor: pointer; overflow-wrap: anywhere; line-height: 1.15; transition: background 0.12s; }
+.so-bar.n2 .so-sym { font-size: 0.95rem; }
+.so-bar.n3 .so-sym, .so-bar.n4 .so-sym { font-size: 0.78rem; }
+.so-sym + .so-sym { border-inline-start: 1px dashed var(--line); }
+.so-sym:hover { background: var(--gold-soft); }
+.so-sym.at { box-shadow: inset 0 0 0 2.5px var(--gold); }
+.so-sym.now { background: var(--gold); color: #232b36; }
+.so-sym:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.so-editor { display: grid; gap: 0.9rem; border-top: 1px solid var(--card-line); padding-top: 1.1rem; }
+.so-name { flex: 1 1 12rem; min-width: 0; font: inherit; font-weight: 600; font-size: 1.05rem; padding: 0.4rem 0.7rem; border: 1.5px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+.so-type { display: grid; gap: 0.4rem; }
+.so-type textarea { width: 100%; box-sizing: border-box; resize: vertical; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 1rem; line-height: 1.7; padding: 0.6rem 0.8rem; border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
+.so-type textarea:focus, .so-name:focus { outline: 2px solid var(--focus); outline-offset: 1px; }
+.so-how, .so-slips { margin: -0.4rem 0 0; line-height: 1.7; }
+.so-how kbd { font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 0 0.35rem; }
+.so-slips { color: var(--accent); font-size: 0.92rem; }
+.so-change { display: grid; gap: 0.6rem; padding: 0.9rem; border-radius: 10px; background: var(--paper); }
+.so-roots { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.3rem; }
+.so-roots .wb-chip { padding-inline: 0; text-align: center; justify-content: center; min-height: 2.4rem; }
+.so-kinds { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+.so-kinds .wb-chip { min-height: 2.3rem; }
+.so-kinds .hz-link { margin-inline-start: 0.4rem; }
+.so-ideas { display: grid; gap: 0.5rem; }
+.so-idea-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.4rem, 1fr)); gap: 0.45rem; }
+.so-idea { display: grid; gap: 0.15rem; justify-items: center; text-align: center; padding: 0.55rem 0.5rem; background: var(--card); color: var(--ink); border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer; font: inherit; }
+.so-idea b { font-size: 1.05rem; white-space: pre-wrap; }
+.so-idea small { color: var(--ink-soft); font-size: 0.8rem; }
+.so-idea:hover { border-color: var(--ink-soft); }
+.so-foot { justify-content: space-between; }
+.so-sure { display: inline-flex; align-items: center; gap: 0.4rem; }
+.so-stage { scroll-margin-top: 4.5rem; }
+.so-styles { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+.so-say { margin: 0.8rem 0 1rem; line-height: 1.65; max-width: 66ch; }
+.so-say span { color: var(--ink-soft); }
+.so-options { display: grid; gap: 0.6rem; margin-bottom: 1.2rem; }
+.so-choice { display: flex; align-items: center; gap: 0.4rem 0.7rem; flex-wrap: wrap; }
+.so-choice .wb-chips-label { min-width: 6.4rem; }
+.so-choice .cp-levels, .so-play .cp-levels, .so-stage > .cp-levels { margin: 0; }
+.so-stage > .cp-levels { margin-top: 1rem; }
+.so-play { display: flex; align-items: center; gap: 0.7rem 1rem; flex-wrap: wrap; margin: 0.9rem 0; }
+.so-play .ct-tempo span { min-width: 1.9rem; }
+.so-keys .pn-keys { height: 4.6rem; }
+.so-keys .pn-key { cursor: default; }
+.so-cell { font-weight: 600; }
+.so-colours { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem; }
+.so-files { margin-top: 1rem; }
+.so-hands { grid-template-columns: 11fr 17fr; }
+@media (max-width: 640px) {
+  .so-top { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .so-chart { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .so-roots { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .so-choice .wb-chips-label { min-width: 100%; }
+  .so-hands { grid-template-columns: 1fr; }
+  .so-styles .wb-chip, .so-stage .cp-levels .wb-chip { padding-inline: 0.65rem; font-size: 0.86rem; }
+  .so-stage .pn-dock { display: block; }
+}
