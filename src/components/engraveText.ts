@@ -142,7 +142,7 @@ export const cutSymbol = (shown: string) => {
 /** About how wide a chord symbol is, for the columns to make room for it. */
 export function symbolWidth(shown: string): number {
   const { root, body, small, bass } = cutSymbol(shown);
-  return 9.5 + (root.length - 1) * 6 + body.length * 6.6 + small.length * 5.4 + bass.length * 7;
+  return 9.5 + (root.length - 1) * 6 + body.length * 6.6 + (body.includes("m") ? 7 : 0) + small.length * 5.4 + bass.length * 7;
 }
 /** A chord symbol over the staff, from its note to the right as on a lead sheet. */
 export function drawSymbol(parent: SVGElement, shown: string, x: number, y: number, color: string) {

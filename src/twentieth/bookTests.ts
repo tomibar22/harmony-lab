@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { midiOf } from "../workbook/pitch";
 import type { Chord, Example } from "./lesson";
+import { shownSymbols } from "./engine/changes";
 import { Music, readMusic } from "./engine/music";
 import { checkMusic } from "./engine/rules";
-import { TcItem, TcWorkbook, checkKeys, checkWritten, fixOf, keysNotes, labelAnswer, startOf, tapAnswer } from "./workbook/tasks";
+import { TcItem, TcWorkbook, checkKeys, checkWritten, fixOf, keysNotes, labelAnswer, scoresOf, startOf, tapAnswer } from "./workbook/tasks";
 
 /* Every example and every exercise of a book is proved here: what a text says
  * of its music is checked against the music, a model solution passes without a
@@ -168,6 +169,11 @@ export function testBook({ name: bookName, files, lessons, texts, registry }: Bo
       if (item.kind === "ear" && item.scores) {
         expect(print(item.scores[item.answer])).toBe(print(item));
         expect(new Set(item.scores.map(print)).size).toBe(item.scores.length);
+        // every one of them can be engraved, with its bars and its symbols
+        for (const m of scoresOf(item)!) {
+          expect(() => shownSymbols(m)).not.toThrow();
+          expect(readMusic(m).bars).toEqual(readMusic(item).bars);
+        }
       }
     });
   });

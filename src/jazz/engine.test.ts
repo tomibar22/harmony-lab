@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cutSymbol } from "../components/engraveText";
 import { splitMusic } from "../components/musicText";
-import { changesOf, shownSymbols, symbolAt } from "../twentieth/engine/changes";
+import { changesOf, shownSymbols, strikesOf, symbolAt } from "../twentieth/engine/changes";
 import { Music, readMusic, seqOf, swung } from "../twentieth/engine/music";
 import { checkMusic } from "../twentieth/engine/rules";
 import { SCALES, scalePcs } from "../twentieth/engine/scales";
@@ -9,6 +9,7 @@ import { SORTS, SortId, memberOf, misfit, readSymbol, showSymbol, sortOf } from 
 import { note } from "../workbook/notes";
 import { midiOf } from "../workbook/pitch";
 import { DIMS, FOUR_ROOTS, HALVES, MOVERS, PHRASES, SIX_KEYS, blockMusic, dimMusic, halfMusic, moveMusic, sixMusic, MINOR_BASSES, colourSymbol, guideMusic, minorVoicing, placeOf, planeMusic, rootlessMusic, subMusic, thirdsMusic, upperOver } from "./engine/build";
+import { CENTRES, FIVE, FORMS, GIANT, PATTERNS, ROADS, TUNE, centresOf, chartMusic, compMusic, giantChanges, hitsAt, leftMusic } from "./engine/forms";
 import { bassName, slashOf } from "./engine/slash";
 import { KEYS, pile, toneOf, twoFiveOne } from "./engine/voicings";
 
@@ -147,8 +148,9 @@ describe("building from a symbol", () => {
 });
 
 describe("the labs, in every key", () => {
-  const clean = (m: Music, w: Parameters<typeof checkMusic>[1], name: string) => {
-    expect(checkMusic(m, w).map((r) => r.message), name).toEqual([]);
+  const clean = (m: Music, w: Parameters<typeof checkMusic>[1], name: string, only?: (c: number) => boolean) => {
+    const cols = only && readMusic(m).onsets.map((_, c) => c).filter(only);
+    expect(checkMusic(m, cols ? w.map((x) => ({ ...x, cols })) : w).map((r) => r.message), name).toEqual([]);
     for (const c of readMusic(m).chords) for (const p of c) expect(midiOf(p), name).toSatisfy((x: number) => x >= 28 && x <= 96);
   };
   const HOMES = KEYS.map((_, i) => i);
@@ -255,5 +257,51 @@ describe("the labs, in every key", () => {
       clean(blockMusic(k, "drop2"), [{ rule: "drop", how: "drop2", voices: ["s", "t"] }], p.he);
       clean(blockMusic(k, "octave"), [{ rule: "apart", semis: 0, voices: ["s", "t"] }], p.he);
     });
+  });
+  it("16: three left hands under one tune", () => {
+    ROADS.forEach((r, k) => {
+      for (const how of ["shell", "tenth", "stride"] as const) {
+        const m = leftMusic(k, how, true);
+        clean(m, [{ rule: "clear", min: 1 }, { rule: "inside", voices: ["b"] }], `${r.he} ${how}`);
+        clean(leftMusic(k, how, false), [{ rule: "fits", loose: true }, { rule: "low", min: 3 }], `${r.he} ${how}`, how === "stride" ? (c) => readMusic(leftMusic(k, how, false)).chords[c].length > 1 : undefined);
+      }
+    });
+  });
+  it("17: chords exactly where they were put", () => {
+    const places = (h: boolean[]) => [0, 1].map((b) => h.slice(b * 8, b * 8 + 8).flatMap((x, i) => (x ? [1 + i / 2] : [])));
+    const some = [...PATTERNS.map((p) => p.hits), hitsAt(), hitsAt(0), hitsAt(15), hitsAt(1, 2, 3, 4, 5), hitsAt(6, 7, 8, 9), Array(16).fill(true), hitsAt(0, 5, 7, 12)];
+    for (const h of some) for (const feel of [0, 1]) {
+      const m = compMusic(h, feel);
+      expect(strikesOf(m, ["s"])).toEqual([...places(h), ...places(h)]);
+      expect(readMusic(m).bars).toEqual([4, 4, 4, 4]);
+      const r = readMusic(m);
+      const struck = r.onsets.map((_, c) => c).filter((c) => r.lines[0][c]);
+      const x = checkMusic(m, [{ rule: "fits", voices: ["s"], cols: struck }]);
+      // a tie into a bar already belongs to it, and nothing else may be foreign
+      expect(x, JSON.stringify(h)).toEqual([]);
+    }
+  });
+  it("18: charts of twelve, eight and eight bars", () => {
+    expect(FORMS.map((f) => new Set(f.stages.map((s) => s.changes.split("|").length)))).toEqual([new Set([12]), new Set([8]), new Set([8])]);
+    for (const f of FORMS) for (const s of f.stages) clean(chartMusic(s.changes), [{ rule: "fits", loose: true }, { rule: "inside", voices: ["b"] }], `${f.he} ${s.he}`);
+  });
+  it("19: three homes in every key", () => {
+    expect(giantChanges(0, 3)).toBe("Dm7 Eb7 | Abmaj7 B7 | Emaj7 G7 | Cmaj7");
+    for (const t of CENTRES) {
+      const c = centresOf(t);
+      expect(c.map((x, i) => (c[(i + 1) % 3] - x + 12) % 12)).toEqual([8, 8, 8]);
+      GIANT.forEach((_, k) => clean(chartMusic(giantChanges(t, k), 104), [{ rule: "fits", loose: true }, { rule: "smooth", max: 7, voices: ["s"] }], `${KEYS[t]} ${k}`));
+    }
+  });
+  it("20: one tune in five ways", () => {
+    const top = (m: Music) => { const r = readMusic(m); return r.voices[0].notes.map((n) => { const all = n.p ? [n.p, ...(n.more ?? [])].map(midiOf) : []; return Math.max(...all); }); };
+    const tune = top({ meter: [4, 4], s: TUNE });
+    FIVE.forEach((x) => {
+      const got = top(x.music);
+      expect(got, x.he).toEqual(tune);
+      clean(x.music, [{ rule: "fits", loose: true, voices: x.music.t ? ["t", "b"] : ["b"] }], x.he);
+    });
+    clean(FIVE[2].music, [{ rule: "fits" }], "upper", (c) => readMusic(FIVE[2].music).chords[c].length > 4);
+    clean(FIVE[4].music, [{ rule: "fits" }], "new");
   });
 });

@@ -1072,3 +1072,17 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .bb-seeds .a0 { fill: var(--gold); }
 .bb-seeds .a1 { fill: var(--stable); }
 .bb-seeds .a2 { fill: var(--accent); }
+
+/* the jazz book: the bars of a chart, and the places in a bar */
+.jz-chart { list-style: none; margin: 0.9rem 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.jz-chart li { margin: 0; min-height: 2.9rem; padding: 0.3rem 0.35rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-evenly; gap: 0 0.4rem; border-inline-end: 1px solid var(--line); border-block-end: 1px solid var(--line); font-weight: 600; font-size: 0.95rem; transition: background 0.12s; }
+.jz-chart li:nth-child(4n) { border-inline-end: 0; }
+.jz-chart li:nth-last-child(-n + 4) { border-block-end: 0; }
+.jz-chart li.fresh { background: var(--stable-soft); }
+.jz-chart li.on { background: var(--gold-soft); box-shadow: inset 0 -3px 0 var(--gold); }
+.tc-duo .jz-chart { align-self: center; width: 100%; }
+.jz-beats { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.35rem; margin: 0.9rem 0; max-width: 30rem; }
+.jz-beats button { height: 2.7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: 600 0.95rem var(--font-body); cursor: pointer; transition: background 0.12s; }
+.jz-beats button.off-beat { color: var(--ink-soft); font-weight: 400; }
+.jz-beats button.on { background: var(--gold); border-color: var(--gold); color: var(--paper); }
+@media (max-width: 480px) { .jz-chart li { font-size: 0.8rem; padding: 0.3rem 0.15rem; } }

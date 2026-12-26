@@ -204,3 +204,6 @@ export function written(it: WriteItem, notes: Notes): Music {
 export const checkWritten = (it: WriteItem, notes: Notes) => checkMusic(written(it, notes), it.want);
 export const fixOf = (it: HuntItem): Music => ({ ...it, ...it.fix });
 export const huntAnswer = (it: HuntItem): Remark | null => (it.plant ? (checkMusic(it, it.want).find((r) => r.rule === it.plant) ?? null) : null);
+
+/** The scores to choose from. What they leave out, such as the meter and the signature, is as in the music that is heard. */
+export const scoresOf = (it: EarItem): Music[] | undefined => it.scores?.map((m) => ({ ...(it.meter && !m.meters && { meter: it.meter }), sig: it.sig, bpm: it.bpm, swing: it.swing, click: it.click, count: it.count, ...m }));

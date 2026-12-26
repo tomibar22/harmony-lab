@@ -14,7 +14,7 @@ import { Music, chordMusic, readMusic, seqOf, vexSig } from "../engine/music";
 import { RULE_HE, Remark, RuleId } from "../engine/rules";
 import { Piano, KeyTone } from "../Piano";
 import { MusicView, bpmOf } from "../View";
-import { EarItem, HuntItem, KeysItem, LabelItem, OpenItem, QuizItem, TapItem, WriteItem, checkKeys, checkWritten, fixOf, huntAnswer, keysNotes, labelAnswer, spellLike, startOf, tapAnswer, written } from "./tasks";
+import { EarItem, HuntItem, KeysItem, LabelItem, OpenItem, QuizItem, TapItem, WriteItem, checkKeys, checkWritten, fixOf, huntAnswer, keysNotes, labelAnswer, scoresOf, spellLike, startOf, tapAnswer, written } from "./tasks";
 
 const VOICE_HE: Record<VoiceName, string> = { s: "עליון", a: "שני", t: "שלישי", b: "בס" };
 const Well = ({ why }: { why?: string }) => (
@@ -389,11 +389,12 @@ function Scores({ scores, options, picked, state, onPick, silent }: { scores: Mu
 export function EarTask({ item, solved, markSolved }: ItemProps & { item: EarItem }) {
   const player = usePlayer();
   const { picked, state, onPick } = useChoice(item.answer, markSolved);
+  const scores = useMemo(() => scoresOf(item), [item]);
   return (
     <div>
       <Prompt text={item.prompt} solved={solved} />
       <div className="wb-actions"><PlayButton label="האזנה" player={player} events={seqOf(item)} bpm={bpmOf(item)} /></div>
-      {item.scores ? <Scores scores={item.scores} options={item.options} picked={picked} state={state} onPick={onPick} silent={state !== "ok"} /> : <Options options={item.options} picked={picked} state={state} onPick={onPick} />}
+      {scores ? <Scores scores={scores} options={item.options} picked={picked} state={state} onPick={onPick} silent={state !== "ok"} /> : <Options options={item.options} picked={picked} state={state} onPick={onPick} />}
       <div className="wb-feedback" aria-live="polite">
         {state === "ok" ? <Well why={item.why} /> : state === "bad" && <span className="wb-bad">לא זה. האזינו שוב, לאט.</span>}
       </div>
