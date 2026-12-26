@@ -334,6 +334,9 @@ export function Passage(props: Props) {
         if (n?.p && props.spaced && c > 0) {
           const signs = [n.p, ...(n.more ?? [])].filter((p) => p.alter !== signatureAlters(keySig)[p.letter]).length;
           need = Math.max(need, signs > 2 ? 14 : signs ? 7 : 0);
+          // chords of two voices on one staff, both with signs: the signs stand side by side
+          const also = voices.some((u, ui) => { const m = u.notes[cols[ui].indexOf(c)]; return ui !== vi && u.staff === v.staff && !!m?.p && [m.p, ...(m.more ?? [])].some((p) => p.alter !== signatureAlters(keySig)[p.letter]); });
+          if (signs && n.more && also) need = Math.max(need, 22);
         }
         if (!n?.p || !barred || !props.tight) return;
         if (n.grace) need = Math.max(need, 16);

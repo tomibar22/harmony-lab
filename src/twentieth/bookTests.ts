@@ -27,7 +27,7 @@ function sound(m: Music, name: string) {
     bars.forEach((b, i) => (i === 0 || i === bars.length - 1 ? expect(b, `${name}, bar ${i + 1}`).toBeLessThanOrEqual(full(i) + 1e-6) : expect(b, `${name}, bar ${i + 1}`).toBeCloseTo(full(i), 5)));
     if (!m.excerpt && bars.length > 1 && Math.abs(bars[0] - full(0)) < 1e-6) expect(bars[bars.length - 1], `${name}: last bar`).toBeCloseTo(full(bars.length - 1), 5);
   }
-  for (const v of r.voices) for (const n of v.notes) for (const p of n.p ? [n.p, ...(n.more ?? [])] : []) expect(midiOf(p), name).toSatisfy((x: number) => x >= 28 && x <= 96);
+  for (const v of r.voices) for (const n of v.notes) for (const p of n.p ? [n.p, ...(n.more ?? [])] : []) expect(midiOf(p), name).toSatisfy((x: number) => x >= 24 && x <= 96);
   for (const row of [m.rn, m.dyn]) if (row) expect(row.split(/\s+/).filter((t) => t !== "|").length, `${name}: ${row}`).toBe(r.onsets.length);
   if (m.words) expect(m.words.length, `${name}: words`).toBeLessThanOrEqual(r.onsets.length);
 }

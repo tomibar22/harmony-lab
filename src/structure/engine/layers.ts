@@ -283,8 +283,8 @@ export function quarrels(x: Layered): string[] {
         if (tones.has(pc(p))) continue;
         const known = notes.filter((n) => n.voice === v && n.col <= root.col).pop();
         // an inner voice that nobody asked about may pass, lean on a neighbour, or be late
-        const sides = [r.voices[i].notes[k - 1]?.p, r.voices[i].notes[k + 1]?.p];
-        if (!known && (v === "a" || v === "t") && sides[1] && step(sides[1], p) && sides[0] && (step(sides[0], p) || same(sides[0], p))) continue;
+        const [was, then] = [k - 1, k + 1].map((j) => { const c = r.voices[i].notes[j]; return c?.p ? [c.p, ...(c.more ?? [])] : []; });
+        if (!known && (v === "a" || v === "t") && then.some((q) => step(q, p)) && was.some((q) => step(q, p) || same(q, p))) continue;
         if (v !== "b" && known && known.role !== "S" && known.lv > root.lv) continue;
         out.push(`${root.label} at ${root.col}: ${v} has ${noteText(p)}`);
       }

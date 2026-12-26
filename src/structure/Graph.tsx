@@ -58,7 +58,8 @@ export function Graph({ music, depth, highlight = null, marked, onNote, label = 
   const lead = 36 + signs * 9 + 14;
   const width = Math.max(room, 280);
   const altered = (c: number) => notes.some((n) => n.col === c && n.p.alter !== sig[n.p.letter]);
-  const wide = (c: number) => 25 + (altered(c) ? 9 : 0) + (roots.some((r) => r.col === c && r.label.length > 3) ? 7 : 0);
+  // a long numeral reaches to the right, so the column after it stands further
+  const wide = (c: number) => 25 + (altered(c) ? 9 : 0) + Math.max(0, ...roots.filter((r) => r.col === cols[cols.indexOf(c) - 1]).map((r) => (r.label.length > 3 ? 7 + (r.label.length - 4) * 3.5 : 0)));
   // a picture that needs several lines draws together when its thin layers are seen alone
   const long = cols.reduce((a, c) => a + wide(c), 0) > width - lead - 10;
   const there = (c: number) => notes.some((n) => n.col === c && n.lv <= depth) || roots.some((r) => r.col === c && r.lv <= depth);
@@ -191,14 +192,25 @@ export function Graph({ music, depth, highlight = null, marked, onNote, label = 
           const d = SIG_AT[sharp ? "sharp" : "flat"][i] - 30;
           return <text key={`k${s}${i}`} x={35 + i * 9} y={b - (d - (s ? 2 : 0)) * HALF} fontSize={FONT * 0.95} className="st-clef">{sharp ? G.sharp : G.flat}</text>;
         }))}
-        {[...starts].filter((c) => c !== cols[0] && place.get(c)?.line === l && c !== cols[cuts[l]]).map((c) => { const x = place.get(c)!.x - 13 - (altered(c) ? 7 : 0); return <line key={`b${c}`} x1={x} x2={x} y1={treble - 4 * SP} y2={both ? bass : treble} className="st-bar" />; })}
-        {music.cut?.filter((c) => place.get(c)?.line === l).map((c) => { const x = place.get(c)!.x - 14; return <g key={`cut${c}`} className="st-cut"><line x1={x - 2.5} x2={x - 2.5} y1={beamTop - 9} y2={beamTop + 13} /><line x1={x + 2.5} x2={x + 2.5} y1={beamTop - 9} y2={beamTop + 13} /></g>; })}
+        {[...starts].filter((c) => c !== cols[0] && place.get(c)?.line === l && c !== cols[cuts[l]] && (!long || there(c))).map((c) => { const x = place.get(c)!.x - 13 - (altered(c) ? 7 : 0); return <line key={`b${c}`} x1={x} x2={x} y1={treble - 4 * SP} y2={both ? bass : treble} className="st-bar" />; })}
+        {music.cut?.filter((c) => place.get(c)?.line === l).map((c) => { const was = place.get(cols[cols.indexOf(c) - 1]); const x = was && was.line === l ? (was.x + place.get(c)!.x) / 2 + 3 : place.get(c)!.x - 14; return <g key={`cut${c}`} className="st-cut"><line x1={x - 2.5} x2={x - 2.5} y1={beamTop - 9} y2={beamTop + 13} /><line x1={x + 2.5} x2={x + 2.5} y1={beamTop - 9} y2={beamTop + 13} /></g>; })}
         {music.cross?.map(([c, d]) => {
           const find = (v: string, col: number) => notes.find((n) => n.voice === v && n.col === col);
           const [a, b, p, q] = [find("s", c), find("b", d), find("b", c), find("s", d)];
           if (!a || !b || !p || !q || L(a) !== l || L(b) !== l) return null;
           const on = [a, b, p, q].every(seen);
           return <g key={`x${c}`} className="st-cross st-fade" style={{ opacity: on ? 1 : 0 }}><line x1={X(a) + 5} y1={y(a) + 7} x2={X(b) - 5} y2={y(b) - 7} /><line x1={X(p) + 5} y1={y(p) - 7} x2={X(q) - 5} y2={y(q) + 7} /></g>;
+        })}
+        {/* the same figure, small and large: one stroke of a marker through its notes */}
+        {music.figures?.map((f, i) => {
+          const own = notes.filter((n) => n.voice === (f.voice ?? "s") && f.notes.includes(n.n));
+          const pts = own.flatMap((n, k) => {
+            const [a, b] = [own[k - 1], own[k + 1]];
+            if (L(n) === l) return [[X(n), y(n)]];
+            if (b && L(n) < l && L(b) >= l) return [[lead - 22, y(b)]];
+            return a && L(n) > l && L(a) <= l ? [[width - 4, y(a)]] : [];
+          });
+          return pts.length > 1 && <polyline key={`f${i}`} points={pts.map((q) => q.join(",")).join(" ")} className="st-figure st-fade" style={{ opacity: own.every(seen) ? 1 : 0 }} />;
         })}
         {notes.map((n) => slur(n, l))}
         {beam(l, "s")}
