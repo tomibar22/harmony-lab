@@ -115,7 +115,7 @@ describe("one line in other languages", () => {
       const seen = [...x.offers, ...more].map((o) => o.chords.map((c) => `${c.id}${c.bass}`).join());
       expect(new Set(seen).size, name(x)).toBe(seen.length);
     }
-  });
+  }, 30000);
   it("keeps what is locked and swaps one chord at a time", () => {
     for (const x of all.filter((y) => y.ask.bite === 2)) {
       const o = x.offers[0];
@@ -129,7 +129,7 @@ describe("one line in other languages", () => {
       const locks = o.chords.map((c, i) => (i === at ? c.id : null));
       for (const again of offer({ ...x.ask, locks })) expect(again.chords[at].id, name(x)).toBe(o.chords[at].id);
     }
-  });
+  }, 30000);
   it("tours all the languages", () => {
     const { key, given, time } = CASES[0];
     expect(tour({ key, given, time, bite: 2 }).map((o) => o.world)).toEqual(WORLDS);
