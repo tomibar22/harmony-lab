@@ -47,5 +47,5 @@ export const K545: LessonExample = {
   excerpt: true,
   tight: true,
   bpm: 96,
-  label: "מוצרט, סונטה בדו מז'ור, פרק ראשון, תיבות 18 עד 21",
+  label: "מוצרט, סונטה בדו מז׳ור, פרק ראשון, תיבות 18 עד 21",
 };

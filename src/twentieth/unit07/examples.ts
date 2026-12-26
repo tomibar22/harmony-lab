@@ -3,7 +3,7 @@ import type { Chord, Example } from "../lesson";
 export const ELEVENS: Chord[] = [
   { label: "מתנגש", notes: "C3 G3 Bb3 D4 E4 F4", note: "הטרצה מי ו־11, פה, במרחק חצי טון. אפשר, אבל שני הצלילים נלחמים על אותו מקום." },
   { label: "בלי טרצה", notes: "C3 G3 Bb3 D4 F4", note: "מי ירד, והאקורד נרגע. עכשיו הוא מתנדנד בין דו לסי♭." },
-  { label: "11 מוגבהת", notes: "C3 G3 E4 Bb4 D5 F#5", note: "מעל משולש מז'ורי נוח להגביה את 11. פה♯ רחוק ממי, והצליל זוהר." },
+  { label: "11 מוגבהת", notes: "C3 G3 E4 Bb4 D5 F#5", note: "מעל משולש מז׳ורי נוח להגביה את 11. פה♯ רחוק ממי, והצליל זוהר." },
   { label: "מינורי", notes: "C3 G3 Eb4 Bb4 D5 F5", note: "כשהטרצה קטנה אין התנגשות: מי♭ ופה במרחק טון." },
 ];
 export const THIRTEENS: Chord[] = [

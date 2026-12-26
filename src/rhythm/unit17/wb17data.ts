@@ -14,8 +14,8 @@ export const RH17: RhWorkbook = {
       instructions: "ההדגשה פותחת כל חזרה. ספרו שש־עשריות מהדגשה להדגשה.",
       items: [
         { kind: "which", prompt: "כמה משבצות בדמות?", play: crossed("X.x..", 5), bpm: 84, options: LEN, answer: 1, why: "חמש. ארוך, קצת יותר ארוך, ושוב." },
-        { kind: "which", prompt: "ועכשיו?", play: crossed("X..", 3), bpm: 84, options: LEN, answer: 0, why: "שלוש. ההדגשות צפופות ואחידות." },
-        { kind: "which", prompt: "ועכשיו?", play: crossed("X.x.x..", 7), bpm: 88, options: LEN, answer: 2, why: "שבע. שתיים, שתיים, שלוש." },
+        { kind: "which", prompt: "כמה משבצות בדמות?", play: crossed("X..", 3), bpm: 84, options: LEN, answer: 0, why: "שלוש. ההדגשות צפופות ואחידות." },
+        { kind: "which", prompt: "כמה משבצות בדמות?", play: crossed("X.x.x..", 7), bpm: 88, options: LEN, answer: 2, why: "שבע. שתיים, שתיים, שלוש." },
       ],
     },
     {

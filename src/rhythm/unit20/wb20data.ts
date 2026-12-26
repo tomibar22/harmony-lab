@@ -16,8 +16,8 @@ export const RH20: RhWorkbook = {
       instructions: "ארבע תיבות בכל פעם. מה קורה בין המנגינה לבס?",
       items: [
         { kind: "quiz", prompt: "מה רושמים במפה?", music: { sig: 1, meter: [3, 4], s: "q - h B4~ | q B4 h C5~ | q C5 h A4~ | q A4 h B4", b: "q G2 D3+B3 D3+B3 | A2 E3+C4 E3+C4 | D3 F#3+C4 F#3+C4 | G2 D3+B3 D3+B3", bpm: 126, excerpt: true }, options: KINDS, answer: 1, why: "המנגינה מתחלפת תמיד על 2, והבס תמיד על 1." },
-        { kind: "quiz", prompt: "ועכשיו?", music: { sig: 1, meter: [3, 4], s: "q D5 G5 D5 | G5 D5 G5 | E5 A5 E5 | A5 E5 A5", b: "q G2 D3+B3 D3+B3 | G2 D3+B3 D3+B3 | A2 E3+C4 E3+C4 | A2 E3+C4 E3+C4", bpm: 132, excerpt: true }, options: KINDS, answer: 2, why: "המנגינה מתנדנדת בזוגות מעל ואלס. 2 מול 3." },
-        { kind: "quiz", prompt: "ועכשיו?", music: { sig: 1, meter: [3, 4], s: "h B4 q G4 | h C5 q A4 | q D5 C5 A4 | h. G4", b: "q G2 D3+B3 D3+B3 | A2 E3+C4 E3+C4 | D3 F#3+C4 F#3+C4 | h. G2+D3+B3", bpm: 126 }, options: KINDS, answer: 0, why: "שתי הידיים מתחילות יחד בכל תיבה." },
+        { kind: "quiz", prompt: "מה רושמים במפה?", music: { sig: 1, meter: [3, 4], s: "q D5 G5 D5 | G5 D5 G5 | E5 A5 E5 | A5 E5 A5", b: "q G2 D3+B3 D3+B3 | G2 D3+B3 D3+B3 | A2 E3+C4 E3+C4 | A2 E3+C4 E3+C4", bpm: 132, excerpt: true }, options: KINDS, answer: 2, why: "המנגינה מתנדנדת בזוגות מעל ואלס. 2 מול 3." },
+        { kind: "quiz", prompt: "מה רושמים במפה?", music: { sig: 1, meter: [3, 4], s: "h B4 q G4 | h C5 q A4 | q D5 C5 A4 | h. G4", b: "q G2 D3+B3 D3+B3 | A2 E3+C4 E3+C4 | D3 F#3+C4 F#3+C4 | h. G2+D3+B3", bpm: 126 }, options: KINDS, answer: 0, why: "שתי הידיים מתחילות יחד בכל תיבה." },
       ],
     },
     {

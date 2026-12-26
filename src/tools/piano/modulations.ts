@@ -48,7 +48,7 @@ export const MODULATIONS: Group[] = [
       { id: "n3", name: "הנפוליטני נעשה IV6", say: "הבס עולה בצעדים עד הנפוליטני, וחוזר צעד אחד אל הקוורט־סקסט של הבית החדש.", minor: "i vii°6 i6 ♭II6=IV6 Cad64 V7 I", pos: 1, to: { minor: { by: -1, mode: "major" } } },
       { id: "n4", name: "הנפוליטני נעשה VI6", say: "הפתיחה עומדת על בס אחד. אחרי הציר הבס יורד בצעדים אל הדומיננטה, עם צליל אחד שמאחר בדרך. גם הסיום המטעה בסוף הוא חלק מהמסע.", minor: "i iv64 vii°7{1} i ♭II6=VI6 v6 iiø43{7} iiø43 V VI iv V V7 i", pos: 1, to: { minor: { by: -1, mode: "minor" } } },
       { id: "n5", name: "III6 נעשה נפוליטני", say: "הבס יורד בסולם הטבעי, ואז עולה בחצאי טון: אקורד רגיל בבית הישן הוא הנפוליטני של החדש. לפני הסיום מחכה סקסטה צרפתית.", minor: "i v6 VI III6=♭II6 vii°7/V i64 Fr43 V i", pos: 1, to: { minor: { by: 2, mode: "minor" } } },
-      { id: "n6", name: "I6 נעשה נפוליטני", say: "I6 של מז'ור הוא הנפוליטני של הסולם שמתחתיו בחצי טון. משם הבס מטפס בחצאי טון אל הדומיננטה.", major: "I vii°6 I6=♭II6 vii°7/V Cad64 V7 i", pos: 1, to: { major: { by: 2, mode: "minor" } } },
+      { id: "n6", name: "I6 נעשה נפוליטני", say: "I6 של מז׳ור הוא הנפוליטני של הסולם שמתחתיו בחצי טון. משם הבס מטפס בחצאי טון אל הדומיננטה.", major: "I vii°6 I6=♭II6 vii°7/V Cad64 V7 i", pos: 1, to: { major: { by: 2, mode: "minor" } } },
     ],
   },
   {
@@ -62,7 +62,7 @@ export const MODULATIONS: Group[] = [
       { id: "f10", name: "קווינטות יורדות", say: "ii נעשה iii, ומשם שרשרת של קווינטות מובילה הביתה.", major: "I IV ii=iii vi ii65 V I", pos: 2, to: { major: { by: -2, mode: "major" } } },
       { id: "f11", name: "קווינטה עולה לסקסטה", say: "אותו ציר, ii נעשה iii. הפעם הבס מוחזק ואצבע אחת עולה בחצי טון אל הטוניקה החדשה.", major: "I V65 I vi ii=iii I6 ii65 V I", pos: 2, to: { major: { by: -2, mode: "major" } } },
       { id: "f12", name: "VI נעשה VII", say: "הסיום המטעה פותח את הדלת. הבס ממשיך ממנו בחצאי טון אל הטוניקה החדשה.", minor: "i V6 i V VI=VII V65 i iv7 Cad64 V i", pos: 1, to: { minor: { by: -2, mode: "minor" } } },
-      { id: "f13", name: "IV מז'ורי נעשה דומיננטה", say: "מעל הבס של i6 מגיע IV של המינור המלודי, עם ספטימה. הוא הדומיננטה של הבית החדש.", minor: "i V43 i6 IV42=V42 i6 ii°6 Cad64 V V7 i", pos: 1, to: { minor: { by: -2, mode: "minor" } } },
+      { id: "f13", name: "IV מז׳ורי נעשה דומיננטה", say: "מעל הבס של i6 מגיע IV של המינור המלודי, עם ספטימה. הוא הדומיננטה של הבית החדש.", minor: "i V43 i6 IV42=V42 i6 ii°6 Cad64 V V7 i", pos: 1, to: { minor: { by: -2, mode: "minor" } } },
       { id: "f14a", name: "v הטבעי נעשה iv", say: "בלי צליל מוביל, v הוא סתם אקורד מינורי. בבית החדש הוא iv.", minor: "i V6 i v=iv V42 i6 iiø65 V i", pos: 1, to: { minor: { by: 2, mode: "minor" } } },
       { id: "f14b", name: "אותו ציר, סיום אחר", say: "אחרי הציר הבס ממשיך לעלות עד iv6, ורק אז נסגר.", minor: "i V6 i v=iv V iv6 Cad64 V i", pos: 1, to: { minor: { by: 2, mode: "minor" } } },
       { id: "f15", name: "עם דומיננטות משניות", say: "אותו בס כרומטי ואותה השהיה, פעם בכל בית. הדומיננטה הישנה נעשית IV של המינור המלודי.", minor: "i V43 i6 iv vii°7/V V{4} V=IV V42 i6 iiø65 vii°7/V V{4} V i", pos: 1, to: { minor: { by: 2, mode: "minor" } } },

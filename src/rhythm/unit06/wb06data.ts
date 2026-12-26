@@ -14,9 +14,9 @@ export const RH06: RhWorkbook = {
       instructions: "אותו צמד חוזר בכל פעמה. הקישו עם הרגל, ואמרו איפה הוא יושב.",
       items: [
         { kind: "which", prompt: "איפה הצמד?", play: row(".xx."), beats: ["xx..", ".xx.", "..xx", "x..x"].map((x) => ({ play: row(x), bpm: 72 })), bpm: 72, options: PAIRS, answer: 1, why: "שתי הקשות באמצע, ואף אחת לא עם הרגל." },
-        { kind: "which", prompt: "ועכשיו?", play: row("x..x"), beats: ["xx..", ".xx.", "..xx", "x..x"].map((x) => ({ play: row(x), bpm: 72 })), bpm: 72, options: PAIRS, answer: 3, why: "ההקשה השנייה נוחתת עם הרגל." },
-        { kind: "which", prompt: "ועכשיו?", play: row("..xx"), beats: ["xx..", ".xx.", "..xx", "x..x"].map((x) => ({ play: row(x), bpm: 72 })), bpm: 72, options: PAIRS, answer: 2, why: "המחצית השנייה של הפעמה, והרגל אחריה לבד." },
-        { kind: "which", prompt: "ואחרון?", play: row("xx.."), beats: ["xx..", ".xx.", "..xx", "x..x"].map((x) => ({ play: row(x), bpm: 72 })), bpm: 72, options: PAIRS, answer: 0, why: "ההקשה הראשונה עם הרגל, והשנייה מיד אחריה." },
+        { kind: "which", prompt: "איפה הצמד?", play: row("x..x"), beats: ["xx..", ".xx.", "..xx", "x..x"].map((x) => ({ play: row(x), bpm: 72 })), bpm: 72, options: PAIRS, answer: 3, why: "ההקשה השנייה נוחתת עם הרגל." },
+        { kind: "which", prompt: "איפה הצמד?", play: row("..xx"), beats: ["xx..", ".xx.", "..xx", "x..x"].map((x) => ({ play: row(x), bpm: 72 })), bpm: 72, options: PAIRS, answer: 2, why: "המחצית השנייה של הפעמה, והרגל אחריה לבד." },
+        { kind: "which", prompt: "איפה הצמד?", play: row("xx.."), beats: ["xx..", ".xx.", "..xx", "x..x"].map((x) => ({ play: row(x), bpm: 72 })), bpm: 72, options: PAIRS, answer: 0, why: "ההקשה הראשונה עם הרגל, והשנייה מיד אחריה." },
       ],
     },
     {

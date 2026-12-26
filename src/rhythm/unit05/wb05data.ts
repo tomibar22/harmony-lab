@@ -13,9 +13,9 @@ export const RH05: RhWorkbook = {
       instructions: "בכל קטע יש משפט פשוט של ארבע תיבות, ומשהו שנוסף לו.",
       items: [
         { kind: "ear", prompt: "מה קרה למשפט?", meter: [2, 4], s: "h - | q E5 C5 | F5 D5 | e E5 D5 C5 B4 | h C5", b: "e C3 G3 E3 G3 | C3 G3 E3 G3 | D3 A3 F3 A3 | G2 D3 F3 D3 | h C3+G3", bpm: 84, options: WAY, answer: 0, why: "הליווי ניגן תיבה שלמה לבד." },
-        { kind: "ear", prompt: "ועכשיו?", meter: [2, 4], s: "q E5 C5 | F5 D5 | F5 D5 | e E5 D5 C5 B4 | h C5", b: "h C3+G3 | D3+A3 | D3+A3 | G2+D3 | C3+G3", bpm: 84, options: WAY, answer: 1, why: "התיבה השנייה נשמעה פעמיים." },
-        { kind: "ear", prompt: "ועכשיו?", meter: [2, 4], s: "q E5 C5 | F5 D5 | e E5 D5 C5 B4 | h C5 | e E5 D5 C5 B4 | h C5", b: "h C3+G3 | D3+A3 | G2+D3 | A2+E3 | G2+D3 | C3+G3", bpm: 84, options: WAY, answer: 2, why: "בפעם הראשונה הבס הלך ללה במקום לדו, והסוף נדחה." },
-        { kind: "ear", prompt: "ואחרון?", meter: [2, 4], s: "q E5 C5 | F5 D5 | q E5 D5 | C5 B4 | h C5", b: "h C3+G3 | D3+A3 | G2+D3 | G2+D3 | C3+G3", bpm: 84, options: WAY, answer: 3, why: "ארבעת הצלילים שלפני הסוף נוגנו ברבעים במקום בשמיניות." },
+        { kind: "ear", prompt: "מה קרה למשפט?", meter: [2, 4], s: "q E5 C5 | F5 D5 | F5 D5 | e E5 D5 C5 B4 | h C5", b: "h C3+G3 | D3+A3 | D3+A3 | G2+D3 | C3+G3", bpm: 84, options: WAY, answer: 1, why: "התיבה השנייה נשמעה פעמיים." },
+        { kind: "ear", prompt: "מה קרה למשפט?", meter: [2, 4], s: "q E5 C5 | F5 D5 | e E5 D5 C5 B4 | h C5 | e E5 D5 C5 B4 | h C5", b: "h C3+G3 | D3+A3 | G2+D3 | A2+E3 | G2+D3 | C3+G3", bpm: 84, options: WAY, answer: 2, why: "בפעם הראשונה הבס הלך ללה במקום לדו, והסוף נדחה." },
+        { kind: "ear", prompt: "מה קרה למשפט?", meter: [2, 4], s: "q E5 C5 | F5 D5 | q E5 D5 | C5 B4 | h C5", b: "h C3+G3 | D3+A3 | G2+D3 | G2+D3 | C3+G3", bpm: 84, options: WAY, answer: 3, why: "ארבעת הצלילים שלפני הסוף נוגנו ברבעים במקום בשמיניות." },
       ],
     },
     {
@@ -43,8 +43,8 @@ export const RH05: RhWorkbook = {
       instructions: "הקשיבו לדפוס המקורי, ואז לגרסה הארוכה.",
       items: [
         { kind: "which", prompt: "שלוש תיבות. מה נוסף?", from: { play: "x.x. xx.. | x.x. x...", bar: 2, bpm: 84 }, play: "x.x. xx.. | x.x. xx.. | x.x. x...", bar: 2, bpm: 84, options: ["חזרה על התיבה הראשונה", "קידומת", "האטה כתובה"], answer: 0, why: "התיבה הראשונה נאמרה פעמיים, והסיום נשאר." },
-        { kind: "which", prompt: "ועכשיו?", from: { play: "x.x. xx.. | x.x. x...", bar: 2, bpm: 84 }, play: ".... x... | x.x. xx.. | x.x. x...", bar: 2, bpm: 84, options: ["סוף שנדחה", "קידומת", "חזרה על התיבה הראשונה"], answer: 1, why: "הקשה בודדת לפני שהמשפט מתחיל." },
-        { kind: "which", prompt: "ועכשיו?", from: { play: "x.x. xx.. | x.x. x...", bar: 2, bpm: 84 }, play: "x.x. xx.. | x... x... | x... ....", bar: 2, bpm: 84, options: ["חזרה פנימית", "קידומת", "האטה כתובה"], answer: 2, why: "התיבה השנייה נפרשה על פני שתיים, במרחקים כפולים." },
+        { kind: "which", prompt: "שלוש תיבות. מה נוסף?", from: { play: "x.x. xx.. | x.x. x...", bar: 2, bpm: 84 }, play: ".... x... | x.x. xx.. | x.x. x...", bar: 2, bpm: 84, options: ["סוף שנדחה", "קידומת", "חזרה על התיבה הראשונה"], answer: 1, why: "הקשה בודדת לפני שהמשפט מתחיל." },
+        { kind: "which", prompt: "שלוש תיבות. מה נוסף?", from: { play: "x.x. xx.. | x.x. x...", bar: 2, bpm: 84 }, play: "x.x. xx.. | x... x... | x... ....", bar: 2, bpm: 84, options: ["חזרה פנימית", "קידומת", "האטה כתובה"], answer: 2, why: "התיבה השנייה נפרשה על פני שתיים, במרחקים כפולים." },
       ],
     },
     {

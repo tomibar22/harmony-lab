@@ -11,7 +11,7 @@ import { WorkbookCta } from "../../workbook/WorkbookCta";
 
 const TRIAD_QUALITIES = [
   {
-    he: "מז'ורי",
+    he: "מז׳ורי",
     keys: ["c/4", "e/4", "g/4"],
     midi: [60, 64, 67],
     build: "טרצה גדולה למטה, קטנה מעליה",
@@ -43,11 +43,11 @@ const TRIAD_QUALITIES = [
 /* ---------------- triads on the scale degrees ---------------- */
 
 const MAJOR_TRIADS: ScoreNote[] = [
-  { keys: ["c/4", "e/4", "g/4"], midi: [60, 64, 67], mark: "I", sub: "מז'ורי" },
+  { keys: ["c/4", "e/4", "g/4"], midi: [60, 64, 67], mark: "I", sub: "מז׳ורי" },
   { keys: ["d/4", "f/4", "a/4"], midi: [62, 65, 69], mark: "ii", sub: "מינורי" },
   { keys: ["e/4", "g/4", "b/4"], midi: [64, 67, 71], mark: "iii", sub: "מינורי" },
-  { keys: ["f/4", "a/4", "c/5"], midi: [65, 69, 72], mark: "IV", sub: "מז'ורי" },
-  { keys: ["g/4", "b/4", "d/5"], midi: [67, 71, 74], mark: "V", sub: "מז'ורי" },
+  { keys: ["f/4", "a/4", "c/5"], midi: [65, 69, 72], mark: "IV", sub: "מז׳ורי" },
+  { keys: ["g/4", "b/4", "d/5"], midi: [67, 71, 74], mark: "V", sub: "מז׳ורי" },
   { keys: ["a/4", "c/5", "e/5"], midi: [69, 72, 76], mark: "vi", sub: "מינורי" },
   { keys: ["b/4", "d/5", "f/5"], midi: [71, 74, 77], mark: "vii°", sub: "מוקטן" },
 ];
@@ -55,15 +55,15 @@ const MAJOR_TRIADS: ScoreNote[] = [
 const MINOR_TRIADS: ScoreNote[] = [
   { keys: ["a/3", "c/4", "e/4"], midi: [57, 60, 64], mark: "i", sub: "מינורי" },
   { keys: ["b/3", "d/4", "f/4"], midi: [59, 62, 65], mark: "ii°", sub: "מוקטן" },
-  { keys: ["c/4", "e/4", "g/4"], midi: [60, 64, 67], mark: "III", sub: "מז'ורי" },
+  { keys: ["c/4", "e/4", "g/4"], midi: [60, 64, 67], mark: "III", sub: "מז׳ורי" },
   { keys: ["d/4", "f/4", "a/4"], midi: [62, 65, 69], mark: "iv", sub: "מינורי" },
   { keys: ["e/4", "g/4", "b/4"], midi: [64, 67, 71], mark: "v", sub: "מינורי" },
-  { keys: ["f/4", "a/4", "c/5"], midi: [65, 69, 72], mark: "VI", sub: "מז'ורי" },
-  { keys: ["g/4", "b/4", "d/5"], midi: [67, 71, 74], mark: "VII", sub: "מז'ורי" },
+  { keys: ["f/4", "a/4", "c/5"], midi: [65, 69, 72], mark: "VI", sub: "מז׳ורי" },
+  { keys: ["g/4", "b/4", "d/5"], midi: [67, 71, 74], mark: "VII", sub: "מז׳ורי" },
 ];
 
 const DEGREE_TRIAD_SETS = [
-  { he: "דו מז'ור", notes: MAJOR_TRIADS, accidentalKey: "C" },
+  { he: "דו מז׳ור", notes: MAJOR_TRIADS, accidentalKey: "C" },
   { he: "לה מינור (טבעי)", notes: MINOR_TRIADS, accidentalKey: "Am" },
 ] as const;
 
@@ -83,28 +83,28 @@ const SEVENTH_QUALITIES = [
     en: "Mm7",
     keys: ["c/4", "e/4", "g/4", "bb/4"],
     midi: [60, 64, 67, 70],
-    note: "משולש מז'ורי + ספטימה קטנה. הספטאקורד החשוב מכולם – נפגוש אותו על הדומיננטה.",
+    note: "משולש מז׳ורי + ספטימה קטנה. הספטאקורד החשוב מכולם – נפגוש אותו על הדומיננטה.",
   },
   {
     he: "מינורי",
     en: "mm7",
     keys: ["c/4", "eb/4", "g/4", "bb/4"],
     midi: [60, 63, 67, 70],
-    note: "משולש מינורי + ספטימה קטנה. רך יחסית; נפוץ על ii במז'ור.",
+    note: "משולש מינורי + ספטימה קטנה. רך יחסית; נפוץ על ii במז׳ור.",
   },
   {
-    he: "מז'ורי גדול",
+    he: "מז׳ורי גדול",
     en: "MM7",
     keys: ["c/4", "e/4", "g/4", "b/4"],
     midi: [60, 64, 67, 71],
-    note: "משולש מז'ורי + ספטימה גדולה. צליל 'פתוח' המוכר מהג'אז; בסגנון הקלאסי נדיר כאקורד עצמאי.",
+    note: "משולש מז׳ורי + ספטימה גדולה. צליל ״פתוח״ המוכר מהג׳אז; בסגנון הקלאסי נדיר כאקורד עצמאי.",
   },
   {
     he: "חצי מוקטן",
     en: "ø7",
     keys: ["c/4", "eb/4", "gb/4", "bb/4"],
     midi: [60, 63, 66, 70],
-    note: "משולש מוקטן + ספטימה קטנה. נבנה על vii במז'ור ועל ii במינור.",
+    note: "משולש מוקטן + ספטימה קטנה. נבנה על vii במז׳ור ועל ii במינור.",
   },
   {
     he: "מוקטן",
@@ -132,11 +132,11 @@ function triadQualityQuestion(): Question {
     prompt: <>משולש הבנוי מ<b>{q.build}</b> – מהי איכותו?</>,
     options: shuffle(TRIAD_QUALITIES.map((t) => t.he)),
     answer: q.he,
-    explain: <>{q.fifth}. הטרצה התחתונה קובעת מז'ורי/מינורי; הקווינטה מפרידה בין היציבים לדיסוננטיים.</>,
+    explain: <>{q.fifth}. הטרצה התחתונה קובעת מז׳ורי/מינורי; הקווינטה מפרידה בין היציבים לדיסוננטיים.</>,
   };
 }
 
-const MAJOR_DEGREE_QUALITIES = ["מז'ורי", "מינורי", "מינורי", "מז'ורי", "מז'ורי", "מינורי", "מוקטן"] as const;
+const MAJOR_DEGREE_QUALITIES = ["מז׳ורי", "מינורי", "מינורי", "מז׳ורי", "מז׳ורי", "מינורי", "מוקטן"] as const;
 const ROMAN_MAJOR = ["I", "ii", "iii", "IV", "V", "vi", "vii°"] as const;
 
 function degreeTriadQuestion(): Question {
@@ -145,14 +145,14 @@ function degreeTriadQuestion(): Question {
   return {
     prompt: (
       <>
-        בסולם מז'ור, מהי איכות המשולש הנבנה על הדרגה <Deg n={d + 1} />?
+        בסולם מז׳ור, מהי איכות המשולש הנבנה על הדרגה <Deg n={d + 1} />?
       </>
     ),
-    options: shuffle(["מז'ורי", "מינורי", "מוקטן", "מוגדל"]),
+    options: shuffle(["מז׳ורי", "מינורי", "מוקטן", "מוגדל"]),
     answer,
     explain: (
       <>
-        הסימון הרומי: <span dir="ltr">{ROMAN_MAJOR[d]}</span>. במז'ור – מז'וריים על 1, 4, 5; מינוריים על
+        הסימון הרומי: <span dir="ltr">{ROMAN_MAJOR[d]}</span>. במז׳ור – מז׳וריים על 1, 4, 5; מינוריים על
         2, 3, 6; מוקטן על 7.
       </>
     ),
@@ -246,14 +246,14 @@ export function Unit04() {
           שתי טרצות זו על גבי זו. לצליל התחתון בערימה קוראים{" "}
           <Term he="יסוד" en="Root" def="הצליל שממנו נבנה המשולש בטרצות, ושעל שמו האקורד נקרא – גם כשהוא אינו בבס." />, ומעליו{" "}
           <b>טרצה</b> ו<b>קווינטה</b>. האקורד נשאר אותו אקורד גם כשפורסים אותו בזמן –{" "}
-          <Term he="ארפג'ו" en="Arpeggio / Broken chord" def="אקורד שצליליו מנוגנים בזה אחר זה במקום יחד. מהמילה האיטלקית arpa – נבל." /> –
+          <Term he="ארפג׳ו" en="Arpeggio / Broken chord" def="אקורד שצליליו מנוגנים בזה אחר זה במקום יחד. מהמילה האיטלקית arpa – נבל." /> –
           כמו בליווי האלברטי של מוצרט מיחידה 1:
         </p>
         <Widget
-          title="משולש דו מז'ור – כבלוק וכארפג'ו (לחצו גם על התווים)"
+          title="משולש דו מז׳ור – כבלוק וכארפג׳ו (לחצו גם על התווים)"
           foot={
             <PlayButton
-              label="בלוק, ואז ארפג'ו"
+              label="בלוק, ואז ארפג׳ו"
               events={[
                 { midi: [60, 64, 67], time: 0, dur: 1.8, idx: 0 },
                 ...[60, 64, 67, 72, 67, 64].map((m, i) => ({ midi: m, time: 2 + i * 0.4, dur: 0.45 })),
@@ -268,7 +268,7 @@ export function Unit04() {
             notes={[{ keys: ["c/4", "e/4", "g/4"], midi: [60, 64, 67], sub: "קווינטה · טרצה · יסוד" }]}
             width={260}
             highlightIndex={buildPlayer.index}
-            ariaLabel="משולש דו מז'ור"
+            ariaLabel="משולש דו מז׳ור"
           />
         </Widget>
       </Section>
@@ -317,8 +317,8 @@ export function Unit04() {
       <Section id="degrees" num="4.3" title="משולש על כל דרגה – והספרות הרומיות">
         <p>
           בונים משולש דיאטוני על כל דרגה בסולם – ומסמנים אותו ב
-          <Term he="ספרה רומית" en="Roman numeral" def="סימון האקורד לפי דרגת היסוד שלו בסולם: I עד VII. אות גדולה – מז'ורי; קטנה – מינורי; ° – מוקטן." /> לפי
-          דרגת היסוד. הסימון מקודד גם את האיכות: אות גדולה למז'ורי (<span dir="ltr">I</span>), קטנה
+          <Term he="ספרה רומית" en="Roman numeral" def="סימון האקורד לפי דרגת היסוד שלו בסולם: I עד VII. אות גדולה – מז׳ורי; קטנה – מינורי; ° – מוקטן." /> לפי
+          דרגת היסוד. הסימון מקודד גם את האיכות: אות גדולה למז׳ורי (<span dir="ltr">I</span>), קטנה
           למינורי (<span dir="ltr">ii</span>), ועיגול קטן למוקטן (<span dir="ltr">vii°</span>). התבנית
           קבועה לכל הסולמות מאותו הסוג – לכן שווה לשנן אותה פעם אחת:
         </p>
@@ -353,8 +353,8 @@ export function Unit04() {
         </Widget>
         <Callout label="והמינור ההרמוני?" insight>
           הטבלה של המינור הטבעי מסתירה את העיקר: ברגע שמגביהים את <Deg n="7" kind="active" /> לצליל מוביל, הדרגה
-          החמישית הופכת ל<b>מז'ורית</b> (<span dir="ltr">V</span>) והשביעית למשולש <b>מוקטן</b>{" "}
-          (<span dir="ltr">vii°</span>) – בדיוק כמו במז'ור. אלה הצורות שישלטו בפרקי ההרמוניה הבאים.
+          החמישית הופכת ל<b>מז׳ורית</b> (<span dir="ltr">V</span>) והשביעית למשולש <b>מוקטן</b>{" "}
+          (<span dir="ltr">vii°</span>) – בדיוק כמו במז׳ור. אלה הצורות שישלטו בפרקי ההרמוניה הבאים.
         </Callout>
       </Section>
 
@@ -377,7 +377,7 @@ export function Unit04() {
             />
           }
         >
-          <Score notes={INVERSIONS} width={420} highlightIndex={invPlayer.index} ariaLabel="משולש דו מז'ור בשלושת מצביו" />
+          <Score notes={INVERSIONS} width={420} highlightIndex={invPlayer.index} ariaLabel="משולש דו מז׳ור בשלושת מצביו" />
         </Widget>
         <Callout label="חשוב להבין" insight>
           היפוך אינו אקורד חדש: היסוד נשאר דו גם כשמי בבס. אבל המצבים אינם שווי ערך – המצב היסודי יציב,
@@ -431,13 +431,13 @@ export function Unit04() {
 
       <Section id="v7" num="4.6" title="ספטאקורד הדומיננטה והיפוכיו">
         <p>
-          מדוע דווקא הספטאקורד הדומיננטי חשוב כל כך? בנו אותו על <Deg n="5" kind="stable" /> במז'ור ותראו: הוא מכיל את
+          מדוע דווקא הספטאקורד הדומיננטי חשוב כל כך? בנו אותו על <Deg n="5" kind="stable" /> במז׳ור ותראו: הוא מכיל את
           הצליל המוביל <em>וגם</em> את <Deg n="4" kind="active" /> – כלומר את הטריטון מיחידה 2 – ועוד ספטימה מול היסוד.
           כל המתחים האלה מצביעים לאותו כיוון: הטוניקה. לספטאקורד ארבעה מצבים, והספרורים שלהם ילוו אותנו
           מעתה בכל ניתוח:
         </p>
         <Widget
-          title="V7 בדו מז'ור – ארבעת המצבים"
+          title="V7 בדו מז׳ור – ארבעת המצבים"
           foot={
             <PlayButton
               label="נגנו את הארבעה"
@@ -462,9 +462,9 @@ export function Unit04() {
       <Section id="review" num="4.7" title="נקודות לחזרה">
         <div className="review-grid">
           <div className="review-chip"><b>משולש</b>טרצה על טרצה: יסוד, טרצה, קווינטה.</div>
-          <div className="review-chip"><b>ארבע איכויות</b>מז'ורי, מינורי (קונסוננטיים); מוקטן, מוגדל (דיסוננטיים).</div>
-          <div className="review-chip"><b>במז'ור</b>מז'וריים: I, IV, V; מינוריים: ii, iii, vi; מוקטן: vii°.</div>
-          <div className="review-chip"><b>ספרות רומיות</b>גדולה = מז'ורי, קטנה = מינורי, ° = מוקטן.</div>
+          <div className="review-chip"><b>ארבע איכויות</b>מז׳ורי, מינורי (קונסוננטיים); מוקטן, מוגדל (דיסוננטיים).</div>
+          <div className="review-chip"><b>במז׳ור</b>מז׳וריים: I, IV, V; מינוריים: ii, iii, vi; מוקטן: vii°.</div>
+          <div className="review-chip"><b>ספרות רומיות</b>גדולה = מז׳ורי, קטנה = מינורי, ° = מוקטן.</div>
           <div className="review-chip"><b>מצבי המשולש</b>יסוד בבס – <Fig n="5/3" />; טרצה – <Fig n="6" />; קווינטה – <Fig n="6/4" />.</div>
           <div className="review-chip"><b>ספטאקורד</b>משולש + ספטימה; תמיד דיסוננטי, תמיד ממשיך הלאה.</div>
           <div className="review-chip"><b>מצבי הספטאקורד</b><Fig n="7" /> – <Fig n="6/5" /> – <Fig n="4/3" /> – <Fig n="4/2" />.</div>
@@ -474,7 +474,7 @@ export function Unit04() {
 
       <Section id="drills" num="4.8" title="תרגול – עד שזה אוטומטי">
         <Drill title="איכות המשולש לפי מבנהו" generate={triadQualityQuestion} />
-        <Drill title="האיכות על כל דרגה במז'ור" generate={degreeTriadQuestion} />
+        <Drill title="האיכות על כל דרגה במז׳ור" generate={degreeTriadQuestion} />
         <Drill title="מצבי המשולש" generate={inversionQuestion} />
         <Drill title="ספרורי הספטאקורד" generate={seventhFigureQuestion} />
       </Section>

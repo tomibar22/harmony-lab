@@ -11,7 +11,7 @@ export const BB13: TcWorkbook = {
       instructions: "שני קולות זזים במרחק קבוע.",
       items: [
         { kind: "ear", prompt: "מה המרחק בין הקולות?", meter: [4, 4], s: "q D4+B4 F4+D5 G4+E5 F4+D5 | E4+C#5 D4+B4 h D4+B4", bpm: 88, options: ["3", "9"], answer: 1, is: [{ rule: "apart", semis: 9 }], why: "סקסטה גדולה. רחב ובהיר." },
-        { kind: "ear", prompt: "ועכשיו?", meter: [4, 4], s: "q E4+A4 F#4+B4 G4+C5 A4+D5 | G4+C5 F#4+B4 h E4+A4", bpm: 88, options: ["5", "7"], answer: 0, is: [{ rule: "apart", semis: 5 }], why: "קוורטות. קווינטות היו נשמעות רחבות וחלולות יותר." },
+        { kind: "ear", prompt: "מה המרחק בין הקולות?", meter: [4, 4], s: "q E4+A4 F#4+B4 G4+C5 A4+D5 | G4+C5 F#4+B4 h E4+A4", bpm: 88, options: ["5", "7"], answer: 0, is: [{ rule: "apart", semis: 5 }], why: "קוורטות. קווינטות היו נשמעות רחבות וחלולות יותר." },
         { kind: "ear", prompt: "משפט, ואחריו תשובה. מה עושה התשובה?", meter: [4, 4], s: "q E4 G4 A4 B4 | h A4 E4 | q E4 C#4 B3 A3 | h B3 E4", bpm: 100, options: ["מראה סביב מי", "חזרה מדויקת", "אותו דבר, קווינטה למטה"], answer: 0, why: "3, 2 ו־2 למעלה, ואחריהם 3, 2 ו־2 למטה." },
       ],
     },
@@ -38,7 +38,7 @@ export const BB13: TcWorkbook = {
       instructions: "הצלילים האפורים נתונים. השלימו להם מראה, כך שהאקורד כולו יהיה סימטרי.",
       items: [
         { kind: "keys", key: "סביב רה", prompt: "הציר הוא רה. לכל צליל אפור מעליו חסר בן זוג מתחתיו.", given: "D4 F4 A4", range: ["F3", "C5"], want: [{ rule: "mirror", axis: "D4" }, { rule: "count", n: 5 }], model: "G3 B3 D4 F4 A4", why: "3 למעלה מול 3 למטה, 7 מול 7. יצא סול, סי, רה, פה, לה." },
-        { kind: "keys", key: "סביב לה", prompt: "הציר הוא לה.", given: "A4 C#5 E5", range: ["C4", "F5"], flats: true, want: [{ rule: "mirror", axis: "A4" }, { rule: "count", n: 5 }], model: "D4 F4 A4 C#5 E5", why: "לה מז'ור למעלה, רה מינור למטה. מז'ור במראה הוא מינור." },
+        { kind: "keys", key: "סביב לה", prompt: "הציר הוא לה.", given: "A4 C#5 E5", range: ["C4", "F5"], flats: true, want: [{ rule: "mirror", axis: "A4" }, { rule: "count", n: 5 }], model: "D4 F4 A4 C#5 E5", why: "לה מז׳ור למעלה, רה מינור למטה. מז׳ור במראה הוא מינור." },
       ],
     },
     {
@@ -66,7 +66,7 @@ export const BB13: TcWorkbook = {
       instructions: "ענו, ואחר כך בדקו בפסנתר.",
       items: [
         { kind: "quiz", key: "איזו פעולה", prompt: "לקחתם רה–פה, והפכתם לרה–סי שמעליו. מה עשיתם?", options: ["החלפתם 3 ב־9", "מראה סביב רה", "העברתם באוקטבה"], answer: 0, why: "רה עד סי הם 9. מראה הייתה נותנת סי שמתחת לרה, במרחק 3." },
-        { kind: "quiz", key: "משולשים", prompt: "משולש מז'ורי במראה סביב השורש שלו. מה יוצא?", options: ["משולש מינורי", "משולש מז'ורי", "משולש מוגדל"], answer: 0, why: "דו, מי, סול הופכים לדו, לה♭, פה. זה פה מינור." },
+        { kind: "quiz", key: "משולשים", prompt: "משולש מז׳ורי במראה סביב השורש שלו. מה יוצא?", options: ["משולש מינורי", "משולש מז׳ורי", "משולש מוגדל"], answer: 0, why: "דו, מי, סול הופכים לדו, לה♭, פה. זה פה מינור." },
       ],
     },
     {

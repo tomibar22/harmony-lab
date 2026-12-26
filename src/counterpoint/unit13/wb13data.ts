@@ -10,9 +10,9 @@ export const CP13: CpWorkbook = {
       id: "ear", title: "כמה קולות?", instructions: "הקשיבו אם הצלילים הגבוהים והנמוכים ממשיכים כל אחד את עצמו.",
       items: [
         {kind: "ear", prompt: "האזינו לקו. כמה קולות אתם שומעים בו?", options: ["קול אחד", "שני קולות"], answer: 0, why: "קו אחד: הוא נע בצעדים ומשנה כיוון פעם אחת.", key: ["סול", "major"], voices: ["x G4q A4q B4q C5q | D5q. E5e D5q C5q | B4q A4q G4q F#4q | G4w"]},
-        {kind: "ear", prompt: "וכאן?", options: ["קול אחד", "שני קולות"], answer: 1, why: "למעלה סי–דו–סי–לה, למטה סול–לה–סול–פה♯. הקו קופץ ביניהם.", key: ["סול", "major"], voices: ["x B4e A4e B4q G4q B4q | C5e B4e C5q A4q C5q | B4e A4e B4q G4q B4q | A4e G4e A4q F#4q A4q | G4w"]},
-        {kind: "ear", prompt: "וכאן?", options: ["קול אחד", "שני קולות"], answer: 1, why: "הקול התחתון יורד בצעדים: לה, סול, פה, מי. העליון מאחר אחריו בהשהיות.", key: ["פה", "major"], voices: ["x A4q F5q A4q F5q | G4q F5q G4q E5q | F4q E5q F4q D5q | E4q D5q E4q C5q | F4q A4q C5h"]},
-        {kind: "ear", prompt: "ואחרון.", options: ["קול אחד", "שני קולות"], answer: 0, why: "יש קפיצה אחת, אבל הצעדים ממשיכים ממנה. אין קול שני.", key: ["רה", "minor"], voices: ["x D4q F4q E4q D4q | A4q. Bb4e A4q G4q | F4q G4q E4q. D4e | D4w"]},
+        {kind: "ear", prompt: "האזינו לקו. כמה קולות אתם שומעים בו?", options: ["קול אחד", "שני קולות"], answer: 1, why: "למעלה סי–דו–סי–לה, למטה סול–לה–סול–פה♯. הקו קופץ ביניהם.", key: ["סול", "major"], voices: ["x B4e A4e B4q G4q B4q | C5e B4e C5q A4q C5q | B4e A4e B4q G4q B4q | A4e G4e A4q F#4q A4q | G4w"]},
+        {kind: "ear", prompt: "האזינו לקו. כמה קולות אתם שומעים בו?", options: ["קול אחד", "שני קולות"], answer: 1, why: "הקול התחתון יורד בצעדים: לה, סול, פה, מי. העליון מאחר אחריו בהשהיות.", key: ["פה", "major"], voices: ["x A4q F5q A4q F5q | G4q F5q G4q E5q | F4q E5q F4q D5q | E4q D5q E4q C5q | F4q A4q C5h"]},
+        {kind: "ear", prompt: "האזינו לקו. כמה קולות אתם שומעים בו?", options: ["קול אחד", "שני קולות"], answer: 0, why: "יש קפיצה אחת, אבל הצעדים ממשיכים ממנה. אין קול שני.", key: ["רה", "minor"], voices: ["x D4q F4q E4q D4q | A4q. Bb4e A4q G4q | F4q G4q E4q. D4e | D4w"]},
       ],
     },
     {

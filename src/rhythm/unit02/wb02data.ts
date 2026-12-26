@@ -13,9 +13,9 @@ export const RH02: RhWorkbook = {
       instructions: "הקשיבו קודם בלי להסתכל. מה גרם לרגל שלכם לבחור?",
       items: [
         { kind: "ear", prompt: "מה מסמן כאן את הפעמה החזקה?", s: "e E4 E4 B4 E4 E4 B4 E4 E4 B4 E4 E4 B4 E4", bpm: 104, options: CAUSE, answer: 1, why: "הצליל הגבוה חוזר כל שלוש שמיניות, באותה עוצמה בדיוק." },
-        { kind: "ear", prompt: "ומה כאן?", s: "e A4 A4 q A4 e A4 A4 q A4 e A4 A4 q A4 e A4 A4 q A4", bpm: 104, options: CAUSE, answer: 2, why: "שני קצרים וארוך. הארוך נשמע כמו היעד של הקצרים." },
-        { kind: "ear", prompt: "ומה כאן?", s: "e D5 D5 D5 D5 D5 D5 D5 D5 D5 D5 D5 D5", b: "q. D3+A3 G2+B2 A2+E3 D3+F#3", bpm: 104, options: CAUSE, answer: 3, why: "האקורד מתחלף כל שלוש, והזרם העליון לא השתנה כלל." },
-        { kind: "ear", prompt: "ואחרון?", s: "e F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4", accents: [0, 4, 8, 12], bpm: 104, options: CAUSE, answer: 0, why: "רק עוצמה, כל ארבע שמיניות." },
+        { kind: "ear", prompt: "מה מסמן כאן את הפעמה החזקה?", s: "e A4 A4 q A4 e A4 A4 q A4 e A4 A4 q A4 e A4 A4 q A4", bpm: 104, options: CAUSE, answer: 2, why: "שני קצרים וארוך. הארוך נשמע כמו היעד של הקצרים." },
+        { kind: "ear", prompt: "מה מסמן כאן את הפעמה החזקה?", s: "e D5 D5 D5 D5 D5 D5 D5 D5 D5 D5 D5 D5", b: "q. D3+A3 G2+B2 A2+E3 D3+F#3", bpm: 104, options: CAUSE, answer: 3, why: "האקורד מתחלף כל שלוש, והזרם העליון לא השתנה כלל." },
+        { kind: "ear", prompt: "מה מסמן כאן את הפעמה החזקה?", s: "e F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4", accents: [0, 4, 8, 12], bpm: 104, options: CAUSE, answer: 0, why: "רק עוצמה, כל ארבע שמיניות." },
       ],
     },
     {
@@ -44,8 +44,8 @@ export const RH02: RhWorkbook = {
       instructions: "אמרו את המילים בקול עם ההטעמה הנכונה, ובחרו את זו שמתאימה לקצב.",
       items: [
         { kind: "ask", prompt: "איזו מילה מתאימה לקצב? ההקשה הגדולה היא ההברה המוטעמת.", beat: { play: "Xx .. Xx ..", bpm: 84 }, options: ["ילד", "גדול", "מחברת"], answer: 0, why: "*יֶ*־לד. שתי הברות, והראשונה חזקה." },
-        { kind: "ask", prompt: "ואיזו מתאימה כאן?", beat: { play: ".x Xx .x Xx", bpm: 84 }, options: ["מחברת", "שולחן", "אהבה"], answer: 0, why: "מח־*בֶּ*־רת: קדמה, חזקה, ועוד הברה אחרי הפעמה." },
-        { kind: "ask", prompt: "ואיזו כאן?", beat: { play: "x.x. X... x.x. X...", bpm: 92 }, options: ["ירושלים", "אהבה", "בית"], answer: 1, why: "א־ה־*בה*. שתי הברות קלות ואחת כבדה." },
+        { kind: "ask", prompt: "איזו מילה מתאימה לקצב?", beat: { play: ".x Xx .x Xx", bpm: 84 }, options: ["מחברת", "שולחן", "אהבה"], answer: 0, why: "מח־*בֶּ*־רת: קדמה, חזקה, ועוד הברה אחרי הפעמה." },
+        { kind: "ask", prompt: "איזו מילה מתאימה לקצב?", beat: { play: "x.x. X... x.x. X...", bpm: 92 }, options: ["ירושלים", "אהבה", "בית"], answer: 1, why: "א־ה־*בה*. שתי הברות קלות ואחת כבדה." },
       ],
     },
     {

@@ -94,7 +94,7 @@ export function Piano() {
     <div className="tool-wrap">
       <div className="workbook">
         <a className="wb-back" href="#/">
-          ← חזרה למפת הלמידה
+          → לדף הבית
         </a>
       </div>
       <div className="kicker">כלי · תאוריה באצבעות</div>

@@ -11,7 +11,7 @@ export const BRICKS: Example[] = [
 ];
 
 export const CUTS: Example[] = [
-  { label: "3+5", s: "q D4 F4 Bb4 F4 w D4+F4+Bb4", bpm: 100, is: [{ rule: "stack", semis: [3, 5], cols: [4] }], note: "8 שנחתך ל־3 ול־5. יצא סי♭ מז'ור בהיפוך." },
+  { label: "3+5", s: "q D4 F4 Bb4 F4 w D4+F4+Bb4", bpm: 100, is: [{ rule: "stack", semis: [3, 5], cols: [4] }], note: "8 שנחתך ל־3 ול־5. יצא סי♭ מז׳ור בהיפוך." },
   { label: "5+3", s: "q D4 G4 Bb4 G4 w D4+G4+Bb4", bpm: 100, is: [{ rule: "stack", semis: [5, 3], cols: [4] }], note: "ובסדר ההפוך: 5 ואז 3. זה סול מינור בהיפוך." },
   { label: "4+4", s: "q D4 F#4 A#4 F#4 w D4+F#4+A#4", bpm: 100, is: [{ rule: "stack", semis: [4, 4], cols: [4] }], note: "אפשר גם לחתוך באמצע, ומקבלים משולש מוגדל. 4 לא שייך לסדרה, והצבע שייך לעולם אחר. נפגוש אותו ביחידה 11." },
 ];

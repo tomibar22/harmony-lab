@@ -14,11 +14,11 @@ export type Language = "tonal" | World | "jazz" | "all";
 export const LANGUAGES: { id: Language; label: string; /** a fuller name, for a title */ name?: string; hint: string }[] = [
   { id: "tonal", label: "טונלי", hint: "" },
   { id: "modal", label: "מודאלי", hint: "אקורדים מתוך מודוס אחד. הצליל האופייני שלו מוביל הביתה במקום הדומיננטה." },
-  { id: "fourths", label: "קוורטות", hint: "בונים בקוורטות במקום בטרצות: אקורדים פתוחים, לא מז'וריים ולא מינוריים. האות מתחת לחמשה היא הצליל שממנו הערימה מתחילה." },
+  { id: "fourths", label: "קוורטות", hint: "בונים בקוורטות במקום בטרצות: אקורדים פתוחים, לא מז׳וריים ולא מינוריים. האות מתחת לחמשה היא הצליל שממנו הערימה מתחילה." },
   { id: "planing", label: "מקבילה", name: "הרמוניה מקבילה", hint: "צורה אחת של אקורד מחליקה יחד עם הקו, כאילו המנגינה עצמה התעבתה." },
   { id: "poly", label: "פוליאקורדים", hint: "משולש בכל יד, ושניהם נשמעים יחד." },
   { id: "axis", label: "צירים", name: "הצירים של ברטוק", hint: "הדרך של ברטוק: טוניקה, סובדומיננטה ודומיננטה, ולכל תפקיד ארבעה שורשים במרחק טרצה קטנה." },
-  { id: "jazz", label: "ג'אז", hint: JAZZ_HINT },
+  { id: "jazz", label: "ג׳אז", hint: JAZZ_HINT },
   { id: "all", label: "כל השפות", hint: "אותו קו פעם אחת בכל שפה, כדי לשמוע מה משתנה ומה נשאר." },
 ];
 
@@ -28,7 +28,7 @@ export const BITES: Record<Exclude<Language, "tonal" | "jazz">, Record<Bite, str
   fourths: { 1: "שלושה צלילים", 2: "ארבעה צלילים", 3: "חמישה צלילים" },
   planing: { 1: "משולשים", 2: "ספטאקורדים", 3: "צורות חריפות" },
   poly: { 1: "משולשים קרובים", 2: "משולשים רחוקים", 3: "משולשים מתנגשים" },
-  axis: { 1: "משולשים", 2: "ספטאקורדים", 3: "גם מז'ור ומינור יחד" },
+  axis: { 1: "משולשים", 2: "ספטאקורדים", 3: "גם מז׳ור ומינור יחד" },
   all: { 1: "רך", 2: "אמצעי", 3: "חריף" },
 };
 
@@ -40,10 +40,10 @@ const tellOf = (tonic: SpelledPitch, mode: ModeId) => spell(tonic, mode)[scaleOf
 const MODE_SAYS: Record<ModeId, (tell: string) => string> = {
   dorian: (t) => `מינור עם סקסטה גדולה: ${t} מאיר אותו.`,
   phrygian: (t) => `מינור עם סקונדה קטנה: ${t} יורד הביתה בחצי טון.`,
-  lydian: (t) => `מז'ור עם קוורטה מוגדלת: ${t} נותן לו קלילות.`,
-  mixolydian: (t) => `מז'ור עם ספטימה קטנה: ${t} במקום הצליל המוביל.`,
+  lydian: (t) => `מז׳ור עם קוורטה מוגדלת: ${t} נותן לו קלילות.`,
+  mixolydian: (t) => `מז׳ור עם ספטימה קטנה: ${t} במקום הצליל המוביל.`,
   aeolian: (t) => `מינור טבעי: ${t} נמוך, ואין צליל מוביל.`,
-  ionian: () => "שבעת הצלילים של המז'ור, בלי להישען על הדומיננטה.",
+  ionian: () => "שבעת הצלילים של המז׳ור, בלי להישען על הדומיננטה.",
   locrian: () => "",
 };
 const SAYS: Record<string, string> = {
@@ -75,7 +75,7 @@ const FIFTHS_HE = ["", "במרחק קווינטה אחת", "במרחק שתי ק
 export function storyOf(o: Offer, i: number, key: Key, given: VoiceName): Story {
   const c = o.chords[i];
   const last = i === o.chords.length - 1;
-  const what = `${describe(c.notes) ?? ""}.${c.kind === "γ" ? " הסימן ± אומר מז'ור ומינור יחד: שתי הטרצות באותו אקורד." : ""}`;
+  const what = `${describe(c.notes) ?? ""}.${c.kind === "γ" ? " הסימן ± אומר מז׳ור ומינור יחד: שתי הטרצות באותו אקורד." : ""}`;
   const tonic = mod12(midiOf({ ...key.tonic, octave: 4 }));
   switch (o.world) {
     case "modal": {
@@ -117,7 +117,7 @@ export function storyOf(o: Offer, i: number, key: Key, given: VoiceName): Story 
       const common = [0, u.q === "M" ? 4 : 3, 7].map((x) => mod12(u.root + x)).filter((x) => [0, l.q === "M" ? 4 : 3, 7].map((y) => mod12(l.root + y)).includes(x));
       const lines = [
         `למטה ${nameIn(c, l.root)} ${TRIAD_HE[l.q]}, למעלה ${nameIn(c, u.root)} ${TRIAD_HE[u.q]}.`,
-        apart(c) === 0 ? "שני המשולשים קרובים כמו מז'ור והמינור המקביל שלו." : `שני המשולשים ${FIFTHS_HE[apart(c)]} זה מזה.`,
+        apart(c) === 0 ? "שני המשולשים קרובים כמו מז׳ור והמינור המקביל שלו." : `שני המשולשים ${FIFTHS_HE[apart(c)]} זה מזה.`,
         common.length ? `${common.length === 1 ? "צליל משותף" : "צלילים משותפים"}: ${common.map((x) => nameIn(c, x)).join(", ")}.` : "אין ביניהם אף צליל משותף.",
       ];
       if (last && l.root === tonic) lines.push("משולש הבית נמצא למטה, והוא קובע איפה נחים.");

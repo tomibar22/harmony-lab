@@ -28,7 +28,7 @@ export const LoopButton = ({ loop, label = "השמעה", ghost }: { loop: LoopSt
 export const Tempo = ({ bpm, onBpm, fast }: { bpm: number; onBpm: (x: number) => void; /** the beats are short ones, eighths in groups */ fast?: boolean }) => (
   <label className="rh-tempo">
     <span>טמפו</span>
-    <input type="range" min={fast ? 120 : 44} max={fast ? 400 : 168} step={2} value={bpm} onChange={(e) => onBpm(Number(e.target.value))} aria-label="טמפו" />
+    <input type="range" dir="ltr" min={fast ? 120 : 44} max={fast ? 400 : 168} step={2} value={bpm} onChange={(e) => onBpm(Number(e.target.value))} aria-label="טמפו" />
     <b dir="ltr">{bpm}</b>
   </label>
 );

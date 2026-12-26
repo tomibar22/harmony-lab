@@ -164,10 +164,10 @@ export function Solo() {
     <div className="tool-wrap">
       <div className="workbook">
         <a className="wb-back" href="#/">
-          ← חזרה למפת הלמידה
+          → לדף הבית
         </a>
       </div>
-      <div className="kicker">כלי · פסנתר ג'אז בלי להקה</div>
+      <div className="kicker">כלי · פסנתר ג׳אז בלי להקה</div>
       <h1>לבד ליד הפסנתר</h1>
       <p className="lede">כשאין בס ואין גיטרה, יד שמאל היא גם זה וגם זה. בוחרים מהלך, או כותבים אחד, והכלי כותב לו יד שמאל בשבעה סגנונות ובכל הסולמות.</p>
 
@@ -356,7 +356,7 @@ function Listen({ bars, home, name, set, tune, at, onAt, onNow, onSet, onColour 
         </button>
         <Levels name="כמה פעמים" labels={LAPS} at={laps} onPick={setLaps} />
         <label className="ct-tempo">
-          מהירות <input type="range" min={40} max={220} step={2} value={bpm} onChange={(e) => onSet({ tempo: { ...set.tempo, [set.style]: Number(e.target.value) } })} /> <span>{bpm}</span>
+          מהירות <input type="range" dir="ltr" min={40} max={220} step={2} value={bpm} onChange={(e) => onSet({ tempo: { ...set.tempo, [set.style]: Number(e.target.value) } })} /> <span>{bpm}</span>
         </label>
         <div className="wb-chips" role="group" aria-label="מה נשמע">
           <button className={"wb-chip" + (left ? " sel" : "")} aria-pressed={left} onClick={() => setLeft(!left)}>יד שמאל</button>

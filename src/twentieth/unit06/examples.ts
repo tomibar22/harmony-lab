@@ -15,13 +15,13 @@ export const TRITONE: Example[] = [
 ];
 
 export const SATIE: Example[] = [
-  { label: "ז'ימנופדי", credit: "סאטי, ז'ימנופדי מס׳ 1, תיבות 5–8", sig: 2, meter: [3, 4], s: "q - F#5 A5 | G5 F#5 C#5 | B4 C#5 D5 | h. A4", t: "q - h B3+D4+F#4 | q - h A3+C#4+F#4 | q - h B3+D4+F#4 | q - h A3+C#4+F#4", b: "h. G2 | D2 | G2 | D2", excerpt: true, bpm: 72, is: [{ rule: "scale", tonic: "D", scale: "ionian" }], note: "סול ורה, כל אחד עם ספטימה גדולה, בלי סוף. דיסוננס חריף שנשמע כמו מנוחה." },
+  { label: "ז׳ימנופדי", credit: "סאטי, ז׳ימנופדי מס׳ 1, תיבות 5–8", sig: 2, meter: [3, 4], s: "q - F#5 A5 | G5 F#5 C#5 | B4 C#5 D5 | h. A4", t: "q - h B3+D4+F#4 | q - h A3+C#4+F#4 | q - h B3+D4+F#4 | q - h A3+C#4+F#4", b: "h. G2 | D2 | G2 | D2", excerpt: true, bpm: 72, is: [{ rule: "scale", tonic: "D", scale: "ionian" }], note: "סול ורה, כל אחד עם ספטימה גדולה, בלי סוף. דיסוננס חריף שנשמע כמו מנוחה." },
 ];
 
 export const NINTHS: Chord[] = [
   { label: "כל החמישה", notes: "C3 G3 E4 B4 D5", note: "שני משולשים עם צליל משותף: דו–מי–סול וסול–סי–רה." },
   { label: "בלי קווינטה", notes: "C3 E4 B4 D5", note: "הקווינטה היא הראשונה שאפשר לוותר עליה. כמעט לא מרגישים בחסרונה." },
-  { label: "בלי טרצה", notes: "C3 G3 B4 D5", note: "חלול ופתוח יותר. עכשיו לא ברור אם האקורד מז'ורי או מינורי." },
+  { label: "בלי טרצה", notes: "C3 G3 B4 D5", note: "חלול ופתוח יותר. עכשיו לא ברור אם האקורד מז׳ורי או מינורי." },
   { label: "נונה בבס", notes: "D3 C4 E4 G4 B4", note: "ההיפוך הרביעי. הוא כבר נשמע כמו ספטאקורד על דו שמישהו הניח מתחתיו צליל זר." },
 ];
 

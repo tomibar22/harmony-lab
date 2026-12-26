@@ -13,8 +13,8 @@ export const RH03: RhWorkbook = {
       instructions: "הרגל מקישה כל הזמן. הדפוס זהה, והמקום שלו מתחלף.",
       items: [
         { kind: "which", prompt: "איפה נופלות ההקשות הגבוהות?", play: "..x. ..x. ..x. ..x.", bpm: 92, options: PLACE, answer: 1, why: "בדיוק באמצע בין שתי פעמות." },
-        { kind: "which", prompt: "ועכשיו?", play: "...x ...x ...x ...x", bpm: 84, options: PLACE, answer: 2, why: "צמוד לפעמה הבאה. כל הקשה נשמעת כמו דחיפה אליה." },
-        { kind: "which", prompt: "ועכשיו?", play: "x... x... x... x.x.", bpm: 92, options: PLACE, answer: 0, why: "יחד עם הרגל. רק ההקשה האחרונה יוצאת מהמקום." },
+        { kind: "which", prompt: "איפה נופלות ההקשות הגבוהות?", play: "...x ...x ...x ...x", bpm: 84, options: PLACE, answer: 2, why: "צמוד לפעמה הבאה. כל הקשה נשמעת כמו דחיפה אליה." },
+        { kind: "which", prompt: "איפה נופלות ההקשות הגבוהות?", play: "x... x... x... x.x.", bpm: 92, options: PLACE, answer: 0, why: "יחד עם הרגל. רק ההקשה האחרונה יוצאת מהמקום." },
       ],
     },
     {

@@ -16,7 +16,7 @@ export const SHAPE: Example[] = [
 export const FACING: Example[] = [
   { label: "קול מול קול", meter: [4, 4], s: "q D4 E4 G4 A4 | q B4 A4 h G4 | w D4", b: "q D4 C4 A3 G3 | q F3 G3 h A3 | w D4", bpm: 84, is: [{ rule: "mirror", axis: "D4" }], note: "כל צעד למעלה נענה בצעד שווה למטה. הציר הוא רה, ושם גם מתחילים ומסיימים." },
   { label: "טרצות", meter: [4, 4], s: "h F4+A4 G4+B4 | A4+C5 G4+B4 | w E4+A4", b: "h G3+B3 F3+A3 | E3+G3 F3+A3 | w G3+C4", bpm: 72, is: [{ rule: "mirror", axis: "D4" }], note: "עכשיו כל יד מחזיקה שני צלילים. כל האקורדים סימטריים, גם כשהם נשמעים מוכרים." },
-  { label: "משולשים", meter: [4, 4], s: "h F4+A4+C5 G4+B4+D5 | A4+C5+E5 G4+B4+D5 | w F4+A4+C5", b: "h E3+G3+B3 D3+F3+A3 | C3+E3+G3 D3+F3+A3 | w E3+G3+B3", bpm: 72, is: [{ rule: "mirror", axis: "D4" }, { rule: "chords", are: ["poly"] }], note: "פה מז'ור מול מי מינור, סול מז'ור מול רה מינור, לה מינור מול דו מז'ור. המראה מחליפה מז'ור במינור." },
+  { label: "משולשים", meter: [4, 4], s: "h F4+A4+C5 G4+B4+D5 | A4+C5+E5 G4+B4+D5 | w F4+A4+C5", b: "h E3+G3+B3 D3+F3+A3 | C3+E3+G3 D3+F3+A3 | w E3+G3+B3", bpm: 72, is: [{ rule: "mirror", axis: "D4" }, { rule: "chords", are: ["poly"] }], note: "פה מז׳ור מול מי מינור, סול מז׳ור מול רה מינור, לה מינור מול דו מז׳ור. המראה מחליפה מז׳ור במינור." },
 ];
 
 export const EVEN: Chord[] = [

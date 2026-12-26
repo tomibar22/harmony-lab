@@ -11,7 +11,7 @@ export const ORNAMENT_HE: Record<Ornament, string> = {
   passing: "עובר",
   neighbor: "שכן",
   escape: "בורח",
-  appoggiatura: "אפוג'טורה",
+  appoggiatura: "אפוג׳טורה",
   suspension: "עיכוב",
   anticipation: "אנטיציפציה",
   free: "חופשי",

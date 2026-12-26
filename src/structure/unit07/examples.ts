@@ -33,5 +33,5 @@ export const BACH: Peeled[] = [
 ];
 
 export const PLANT: Planted[] = [
-  { label: "רה מז'ור", tonic: "D", sig: 2, meter: [4, 4], bpm: 80, s: "h F#5 E5 | D5 F#5 | E5 E5 | w D5", a: "h A4 C#5 | A4 D5 | B4 C#5 | w A4", b: "h D3 A2 | D3 B2 | G2 A2 | w D3", roots: "0:I 0:V 0:I 0:vi 0:ii6 0:V 0:I", ends: "free", note: "שתי קדנצות. נסו לקשט כך שהראשונה תישמע כמו פסיק, והשנייה כמו נקודה." },
+  { label: "רה מז׳ור", tonic: "D", sig: 2, meter: [4, 4], bpm: 80, s: "h F#5 E5 | D5 F#5 | E5 E5 | w D5", a: "h A4 C#5 | A4 D5 | B4 C#5 | w A4", b: "h D3 A2 | D3 B2 | G2 A2 | w D3", roots: "0:I 0:V 0:I 0:vi 0:ii6 0:V 0:I", ends: "free", note: "שתי קדנצות. נסו לקשט כך שהראשונה תישמע כמו פסיק, והשנייה כמו נקודה." },
 ];

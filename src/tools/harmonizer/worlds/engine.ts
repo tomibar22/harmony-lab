@@ -293,14 +293,14 @@ export type Shape = { id: string; he: string; members: Member[]; /** the member 
 
 const SHAPES: Omit<Shape, "bass" | "as">[] = [
   { id: "scale", he: "משולשים מתוך הסולם", members: [0, 4, 7], suffix: "", diatonic: true, bite: 1 },
-  { id: "M", he: "משולשים מז'וריים", members: [0, 4, 7], suffix: "", bite: 1 },
+  { id: "M", he: "משולשים מז׳וריים", members: [0, 4, 7], suffix: "", bite: 1 },
   { id: "m", he: "משולשים מינוריים", members: [0, 3, 7], suffix: "m", bite: 1 },
   { id: "scale7", he: "ספטאקורדים מתוך הסולם", members: [0, 4, 7, 11], suffix: "", diatonic: true, bite: 2 },
   { id: "7", he: "ספטאקורדים דומיננטיים", members: [0, 4, 7, 10], suffix: "7", bite: 2 },
   { id: "M7", he: "ספטאקורדים גדולים", members: [0, 4, 7, 11], suffix: "maj7", bite: 2 },
   { id: "9", he: "נונאקורדים", members: [0, 4, 7, 10, 14], suffix: "9", bite: 3 },
   { id: "PP", he: "קוורטות זכות", members: [0, { semis: 5, letters: 3 }, { semis: 10, letters: 6 }], suffix: "⁴", bite: 3 },
-  { id: "γ", he: "מז'ור ומינור יחד", members: [0, 4, 7, 3], suffix: "±", bite: 3 },
+  { id: "γ", he: "מז׳ור ומינור יחד", members: [0, 4, 7, 3], suffix: "±", bite: 3 },
 ];
 /** the members that sing well on top */
 const TOPS: Record<string, number[]> = { scale: [2, 0], M: [2, 1], m: [2, 0], scale7: [3, 1], "7": [3, 1], M7: [2, 1], "9": [4, 1], PP: [2], γ: [3, 1] };

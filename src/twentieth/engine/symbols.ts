@@ -21,9 +21,9 @@ type Sort = {
 
 const DOM = { must: [4, 10], may: [0, 7, 2, 9] };
 const S = {
-  "": { must: [4], may: [0, 7, 2], scale: "ionian", he: "מז'ור" },
-  "6": { must: [4, 9], may: [0, 7, 2], scale: "ionian", he: "מז'ור עם סקסטה" },
-  "69": { must: [4, 9, 2], may: [0, 7, 6], scale: "ionian", he: "מז'ור עם סקסטה ו־9" },
+  "": { must: [4], may: [0, 7, 2], scale: "ionian", he: "מז׳ור" },
+  "6": { must: [4, 9], may: [0, 7, 2], scale: "ionian", he: "מז׳ור עם סקסטה" },
+  "69": { must: [4, 9, 2], may: [0, 7, 6], scale: "ionian", he: "מז׳ור עם סקסטה ו־9" },
   maj7: { must: [4, 11], may: [0, 7, 2, 9, 6], scale: "ionian", he: "ספטאקורד גדול" },
   maj9: { must: [4, 11, 2], may: [0, 7, 9, 6], scale: "ionian", he: "ספטאקורד גדול עם 9" },
   maj13: { must: [4, 11, 9], may: [0, 7, 2, 6], scale: "ionian", he: "ספטאקורד גדול עם 13" },
@@ -45,6 +45,7 @@ const S = {
   "7b9": { must: [4, 10, 1], may: [0, 7, 9, 3, 6], scale: "octatonic", he: "דומיננטה עם ♭9" },
   "7#9": { must: [4, 10, 3], may: [0, 7, 9, 1, 6, 8], scale: "octatonic", he: "דומיננטה עם ♯9" },
   "13b9": { must: [4, 10, 1, 9], may: [0, 7, 3, 6], scale: "octatonic", he: "דומיננטה עם ♭9 ו־13" },
+  "13b9#11": { must: [4, 10, 1, 9, 6], may: [0, 7, 3], scale: "octatonic", he: "דומיננטה עם ♭9, ♯11 ו־13" },
   "7#5": { must: [4, 10, 8], may: [0, 2, 6], scale: "wholeTone", he: "דומיננטה עם קווינטה מוגדלת" },
   "7b13": { must: [4, 10, 8], may: [0, 1, 2, 3, 7], scale: "altered", he: "דומיננטה עם ♭13" },
   "7alt": { must: [4, 10], may: [0, 1, 3, 6, 8], some: [1, 3, 6, 8], scale: "altered", he: "דומיננטה משונה" },
@@ -73,8 +74,8 @@ export const showSymbol = (text: string): string => {
   const s = readSymbol(text);
   return `${nameOf(s.root)}${sortShown(s.sort)}${s.bass ? `/${nameOf(s.bass)}` : ""}`;
 };
-export const showSort = (text: string): string => sortShown(readSymbol(text).sort) || "מז'ור";
-const DOMS = new Set<SortId>(["7", "9", "13", "7#11", "13#11", "7b9", "7#9", "13b9", "7#5", "7b13", "7alt"]);
+export const showSort = (text: string): string => sortShown(readSymbol(text).sort) || "מז׳ור";
+const DOMS = new Set<SortId>(["7", "9", "13", "7#11", "13#11", "7b9", "7#9", "13b9", "13b9#11", "7#5", "7b13", "7alt"]);
 export const isDominant = (s: Sym) => DOMS.has(s.sort);
 export const isMinor = (s: Sym) => S[s.sort].must.includes(3) && s.sort !== "7#9";
 

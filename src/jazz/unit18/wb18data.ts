@@ -10,7 +10,7 @@ const SECTIONS = [
 
 export const JZ18: TcWorkbook = {
   unit: 18,
-  title: 'בלוז ו"ריתם"',
+  title: "בלוז ו״ריתם״",
   lede: "לדעת תמיד איפה אתם בצורה.",
   exercises: [
     {
@@ -19,7 +19,7 @@ export const JZ18: TcWorkbook = {
       instructions: "הקשיבו לתחנה, לא לספירה.",
       items: [
         { kind: "ear", prompt: "ריתם במי♭. זה מתוך A או מתוך הגשר?", ...SW, sig: -3, ...SECTIONS[1], options: ["חלק A", "הגשר"], answer: 1, scores: SECTIONS, is: [{ rule: "fits", loose: true }], why: "דומיננטה אחת, רחוקה מהבית, שעומדת שתי תיבות." },
-        { kind: "ear", prompt: "ועכשיו?", ...SW, sig: -3, ...SECTIONS[0], options: ["חלק A", "הגשר"], answer: 0, scores: SECTIONS, is: [{ rule: "fits", loose: true }], why: "אקורד חדש כל חצי תיבה, והכול ליד הבית." },
+        { kind: "ear", prompt: "ריתם במי♭. זה מתוך A או מתוך הגשר?", ...SW, sig: -3, ...SECTIONS[0], options: ["חלק A", "הגשר"], answer: 0, scores: SECTIONS, is: [{ rule: "fits", loose: true }], why: "אקורד חדש כל חצי תיבה, והכול ליד הבית." },
         { kind: "ear", prompt: "בלוז בדו. ארבע תיבות. מה קרה בתיבה השנייה?", ...SW, s: "w Bb3+D4+E4 | A3+D4+Eb4 | Bb3+D4+E4 | Bb3+D4+E4", b: "h C3 G2 | F2 C3 | C3 G2 | C3 Bb2", options: ["עברנו לרביעית", "עברנו לחמישית", "נשארנו בבית"], answer: 0, is: [{ rule: "fits", loose: true, to: "C7 C7 F7 F7 C7 C7 C7 C7", cols: [0, 1, 2, 3, 4, 5, 6] }], why: "F7 כבר בתיבה 2, וחזרה מיד. בלוז עם חזרה." },
       ],
     },

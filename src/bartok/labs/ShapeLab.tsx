@@ -19,7 +19,7 @@ const inScale = (id: ScaleId) => (i: number) => {
 const RULERS: { label: string; at: (i: number) => number; tell: string }[] = [
   { label: "חצאי טונים", at: (i) => i, tell: "הכול צמוד לרה. המנגינה סגורה, ואין בה כמעט מקום." },
   { label: "מודל 1:2", at: inScale("octatonic"), tell: "קצת יותר מרחב, ועדיין העולם הכרומטי." },
-  { label: "מז'ור", at: inScale("ionian"), tell: "אותו קו בדיוק, ופתאום זה שיר." },
+  { label: "מז׳ור", at: inScale("ionian"), tell: "אותו קו בדיוק, ופתאום זה שיר." },
   { label: "אקוסטי", at: inScale("overtone"), tell: "הקו נפתח עוד, והקוורטה הגבוהה מאירה אותו." },
   { label: "קוורטות", at: (i) => i * 5, tell: "מתוח עד הסוף. הצורה נשארה, ורק האוזן צריכה להתאמץ כדי לזהות אותה." },
 ];

@@ -18,6 +18,6 @@ export const BACH: Peeled[] = [
 ];
 
 export const LONG: Planted[] = [
-  { label: "סול מז'ור", tonic: "G", sig: 1, meter: [4, 4], bpm: 84, s: "w B4 | B4 | h A4 A4 | w G4", a: "w G4 | G4 | h E4 F#4 | w D4", b: "w G3 | B2 | h C3 D3 | w G2", roots: "0:I 0:I6 0:ii6 0:V 0:I", ends: "free", note: "שתי תיבות על I: פעם מצב יסוד, ופעם היפוך. מלאו אותן במנגינה שלא עוזבת את סי." },
+  { label: "סול מז׳ור", tonic: "G", sig: 1, meter: [4, 4], bpm: 84, s: "w B4 | B4 | h A4 A4 | w G4", a: "w G4 | G4 | h E4 F#4 | w D4", b: "w G3 | B2 | h C3 D3 | w G2", roots: "0:I 0:I6 0:ii6 0:V 0:I", ends: "free", note: "שתי תיבות על I: פעם מצב יסוד, ופעם היפוך. מלאו אותן במנגינה שלא עוזבת את סי." },
   { label: "דו מינור", tonic: "C", sig: -3, mode: "minor", meter: [3, 4], bpm: 84, s: "h. Eb5 | Eb5 | D5 | D5 | C5", a: "h. G4 | C5 | B4 | F4 | Eb4", b: "h. C3 | Eb3 | G3 | G2 | C3", roots: "0:i 0:i6 0:V 0:V7 0:i", ends: "free", note: "שתי תיבות על i, ואז שתיים על V. כל הרמוניה מקבלת זמן לחיות." },
 ];

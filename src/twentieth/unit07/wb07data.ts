@@ -41,7 +41,7 @@ export const TC07: TcWorkbook = {
       title: "להוסיף קומה",
       instructions: "הקלידים האפורים כבר מוחזקים.",
       items: [
-        { kind: "keys", key: "משולש מעל משולש", prompt: "הוסיפו שלושה צלילים, כך שיתקבל אקורד 11 שלם על פה.", given: "F3 A3 C4", range: ["F3", "C5"], want: [{ rule: "chords", are: ["eleventh"] }, { rule: "rootline", notes: "F" }], model: "F3 A3 C4 E4 G4 B4", why: "המשולש העליון מי מינור, או מי♭ מז'ור לצליל כהה יותר." },
+        { kind: "keys", key: "משולש מעל משולש", prompt: "הוסיפו שלושה צלילים, כך שיתקבל אקורד 11 שלם על פה.", given: "F3 A3 C4", range: ["F3", "C5"], want: [{ rule: "chords", are: ["eleventh"] }, { rule: "rootline", notes: "F" }], model: "F3 A3 C4 E4 G4 B4", why: "המשולש העליון מי מינור, או מי♭ מז׳ור לצליל כהה יותר." },
         { kind: "keys", key: "שלד 13", prompt: "הוסיפו מעל סול את הספטימה הקטנה, הטרצה הגדולה ו־13. שום צליל אחר.", given: "G3", range: ["G3", "G5"], want: [{ rule: "has", notes: "F B E" }, { rule: "count", n: 4 }], model: "G3 F4 B4 E5", why: "סול–פה–סי–מי. ארבעה צלילים שמספרים על שבעה." },
         { kind: "keys", key: "שלושה משולשים", prompt: "רה מינור ולה מינור כבר כאן. הוסיפו שני צלילים שישלימו אקורד 13.", given: "D3 F3 A3 C4 E4", range: ["D3", "D5"], want: [{ rule: "chords", are: ["thirteenth"] }, { rule: "rootline", notes: "D" }], model: "D3 F3 A3 C4 E4 G4 B4", why: "סול וסי. עם המי שמתחתיהם זה מי מינור, המשולש השלישי." },
       ],
@@ -53,7 +53,7 @@ export const TC07: TcWorkbook = {
       items: [
         { kind: "write", key: "הקומה השישית", prompt: "הקול העליון הופך כל נונאקורד לאקורד 11 על אותו שורש.", open: ["s"], meter: [4, 4], s: "h F#5 D5 | B4 G5 | w F#5", a: "h E4+Bb4+D5 C4+G4+B4 | E4+G4+A4 F4+C5+E5 | w E4+B4+D5", b: "h C3+G3 A2+E3 | F2+C3 D3+A3 | w C3+G3", bpm: 52, want: [{ rule: "chords", are: ["eleventh"] }, { rule: "rootline", notes: "C A F D C" }], why: "11 נמצאת טרצה מעל הנונה. כמעט תמיד אפשר לבחור בין הרגילה למוגבהת." },
         { kind: "write", key: "טרצה מתחת", prompt: "כתבו בס שהופך כל ספטאקורד לנונאקורד מלמטה.", open: ["b"], meter: [4, 4], s: "h E4+G4+B4+D5 D4+F4+A4+C5 | F4+A4+C5+E5 F#4+A4+C5+E5 | w B3+D4+F#4+A4", b: "h C3 Bb2 | D3 D3 | w G2", bpm: 52, want: [{ rule: "chords", are: ["ninth"] }, { rule: "leap", max: 7, voices: ["b"] }], why: "השורש החדש נמצא טרצה מתחת לישן. בלי לשנות דבר למעלה, כל האקורד מחליף זהות." },
-        { kind: "write", key: "לדלל", prompt: "כתבו את הקול העליון, כך שהרצף יהיה: אקורד 11, נונאקורד, ספטאקורד, משולש מז'ורי, קווינטה.", open: ["s"], meter: [4, 4], s: "h F#5 B4 | C5 B4 | w G4", a: "h E4+B4+D5 C4+G4 | F4 G4 | w C4", b: "h C3+G3 A2+E3 | D3+A3 G2+D3 | w C3", bpm: 56, want: [{ rule: "kinds", are: ["eleventh", "ninth", "seventh", "M", "fifth"] }], why: "הרצף נרגע בלי שום קדנצה. רק מתרוקן." },
+        { kind: "write", key: "לדלל", prompt: "כתבו את הקול העליון, כך שהרצף יהיה: אקורד 11, נונאקורד, ספטאקורד, משולש מז׳ורי, קווינטה.", open: ["s"], meter: [4, 4], s: "h F#5 B4 | C5 B4 | w G4", a: "h E4+B4+D5 C4+G4 | F4 G4 | w C4", b: "h C3+G3 A2+E3 | D3+A3 G2+D3 | w C3", bpm: 56, want: [{ rule: "kinds", are: ["eleventh", "ninth", "seventh", "M", "fifth"] }], why: "הרצף נרגע בלי שום קדנצה. רק מתרוקן." },
       ],
     },
     {
@@ -72,7 +72,7 @@ export const TC07: TcWorkbook = {
       instructions: "נגנו, השוו וענו.",
       items: [
         { kind: "quiz", key: "ברור יותר", prompt: "שלוש גרסאות של אותו אקורד 13. איזו ברורה יותר?", scores: [{ b: "w G2+B2+D3+F3", s: "w A4+C#5+E5" }, { b: "w G2+D3", s: "w F4+B4+E5" }, { b: "w G2+A2+B2", s: "w E4+F4" }], options: ["הראשונה", "השנייה", "השלישית"], answer: 1, is: [{ rule: "low", min: 7 }], why: "קווינטה למטה, ורק הצלילים החשובים למעלה. באחרות הבס צפוף מדי." },
-        { kind: "quiz", key: "שני משולשים", prompt: "איזה שני משולשים יש כאן?", music: { b: "w A2+C#3+E3", s: "w G#4+B4+D#5" }, options: ["לה מז'ור וסול♯ מינור", "לה מז'ור ומי מז'ור", "דו♯ מינור וסי מז'ור"], answer: 0, is: [{ rule: "chords", are: ["eleventh"] }], why: "יחד הם אקורד 11 שלם על לה, עם 11 מוגבהת." },
+        { kind: "quiz", key: "שני משולשים", prompt: "איזה שני משולשים יש כאן?", music: { b: "w A2+C#3+E3", s: "w G#4+B4+D#5" }, options: ["לה מז׳ור וסול♯ מינור", "לה מז׳ור ומי מז׳ור", "דו♯ מינור וסי מז׳ור"], answer: 0, is: [{ rule: "chords", are: ["eleventh"] }], why: "יחד הם אקורד 11 שלם על לה, עם 11 מוגבהת." },
         { kind: "quiz", key: "המנגינה", prompt: "על איזה צליל של האקורד יושבת המנגינה?", music: { b: "w D3+A3", s: "w F4+C5+G5" }, options: ["11", "9", "13"], answer: 0, is: [{ rule: "top", notes: "G" }], why: "רה–פה–לה–דו, ומעליהם סול. הנונה, מי, לא נמצאת בכלל." },
       ],
     },

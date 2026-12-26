@@ -10,7 +10,7 @@ export const CP11: CpWorkbook = {
       id: "ear", title: "מי פורח?", instructions: "שני קולות זזים פעם בתיבה, ואחד חופשי.",
       items: [
         { kind: "ear", key: ["דו", "major"], ends: false, voices: ["cf C5 D5 F5 E5 G5", "1 C5 G4 F4 A4 G4", "5 rh C4h | C4h B3h | B3q A3e G3e A3h | A3q B3q C4h | C4q D4q E4q D4q"], prompt: "איזה קול פורח?", options: ["העליון", "האמצעי", "התחתון"], answer: 2, why: "הבס זז ברבעים ובשמיניות, ושני הקולות מעליו מחזיקים תווים שלמים." },
-        { kind: "ear", key: ["סול", "minor"], voices: ["cf G4 Bb4 A4 C5 Bb4 D5 C5 Bb4 A4 G4", "5 rh G4h | Eb4q F4q G4q D4q | C4q Bb3q C4h | C4q D4e Eb4e F4h | F4h Eb4h | D4q C4q D4q Eb4e F4e | F4h G4q A4q | G4q A4q G4h | G4q F4e E4e F#4h | G4w", "1 G3 G3 A3 F3 G3 Bb3 A3 Bb3 D4 G3"], prompt: "ועכשיו?", options: ["העליון", "האמצעי", "התחתון"], answer: 1, why: "הסופרן והבס בתווים שלמים. כל התנועה ביניהם." },
+        { kind: "ear", key: ["סול", "minor"], voices: ["cf G4 Bb4 A4 C5 Bb4 D5 C5 Bb4 A4 G4", "5 rh G4h | Eb4q F4q G4q D4q | C4q Bb3q C4h | C4q D4e Eb4e F4h | F4h Eb4h | D4q C4q D4q Eb4e F4e | F4h G4q A4q | G4q A4q G4h | G4q F4e E4e F#4h | G4w", "1 G3 G3 A3 F3 G3 Bb3 A3 Bb3 D4 G3"], prompt: "איזה קול פורח?", options: ["העליון", "האמצעי", "התחתון"], answer: 1, why: "הסופרן והבס בתווים שלמים. כל התנועה ביניהם." },
         { kind: "ear", key: ["רה", "major"], starts: false, voices: ["5 F#5h D5h | D5q E5e D5e C#5h | D5w", "1 A4 | G4 | F#4", "cf F#3 E3 D3"], scores: [["5 F#5h D5h | D5q C#5e B4e C#5h | D5w", "1 A4 | G4 | F#4", "cf F#3 E3 D3"], ["5 F#5h D5h | D5q E5e D5e C#5h | D5w", "1 A4 | G4 | F#4", "cf F#3 E3 D3"]], prompt: "איזה סיום שמעתם?", options: ["סיום 1", "סיום 2"], answer: 1, why: "אחרי ההשהיה הקו עולה למי לפני שהוא יורד לדו♯." },
       ],
     },

@@ -18,7 +18,7 @@ export const CP10: CpWorkbook = {
         },
         {
           kind: "ear", key: ["סי♭", "major"], starts: false, ends: false, voices: ["5 rh Bb4h | Bb4q G4q A4h | A4h G4h", "cf D4 C4 Bb3"],
-          prompt: "ועכשיו?", options: ["כלום, הפתרון פשוט", "זוג שמיניות", "קפיצה למטה"], answer: 2,
+          prompt: "מה קורה בין ההשהיה לפתרון?", options: ["כלום, הפתרון פשוט", "זוג שמיניות", "קפיצה למטה"], answer: 2,
           why: "סי♭ קופץ לסול, ומשם עולה צעד אל לה.",
         },
         {

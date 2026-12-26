@@ -28,7 +28,7 @@ export const CP20: CpWorkbook = {
       items: [
         {kind: "quiz", prompt: "איך מתנהג הדיסוננס המסומן?", options: ["עובר", "השהיה", "נכנס בלי הכנה", "נשאר בלי פתרון"], answer: 1, why: "מי כבר היה שם כקונסוננס, נשאר מעל הבס שזז, ויורד בצעד לרה.", piece: {key: ["פה", "major"], voices: ["x F5h E5h~ | E5h D5h | C5w", "x A4h G4h | A4h B4h | G4w", "x D4h C4h | F4h G4h | C4w"]}, marks: [[0, 2]]},
         {kind: "quiz", prompt: "איך מתנהג הדיסוננס המסומן?", options: ["עובר", "השהיה", "נכנס בלי הכנה", "נשאר בלי פתרון"], answer: 0, why: "רה מחבר בין מי לדו בצעדים.", piece: {key: ["דו", "major"], voices: ["x E5q D5q C5q G4q | A4h B4h | C5w", "x C4h E4h | F4h G4h | C4w"]}, marks: [[0, 1]]},
-        {kind: "quiz", prompt: "איך מתנהג הדיסוננס המסומן?", options: ["עובר", "השהיה", "נכנס בלי הכנה", "נשאר בלי פתרון"], answer: 2, why: "סול נוחת על הפעמה מעל סי♭ ופה, ורק אחר כך יורד לפה. אפוג'טורה.", piece: {key: ["סי♭", "major"], voices: ["x D5q F5q G5q. F5e | F5h Eb5h | D5w", "x F4h F4h | A4h A4h | Bb4w", "x Bb3h Bb3h | C4h F3h | Bb3w"]}, marks: [[0, 2]]},
+        {kind: "quiz", prompt: "איך מתנהג הדיסוננס המסומן?", options: ["עובר", "השהיה", "נכנס בלי הכנה", "נשאר בלי פתרון"], answer: 2, why: "סול נוחת על הפעמה מעל סי♭ ופה, ורק אחר כך יורד לפה. אפוג׳טורה.", piece: {key: ["סי♭", "major"], voices: ["x D5q F5q G5q. F5e | F5h Eb5h | D5w", "x F4h F4h | A4h A4h | Bb4w", "x Bb3h Bb3h | C4h F3h | Bb3w"]}, marks: [[0, 2]]},
         {kind: "quiz", prompt: "איך מתנהג הדיסוננס המסומן?", options: ["עובר", "השהיה", "נכנס בלי הכנה", "נשאר בלי פתרון"], answer: 3, why: "פה♯ הוא ספטימה מעל סול. הוא פותח וסוגר, ואף אחד לא פותר אותו.", piece: {key: ["רה", "major"], voices: ["x F#5w | E5w | F#5w", "x B4w | C#5w | B4w", "x G3w | D3w | G3w"]}, marks: [[0, 0]]},
       ],
     },

@@ -35,11 +35,11 @@ export function TwinLab() {
     const [x, y] = [one[0], two[0]].map((p) => noteText(low(p)));
     return { meter: [4, 4], s: `h ${a} ${b} | ${a} ${b} | w ${a}`, b: `h ${x} ${y} | ${x} ${y} | w ${x}`, bpm: 72 };
   }, [one, two, minor]);
-  const name = (t: SpelledPitch[], m: boolean) => `${nameHeOf(t[0])} ${m ? "מינור" : "מז'ור"}`;
+  const name = (t: SpelledPitch[], m: boolean) => `${nameHeOf(t[0])} ${m ? "מינור" : "מז׳ור"}`;
   const pcs = (t: SpelledPitch[]) => t.map((p) => mod12(midiOf(p)));
   return (
     <Widget title="למצוא את התאום">
-      <Levels name="מתחילים מאקורד" labels={["מינורי", "מז'ורי"]} at={minor ? 0 : 1} onPick={(i) => { player.stop(); setMinor(i === 0); }} />
+      <Levels name="מתחילים מאקורד" labels={["מינורי", "מז׳ורי"]} at={minor ? 0 : 1} onPick={(i) => { player.stop(); setMinor(i === 0); }} />
       <div className="tc-duo">
         <Wheel order="chromatic" path={[...pcs(one), pc]} also={pcs(two)} onPick={(x) => { player.stop(); setPc(x); }} label={`${name(one, minor)} ו${name(two, !minor)} על עיגול של חצאי טונים`} />
         <MusicView music={music} player={player} label={`${name(one, minor)}, ואחריו ${name(two, !minor)}`} />

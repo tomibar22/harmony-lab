@@ -26,7 +26,7 @@ export const WHOLE: Example[] = [
 ];
 
 export const THREE: Example[] = [
-  { label: "מוקטן", ...SW, s: "e A4 C5 E5 F5 E5 D5 C5 A4 | B4 C#5 D5 E5 F5 Ab5 G5 E5 | w D5", b: "w D3+F3+C4 | G2+F3+B3 | C3+E3+B3", changes: "Dm7 | G7b9 | Cmaj7", is: [LINE], note: "♭9 למעלה, ומי טבעי, 13. חריף, ועדיין מז'ורי." },
-  { label: "טונים שלמים", ...SW, s: "e A4 C5 E5 F5 E5 D5 C5 A4 | B4 C#5 D#5 F5 G5 F5 D#5 C#5 | w B4", b: "w D3+F3+C4 | G2+F3+B3 | C3+E3+B3", changes: "Dm7 | G7#5 | Cmaj7", is: [LINE], note: "9 טבעית וקווינטה מוגדלת. בלי חצאי טונים הקו נשמע כאילו הוא מרחף." },
+  { label: "מוקטן", ...SW, s: "e A4 C5 E5 F5 E5 D5 C5 A4 | B4 C#5 D5 E5 F5 Ab5 G5 E5 | w D5", b: "w D3+F3+C4 | G2+F3+B3 | C3+E3+B3", changes: "Dm7 | G7b9 | Cmaj7", is: [LINE], note: "♭9 למעלה, ומי טבעי, 13. חריף, ועדיין מז׳ורי." },
+  { label: "טונים שלמים", ...SW, s: "e A4 C5 E5 F5 E5 D5 C5 A4 | B4 C#5 D#5 F5 G5 F5 D#5 C#5 | w B4", b: "w D3+F3+C4 | G2+F3+B3 | C3+E3+B3", changes: "Dm7 | G7#5 | Cmaj7", is: [LINE], note: "9 גדולה וקווינטה מוגדלת. בלי חצאי טונים הקו נשמע כאילו הוא מרחף." },
   { label: "alt", ...SW, s: "e A4 C5 E5 F5 E5 D5 C5 A4 | B4 Db5 Eb5 F5 Ab5 G5 F5 Eb5 | w D5", b: "w D3+F3+C4 | G2+F3+B3 | C3+E3+B3", changes: "Dm7 | G7alt | Cmaj7", is: [LINE], note: "מתחיל כמו המוקטן ונגמר כמו הטונים השלמים. ♭9 וגם ♭13: הכהה מכולם." },
 ];

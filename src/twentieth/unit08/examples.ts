@@ -22,7 +22,7 @@ export const WALK: Example[] = [
 export const GUESTS: Example[] = [
   { label: "תלוי ונפתר", meter: [4, 4], s: "h Bb4 A4 | F4 F4 | w F4", a: "h F4 F4 | C4 D4 | w A3+C4", b: "h C3 D3 | G3 Bb2 | w F2", bpm: 66, is: [{ rule: "kinds", are: ["PP", "m", "PP", "M", "M"] }, { rule: "close", notes: "F A C", bass: "F" }], note: "קוורטות ומשולשים לסירוגין. כל ערימה נשמעת כמו צליל שמחכה להפוך לטרצה." },
   { label: "קדנצה", meter: [4, 4], s: "h G4 F4 | w E4", a: "h C4+D4 C4+D4 | w G3+C4", b: "h A2 G2 | w C3", bpm: 60, is: [{ rule: "kinds", are: ["P4", "P4", "M"] }, { rule: "close", notes: "C E G", bass: "C" }], note: "במקום דומיננטה, שתי ערימות הפוכות של ארבעה צלילים. הבס צועד הביתה, והטרצה מופיעה רק בסוף." },
-  { label: "טרצה למעלה", meter: [4, 4], s: "h D4+G4+B4 C4+F4+A4 | D4+G4+B4 Eb4+Ab4+C5 | w D4+G4+B4", b: "h E3+A3 D3+G3 | E3+A3 F3+Bb3 | w E3+A3", bpm: 72, is: [{ rule: "chords", are: ["P4"] }, { rule: "parallel" }], note: "שלוש קוורטות, ומעליהן טרצה. סידור אהוב על פסנתרני ג'אז: פתוח למטה, חם למעלה." },
+  { label: "טרצה למעלה", meter: [4, 4], s: "h D4+G4+B4 C4+F4+A4 | D4+G4+B4 Eb4+Ab4+C5 | w D4+G4+B4", b: "h E3+A3 D3+G3 | E3+A3 F3+Bb3 | w E3+A3", bpm: 72, is: [{ rule: "chords", are: ["P4"] }, { rule: "parallel" }], note: "שלוש קוורטות, ומעליהן טרצה. סידור אהוב על פסנתרני ג׳אז: פתוח למטה, חם למעלה." },
 ];
 
 export const PILES: Chord[] = [

@@ -27,7 +27,7 @@ export function SlashLab() {
   const own = x.as && x.as !== "/" ? ` אפשר לכתוב גם ${showSymbol(name + x.as)}.` : "";
   return (
     <Widget title="משולש אחד, שנים־עשר בסים">
-      <Levels name="המשולש ביד ימין" labels={TRIADS.map((pc) => `${pcHe(pc)} מז'ור`)} at={t} onPick={(i) => { player.stop(); setBass((bass - triad + TRIADS[i] + 12) % 12); setT(i); }} />
+      <Levels name="המשולש ביד ימין" labels={TRIADS.map((pc) => `${pcHe(pc)} מז׳ור`)} at={t} onPick={(i) => { player.stop(); setBass((bass - triad + TRIADS[i] + 12) % 12); setT(i); }} />
       <div className="tc-duo">
         <Wheel order="chromatic" marks={[triad]} at={bass} onPick={(pc) => { player.stop(); setBass(pc); }} label="שנים־עשר צלילים. הקשה בוחרת את הבס" />
         <MusicView music={music} player={player} label={`משולש ${pcHe(triad)} מעל ${pcHe(bass)}`} />

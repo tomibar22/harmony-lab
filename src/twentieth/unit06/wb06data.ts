@@ -10,12 +10,12 @@ export const TC06: TcWorkbook = {
     {
       id: "ear",
       title: "איזה ספטאקורד",
-      instructions: "המשולש מז'ורי, מינורי או מוקטן? והספטימה חריפה או רכה?",
+      instructions: "המשולש מז׳ורי, מינורי או מוקטן? והספטימה חריפה או רכה?",
       items: [
-        { kind: "ear", prompt: "איזה ספטאקורד נשמע?", s: "q D4 F#4 A4 C#5 w D4+F#4+A4+C#5", bpm: 100, options: FOUR, answer: 0, is: [{ rule: "chords", are: ["M7"], cols: [4] }], why: "משולש מז'ורי, וחצי טון עד האוקטבה." },
+        { kind: "ear", prompt: "איזה ספטאקורד נשמע?", s: "q D4 F#4 A4 C#5 w D4+F#4+A4+C#5", bpm: 100, options: FOUR, answer: 0, is: [{ rule: "chords", are: ["M7"], cols: [4] }], why: "משולש מז׳ורי, וחצי טון עד האוקטבה." },
         { kind: "ear", prompt: "איזה ספטאקורד נשמע?", s: "q G4 Bb4 D5 F5 w G4+Bb4+D5+F5", bpm: 100, options: FOUR, answer: 2, is: [{ rule: "chords", are: ["m7"], cols: [4] }], why: "משולש מינורי, בלי שום דיסוננס חריף. הרך מכולם." },
         { kind: "ear", prompt: "איזה ספטאקורד נשמע?", s: "q F#4 A4 C5 E5 w F#4+A4+C5+E5", bpm: 100, options: FOUR, answer: 3, is: [{ rule: "chords", are: ["ø7"], cols: [4] }], why: "הקווינטה מוקטנת, והספטימה קטנה." },
-        { kind: "ear", prompt: "איזה ספטאקורד נשמע?", s: "q Eb4 G4 Bb4 Db5 w Eb4+G4+Bb4+Db5", bpm: 100, options: FOUR, answer: 1, is: [{ rule: "chords", are: ["7"], cols: [4] }], why: "משולש מז'ורי עם טריטון בין הטרצה לספטימה." },
+        { kind: "ear", prompt: "איזה ספטאקורד נשמע?", s: "q Eb4 G4 Bb4 Db5 w Eb4+G4+Bb4+Db5", bpm: 100, options: FOUR, answer: 1, is: [{ rule: "chords", are: ["7"], cols: [4] }], why: "משולש מז׳ורי עם טריטון בין הטרצה לספטימה." },
       ],
     },
     {

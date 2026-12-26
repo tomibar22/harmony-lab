@@ -1,6 +1,7 @@
 import * as Tone from "tone";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { loadPiano, pianoRoom, pianoVoice } from "./piano";
+import { enterStage, leaveStage, onStage } from "./stage";
 
 /** A scheduled event: midi note(s) at `time` beats lasting `dur` beats.
  *  `idx` links the event to a rendered note for highlight sync (omit for accompaniment).
@@ -118,7 +119,9 @@ export function useSequencePlayer() {
     turn.current++;
     timeouts.current.forEach(clearTimeout);
     timeouts.current = [];
-    cancelScheduled();
+    // a silent player that leaves the page must not cut off the one that plays
+    if (onStage(stop)) cancelScheduled();
+    leaveStage(stop);
     setPlaying(false);
     setIndex(null);
   }, []);
@@ -127,7 +130,9 @@ export function useSequencePlayer() {
 
   const play = useCallback(
     async (events: SeqEvent[], bpm = 100) => {
+      enterStage(stop);
       stop();
+      enterStage(stop);
       const mine = turn.current;
       setPlaying(true);
       const s = await ensureAudio();

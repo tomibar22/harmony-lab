@@ -18,7 +18,7 @@ export const FREER: Story[] = [
     steps: [{ ...BARE, note: "מי, רה, דו, סי, דו. כל ארבעת הקטעים בנויים על השלד הזה." }],
   },
   {
-    label: "אפוג'טורה", credit: OWN, chords: CH, music: { key: C, voices: ["x F5q. E5e E5q G5q | E5q. D5e D5q G5q | D5q. C5e C5q E5q | C5q D5e C5e B4h | C5w", ...LOWER] },
+    label: "אפוג׳טורה", credit: OWN, chords: CH, music: { key: C, voices: ["x F5q. E5e E5q G5q | E5q. D5e D5q G5q | D5q. C5e C5q E5q | C5q D5e C5e B4h | C5w", ...LOWER] },
     note: "הדיסוננס מגיע על הפעמה החזקה בלי הכנה. הפתרון נשאר אותו דבר: צעד למטה.",
     steps: [{ ...BARE, note: "אותו שלד. ויתרנו על ההכנה, לא על הפתרון." }],
   },

@@ -117,9 +117,9 @@ export const TOPICS: Topic[] = [
       { id: "folia", name: "לה פוליה", say: "בס ספרדי שמאות מלחינים כתבו עליו וריאציות, מהבארוק ועד רחמנינוב.", minor: "i V i VII III VII i V i", home: { sharps: -1, mode: "minor" } },
       { id: "lament", name: "בס הקינה", say: "הבס יורד מהטוניקה אל הדומיננטה. בגרסה הזאת חצי טון אחרי חצי טון.", minor: "i V6 v6 IV6 iv6 V", open: true, home: { sharps: -2, mode: "minor" } },
       { id: "canon", name: "פכלבל, קנון", say: "שמונה אקורדים שחוזרים 28 פעמים.", major: "I V vi iii IV I IV V", open: true, home: { sharps: 2, mode: "major" } },
-      { id: "bach", name: "באך, הפרלוד בדו מז'ור", say: "11 התיבות הראשונות, אקורד לתיבה. נגנו אותן ביד אחת, ואחר כך בפירוק.", major: "I ii42 V65 I vi6 V42/V V6 I42 vi7 V7/V V", open: true, home: { sharps: 0, mode: "major" } },
+      { id: "bach", name: "באך, הפרלוד בדו מז׳ור", say: "11 התיבות הראשונות, אקורד לתיבה. נגנו אותן ביד אחת, ואחר כך בפירוק.", major: "I ii42 V65 I vi6 V42/V V6 I42 vi7 V7/V V", open: true, home: { sharps: 0, mode: "major" } },
       { id: "moon", name: "בטהובן, אור ירח", say: "ארבע התיבות הראשונות: קינה בבס, נפוליטני, ושני צלילים שמאחרים.", minor: "i i42 VI ♭II6 V7 Cad64 V{4} V7 i", home: { sharps: 4, mode: "minor" } },
-      { id: "chopin", name: "שופן, הפרלוד בדו מינור", say: "שתי התיבות הראשונות: אותה קדנציה פעמיים, פעם במינור, ופעם במז'ור שסקסטה מעליו.", minor: "i iv7 V7 i VI ♭II V7/VI VI", open: true, home: { sharps: -3, mode: "minor" } },
+      { id: "chopin", name: "שופן, הפרלוד בדו מינור", say: "שתי התיבות הראשונות: אותה קדנציה פעמיים, פעם במינור, ופעם במז׳ור שסקסטה מעליו.", minor: "i iv7 V7 i VI ♭II V7/VI VI", open: true, home: { sharps: -3, mode: "minor" } },
     ],
   },
 ];

@@ -5,7 +5,7 @@ const TOP = ["s" as const];
 
 export const BUILD: Example[] = [
   { label: "שני אקורדים", ...C, s: "h C4+E4+G4+A4 B3+D4+F4+Ab4 | w C4+E4+G4+A4", b: "h C3 B2 | w C3", changes: "C6 Bdim7 | C6", is: [{ rule: "fits" }], note: "הבית הוא C6. מה שמחזיר אליו הוא B°7, שהוא G7♭9 בלי שורש. שני אקורדים של ארבעה צלילים, ואין ביניהם אף צליל משותף." },
-  { label: "ביחד: סולם", ...C, s: "e C4 D4 E4 F4 G4 G#4 A4 B4 | w C5", b: "w C3+E3+A3 | C3+E3+A3", changes: "C6 | .", is: [{ rule: "all", tonic: "C", scale: "sixthDim", voices: TOP }], note: "שמונה צלילים שונים לפי הסדר. זה סולם מז'ור עם חצי טון בין 5 ל־6: אותו סול♯ מהיחידה הקודמת." },
+  { label: "ביחד: סולם", ...C, s: "e C4 D4 E4 F4 G4 G#4 A4 B4 | w C5", b: "w C3+E3+A3 | C3+E3+A3", changes: "C6 | .", is: [{ rule: "all", tonic: "C", scale: "sixthDim", voices: TOP }], note: "שמונה צלילים שונים לפי הסדר. זה סולם מז׳ור עם חצי טון בין 5 ל־6: אותו סול♯ מהיחידה הקודמת." },
   { label: "ובמינור", ...C, s: "e C4 D4 Eb4 F4 G4 Ab4 A4 B4 | w C5", b: "w C3+Eb3+A3 | C3+Eb3+A3", changes: "Cm6 | .", is: [{ rule: "all", tonic: "C", scale: "minorSixthDim", voices: TOP }], note: "הבית הוא Cm6, והמוקטן אותו מוקטן. רק הטרצה השתנתה." },
 ];
 

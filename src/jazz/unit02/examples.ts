@@ -3,7 +3,7 @@ import type { Example } from "../lesson";
 const C = { meter: [4, 4] as [number, number], bpm: 69 };
 
 export const TOWERS: Example[] = [
-  { label: "מז'ור", ...C, s: "h E4+B4 E4+B4+D5 | w E4+B4+D5+A5", b: "h C3 C3 | w C3", changes: "Cmaj7 Cmaj9 | Cmaj13", is: [{ rule: "fits" }], note: "קודם השלד, אחר כך 9, ואז 13. האקורד מתרחב, ועדיין נשמע כמו בית." },
+  { label: "מז׳ור", ...C, s: "h E4+B4 E4+B4+D5 | w E4+B4+D5+A5", b: "h C3 C3 | w C3", changes: "Cmaj7 Cmaj9 | Cmaj13", is: [{ rule: "fits" }], note: "קודם השלד, אחר כך 9, ואז 13. האקורד מתרחב, ועדיין נשמע כמו בית." },
   { label: "מינור", ...C, s: "h Eb4+Bb4 Eb4+Bb4+D5 | w Eb4+Bb4+D5+F5", b: "h C3 C3 | w C3", changes: "Cm7 Cm9 | Cm11", is: [{ rule: "fits" }], note: "9 ואז 11. במינור הטרצה והקוורטה רחוקות טון זו מזו, ולכן 11 משתלבת בלי מאמץ." },
   { label: "דומיננטה", ...C, s: "h Bb3+E4 Bb3+E4+A4 | w Bb3+E4+A4+D5", b: "h C3 C3 | w C3", changes: "C7 C13 | C13", is: [{ rule: "fits" }], note: "כאן 7 למטה ו־3 מעליה. כשמוסיפים 13 ו־9 מתקבל מגדל שכמעט כולו קוורטות." },
   { label: "איפה 11 מפריעה", ...C, s: "w E4+B4+F5 | E4+B4+F#5", b: "w C3 | C3", changes: "Cmaj7 | Cmaj7#11", is: [{ rule: "fits" }], breaks: "fits", mark: [0], note: "פה נמצא נונה קטנה מעל מי, וזה מרווח שצורם באקורד יציב. מרימים אותו לפה♯, והצרימה הופכת לאור." },

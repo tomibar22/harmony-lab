@@ -70,7 +70,7 @@ export function CircleOfFifths() {
               className="key-node"
               role="button"
               tabIndex={0}
-              aria-label={`סולם ${label} מז'ור`}
+              aria-label={`סולם ${label} מז׳ור`}
               onClick={() => setSelected(pos.majors[0])}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
@@ -101,7 +101,7 @@ export function CircleOfFifths() {
           );
         })}
         <text x={cx} y={cy - 6} textAnchor="middle" fontSize={11} fill="var(--ink-soft)">
-          בחוץ: מז'ור
+          בחוץ: מז׳ור
         </text>
         <text x={cx} y={cy + 12} textAnchor="middle" fontSize={11} fill="var(--ink-soft)">
           בפנים: המינור הרלטיבי
@@ -109,7 +109,7 @@ export function CircleOfFifths() {
       </svg>
       <div className="panel">
         <h4>
-          {selected.name} מז'ור{" "}
+          {selected.name} מז׳ור{" "}
           <small dir="ltr" style={{ color: "var(--ink-soft)", fontWeight: 600 }}>
             {engName(selected)} major
           </small>
@@ -126,7 +126,7 @@ export function CircleOfFifths() {
             notes={[]}
             keySig={selected.vex}
             width={216}
-            ariaLabel={`סימן ההיתק של ${selected.name} מז'ור`}
+            ariaLabel={`סימן ההיתק של ${selected.name} מז׳ור`}
           />
         </div>
         <button className="play-btn" onClick={playScale}>

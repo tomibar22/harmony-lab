@@ -9,7 +9,7 @@ export const DIM_MAJOR: LessonExample = {
   b: "h C3 G#2 | A2 F3 | F#3 G3 | w C3",
   rn: "I vii°7/vi vi IV vii°7/V V I",
   bpm: 84,
-  label: "ספטאקורדים מוקטנים משניים אל vi ואל V בדו מז'ור",
+  label: "ספטאקורדים מוקטנים משניים אל vi ואל V בדו מז׳ור",
 };
 
 export const DIM_MINOR: LessonExample = {

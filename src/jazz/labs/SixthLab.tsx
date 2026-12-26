@@ -23,12 +23,12 @@ export function SixthLab() {
   const rest = at % 2 === 0;
   const chord = sixChord(tonic, !!minor, at).map(nameHeOf).join("–");
   const say = view === 0
-    ? `*מדרגה ${at + 1}: ${rest ? `${pcHe(tonic)} ${minor ? "מינור" : "מז'ור"} עם סקסטה` : "אקורד מוקטן"}.* ${chord}. ${rest ? "כאן אפשר לנוח." : "כאן רוצים להמשיך."}`
+    ? `*מדרגה ${at + 1}: ${rest ? `${pcHe(tonic)} ${minor ? "מינור" : "מז׳ור"} עם סקסטה` : "אקורד מוקטן"}.* ${chord}. ${rest ? "כאן אפשר לנוח." : "כאן רוצים להמשיך."}`
     : view === 1 ? "*כל הדרך למעלה.* ארבע פעמים אותו אקורד, כל פעם בהיפוך אחר, וביניהן תמיד אותו מוקטן." : "*שתי ידיים.* אחת יורדת ואחת עולה, מדרגה מול מדרגה. בכל רגע שני הצלילים שייכים לאותו אקורד.";
   return (
     <Widget title="שמונה מדרגות">
       <Levels name="הבית" labels={SIX_KEYS.map(pcHe)} at={k} onPick={(i) => set(() => setK(i))} />
-      <Levels name="הסוג" labels={["מז'ור", "מינור"]} at={minor} onPick={(i) => set(() => setMinor(i))} />
+      <Levels name="הסוג" labels={["מז׳ור", "מינור"]} at={minor} onPick={(i) => set(() => setMinor(i))} />
       <Levels name="התצוגה" labels={["מדרגה אחת", "כל הסולם", "תנועה נגדית"]} at={view} onPick={(i) => set(() => setView(i))} />
       <div className="tc-duo">
         <Wheel order="chromatic" marks={pcs.filter((_, i) => i % 2 === 0)} also={pcs.filter((_, i) => i % 2 === 1)} at={view === 0 ? pcs[at] : null} onPick={view === 0 ? (pc) => { const i = pcs.indexOf(pc); if (i >= 0) set(() => setAt(i)); } : undefined} label="שמונה צלילים: ארבעה של האקורד וארבעה של המוקטן" />

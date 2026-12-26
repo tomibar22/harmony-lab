@@ -15,9 +15,9 @@ export const RH10: RhWorkbook = {
       instructions: "שמעו את המקור, ואז את הגרסה החדשה.",
       items: [
         { kind: "which", prompt: "מה השתנה?", from: { play: A, bpm: 80 }, play: "x.o. .xo. x... o.x.", bpm: 80, options: ["החליפו קול", "הזיזו הכול", "מילאו"], answer: 0, why: "כל ההקשות במקומן. חלק מהן ירדו לצליל הנמוך." },
-        { kind: "which", prompt: "ועכשיו?", from: { play: A, bpm: 80 }, play: "x.x. .xx. x.xx x.x.", bpm: 80, options: ["פינו", "מילאו", "הזיזו הקשה"], answer: 1, why: "שתי הקשות חדשות בפעמה 3, במקום השקט." },
-        { kind: "which", prompt: "ועכשיו?", from: { play: A, bpm: 80 }, play: "x.x. x.x. x.x. .xx.", bpm: 80, options: ["הזיזו הכול בחצי פעמה", "חזרו על המחצית הראשונה", "הזיזו הכול בפעמה שלמה"], answer: 2, why: "מה שהיה בפעמה 1 עבר לפעמה 2, והסוף הסתובב להתחלה." },
-        { kind: "which", prompt: "ואחרון?", from: { play: A, bpm: 80 }, play: "x... x... ..x. x...", bpm: 80, options: ["מתחו את המחצית הראשונה", "פינו", "חזרו על המחצית הראשונה"], answer: 0, why: "0, 2, 5, 6 הפכו ל־0, 4, 10, 12. המרחקים הוכפלו." },
+        { kind: "which", prompt: "מה השתנה?", from: { play: A, bpm: 80 }, play: "x.x. .xx. x.xx x.x.", bpm: 80, options: ["פינו", "מילאו", "הזיזו הקשה"], answer: 1, why: "שתי הקשות חדשות בפעמה 3, במקום השקט." },
+        { kind: "which", prompt: "מה השתנה?", from: { play: A, bpm: 80 }, play: "x.x. x.x. x.x. .xx.", bpm: 80, options: ["הזיזו הכול בחצי פעמה", "חזרו על המחצית הראשונה", "הזיזו הכול בפעמה שלמה"], answer: 2, why: "מה שהיה בפעמה 1 עבר לפעמה 2, והסוף הסתובב להתחלה." },
+        { kind: "which", prompt: "מה השתנה?", from: { play: A, bpm: 80 }, play: "x... x... ..x. x...", bpm: 80, options: ["מתחו את המחצית הראשונה", "פינו", "חזרו על המחצית הראשונה"], answer: 0, why: "0, 2, 5, 6 הפכו ל־0, 4, 10, 12. המרחקים הוכפלו." },
       ],
     },
     {

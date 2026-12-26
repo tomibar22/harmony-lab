@@ -91,7 +91,7 @@ export const inSeconds = (m: number[]) => stacksOf(m, [1, 2]).filter((s) => s.st
 
 export type Triad = "M" | "m" | "d" | "A";
 const TRIADS: Record<string, Triad> = { "4,3": "M", "3,4": "m", "3,3": "d", "4,4": "A" };
-export const TRIAD_HE: Record<Triad, string> = { M: "מז'ורי", m: "מינורי", d: "מוקטן", A: "מוגדל" };
+export const TRIAD_HE: Record<Triad, string> = { M: "מז׳ורי", m: "מינורי", d: "מוקטן", A: "מוגדל" };
 
 export function triadOf(midis: number[]): { root: number; q: Triad } | null {
   if (pcsOf(midis).length !== 3) return null;

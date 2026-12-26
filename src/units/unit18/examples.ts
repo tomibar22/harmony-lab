@@ -12,7 +12,7 @@ export const K331: LessonExample = {
   excerpt: true,
   tight: true,
   bpm: 52,
-  label: "מוצרט, סונטה בלה מז'ור, ארבע התיבות הראשונות של הנושא",
+  label: "מוצרט, סונטה בלה מז׳ור, ארבע התיבות הראשונות של הנושא",
 };
 
 /** The same bars in Variation I. */
@@ -25,5 +25,5 @@ export const K331_VAR: LessonExample = {
   excerpt: true,
   tight: true,
   bpm: 52,
-  label: "מוצרט, סונטה בלה מז'ור, אותן תיבות בווריאציה הראשונה",
+  label: "מוצרט, סונטה בלה מז׳ור, אותן תיבות בווריאציה הראשונה",
 };

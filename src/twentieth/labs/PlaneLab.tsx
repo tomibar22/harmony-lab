@@ -45,7 +45,7 @@ export function PlaneLab() {
       <Levels name="בס" labels={["בלי בס", "בס עומד", "בס נגדי"]} at={bass} onPick={setBass} />
       <MusicView music={music} label={`${SHAPES[shape].he} במקביל`} />
       <p className="cp-note" aria-live="polite">
-        <Rich text={`${real ? `*אמיתית.* המבנה זהה בכל צליל. ${outside === 1 ? "צליל אחד נמצא" : `${outside} צלילים נמצאים`} מחוץ לדו מז'ור, והסולם נחלש.` : `*סולמית.* כל הצלילים מדו מז'ור, ולכן האקורד מופיע ב־${forms} צורות שונות.`}${BASS_HE[bass]}`} />
+        <Rich text={`${real ? `*אמיתית.* המבנה זהה בכל צליל. ${outside === 1 ? "צליל אחד נמצא" : `${outside} צלילים נמצאים`} מחוץ לדו מז׳ור, והסולם נחלש.` : `*סולמית.* כל הצלילים מדו מז׳ור, ולכן האקורד מופיע ב־${forms} צורות שונות.`}${BASS_HE[bass]}`} />
       </p>
     </Widget>
   );

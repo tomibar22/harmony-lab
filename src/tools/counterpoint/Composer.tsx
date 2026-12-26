@@ -36,8 +36,8 @@ const STYLES: { id: Style; label: string; hint: string }[] = [
   { id: "book", label: "לפי הספר", hint: "החוקים של ספר הקונטרפונקט: קפיצות מעטות, וכל דיסוננס נכנס ויוצא בצעד." },
   { id: "renaissance", label: "רנסנס", hint: "קווים רכים בצעדים, הרבה השהיות, בלי קפיצות חדות." },
   { id: "baroque", label: "בארוק", hint: "קווים נמרצים, מהלך הרמוני ברור וספטימות שנפתרות." },
-  { id: "classical", label: "קלאסי", hint: "הרמוניה פשוטה, טרצות וסקסטות מקבילות, מעט אפוג'טורות." },
-  { id: "romantic", label: "רומנטי", hint: "מעברים כרומטיים, אפוג'טורות והשהיות." },
+  { id: "classical", label: "קלאסי", hint: "הרמוניה פשוטה, טרצות וסקסטות מקבילות, מעט אפוג׳טורות." },
+  { id: "romantic", label: "רומנטי", hint: "מעברים כרומטיים, אפוג׳טורות והשהיות." },
   { id: "modern", label: "המאה ה־20", hint: "" },
 ];
 const WAY_HINT: Record<Way, string> = {
@@ -238,7 +238,7 @@ export function Composer() {
     <div className="tool-wrap">
       <div className="workbook">
         <a className="wb-back" href="#/">
-          ← חזרה למפת הלמידה
+          → לדף הבית
         </a>
       </div>
       <div className="kicker">כלי · קונטרפונקט בשניים עד ארבעה קולות</div>
@@ -247,8 +247,8 @@ export function Composer() {
 
       <section className="hz-panel">
         <div className="hz-row">
-          <select className="hz-select" value={mode} onChange={(e) => setKey(sharps, e.target.value as Mode)} aria-label="מז'ור או מינור">
-            <option value="major">מז'ור</option>
+          <select className="hz-select" value={mode} onChange={(e) => setKey(sharps, e.target.value as Mode)} aria-label="מז׳ור או מינור">
+            <option value="major">מז׳ור</option>
             <option value="minor">מינור</option>
           </select>
           <select className="hz-select" value={sharps} onChange={(e) => setKey(Number(e.target.value), mode)} aria-label="סולם">
@@ -497,7 +497,7 @@ export function Composer() {
           <li>הסדנה קובעת קודם את הקצב של כל קול, ואז מחפשת צלילים לכל הקולות יחד, משמאל לימין.</li>
           <li>כל דיסוננס חייב סיבה: צליל עובר, שכן, השהיה, או מה שהסגנון מרשה. הקול חייב לקיים את הפתרון.</li>
           <li>במאה ה־20 אין חובה כזאת. מה שמחבר בין הקולות הוא קו מתח אחד, סולם לכל קול, מראה או סדרה.</li>
-          <li>כל הצעה נבדקת שוב מההתחלה. קאנטוס בסגנון "לפי הספר" עובר גם את הבודק של חוברות התרגול.</li>
+          <li>כל הצעה נבדקת שוב מההתחלה. קאנטוס בסגנון ״לפי הספר״ עובר גם את הבודק של חוברות התרגול.</li>
           <li>המנגינה שכתבתם לא משתנה.</li>
         </ul>
       </details>

@@ -19,7 +19,7 @@ export const TUNES: Peeled[] = [
     note: "המנגינה קופצת לסול, ומשם יורדת הביתה בחמש מדרגות: סול, פה, מי, רה, דו. לה הוא השכן של סול.",
   },
   {
-    label: "מנואט", credit: "כריסטיאן פצולד, מנואט בסול מז'ור, שמונה התיבות הראשונות", start: 0, ends: "open", tonic: "G", sig: 1, meter: [3, 4], bpm: 116, excerpt: true,
+    label: "מנואט", credit: "כריסטיאן פצולד, מנואט בסול מז׳ור, שמונה התיבות הראשונות", start: 0, ends: "open", tonic: "G", sig: 1, meter: [3, 4], bpm: 116, excerpt: true,
     s: "q D5 e G4 A4 B4 C5 | q D5 G4 G4 | E5 e C5 D5 E5 F#5 | q G5 G4 G4 | C5 e D5 C5 B4 A4 | q B4 e C5 B4 A4 G4 | q F#4 e G4 A4 B4 G4 | h. A4",
     b: "h G3+B3+D4 q A3 | h. B3 | C4 | B3 | A3 | G3 | q D4 B3 G3 | D4 e D3 C4 B3 A3",
     deep: { s: "0 2 3 3 3 | 1 3 4 | 2 3 4 4 4 | 2 3 4 | 0 2 1 2 2 | 0 2 1 2 2 | 1 2 2 1 2 | 0", b: "0 2 | 1 | 2 | 1 | 2 | 1 | 2 2 2 | 0 1 2 2 2" },
@@ -38,6 +38,6 @@ export const STAYS: Peeled[] = [
 ];
 
 export const FIVE: Planted[] = [
-  { label: "פה מז'ור", tonic: "F", sig: -1, meter: [4, 4], bpm: 84, s: "h C5 Bb4 | A4 G4 | w F4", a: "h A4 F4 | F4 E4 | w C4", b: "h F3 Bb2 | F3 C3 | w F2", roots: "0:I 0:IV 0:I 0:V 0:I", note: "חמש מדרגות יורדות. נסו קודם שכנים בלבד, ואחר כך קפיצה שממלאים בצלילים עוברים." },
+  { label: "פה מז׳ור", tonic: "F", sig: -1, meter: [4, 4], bpm: 84, s: "h C5 Bb4 | A4 G4 | w F4", a: "h A4 F4 | F4 E4 | w C4", b: "h F3 Bb2 | F3 C3 | w F2", roots: "0:I 0:IV 0:I 0:V 0:I", note: "חמש מדרגות יורדות. נסו קודם שכנים בלבד, ואחר כך קפיצה שממלאים בצלילים עוברים." },
   { label: "לה מינור", tonic: "A", mode: "minor", meter: [4, 4], bpm: 76, s: "h E5 D5 | C5 B4 | w A4", a: "h A4 F4 | E4 G#4 | w E4", b: "h A2 D3 | A2 E3 | w A2", roots: "0:i 0:iv 0:i 0:V 0:i", note: "אותו קו במינור." },
 ];

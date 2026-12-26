@@ -26,7 +26,7 @@ export function usePianoKeys(host: RefObject<HTMLElement | null>, active: boolea
   return me;
 }
 
-const statusText = (names: string[]) => (names.length ? names.join(", ") : "לא נמצאו קלידים. חברו אותם בכבל או בבלוטות', והם יופיעו כאן.");
+const statusText = (names: string[]) => (names.length ? names.join(", ") : "לא נמצאו קלידים. חברו אותם בכבל או בבלוטות׳, והם יופיעו כאן.");
 
 /** The small sign of a keyboard, in the toolbar of every staff; nothing where the browser cannot listen. */
 export function PianoKeysButton({ me, className = "pe-key", other, onRename }: {

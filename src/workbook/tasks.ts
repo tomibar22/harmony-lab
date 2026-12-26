@@ -386,7 +386,7 @@ export const keyAt = (m: Passage4, i: number): Key => m.keys[Math.min(keyPath(m.
 
 /** What to call the keys beside the numerals; nothing to say while there is one. */
 export const keyNames = (m: Passage4): string[] | undefined =>
-  m.keys.length > 1 ? m.keys.map((k) => k.nameHe.replace(/ מז'ור$/, "")) : undefined;
+  m.keys.length > 1 ? m.keys.map((k) => k.nameHe.replace(/ מז׳ור$/, "")) : undefined;
 
 /** Is a chosen label as good as the expected one? Compared by sound and bass. */
 export function sameLabel(key: Key, x: string, y: string): boolean {

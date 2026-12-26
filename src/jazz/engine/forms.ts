@@ -9,7 +9,7 @@ import { KEYS, bassOf, pile, rootIn, text, toneOf } from "./voicings";
 export type Left = "shell" | "tenth" | "stride";
 export const ROADS: { he: string; sig?: number; changes: string; tune: string; hands: Record<Left, string> }[] = [
   {
-    he: "מז'ור",
+    he: "מז׳ור",
     changes: "Cmaj7 | A7 | Dm7 | G7 | C6",
     tune: "e - G4 C5 E5 q D5 B4 | e - G4 A4 C#5 h E5 | e - A4 C5 F5 q E5 C5 | e - B4 D5 F5 h E5 | w D5",
     hands: {
@@ -39,7 +39,7 @@ export const leftMusic = (road: number, how: Left, tune: boolean): Music => {
 export type Hits = boolean[];
 export const hitsAt = (...at: number[]): Hits => Array.from({ length: 16 }, (_, i) => at.includes(i));
 export const PATTERNS: { he: string; feel: 0 | 1; hits: Hits; say: string }[] = [
-  { he: "צ'רלסטון", feel: 0, hits: hitsAt(0, 3, 8, 11), say: "אקורד ארוך על הפעמה, וקצר חצי פעמה לפני 3. התבנית הזאת מתאימה כמעט לכל מקום." },
+  { he: "צ׳רלסטון", feel: 0, hits: hitsAt(0, 3, 8, 11), say: "אקורד ארוך על הפעמה, וקצר חצי פעמה לפני 3. התבנית הזאת מתאימה כמעט לכל מקום." },
   { he: "הקדמה", feel: 0, hits: hitsAt(3, 7, 11, 15), say: "שום אקורד לא נופל על פעמה. זה שאחרי 4 כבר שייך לתיבה הבאה, והוא דוחף אליה." },
   { he: "מעט", feel: 0, hits: hitsAt(3, 14), say: "שני אקורדים בשתי תיבות. כל השאר מקום לסולן." },
   { he: "בוסה", feel: 1, hits: hitsAt(0, 3, 6, 10, 13), say: "קלאבה של בוסה נובה: שלוש נגיעות ואז שתיים. השמיניות שוות, בלי סווינג." },
@@ -110,7 +110,7 @@ export const FORMS: Form[] = [
       { he: "שלושה אקורדים", changes: "F7 | F7 | F7 | F7 | Bb7 | Bb7 | F7 | F7 | C7 | C7 | F7 | F7", say: "ארבע תיבות של בית, ארבע שמתחילות ברביעית, וארבע שמתחילות בחמישית. כל השאר יושב על זה." },
       { he: "עם חזרה", changes: "F7 | Bb7 | F7 | F7 | Bb7 | Bb7 | F7 | F7 | C7 | Bb7 | F7 | C7", say: "B♭7 מופיע כבר בתיבה 2, ובתיבה 12 יש C7 שמחזיר להתחלה." },
       { he: "ביבופ", changes: "F7 | Bb7 | F7 | Cm7 F7 | Bb7 | Bdim7 | F7 | Am7b5 D7 | Gm7 | C7 | F7 D7 | Gm7 C7", say: "כל מקום חשוב מקבל הכנה: ii–V אל B♭ בתיבה 4, ii–V אל Gm בתיבה 8, ומוקטן שמחזיר הביתה בתיבה 6." },
-      { he: "ירידה ארוכה", changes: "Fmaj7 | Em7b5 A7 | Dm7 G7 | Cm7 F7 | Bb7 | Bbm7 Eb7 | Am7 D7 | Abm7 Db7 | Gm7 | C7 | Fmaj7 D7 | Gm7 C7", say: "שרשרת של ii–V שיורדת מהבית אל הרביעית, ומשם בחצאי טונים עד Gm7. צורה שמזוהה עם צ'ארלי פרקר. תיבות 1, 5 ו־9 נשארו במקומן." },
+      { he: "ירידה ארוכה", changes: "Fmaj7 | Em7b5 A7 | Dm7 G7 | Cm7 F7 | Bb7 | Bbm7 Eb7 | Am7 D7 | Abm7 Db7 | Gm7 | C7 | Fmaj7 D7 | Gm7 C7", say: "שרשרת של ii–V שיורדת מהבית אל הרביעית, ומשם בחצאי טונים עד Gm7. צורה שמזוהה עם צ׳ארלי פרקר. תיבות 1, 5 ו־9 נשארו במקומן." },
     ],
   },
   {
@@ -174,7 +174,7 @@ export const FIVE: { he: string; say: string; music: Music }[] = [
     },
   },
   {
-    he: "בלוק קורדס", say: "כל צליל של המנגינה מביא איתו שלושה קולות. הידיים שרות יחד.",
+    he: "אקורדי בלוק", say: "כל צליל של המנגינה מביא איתו שלושה קולות. הידיים שרות יחד.",
     music: {
       meter: [4, 4], bpm: 92,
       s: "q C4+D4+F4+A4 D4+F4+A4+C5 h F4+A4+C5+E5 | h. F4+A4+B4+D5 q D4+F4+A4+B4 | q A3+C4+E4+G4 D4+E4+G4+B4 h E4+G4+B4+D5 | h. E4+G4+B4+C#5 q C#4+E4+G4+A4 | q A3+C4+D4+F4 C4+D4+F4+A4 h D4+F4+A4+C5 | q D4+F4+A4+B4 F4+A4+B4+D5 A4+B4+D5+F5 G4+Bb4+C#5+E5 | h F4+G#4+B4+D5 E4+G4+A4+C5 | w A3+C4+E4+G4",

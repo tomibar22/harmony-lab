@@ -201,7 +201,7 @@ export function Unit06() {
             />
           }
         >
-          <SatbScores chords={[CLOSE_CHORD]} highlight={satbPlayer.index} width={240} label="משולש דו מז'ור" />
+          <SatbScores chords={[CLOSE_CHORD]} highlight={satbPlayer.index} width={240} label="משולש דו מז׳ור" />
         </Widget>
         <p>הטווחים הנוחים של ארבעת הקולות – כדאי להכיר, כי חריגה מהם נשמעת (ומזייפת) מיד:</p>
         <Widget title="מנעד ארבעת הקולות – מהצליל הנמוך לגבוה (לחצו לשמיעה)">
@@ -276,7 +276,7 @@ export function Unit06() {
       <Section id="parallels" num="6.4" title="החוק החשוב מכולם: בלי מקבילות">
         <p>
           הירושה המרכזית מהקונטרפונקט: שני קולות לא ינועו במקביל בקווינטה זכה או באוקטבה. למה? כי מרווחים
-          זכים "מתמזגים" – ושני קולות שנעים בהם במקביל מתמוססים לקול אחד, והמרקם מאבד רגל. הקשיבו
+          זכים ״מתמזגים״ – ושני קולות שנעים בהם במקביל מתמוססים לקול אחד, והמרקם מאבד רגל. הקשיבו
           להבדל – ותקנו בדיוק כמו שמתקנים תמיד: <b>תנועה נגדית</b>:
         </p>
         <Widget
@@ -333,10 +333,10 @@ export function Unit06() {
           כל אחד מהם קו מלודי פשוט וטוב:
         </p>
         <Widget
-          title="קדנצה שלמה בדו מז'ור – ארבעה קולות על שתי חמשות"
+          title="קדנצה שלמה בדו מז׳ור – ארבעה קולות על שתי חמשות"
           foot={<PlayButton label="נגנו את המשפט" events={chordSeq(PHRASE, 1.5)} bpm={72} player={phrasePlayer} />}
         >
-          <SatbScores chords={PHRASE} marks={PHRASE_MARKS} highlight={phrasePlayer.index} width={380} label="קדנצה בדו מז'ור" />
+          <SatbScores chords={PHRASE} marks={PHRASE_MARKS} highlight={phrasePlayer.index} width={380} label="קדנצה בדו מז׳ור" />
         </Widget>
         <Callout label="לאן ממשיכים מכאן?" insight>
           מכאן נפתח לב הספר: הפרוגרסיות. איך I ו־V מגדירים סולם, מה תפקידם של IV ו־ii בדרך אל הדומיננטה,
@@ -370,7 +370,7 @@ export function Unit06() {
       />
 
       <NextUnit current={6}>
-        <b>סיימתם את חלק היסודות!</b> מכאן נפתח לב הספר – יחידה 7 פותחת את חלק ב' עם ציר הטוניקה
+        <b>סיימתם את חלק היסודות!</b> מכאן נפתח לב הספר – יחידה 7 פותחת את חלק ב׳ עם ציר הטוניקה
         והדומיננטה: I, V ו־V7, והקדנצות הראשונות.
       </NextUnit>
     </div>

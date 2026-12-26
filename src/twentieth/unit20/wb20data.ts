@@ -13,10 +13,10 @@ export const TC20: TcWorkbook = {
       title: "לשמוע מעבר",
       instructions: "הקשיבו למה שלפני ולמה שאחרי, וענו.",
       items: [
-        { kind: "ear", prompt: "ממה למה עברנו?", meter: [4, 4], s: "q E4+G4+C5 F4+A4+C5 D4+G4+B4 E4+G4+C5 | F4+Bb4+Eb5 Eb4+Ab4+Db5 h F4+Bb4+Eb5", b: "q C3 F2 G2 C3 | C3 Bb2 h C3", bpm: 76, options: ["ממשולשים לקוורטות", "מקוורטות למשולשים", "ממשולשים לסקונדות"], answer: 0, is: [{ rule: "kinds", are: ["M", "M", "M", "M", "P4", "P4", "P4"] }], why: "דו, פה, סול ודו מז'ור, ואז ערימות של קוורטות. דו נשאר בבס לאורך התפר." },
+        { kind: "ear", prompt: "ממה למה עברנו?", meter: [4, 4], s: "q E4+G4+C5 F4+A4+C5 D4+G4+B4 E4+G4+C5 | F4+Bb4+Eb5 Eb4+Ab4+Db5 h F4+Bb4+Eb5", b: "q C3 F2 G2 C3 | C3 Bb2 h C3", bpm: 76, options: ["ממשולשים לקוורטות", "מקוורטות למשולשים", "ממשולשים לסקונדות"], answer: 0, is: [{ rule: "kinds", are: ["M", "M", "M", "M", "P4", "P4", "P4"] }], why: "דו, פה, סול ודו מז׳ור, ואז ערימות של קוורטות. דו נשאר בבס לאורך התפר." },
         { kind: "ear", prompt: "מה היה השער באמצע?", meter: [4, 4], s: "h F4+A4+D5 G4+Bb4+D5 | q D5 C5 A4 G4 | w G4+A4+B4", b: "h D3 G2 | q D3 C3 A2 G2 | w G2", bpm: 76, options: ["אוניסון", "אקורד מוקטן", "נקודת עוגב"], answer: 0, is: [{ rule: "apart", semis: 0, cols: [2, 3, 4, 5] }, { rule: "kinds", are: ["MM"], cols: [6] }], why: "תיבה שלמה בלי הרמוניה, שתי הידיים יחד. אחריה האשכול נשמע טבעי." },
-        { kind: "ear", prompt: "מה קרה בסוף?", meter: [4, 4], s: "h E4+G#4+B4 G#4+B4 | w -", b: "h Bb2+D3+F3 Bb2+D3+F3 | w Bb2+D3+F3", bpm: 60, options: ["המשולש העליון נעלם", "המשולש התחתון נעלם", "שניהם נשארו"], answer: 0, is: [{ rule: "hold", notes: "Bb D F", voices: ["b"] }, { rule: "close", notes: "Bb D F", bass: "Bb" }], why: "מי מז'ור התאדה, וסי♭ מז'ור נשאר לבד." },
-        { kind: "ear", prompt: "לאן הולך המתח?", meter: [4, 4], s: "h F#4+B4 A4+B4 | w A4+C5", b: "h F2+E3 F2+D3 | w F2+C3", bpm: 60, options: ["נרגע", "מתחזק"], answer: 0, is: [{ rule: "curve", shape: "down" }], why: "בהתחלה חיכוכים של חצי טון, אחר כך טריטון, ובסוף פה מז'ור." },
+        { kind: "ear", prompt: "מה קרה בסוף?", meter: [4, 4], s: "h E4+G#4+B4 G#4+B4 | w -", b: "h Bb2+D3+F3 Bb2+D3+F3 | w Bb2+D3+F3", bpm: 60, options: ["המשולש העליון נעלם", "המשולש התחתון נעלם", "שניהם נשארו"], answer: 0, is: [{ rule: "hold", notes: "Bb D F", voices: ["b"] }, { rule: "close", notes: "Bb D F", bass: "Bb" }], why: "מי מז׳ור התאדה, וסי♭ מז׳ור נשאר לבד." },
+        { kind: "ear", prompt: "לאן הולך המתח?", meter: [4, 4], s: "h F#4+B4 A4+B4 | w A4+C5", b: "h F2+E3 F2+D3 | w F2+C3", bpm: 60, options: ["נרגע", "מתחזק"], answer: 0, is: [{ rule: "curve", shape: "down" }], why: "בהתחלה חיכוכים של חצי טון, אחר כך טריטון, ובסוף פה מז׳ור." },
       ],
     },
     {
@@ -60,9 +60,9 @@ export const TC20: TcWorkbook = {
       title: "מה לא התחבר",
       instructions: "הקישו על המקום שבו קרה משהו, או קבעו שהכול תקין.",
       items: [
-        { kind: "hunt", key: "קוורטות באמצע", prompt: "שני משולשים, שני אקורדים בקוורטות, ומשולש לסיום.", want: [{ rule: "kinds", are: [M, M, PP, PP, M] }], plant: "kinds", meter: [4, 4], s: "h F#4+A4 E4+C#5 | A4+D5 B4+D#5 | w A4+F#5", b: "h D3 A2 | E3 F#3 | w D3", bpm: 66, fix: { s: "h F#4+A4 E4+C#5 | A4+D5 B4+E5 | w A4+F#5", b: "h D3 A2 | E3 F#3 | w D3" }, why: "רה♯ הפך את האקורד לסי מז'ור. עם מי יוצאות שתי קוורטות, והמרקם נשמר." },
-        { kind: "hunt", key: "משולש מתאדה", prompt: "המשולש העליון נעלם לאט. התחתון, מי♭ מז'ור, נשאר עד הסוף.", want: [{ rule: "hold", notes: "Eb G Bb" }], plant: "hold", meter: [4, 4], s: "h F4+A4+C5 F4+C5 | C5 -", b: "h Eb3+G3+Bb3 Eb3+G3+Bb3 | Eb3+Gb3+Bb3 Eb3+G3+Bb3", bpm: 60, fix: { s: "h F4+A4+C5 F4+C5 | C5 -", b: "h Eb3+G3+Bb3 Eb3+G3+Bb3 | Eb3+G3+Bb3 Eb3+G3+Bb3" }, why: "סול♭ במקום סול. מה שאמור להישאר צריך להישאר בלי לזוז, אחרת אין על מה להישען." },
-        { kind: "hunt", key: "אשכול מתדלל", prompt: "אשכול, אחריו משולש עם סקונדה מוספת, ובסוף משולש לבד.", want: [{ rule: "kinds", are: ["seconds", "add2", M] }], plant: null, meter: [4, 4], s: "h G4+A4+B4+C5+D5 G4+A4+B4+D5 | w G4+B4+D5", b: "h G2 G2 | w G2", bpm: 60, why: "דו יוצא, אחריו לה, וסול מז'ור נשאר נקי." },
+        { kind: "hunt", key: "קוורטות באמצע", prompt: "שני משולשים, שני אקורדים בקוורטות, ומשולש לסיום.", want: [{ rule: "kinds", are: [M, M, PP, PP, M] }], plant: "kinds", meter: [4, 4], s: "h F#4+A4 E4+C#5 | A4+D5 B4+D#5 | w A4+F#5", b: "h D3 A2 | E3 F#3 | w D3", bpm: 66, fix: { s: "h F#4+A4 E4+C#5 | A4+D5 B4+E5 | w A4+F#5", b: "h D3 A2 | E3 F#3 | w D3" }, why: "רה♯ הפך את האקורד לסי מז׳ור. עם מי יוצאות שתי קוורטות, והמרקם נשמר." },
+        { kind: "hunt", key: "משולש מתאדה", prompt: "המשולש העליון נעלם לאט. התחתון, מי♭ מז׳ור, נשאר עד הסוף.", want: [{ rule: "hold", notes: "Eb G Bb" }], plant: "hold", meter: [4, 4], s: "h F4+A4+C5 F4+C5 | C5 -", b: "h Eb3+G3+Bb3 Eb3+G3+Bb3 | Eb3+Gb3+Bb3 Eb3+G3+Bb3", bpm: 60, fix: { s: "h F4+A4+C5 F4+C5 | C5 -", b: "h Eb3+G3+Bb3 Eb3+G3+Bb3 | Eb3+G3+Bb3 Eb3+G3+Bb3" }, why: "סול♭ במקום סול. מה שאמור להישאר צריך להישאר בלי לזוז, אחרת אין על מה להישען." },
+        { kind: "hunt", key: "אשכול מתדלל", prompt: "אשכול, אחריו משולש עם סקונדה מוספת, ובסוף משולש לבד.", want: [{ rule: "kinds", are: ["seconds", "add2", M] }], plant: null, meter: [4, 4], s: "h G4+A4+B4+C5+D5 G4+A4+B4+D5 | w G4+B4+D5", b: "h G2 G2 | w G2", bpm: 60, why: "דו יוצא, אחריו לה, וסול מז׳ור נשאר נקי." },
       ],
     },
     {

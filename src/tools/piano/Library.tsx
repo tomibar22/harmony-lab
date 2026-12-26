@@ -87,7 +87,7 @@ export function Library({ at, what, done, onPick, onClose }: { at: At; what: str
           <span className="pn-name">
             {e.name}
             {e.way && <small>{e.way}</small>}
-            {e.drill && e.mode !== mode && !searching && <small>{e.mode === "major" ? "במז'ור" : "במינור"}</small>}
+            {e.drill && e.mode !== mode && !searching && <small>{e.mode === "major" ? "במז׳ור" : "במינור"}</small>}
           </span>
           {e.drill ? <Degrees text={textOf(e.drill, e.mode)!} on={playing ? player.index : null} /> : <span className="pn-credit">{e.tune!.credit}</span>}
         </button>
@@ -117,7 +117,7 @@ export function Library({ at, what, done, onPick, onClose }: { at: At; what: str
     <section className="hz-panel pn-library" ref={box} aria-label="ספריית המהלכים">
       <div className="pn-libhead">
         <input type="search" className="pn-search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="שם, סולם או דרגות: V43, ii65 V" aria-label="חיפוש מהלך" />
-        <Levels name="מז'ור או מינור" labels={["מז'ור", "מינור"]} at={MODES.indexOf(mode)} onPick={(i) => flip(MODES[i])} />
+        <Levels name="מז׳ור או מינור" labels={["מז׳ור", "מינור"]} at={MODES.indexOf(mode)} onPick={(i) => flip(MODES[i])} />
         {onClose && <button className="play-btn ghost pn-close" onClick={() => { player.stop(); onClose(); }}>חזרה לנגינה</button>}
       </div>
       {!searching && <Tabs labels={all.map((s) => s.name)} at={all.findIndex((s) => s.id === shelf)} onPick={(i) => { setShelf(all[i].id); setGoal(null); }} />}

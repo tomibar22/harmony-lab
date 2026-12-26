@@ -48,11 +48,11 @@ describe("chords", () => {
   });
   it("describes them in one line", () => {
     const d = (t: string) => say(t.split(" ").map(note));
-    expect(d("C4 E4 G4")).toBe("משולש מז'ורי על דו");
+    expect(d("C4 E4 G4")).toBe("משולש מז׳ורי על דו");
     expect(d("G3 D4 F4 B4")).toBe("ספטאקורד דומיננטי על סול");
     expect(d("D3 G3 C4 F4")).toBe("שלוש קוורטות זכות מרה");
     expect(d("C4 G4")).toBe("קווינטה זכה: קונסוננס פתוח");
-    expect(d("C3 E3 G3 F#4 A#4 C#5")).toBe("שני משולשים: דו מז'ורי ומעליו פה♯ מז'ורי");
+    expect(d("C3 E3 G3 F#4 A#4 C#5")).toBe("שני משולשים: דו מז׳ורי ומעליו פה♯ מז׳ורי");
   });
 });
 

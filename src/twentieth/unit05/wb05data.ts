@@ -13,7 +13,7 @@ export const TC05: TcWorkbook = {
       title: "לאן זז השורש",
       instructions: "שני אקורדים. כמה הצליל השני רחוק מהראשון?",
       items: [
-        { kind: "ear", prompt: "באיזה מרווח זז השורש?", meter: [4, 4], s: "h F#4+A4+D5 F#4+A#4+C#5", b: "h D3 F#2", bpm: 60, options: STEP, answer: 1, is: [{ rule: "roots", cycle: ["thirds"] }], why: "מרה לפה♯. שני אקורדים מז'וריים, צליל משותף אחד." },
+        { kind: "ear", prompt: "באיזה מרווח זז השורש?", meter: [4, 4], s: "h F#4+A4+D5 F#4+A#4+C#5", b: "h D3 F#2", bpm: 60, options: STEP, answer: 1, is: [{ rule: "roots", cycle: ["thirds"] }], why: "מרה לפה♯. שני אקורדים מז׳וריים, צליל משותף אחד." },
         { kind: "ear", prompt: "באיזה מרווח זז השורש?", meter: [4, 4], s: "h A4+C5+F5 B4+D5+G5", b: "h F2 G2", bpm: 60, options: STEP, answer: 2, is: [{ rule: "roots", cycle: ["seconds"] }], why: "מפה לסול. הכול עולה טון." },
         { kind: "ear", prompt: "באיזה מרווח זז השורש?", meter: [4, 4], s: "h G4+Bb4+Eb5 F4+Bb4+D5", b: "h Eb3 Bb2", bpm: 60, options: STEP, answer: 0, is: [{ rule: "roots", cycle: ["fifths"] }], why: "ממי♭ לסי♭. סי♭ משותף לשניהם." },
         { kind: "ear", prompt: "באיזה מרווח זז השורש?", meter: [4, 4], s: "h A4+C#5+E5 G4+Bb4+Eb5", b: "h A2 Eb3", bpm: 60, options: STEP, answer: 3, is: [{ rule: "roots", cycle: ["tritone"] }], why: "מלה למי♭. הרחוק ביותר שאפשר." },
@@ -43,18 +43,18 @@ export const TC05: TcWorkbook = {
       title: "צליל אחד, הרבה אקורדים",
       instructions: "הקליד האפור נשאר. השלימו אותו למשולש צפוף.",
       items: [
-        { kind: "keys", key: "רה כטרצה", prompt: "רה הוא הטרצה של משולש מז'ורי.", given: "D4", range: ["G3", "B4"], flats: true, want: [{ rule: "chords", are: ["M"] }, { rule: "rootline", notes: "Bb" }], model: "Bb3 D4 F4", why: "סי♭ מז'ור." },
+        { kind: "keys", key: "רה כטרצה", prompt: "רה הוא הטרצה של משולש מז׳ורי.", given: "D4", range: ["G3", "B4"], flats: true, want: [{ rule: "chords", are: ["M"] }, { rule: "rootline", notes: "Bb" }], model: "Bb3 D4 F4", why: "סי♭ מז׳ור." },
         { kind: "keys", key: "רה כקווינטה", prompt: "רה הוא הקווינטה של משולש מינורי.", given: "D4", range: ["G3", "B4"], flats: true, want: [{ rule: "chords", are: ["m"] }, { rule: "rootline", notes: "G" }], model: "G3 Bb3 D4", why: "סול מינור." },
         { kind: "keys", key: "לה כטרצה", prompt: "לה הוא הטרצה של משולש מינורי.", given: "A3", range: ["E3", "G4"], want: [{ rule: "chords", are: ["m"] }, { rule: "rootline", notes: "F#" }], model: "F#3 A3 C#4", why: "פה♯ מינור." },
-        { kind: "keys", key: "פה♯ כקווינטה", prompt: "פה♯ הוא הקווינטה של משולש מז'ורי.", given: "F#4", range: ["B3", "D5"], want: [{ rule: "chords", are: ["M"] }, { rule: "rootline", notes: "B" }], model: "B3 D#4 F#4", why: "סי מז'ור. ובאותו אופן פה♯ הוא גם טרצה של רה וגם שורש של פה♯." },
+        { kind: "keys", key: "פה♯ כקווינטה", prompt: "פה♯ הוא הקווינטה של משולש מז׳ורי.", given: "F#4", range: ["B3", "D5"], want: [{ rule: "chords", are: ["M"] }, { rule: "rootline", notes: "B" }], model: "B3 D#4 F#4", why: "סי מז׳ור. ובאותו אופן פה♯ הוא גם טרצה של רה וגם שורש של פה♯." },
       ],
     },
     {
       id: "write",
       title: "לכתוב את הקול החסר",
-      instructions: "כל אקורד צריך להיות משולש מז'ורי או מינורי שלם.",
+      instructions: "כל אקורד צריך להיות משולש מז׳ורי או מינורי שלם.",
       items: [
-        { kind: "write", key: "רק טרצות", prompt: "כתבו את הבס. השורשים זזים תמיד בטרצה, והסיום על לה מז'ור.", open: ["b"], meter: [4, 4], s: "h E4+G4 Eb4+C5 | G#4+B4 E4+G#4 | w E4+C#5", b: "h C3 Ab2 | E3 C#3 | w A2", bpm: 60, want: [{ rule: "chords", are: ["Mm"] }, { rule: "roots", cycle: ["thirds"] }, { rule: "close", notes: "A C# E" }], why: "דו, לה♭, מי, דו♯ מינור, לה." },
+        { kind: "write", key: "רק טרצות", prompt: "כתבו את הבס. השורשים זזים תמיד בטרצה, והסיום על לה מז׳ור.", open: ["b"], meter: [4, 4], s: "h E4+G4 Eb4+C5 | G#4+B4 E4+G#4 | w E4+C#5", b: "h C3 Ab2 | E3 C#3 | w A2", bpm: 60, want: [{ rule: "chords", are: ["Mm"] }, { rule: "roots", cycle: ["thirds"] }, { rule: "close", notes: "A C# E" }], why: "דו, לה♭, מי, דו♯ מינור, לה." },
         { kind: "write", key: "תנועה נגדית", prompt: "כתבו את הקול העליון. הוא זז תמיד בכיוון הפוך מהבס.", open: ["s"], meter: [4, 4], s: "h C5 D5 | Eb5 G5 | w E5", a: "h E4+G4 F4+Bb4 | Ab4+C5 B4+D5 | w G4+C5", b: "h C3 Bb2 | Ab2 G2 | w C3", bpm: 66, want: [{ rule: "chords", are: ["Mm"] }, { rule: "contrary" }], why: "הבס יורד עד סול, ולמעלה עולים עד השיא באותו מקום." },
         { kind: "write", key: "סול נשאר", prompt: "סול נשאר למעלה. השלימו בבס את הצליל השלישי, ואף פעם לא אותו צליל פעמיים ברצף.", open: ["b"], meter: [4, 4], s: "h G4 G4 | G4 G4 | w G4", a: "h E4 Eb4 | B3 Bb3 | w E4", b: "h C3 Bb2 | D3 Eb3 | w C3", bpm: 60, want: [{ rule: "chords", are: ["Mm"] }, { rule: "still", voices: ["b"] }], why: "לכל זוג יש שתי השלמות. בחירה אחת משנה גם את האקורד וגם את הקו." },
       ],
@@ -65,8 +65,8 @@ export const TC05: TcWorkbook = {
       instructions: "הקישו על המקום שבו קרה משהו, או קבעו שהכול תקין.",
       items: [
         { kind: "hunt", key: "טרצות", prompt: "השורשים היו אמורים לזוז תמיד בטרצות.", want: [{ rule: "chords", are: ["M"] }, { rule: "roots", cycle: ["thirds"] }], plant: "roots", meter: [4, 4], s: "h E4+G4+C5 G4+Bb4+Eb5 | F#4+A#4+C#5 E4+A4+C#5 | w F#4+B4+D#5", b: "h C3 Eb3 | F#2 A2 | w B2", bpm: 66, fix: { s: "h E4+G4+C5 G4+Bb4+Eb5 | F#4+A#4+C#5 E4+A4+C#5 | w E4+G4+C5", b: "h C3 Eb3 | F#2 A2 | w C3" }, why: "מלה לסי זו סקונדה. עוד טרצה קטנה הייתה מחזירה לדו." },
-        { kind: "hunt", key: "רק מז'ור", prompt: "כל האקורדים היו אמורים להיות מז'וריים.", want: [{ rule: "chords", are: ["M"] }], plant: "chords", meter: [4, 4], s: "h F#4+A4+D5 F#4+B4+D#5 | G4+Bb4+D5 G#4+B4+E5 | w F#4+A4+D5", b: "h D3 B2 | G2 E3 | w D3", bpm: 66, fix: { s: "h F#4+A4+D5 F#4+B4+D#5 | G4+B4+D5 G#4+B4+E5 | w F#4+A4+D5", b: "h D3 B2 | G2 E3 | w D3" }, why: "סי♭ הופך את סול למינורי, והצבע מתכהה לרגע." },
-        { kind: "hunt", key: "קווינטות", prompt: "השורשים היו אמורים לרדת בקווינטות. האקורדים יכולים להיות מז'וריים או מינוריים.", want: [{ rule: "chords", are: ["Mm"] }, { rule: "roots", cycle: ["fifths"] }], plant: null, meter: [4, 4], s: "h F#4+B4+D5 G#4+B4+E5 | A4+C5+E5 A4+D5+F#5 | w B4+D5+G5", b: "h B2 E3 | A2 D3 | w G2", bpm: 66, why: "סי, מי, לה, רה, סול. המז'ור והמינור מתחלפים, והמחזור נשאר." },
+        { kind: "hunt", key: "רק מז׳ור", prompt: "כל האקורדים היו אמורים להיות מז׳וריים.", want: [{ rule: "chords", are: ["M"] }], plant: "chords", meter: [4, 4], s: "h F#4+A4+D5 F#4+B4+D#5 | G4+Bb4+D5 G#4+B4+E5 | w F#4+A4+D5", b: "h D3 B2 | G2 E3 | w D3", bpm: 66, fix: { s: "h F#4+A4+D5 F#4+B4+D#5 | G4+B4+D5 G#4+B4+E5 | w F#4+A4+D5", b: "h D3 B2 | G2 E3 | w D3" }, why: "סי♭ הופך את סול למינורי, והצבע מתכהה לרגע." },
+        { kind: "hunt", key: "קווינטות", prompt: "השורשים היו אמורים לרדת בקווינטות. האקורדים יכולים להיות מז׳וריים או מינוריים.", want: [{ rule: "chords", are: ["Mm"] }, { rule: "roots", cycle: ["fifths"] }], plant: null, meter: [4, 4], s: "h F#4+B4+D5 G#4+B4+E5 | A4+C5+E5 A4+D5+F#5 | w B4+D5+G5", b: "h B2 E3 | A2 D3 | w G2", bpm: 66, why: "סי, מי, לה, רה, סול. המז׳ור והמינור מתחלפים, והמחזור נשאר." },
       ],
     },
     {

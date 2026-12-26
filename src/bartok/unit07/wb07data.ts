@@ -13,7 +13,7 @@ export const BB07: TcWorkbook = {
       instructions: "כל מנגינה בנויה ממרווח אחד שחוזר.",
       items: [
         { kind: "ear", prompt: "איזה מרווח שמעתם?", meter: [4, 4], s: "q A4 D5 A4 E4 | A4 D5 h A4", bpm: 100, options: CELL, answer: 2, is: [{ rule: "moves", semis: [5] }], why: "קוורטה זכה למעלה וקוורטה זכה למטה." },
-        { kind: "ear", prompt: "ועכשיו?", meter: [4, 4], s: "q G4 Bb4 C#5 Bb4 | G4 E4 h G4", bpm: 100, options: CELL, answer: 1, is: [{ rule: "moves", semis: [3] }], why: "טרצות קטנות. ברצף הן נותנות אקורד מוקטן." },
+        { kind: "ear", prompt: "איזה מרווח שמעתם?", meter: [4, 4], s: "q G4 Bb4 C#5 Bb4 | G4 E4 h G4", bpm: 100, options: CELL, answer: 1, is: [{ rule: "moves", semis: [3] }], why: "טרצות קטנות. ברצף הן נותנות אקורד מוקטן." },
         { kind: "ear", prompt: "והפעם שני קולות. באיזה מרחק הם זזים?", meter: [4, 4], s: "q D4+Bb4 F4+Db5 G4+Eb5 A4+F5 | G4+Eb5 F4+Db5 h D4+Bb4", bpm: 88, options: CELL, answer: 3, is: [{ rule: "apart", semis: 8 }], why: "סקסטות קטנות לאורך כל הדרך." },
       ],
     },
@@ -42,7 +42,7 @@ export const BB07: TcWorkbook = {
       items: [
         { kind: "keys", key: "2+3+2", prompt: "מצאו שלושה צלילים מעל דו.", given: "C4", range: ["C4", "E5"], want: [{ rule: "stack", semis: [2, 3, 2] }], model: "C4 D4 F4 G4", why: "דו, רה, פה, סול. המסגרת היא קווינטה, והערימה סימטרית." },
         { kind: "keys", key: "5+3", prompt: "שני צלילים מעל מי.", given: "E4", range: ["C4", "E5"], want: [{ rule: "stack", semis: [5, 3] }], model: "E4 A4 C5", why: "לה מינור, עם מי בבס." },
-        { kind: "keys", key: "3+5+3", prompt: "שלושה צלילים מעל פה♯.", given: "F#4", range: ["F4", "A5"], want: [{ rule: "stack", semis: [3, 5, 3] }], model: "F#4 A4 D5 F5", why: "רה מז'ור ורה מינור באותו אקורד. עליו כל היחידה הבאה." },
+        { kind: "keys", key: "3+5+3", prompt: "שלושה צלילים מעל פה♯.", given: "F#4", range: ["F4", "A5"], want: [{ rule: "stack", semis: [3, 5, 3] }], model: "F#4 A4 D5 F5", why: "רה מז׳ור ורה מינור באותו אקורד. עליו כל היחידה הבאה." },
       ],
     },
     {
@@ -61,7 +61,7 @@ export const BB07: TcWorkbook = {
       items: [
         { kind: "hunt", key: "מנגינה", prompt: "התוכנית: רק צעדים של 2, 3, 5 ו־8.", want: [{ rule: "moves", semis: [2, 3, 5, 8] }], plant: "moves", meter: [4, 4], s: "q B3 E4 D4 F4 | C5 Bb4 G4 A4 | E4 F#4 h E4", bpm: 92, fix: { s: "q B3 E4 D4 F4 | Bb4 C5 G4 A4 | E4 F#4 h E4" }, why: "מפה לדו יש 7 חצאי טונים. סי♭ היה נותן קוורטה." },
         { kind: "hunt", key: "הכפלה", prompt: "התוכנית: קוורטות זכות מקבילות.", want: [{ rule: "apart", semis: 5 }], plant: "apart", meter: [4, 4], s: "q G4+C5 A4+D5 C5+F5 B4+F5 | A4+D5 E4+A4 h G4+C5", bpm: 88, fix: { s: "q G4+C5 A4+D5 C5+F5 B4+E5 | A4+D5 E4+A4 h G4+C5" }, why: "סי ופה הם טריטון, 6 חצאי טונים." },
-        { kind: "hunt", key: "ערימות", prompt: "התוכנית: כל אקורד הוא 3+5, מלמטה למעלה.", want: [{ rule: "stack", semis: [3, 5] }], plant: null, s: "h A3+C4+F4 B3+D4+G4 D4+F4+Bb4 C#4+E4+A4 A3+C4+F4", bpm: 72, why: "כולם משולשים מז'וריים בהיפוך ראשון, ולכן כולם 3+5." },
+        { kind: "hunt", key: "ערימות", prompt: "התוכנית: כל אקורד הוא 3+5, מלמטה למעלה.", want: [{ rule: "stack", semis: [3, 5] }], plant: null, s: "h A3+C4+F4 B3+D4+G4 D4+F4+Bb4 C#4+E4+A4 A3+C4+F4", bpm: 72, why: "כולם משולשים מז׳וריים בהיפוך ראשון, ולכן כולם 3+5." },
       ],
     },
     {

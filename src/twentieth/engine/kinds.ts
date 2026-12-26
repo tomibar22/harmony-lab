@@ -4,11 +4,11 @@ import { CELLS, Greek, acousticOf, greekOf, stepsOf } from "./greek";
 import { addedOf, drawerOf, fourthsOf, hasSharp, hasTritone, inThirds, isMirror, mod12, pairsOf, pcsOf, secondsOf, seventhOf, thirdsOf, triadOf } from "./sonority";
 
 export const KINDS = {
-  M: "משולש מז'ורי",
+  M: "משולש מז׳ורי",
   m: "משולש מינורי",
   d: "משולש מוקטן",
   A: "משולש מוגדל",
-  Mm: "משולש מז'ורי או מינורי",
+  Mm: "משולש מז׳ורי או מינורי",
   triad: "משולש",
   seventh: "ספטאקורד",
   M7: "ספטאקורד גדול",
@@ -48,7 +48,7 @@ export const KINDS = {
   fifth: "קווינטה או אוקטבה",
   any: "כל אקורד",
   note: "צליל אחד",
-  majmin: "אקורד מז'ור־מינור",
+  majmin: "אקורד מז׳ור־מינור",
   alpha: "אלפא",
   beta: "בטא",
   gamma: "גמא",

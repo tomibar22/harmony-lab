@@ -18,7 +18,7 @@ export const RH18: RhWorkbook = {
       items: [
         { kind: "which", prompt: "ישר או סווינג?", play: triplet, bpm: 100, options: FEELS, answer: 1, why: "ארוך־קצר, ארוך־קצר. 2 מול 1." },
         { kind: "which", prompt: "הקלאבה כאן ברשת של:", play: SON, bpm: 84, options: GRIDS, answer: 0, why: "אפשר לשמוע מתחתיה שש־עשריות שוות." },
-        { kind: "which", prompt: "ועכשיו?", play: SIX_CLAVE, bpm: 84, options: GRIDS, answer: 1, why: "שלוש חלוקות בכל פעמה, והכול מתגלגל." },
+        { kind: "which", prompt: "הקלאבה כאן ברשת של:", play: SIX_CLAVE, bpm: 84, options: GRIDS, answer: 1, why: "שלוש חלוקות בכל פעמה, והכול מתגלגל." },
         { kind: "which", prompt: "ישר או סווינג? הקשיבו טוב.", play: straight, bend: { to: triplet, by: 0.6 }, bpm: 100, options: FEELS, answer: 1, why: "לא טריולה מלאה, ועדיין השמינית השנייה מתעכבת. זה סווינג עדין." },
       ],
     },

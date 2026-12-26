@@ -50,19 +50,19 @@ export function BridgeLab() {
     const road: [number, Q][] = [[0, "M"], [5, "M"], [0, "M"], ...(pivot ? [[pivot.root, pivot.q] as [number, Q]] : []), ...([[to + 5, "M"], [to + 7, "M"], [to, "M"]] as [number, Q][])];
     return { roots: road.map(([r]) => mod12(r)), music: walkAlong(road.map(([r]) => mod12(r)), road.map(([, q]) => q), NAMED[to]) };
   }, [to, pivot]);
-  const name = pivot && `${pcHe(pivot.root)} ${pivot.q === "M" ? "מז'ור" : "מינור"}`;
+  const name = pivot && `${pcHe(pivot.root)} ${pivot.q === "M" ? "מז׳ור" : "מינור"}`;
   const text = pivot
-    ? `*${name} הוא הגשר.* בדו מז'ור הוא ${numeral(pivot.from, pivot.q)}, וב${pcHe(to)} מז'ור הוא ${numeral(pivot.to, pivot.q)}. ${common.length === 1 ? "אין גשר אחר." : `יש ${common.length === 2 ? "שני" : common.length} גשרים אפשריים.`}`
-    : `*אין אקורד משותף לדו מז'ור ול${pcHe(to)} מז'ור.* קופצים ישר פנימה, ושלושה אקורדים מספיקים כדי להתיישב.`;
+    ? `*${name} הוא הגשר.* בדו מז׳ור הוא ${numeral(pivot.from, pivot.q)}, וב${pcHe(to)} מז׳ור הוא ${numeral(pivot.to, pivot.q)}. ${common.length === 1 ? "אין גשר אחר." : `יש ${common.length === 2 ? "שני" : common.length} גשרים אפשריים.`}`
+    : `*אין אקורד משותף לדו מז׳ור ול${pcHe(to)} מז׳ור.* קופצים ישר פנימה, ושלושה אקורדים מספיקים כדי להתיישב.`;
   return (
     <Widget title="גשר בין שני מרכזים">
       <div className="tc-duo">
         <Wheel marks={[0]} also={[to]} at={player.index === null ? null : roots[player.index]} onPick={(pc) => { if (pc) { player.stop(); setTo(pc); setAt(0); } }} label="מעגל הקווינטות. הקישו על המרכז החדש" />
         <div>
-          <MusicView music={music} player={player} about label={`מדו מז'ור ל${pcHe(to)} מז'ור`} />
+          <MusicView music={music} player={player} about label={`מדו מז׳ור ל${pcHe(to)} מז׳ור`} />
         </div>
       </div>
-      {common.length > 1 && <div style={{ marginTop: "0.9rem" }}><Levels name="הגשר" labels={common.map((c) => `${pcHe(c.root)} ${c.q === "M" ? "מז'ור" : "מינור"}`)} at={Math.min(at, common.length - 1)} onPick={(i) => { player.stop(); setAt(i); }} /></div>}
+      {common.length > 1 && <div style={{ marginTop: "0.9rem" }}><Levels name="הגשר" labels={common.map((c) => `${pcHe(c.root)} ${c.q === "M" ? "מז׳ור" : "מינור"}`)} at={Math.min(at, common.length - 1)} onPick={(i) => { player.stop(); setAt(i); }} /></div>}
       <p className="cp-note" aria-live="polite"><Rich text={text} /></p>
     </Widget>
   );

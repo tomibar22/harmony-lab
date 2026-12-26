@@ -26,7 +26,7 @@ export const MOTIF: Peeled[] = [
 
 export const SCHUMANN: Peeled[] = [
   {
-    label: "שומאן", credit: "ר. שומאן, סצנות ילדים, אופ. 15 מס' 1, תיבות 1–8. רק המנגינה והבס", start: 2, ends: "free", tonic: "G", sig: 1, meter: [2, 4], bpm: 66, excerpt: true,
+    label: "שומאן", credit: "ר. שומאן, סצנות ילדים, אופ. 15 מס׳ 1, תיבות 1–8. רק המנגינה והבס", start: 2, ends: "free", tonic: "G", sig: 1, meter: [2, 4], bpm: 66, excerpt: true,
     s: "q B4 G5 | e. F#5 s E5 q D5 | q B4 G5 | e. F#5 s E5 q D5 | q B4 G5 | e. E5 s D5 q C5 | A4 D5 | h B4", b: "q G3 C#3 | D3 F#3 | G3 C#3 | D3 F#3 | G3 B2 | C3 E3 | D3 D3 | G2 G3",
     deep: { s: "1a 1 | 2 2 0 | 2a 2 | 3 3 1 | 2a 2 | 1 2 0 | 1a 1 | 0", b: "0 2 | 1 2 | 1 3 | 2 3 | 1 2 | 1 2 | 1 0 | 0 1" },
     roots: "0:I 2:vii°7/V | 1:V . 2:V65 | 1:I 3:vii°7/V | 2:V . 3:V65 | 1:I 2:I6 | 1:IV . 2:IV6 | . 0:V7 | 0:I .",

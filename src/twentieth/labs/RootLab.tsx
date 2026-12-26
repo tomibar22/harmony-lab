@@ -15,7 +15,7 @@ const STEPS: { he: string; by: number; about: string }[] = [
   { he: "טריטון", by: 6, about: "הקפיצה הרחוקה ביותר. אחרי שני צעדים חוזרים לאותו מקום." },
 ];
 const QS: { he: string; qs: Q[] }[] = [
-  { he: "מז'וריים", qs: ["M"] },
+  { he: "מז׳וריים", qs: ["M"] },
   { he: "מינוריים", qs: ["m"] },
   { he: "לסירוגין", qs: ["M", "m"] },
 ];

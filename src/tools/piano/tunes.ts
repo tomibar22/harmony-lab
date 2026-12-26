@@ -19,7 +19,7 @@ export type Tune = {
 export const TUNES: Tune[] = [
   { id: "twinkle", name: "נצנץ כוכב קטן", credit: "שיר עם צרפתי", mode: "major", line: "1 1 5 5 6 6 5- 4 4 3 3 2 2 1-", home: 0 },
   { id: "lune", name: "לאור הירח", credit: "שיר עם צרפתי", mode: "major", line: "1 1 1 2 3- 2- 1 3 2 2 1---", home: 1 },
-  { id: "old", name: "המנון ישן", credit: "לואי בורז'ואה, מזמור 134, השורה האחרונה", mode: "major", line: "5- 3 1 2 4 3 2 1-", home: 1 },
+  { id: "old", name: "המנון ישן", credit: "לואי בורז׳ואה, מזמור 134, השורה האחרונה", mode: "major", line: "5- 3 1 2 4 3 2 1-", home: 1 },
   { id: "wenceslas", name: "שיר אביב", credit: "Tempus adest floridum, מהמאה ה־13", mode: "major", line: "1 1 1 2 1 1 5,- 6, 5, 6, 7, 1-", home: 1 },
   { id: "jesu", name: "Jesu, meine Freude", credit: "יוהאן קריגר, השורה הראשונה", mode: "minor", line: "5 5 4 3 2- 1-", home: 1 },
   { id: "steps", name: "מדרגות במינור", credit: "מנגינה שלנו", mode: "minor", line: "1 2 3 1 4 3 2 ♯7, 1-", home: -1 },

@@ -34,7 +34,7 @@ export const HIT: Example[] = [
 
 export const STILL: Example[] = [
   { label: "אקורד אחד", meter: [4, 4], sig: 2, s: "e A4 B4 D5 E5 q F#5 E5 | e D5 E5 B4 A4 h D5", b: "w D3+A3 | w D3+A3", bpm: 88, is: [{ rule: "hold", notes: "D A" }, { rule: "scale", tonic: "D", scale: "pentatonic" }], note: "ההרמוניה עומדת, וכל תשומת הלב עוברת למנגינה." },
-  { label: "כל הסולם", meter: [4, 4], sig: 2, s: "h E4+C#5+F#5 D4+A4+E5 | F#4+B4+E5 G4+C#5+F#5 | w E4+A4+D5", b: "h D3+A3 G2+B3 | B2+F#3 A2+E3 | w D3+A3", bpm: 69, is: [{ rule: "all", tonic: "D", scale: "ionian" }], note: "כל צליל של רה מז'ור מותר בכל אקורד. למטה קווינטות ודצימה, למעלה הרבה קוורטות, ואף אקורד לא דוחף הלאה." },
+  { label: "כל הסולם", meter: [4, 4], sig: 2, s: "h E4+C#5+F#5 D4+A4+E5 | F#4+B4+E5 G4+C#5+F#5 | w E4+A4+D5", b: "h D3+A3 G2+B3 | B2+F#3 A2+E3 | w D3+A3", bpm: 69, is: [{ rule: "all", tonic: "D", scale: "ionian" }], note: "כל צליל של רה מז׳ור מותר בכל אקורד. למטה קווינטות ודצימה, למעלה הרבה קוורטות, ואף אקורד לא דוחף הלאה." },
 ];
 
 const GROW = { meter: [4, 4] as [number, number], s: "h E4+G4+C5 E4+A4+D5 | F4+Bb4+E5 F4+Bb4+E5", b: "h C3 C3 | C3 B2", bpm: 60 };

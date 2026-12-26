@@ -13,9 +13,9 @@ export const RH15: RhWorkbook = {
       instructions: "ההקשות המודגשות פותחות כל פעמה. הקשיבו איזו פעמה ארוכה יותר.",
       items: [
         { kind: "which", prompt: "איך מתחלקות שבע השמיניות?", play: "X x X x X x x", bar: 7, pulse: false, unit: "e", bpm: 220, options: SEVEN, answer: 0, why: "קצר, קצר, ארוך." },
-        { kind: "which", prompt: "ועכשיו?", play: "X x x X x X x", bar: 7, pulse: false, unit: "e", bpm: 220, options: SEVEN, answer: 2, why: "הארוכה פותחת." },
-        { kind: "which", prompt: "ועכשיו?", play: "X x X x x X x", bar: 7, pulse: false, unit: "e", bpm: 220, options: SEVEN, answer: 1, why: "הארוכה באמצע." },
-        { kind: "which", prompt: "ובחמש?", play: "X x X x x", bar: 5, pulse: false, unit: "e", bpm: 200, options: ["3+2", "2+3"], answer: 1, why: "קצר ואז ארוך." },
+        { kind: "which", prompt: "איך מתחלקות שבע השמיניות?", play: "X x x X x X x", bar: 7, pulse: false, unit: "e", bpm: 220, options: SEVEN, answer: 2, why: "הארוכה פותחת." },
+        { kind: "which", prompt: "איך מתחלקות שבע השמיניות?", play: "X x X x x X x", bar: 7, pulse: false, unit: "e", bpm: 220, options: SEVEN, answer: 1, why: "הארוכה באמצע." },
+        { kind: "which", prompt: "איך מתחלקות חמש השמיניות?", play: "X x X x x", bar: 5, pulse: false, unit: "e", bpm: 200, options: ["3+2", "2+3"], answer: 1, why: "קצר ואז ארוך." },
       ],
     },
     {

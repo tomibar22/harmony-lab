@@ -18,7 +18,7 @@ export const CP09: CpWorkbook = {
         },
         {
           kind: "ear", key: ["סי♭", "major"], starts: false, ends: false, voices: ["1 F4 | G4 | Bb4", "4 r F4 | F4 Eb4 | D4", "cf D3 Eb3 Bb2"],
-          prompt: "ועכשיו?", options: ["העליון", "האמצעי", "התחתון"], answer: 1,
+          prompt: "איזה קול מתעכב?", options: ["העליון", "האמצעי", "התחתון"], answer: 1,
           why: "פה מתחיל באותו גובה כמו הסופרן, נשאר כשהוא עולה, ואז יורד למי♭.",
         },
         {

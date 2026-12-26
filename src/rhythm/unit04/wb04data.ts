@@ -21,8 +21,8 @@ export const RH04: RhWorkbook = {
       instructions: "הבס מנגן את תחילת הקבוצה. ספרו תיבות, לא פעמות.",
       items: [
         { kind: "ear", prompt: "כל כמה תיבות מתחלפת ההרמוניה?", meter: [2, 4], s: "q E5 E5 | E5 E5 | E5 E5 | E5 E5 | D5 D5 | D5 D5 | D5 D5 | D5 D5", b: "h C3+G3 | C3+G3 | C3+G3 | C3+G3 | G2+D3 | G2+D3 | G2+D3 | G2+D3", bpm: 132, options: ["2", "3", "4"], answer: 2, why: "ארבע תיבות על בס אחד, ואז ארבע על אחר." },
-        { kind: "ear", prompt: "ועכשיו?", meter: [2, 4], s: "q E5 E5 | E5 E5 | E5 E5 | D5 D5 | D5 D5 | D5 D5 | C5 C5 | C5 C5 | C5 C5", b: "h C3+G3 | C3+G3 | C3+G3 | G2+D3 | G2+D3 | G2+D3 | A2+E3 | A2+E3 | A2+E3", bpm: 132, options: ["2", "3", "4"], answer: 1, why: "קבוצות של שלוש תיבות. נדיר, ולכן קצת מפתיע." },
-        { kind: "ear", prompt: "ואחרון?", meter: [3, 4], s: "q E5 E5 E5 | E5 E5 E5 | F5 F5 F5 | F5 F5 F5 | D5 D5 D5 | D5 D5 D5 | E5 E5 E5 | E5 E5 E5", b: "h. C3+G3 | C3+G3 | F2+C3 | F2+C3 | G2+D3 | G2+D3 | C3+G3 | C3+G3", bpm: 176, options: ["2", "3", "4"], answer: 0, why: "שתי תיבות לכל הרמוניה. אם עניתם 3, ספרתם פעמות." },
+        { kind: "ear", prompt: "כל כמה תיבות מתחלפת ההרמוניה?", meter: [2, 4], s: "q E5 E5 | E5 E5 | E5 E5 | D5 D5 | D5 D5 | D5 D5 | C5 C5 | C5 C5 | C5 C5", b: "h C3+G3 | C3+G3 | C3+G3 | G2+D3 | G2+D3 | G2+D3 | A2+E3 | A2+E3 | A2+E3", bpm: 132, options: ["2", "3", "4"], answer: 1, why: "קבוצות של שלוש תיבות. נדיר, ולכן קצת מפתיע." },
+        { kind: "ear", prompt: "כל כמה תיבות מתחלפת ההרמוניה?", meter: [3, 4], s: "q E5 E5 E5 | E5 E5 E5 | F5 F5 F5 | F5 F5 F5 | D5 D5 D5 | D5 D5 D5 | E5 E5 E5 | E5 E5 E5", b: "h. C3+G3 | C3+G3 | F2+C3 | F2+C3 | G2+D3 | G2+D3 | C3+G3 | C3+G3", bpm: 176, options: ["2", "3", "4"], answer: 0, why: "שתי תיבות לכל הרמוניה. אם עניתם 3, ספרתם פעמות." },
       ],
     },
     {

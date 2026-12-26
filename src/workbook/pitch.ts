@@ -75,7 +75,7 @@ export type Key = {
 
 function makeKey(sharps: number, mode: Mode): Key {
   const tonic = tonicOf(sharps, mode);
-  const nameHe = `${nameHeOf(tonic)} ${mode === "major" ? "מז'ור" : "מינור"}`;
+  const nameHe = `${nameHeOf(tonic)} ${mode === "major" ? "מז׳ור" : "מינור"}`;
   const acc = tonic.alter === 0 ? "" : tonic.alter > 0 ? "#" : "b";
   const vex = `${LETTER_NAMES[tonic.letter]}${acc}${mode === "minor" ? "m" : ""}`;
   return { sharps, mode, tonic, nameHe, vex };
@@ -255,14 +255,14 @@ export type TriadQuality = "M" | "m" | "d" | "A";
 export type SeventhQuality = "M7" | "m7" | "X7" | "hd7" | "d7";
 
 export const TRIAD_QUALITY_HE: Record<TriadQuality, string> = {
-  M: "מז'ורי",
+  M: "מז׳ורי",
   m: "מינורי",
   d: "מוקטן",
   A: "מוגדל",
 };
 
 export const SEVENTH_QUALITY_HE: Record<SeventhQuality, string> = {
-  M7: "מז'ורי",
+  M7: "מז׳ורי",
   m7: "מינורי",
   X7: "דומיננטי",
   hd7: "חצי מוקטן",

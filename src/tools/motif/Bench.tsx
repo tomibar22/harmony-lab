@@ -14,7 +14,7 @@ import { KIND_HE, languageOf } from "./motif";
 import { captions, layPiece, perform } from "./page";
 
 const UNDERS: { id: Under; label: string }[] = [
-  { id: "jazz", label: "טריו ג'אז" },
+  { id: "jazz", label: "טריו ג׳אז" },
   { id: "echo", label: "קול שעונה" },
   { id: "chords", label: "אקורדים" },
   { id: "broken", label: "אקורדים שבורים" },

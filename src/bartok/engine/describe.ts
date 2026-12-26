@@ -9,7 +9,7 @@ export function describe(notes: SpelledPitch[]): string | null {
   const m = notes.map(midiOf);
   const at = (pc: number) => nameHeOf(notes.find((p) => mod12(midiOf(p)) === pc) ?? notes[0]);
   const g = greekOf(m);
-  if (g?.g === "γ") return `אקורד מז'ור־מינור (גמא) על ${at(g.root)}`;
+  if (g?.g === "γ") return `אקורד מז׳ור־מינור (גמא) על ${at(g.root)}`;
   if (g) return `אקורד ${GREEK_HE[g.g]} על ${at(g.root)}`;
   const a = acousticOf(m);
   if (a !== null) return `אקורד אקוסטי על ${at(a)}`;

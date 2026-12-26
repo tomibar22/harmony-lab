@@ -13,7 +13,7 @@ export const JZ05: TcWorkbook = {
       instructions: "הקשיבו לבס.",
       items: [
         { kind: "ear", prompt: "מה עשה הבס?", ...M, s: "h Ab4+Eb5 Ab4+D5 | w G4+D5", b: "h F3 E3 | w Eb3", options: ["ירד בחצאי טונים", "קפץ בקווינטות", "נשאר במקום"], answer: 0, is: [{ rule: "fits", to: "Fm7 E7 Ebmaj7" }], why: "פה, מי, מי♭. E7 בא במקום B♭7." },
-        { kind: "ear", prompt: "ועכשיו?", ...M, s: "h C5+G5 C5+F#5 | w B4+F#5", b: "h A2 D3 | w G2", options: ["יש תחליף", "אין תחליף", "יש שני תחליפים"], answer: 1, is: [{ rule: "fits", to: "Am7 D7 Gmaj7" }], why: "Am7–D7–Gmaj7, המהלך הרגיל." },
+        { kind: "ear", prompt: "מה עשה הבס?", ...M, s: "h C5+G5 C5+F#5 | w B4+F#5", b: "h A2 D3 | w G2", options: ["יש תחליף", "אין תחליף", "יש שני תחליפים"], answer: 1, is: [{ rule: "fits", to: "Am7 D7 Gmaj7" }], why: "Am7–D7–Gmaj7, המהלך הרגיל." },
         { kind: "ear", prompt: "ארבע דומיננטות וסיום. באיזו גרסה הבס יורד כולו בחצאי טונים?", ...M, s: "h C#5+G5 C5+Gb5 | B4+F5 Bb4+Fb5 | w A4+E5", b: "h A2 Ab2 | G2 Gb2 | w F2", options: ["הראשונה", "השנייה"], answer: 1, is: [{ rule: "fits", to: "A7 Ab7 G7 Gb7 Fmaj7" }], scores: [{ ...M, s: "h C#5+G5 C5+F#5 | B4+F5 Bb4+E5 | w A4+E5", b: "h A2 D3 | G2 C3 | w F2" }, { ...M, s: "h C#5+G5 C5+Gb5 | B4+F5 Bb4+Fb5 | w A4+E5", b: "h A2 Ab2 | G2 Gb2 | w F2" }], why: "לה, לה♭, סול, סול♭, פה. בראשונה הבס הלך בקווינטות." },
       ],
     },
@@ -22,7 +22,7 @@ export const JZ05: TcWorkbook = {
       title: "איפה הוחלף?",
       instructions: "הקישו על כל דומיננטה שבאה במקום אחרת. סימן ההיכר: הבס יורד ממנה בחצי טון.",
       items: [
-        { kind: "tap", key: "סי♭ מז'ור", prompt: "שני תחליפים מסתתרים כאן.", find: { cols: [1, 5] }, ...M, sig: -2, s: "h Eb4+Bb4 Eb4+A4 | D4+A4 D4+Ab4 | G4+Bb4 Gb4+Bb4 | w D4+F4+A4", b: "h C3 B2 | Bb2 Bb2 | Eb3 B2 | w Bb2", changes: "Cm7 B7 | Bbmaj7 Bb7 | Eb6 B7 | Bbmaj7", why: "פעמיים B7 במקום F7. ‏B♭7 שבאמצע הוא דומיננטה רגילה בדרך אל E♭." },
+        { kind: "tap", key: "סי♭ מז׳ור", prompt: "שני תחליפים מסתתרים כאן.", find: { cols: [1, 5] }, ...M, sig: -2, s: "h Eb4+Bb4 Eb4+A4 | D4+A4 D4+Ab4 | G4+Bb4 Gb4+Bb4 | w D4+F4+A4", b: "h C3 B2 | Bb2 Bb2 | Eb3 B2 | w Bb2", changes: "Cm7 B7 | Bbmaj7 Bb7 | Eb6 B7 | Bbmaj7", why: "פעמיים B7 במקום F7. ‏B♭7 שבאמצע הוא דומיננטה רגילה בדרך אל E♭." },
       ],
     },
     {
@@ -57,8 +57,8 @@ export const JZ05: TcWorkbook = {
       title: "הבס הלא נכון",
       instructions: "כל אקורד צריך להתאים לסימן שלו. הקישו על מי שלא, או קבעו שהכול תקין.",
       items: [
-        { kind: "hunt", key: "פה מז'ור", prompt: "Gm7–G♭7–Fmaj7.", want: [{ rule: "fits" }], plant: "fits", ...M, sig: -1, s: "h Bb4+F5 Bb4+Fb5 | w A4+E5", b: "h G2 A2 | w F2", changes: "Gm7 Gb7 | Fmaj7", fix: { s: "h Bb4+F5 Bb4+Fb5 | w A4+E5", b: "h G2 Gb2 | w F2" }, why: "התחליף של C7 הוא G♭7. לה בבס לא שייך אליו." },
-        { kind: "hunt", key: "רה♭ מז'ור", prompt: "שתי דומיננטות מוחלפות בדרך לרה♭.", want: [{ rule: "fits" }], plant: null, ...M, sig: -5, s: "h D#4+A4 D4+Ab4 | C#4+G4 Gb4+C5 | w F4+C5", b: "h B2 Bb2 | A2 Ab2 | w Db3", changes: "B7 Bb7 | A7 Ab7 | Dbmaj7", why: "B7 במקום F7, ו־A7 במקום E♭7. האחרונה רגילה." },
+        { kind: "hunt", key: "פה מז׳ור", prompt: "Gm7–G♭7–Fmaj7.", want: [{ rule: "fits" }], plant: "fits", ...M, sig: -1, s: "h Bb4+F5 Bb4+Fb5 | w A4+E5", b: "h G2 A2 | w F2", changes: "Gm7 Gb7 | Fmaj7", fix: { s: "h Bb4+F5 Bb4+Fb5 | w A4+E5", b: "h G2 Gb2 | w F2" }, why: "התחליף של C7 הוא G♭7. לה בבס לא שייך אליו." },
+        { kind: "hunt", key: "רה♭ מז׳ור", prompt: "שתי דומיננטות מוחלפות בדרך לרה♭.", want: [{ rule: "fits" }], plant: null, ...M, sig: -5, s: "h D#4+A4 D4+Ab4 | C#4+G4 Gb4+C5 | w F4+C5", b: "h B2 Bb2 | A2 Ab2 | w Db3", changes: "B7 Bb7 | A7 Ab7 | Dbmaj7", why: "B7 במקום F7, ו־A7 במקום E♭7. האחרונה רגילה." },
       ],
     },
     {

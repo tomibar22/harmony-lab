@@ -7,12 +7,12 @@ import type { Want } from "../engine/rules";
 const lives = (voice: VoiceName, tonic: string, scale: ScaleId = "ionian", cols?: number[]): Want => ({ rule: "scale", tonic, scale, voices: [voice], ...(cols && { cols }) });
 
 export const ENTER: Example[] = [
-  { label: "אחת אחרי השנייה", meter: [4, 4], s: "w - | q E5 G#5 F#5 D#5 | B4 A4 G#4 D#5 | w E5", b: "q C3 G3 F3 B2 | C3 G3 F3 B2 | C3 G3 F3 B2 | w C3+G3", bpm: 92, is: [lives("s", "E"), lives("b", "C")], note: "קודם דו מז'ור מתיישב לבד. כשהמנגינה נכנסת במי מז'ור, האוזן כבר יודעת איפה הרצפה." },
+  { label: "אחת אחרי השנייה", meter: [4, 4], s: "w - | q E5 G#5 F#5 D#5 | B4 A4 G#4 D#5 | w E5", b: "q C3 G3 F3 B2 | C3 G3 F3 B2 | C3 G3 F3 B2 | w C3+G3", bpm: 92, is: [lives("s", "E"), lives("b", "C")], note: "קודם דו מז׳ור מתיישב לבד. כשהמנגינה נכנסת במי מז׳ור, האוזן כבר יודעת איפה הרצפה." },
   { label: "שתיהן יחד", meter: [4, 4], s: "q A#4 C#5 B4 E#5 | F#5 D#5 C#5 G#4 | w A#4", b: "h C3+E3+G3 F2+C3+A3 | G2+D3+B3 C3+E3+G3 | w C3+E3+G3", bpm: 84, is: [lives("s", "F#"), lives("b", "C")], note: "אקורדים פשוטים בדו, ומנגינה פשוטה בפה♯. כל יד לבדה תמימה לגמרי." },
 ];
 
 export const CLEAR: Example[] = [
-  { label: "מעורפל", meter: [4, 4], s: "q E5 G5 D5 C5 | A4 C5 h E5", b: "q F3 C3 D3 G3 | A3 G3 h F3", bpm: 92, is: [lives("s", "C"), lives("b", "F"), { rule: "scale", tonic: "C", scale: "ionian" }], note: "התכוונו לפה מז'ור למטה ולדו מז'ור למעלה. אבל כל הצלילים נכנסים לסולם אחד, והאוזן שומעת רק אותו." },
+  { label: "מעורפל", meter: [4, 4], s: "q E5 G5 D5 C5 | A4 C5 h E5", b: "q F3 C3 D3 G3 | A3 G3 h F3", bpm: 92, is: [lives("s", "C"), lives("b", "F"), { rule: "scale", tonic: "C", scale: "ionian" }], note: "התכוונו לפה מז׳ור למטה ולדו מז׳ור למעלה. אבל כל הצלילים נכנסים לסולם אחד, והאוזן שומעת רק אותו." },
   { label: "ברור", meter: [4, 4], s: "q E5 B4 F5 D5 | G5 B4 h C5", b: "q F3 Bb3 E3 G3 | A3 Bb3 h F3", bpm: 92, is: [lives("s", "C"), lives("b", "F"), { rule: "has", notes: "B F", voices: ["s"] }, { rule: "has", notes: "Bb E", voices: ["b"] }], note: "עכשיו לכל יד יש הטריטון שלה: סי ופה למעלה, סי♭ ומי למטה. אי אפשר לטעות בין השתיים." },
 ];
 
@@ -31,5 +31,5 @@ export const WAYS: Example[] = [
 
 export const TURN: Example[] = [
   { label: "להתפצל", meter: [4, 4], s: "h G4+C5+E5 G4+B4+D5 | F#4+A4+D5 E4+A4+C#5", b: "h C3+E3+G3 C3+F3+A3 | Bb2+D3+F3 Bb2+Eb3+G3", bpm: 66, is: [{ rule: "chords", are: ["M"], cols: [0] }, { rule: "chords", are: ["poly"], cols: [2, 3] }], note: "מתחילים יחד בדו. יד ימין עולה בקווינטות לסול, לרה וללה. יד שמאל יורדת לפה, לסי♭ ולמי♭. בסוף ביניהן טריטון." },
-  { label: "להתכנס", meter: [4, 4], s: "h E4+A4+C#5 F#4+A4+D5 | G4+B4+D5 G4+C5+E5", b: "h Bb2+Eb3+G3 Bb2+D3+F3 | C3+F3+A3 C3+E3+G3", bpm: 66, is: [{ rule: "close", notes: "C E G", bass: "C" }, { rule: "chords", are: ["poly"], cols: [0, 1] }], note: "אותה דרך לאחור. שני העולמות נפגשים, והסיום נשמע נקי כמו שלא נשמע דו מז'ור כבר הרבה זמן." },
+  { label: "להתכנס", meter: [4, 4], s: "h E4+A4+C#5 F#4+A4+D5 | G4+B4+D5 G4+C5+E5", b: "h Bb2+Eb3+G3 Bb2+D3+F3 | C3+F3+A3 C3+E3+G3", bpm: 66, is: [{ rule: "close", notes: "C E G", bass: "C" }, { rule: "chords", are: ["poly"], cols: [0, 1] }], note: "אותה דרך לאחור. שני העולמות נפגשים, והסיום נשמע נקי כמו שלא נשמע דו מז׳ור כבר הרבה זמן." },
 ];

@@ -2,7 +2,7 @@ import type { Example } from "../lesson";
 
 export const FRESH: Example[] = [
   { label: "בס נגדי", meter: [4, 4], s: "q F4+A4+D5 G4+B4+E5 A4+C5+F5 G4+B4+E5 | F4+A4+D5 E4+G4+C5 h F4+A4+D5", b: "q D3 C3 B2 C3 | D3 E3 h D3", bpm: 84, is: [{ rule: "contrary" }, { rule: "scale", tonic: "D", scale: "dorian" }, { rule: "planing", tonic: "D", scale: "dorian", voices: ["s"] }], note: "למעלה גוש אחד. קול יחיד שזז נגדו מספיק כדי שהאוזן תישאר ערנית." },
-  { label: "מהסולם החוצה", meter: [4, 4], s: "q E4+G4+C5 F4+A4+D5 G4+B4+E5 F4+A4+D5 | E4+G4+C5 F#4+A4+D5 G#4+B4+E5 F#4+A4+D5 | w E4+G4+C5", bpm: 84, is: [{ rule: "scale", tonic: "C", scale: "ionian", cols: [0, 1, 2, 3] }, { rule: "chords", are: ["M"], cols: [4, 5, 6, 7, 8] }], note: "אותה מנגינה פעמיים. בתיבה הראשונה הסולם קובע, ויש גם משולשים מינוריים. בשנייה הכול מז'ורי, והסולם נפתח." },
+  { label: "מהסולם החוצה", meter: [4, 4], s: "q E4+G4+C5 F4+A4+D5 G4+B4+E5 F4+A4+D5 | E4+G4+C5 F#4+A4+D5 G#4+B4+E5 F#4+A4+D5 | w E4+G4+C5", bpm: 84, is: [{ rule: "scale", tonic: "C", scale: "ionian", cols: [0, 1, 2, 3] }, { rule: "chords", are: ["M"], cols: [4, 5, 6, 7, 8] }], note: "אותה מנגינה פעמיים. בתיבה הראשונה הסולם קובע, ויש גם משולשים מינוריים. בשנייה הכול מז׳ורי, והסולם נפתח." },
   { label: "משילים קולות", meter: [4, 4], s: "q C5+E5+G5+B5 B4+D5+F5+A5 C5+E5+G5 B4+D5+F5 | C5+E5 B4+D5 h C5", bpm: 76, is: [{ rule: "scale", tonic: "C", scale: "ionian" }], note: "ארבעה קולות, שלושה, שניים, אחד. הגוש ממשיך לרדת, ונעשה שקוף." },
   { label: "קפיצת אוקטבה", meter: [4, 4], s: "q Eb4+G4+Bb4 F4+A4+C5 G4+B4+D5 F4+A4+C5 | Eb5+G5+Bb5 F5+A5+C6 h G4+B4+D5", bpm: 84, is: [{ rule: "parallel" }], note: "אותם אקורדים ממשיכים אוקטבה מעל, וחוזרים. החומר לא השתנה, האור השתנה." },
 ];

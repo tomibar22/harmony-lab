@@ -9,7 +9,7 @@ import { SpelledPitch, degreePitch, diaOf, keyOf, midiOf, nameHeOf, pitchFromDia
 
 export type ScaleId = "major" | "minor" | "dorian" | "phrygian" | "lydian" | "mixolydian" | "blues" | "pentatonic" | "melodic" | "diminished" | "chromatic";
 export const SCALES: { id: ScaleId; he: string }[] = [
-  { id: "major", he: "מז'ור" },
+  { id: "major", he: "מז׳ור" },
   { id: "minor", he: "מינור" },
   { id: "dorian", he: "דורי" },
   { id: "phrygian", he: "פריגי" },

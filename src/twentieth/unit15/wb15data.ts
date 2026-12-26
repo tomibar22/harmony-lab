@@ -45,7 +45,7 @@ export const TC15: TcWorkbook = {
       instructions: "המקצב כבר כתוב. בחרו את הצלילים.",
       items: [
         { kind: "write", key: "מנגינה קבועה", prompt: "חמישה צלילים חוזרים תמיד באותו סדר: לה, דו, רה, סול, מי. המקצב משתנה. השלימו.", open: ["s"], meter: [4, 4], s: "q A4 C5 h D5 | e G4 E5 q A4 h C5 | q. D5 e G4 h E5", bpm: 84, want: [{ rule: "top", notes: "A C D G E A C D G E" }], why: "עשרה צלילים, שני סיבובים. הסיבוב השני מתחיל באמצע התיבה השנייה." },
-        { kind: "write", key: "פאנדיאטוני", prompt: "כתבו קול עליון בתוך לה מז'ור, כך שבכל אקורד יהיו חמישה צלילים שונים.", open: ["s"], meter: [4, 4], sig: 3, s: "h B4 G#4 | C#5 A4 | w B4", a: "h C#4+F#4 C#4+E4 | D4+A4 D4+G#4 | w C#4+F#4", b: "h A2+E3 D3+A3 | B2+F#3 E3+B3 | w A2+E3", bpm: 66, want: [{ rule: "scale", tonic: "A", scale: "ionian" }, { rule: "count", n: 5 }], why: "בכל אקורד יש שלושה צלילים שעדיין לא נשמעו, וכל אחד מהם מתאים." },
+        { kind: "write", key: "פאנדיאטוני", prompt: "כתבו קול עליון בתוך לה מז׳ור, כך שבכל אקורד יהיו חמישה צלילים שונים.", open: ["s"], meter: [4, 4], sig: 3, s: "h B4 G#4 | C#5 A4 | w B4", a: "h C#4+F#4 C#4+E4 | D4+A4 D4+G#4 | w C#4+F#4", b: "h A2+E3 D3+A3 | B2+F#3 E3+B3 | w A2+E3", bpm: 66, want: [{ rule: "scale", tonic: "A", scale: "ionian" }, { rule: "count", n: 5 }], why: "בכל אקורד יש שלושה צלילים שעדיין לא נשמעו, וכל אחד מהם מתאים." },
       ],
     },
     {
@@ -54,7 +54,7 @@ export const TC15: TcWorkbook = {
       instructions: "הקישו על המקום שבו קרה משהו, או קבעו שהכול תקין.",
       items: [
         { kind: "hunt", key: "ארבעה צלילים", prompt: "ארבעה צלילים היו אמורים לחזור תמיד באותו סדר: מי, סול, לה, רה.", want: [{ rule: "top", notes: "E G A D E G A D E G A" }], plant: "top", meter: [4, 4], s: "h E4 q G4 A4 | e D4 E4 G4 B4 h D5 | q. E4 e G4 h A4", bpm: 88, fix: { s: "h E4 q G4 A4 | e D4 E4 G4 A4 h D5 | q. E4 e G4 h A4" }, why: "סי במקום לה. המקצב משתנה כל הזמן, ולכן קל לפספס צליל זר בסדר." },
-        { kind: "hunt", key: "סולם שלם", prompt: "הרמוניה עומדת בפה מז'ור. כל צליל של הסולם מותר.", want: [{ rule: "scale", tonic: "F", scale: "ionian" }], plant: "scale", meter: [4, 4], sig: -1, s: "h G4+C5+E5 A4+D5+G5 | E4+A4+D5 G4+B4+E5 | w A4+C5+G5", b: "h F2+C3 Bb2+F3 | D3+A3 C3+G3 | w F2+C3", bpm: 63, fix: { s: "h G4+C5+E5 A4+D5+G5 | E4+A4+D5 G4+Bb4+E5 | w A4+C5+G5", b: "h F2+C3 Bb2+F3 | D3+A3 C3+G3 | w F2+C3" }, why: "סי במקום סי♭. בכתיבה כזאת אפילו צליל זר אחד בולט, כי כל השאר שייכים." },
+        { kind: "hunt", key: "סולם שלם", prompt: "הרמוניה עומדת בפה מז׳ור. כל צליל של הסולם מותר.", want: [{ rule: "scale", tonic: "F", scale: "ionian" }], plant: "scale", meter: [4, 4], sig: -1, s: "h G4+C5+E5 A4+D5+G5 | E4+A4+D5 G4+B4+E5 | w A4+C5+G5", b: "h F2+C3 Bb2+F3 | D3+A3 C3+G3 | w F2+C3", bpm: 63, fix: { s: "h G4+C5+E5 A4+D5+G5 | E4+A4+D5 G4+Bb4+E5 | w A4+C5+G5", b: "h F2+C3 Bb2+F3 | D3+A3 C3+G3 | w F2+C3" }, why: "סי במקום סי♭. בכתיבה כזאת אפילו צליל זר אחד בולט, כי כל השאר שייכים." },
         { kind: "hunt", key: "עומד", prompt: "סול ורה היו אמורים להישמע לאורך כל הקטע.", want: [{ rule: "hold", notes: "G D" }], plant: null, meter: [4, 4], s: "e B4 C5 D5 F5 q E5 D5 | e C5 A4 B4 C5 h A4 | w B4", b: "w G2+D3 | w G2+D3 | w G2+D3", bpm: 92, why: "הקווינטה עומדת, והמנגינה חופשייה. דו ופה מתחככים איתה וחולפים." },
       ],
     },

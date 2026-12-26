@@ -11,8 +11,8 @@ export const OVERTONES: Example[] = [
 ];
 
 export const LEADING: Example[] = [
-  { label: "פנימה", meter: [4, 4], s: "h B4 C5", b: "h F4 E4", clefs: ["treble", "treble"], bpm: 60, is: [{ rule: "contrary" }, { rule: "leap", max: 1 }], note: "סי עולה לדו, פה יורד למי. שני צלילים מובילים, חצי טון לכל אחד, והגענו לדו מז'ור." },
-  { label: "החוצה", meter: [4, 4], s: "h F4 F#4", b: "h B3 A#3", clefs: ["treble", "treble"], bpm: 60, is: [{ rule: "contrary" }, { rule: "leap", max: 1 }], note: "אותם שני צלילים, בסדר הפוך. עכשיו הם נפתחים החוצה, אל לה♯ ופה♯. הגענו לפה♯ מז'ור." },
+  { label: "פנימה", meter: [4, 4], s: "h B4 C5", b: "h F4 E4", clefs: ["treble", "treble"], bpm: 60, is: [{ rule: "contrary" }, { rule: "leap", max: 1 }], note: "סי עולה לדו, פה יורד למי. שני צלילים מובילים, חצי טון לכל אחד, והגענו לדו מז׳ור." },
+  { label: "החוצה", meter: [4, 4], s: "h F4 F#4", b: "h B3 A#3", clefs: ["treble", "treble"], bpm: 60, is: [{ rule: "contrary" }, { rule: "leap", max: 1 }], note: "אותם שני צלילים, בסדר הפוך. עכשיו הם נפתחים החוצה, אל לה♯ ופה♯. הגענו לפה♯ מז׳ור." },
   { label: "אקורד אחד, שני סיומים", meter: [4, 4], s: "h D4+F4+B4 E4+G4+C5 | D4+F4+B4 C#4+F#4+A#4", b: "h G2 C3 | G2 F#2", bpm: 60, ...fns("C", "D T D T"), note: "סול שבע הולך לדו, ואז לפה♯. בפעם השנייה כל ארבעת הקולות יורדים או עולים בחצי טון. ללנדוואי יש שם לסיום הזה: קדנצה מדומה ברטוקית." },
   { label: "והדומיננטה הנגדית", meter: [4, 4], s: "h F4+Ab4+B4 E4+G4+C5 | F4+Ab4+B4 F#4+A#4+C#5", b: "h Db3 C3 | Db3 F#2", bpm: 60, ...fns("C", "D T D T"), note: "ומהצד השני: רה♭ עם אותו טריטון. הפעם הנחיתה על דו היא בחצי טון, ועל פה♯ בקווינטה." },
 ];

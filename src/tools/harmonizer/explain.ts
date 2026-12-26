@@ -137,7 +137,7 @@ function roleOf(o: Opt, next: Opt | null): string {
   if (spec.kind === "ct") return "אקורד קישוטי שמקיף צליל משותף";
   if (o.passing) return "אקורד עובר בתוך הדומיננטה";
   if (o.family === "mediant") return "קפיצת צבע: יסוד במרחק טרצה";
-  if (o.picardy) return "טרצת פיקרדי: סיום מז'ורי במינור";
+  if (o.picardy) return "טרצת פיקרדי: סיום מז׳ורי במינור";
   if (spec.kind === "triad" && spec.bassIdx === 2) return "‏6/4 עובר או שכן: תנועה, לא יציבות";
   const borrowed = o.family === "mixture" ? ", שאול מהפרלל" : "";
   if (spec.family.startsWith("D")) return `דומיננטה${borrowed}`;

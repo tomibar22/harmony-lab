@@ -53,8 +53,8 @@ describe("the major-minor family", () => {
     expect(acousticOf(m("C3 E3 G3 Bb3 D4"))).toBeNull();
   });
   it("says so in words", () => {
-    expect(say(n("E4 G4 C5 Eb5"))).toBe("אקורד מז'ור־מינור (גמא) על דו");
-    expect(say(n("C4 E4 G4"))).toContain("מז'ורי");
+    expect(say(n("E4 G4 C5 Eb5"))).toBe("אקורד מז׳ור־מינור (גמא) על דו");
+    expect(say(n("C4 E4 G4"))).toContain("מז׳ורי");
   });
 });
 

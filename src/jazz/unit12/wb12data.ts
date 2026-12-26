@@ -16,7 +16,7 @@ export const JZ12: TcWorkbook = {
       instructions: "סולם של דומיננטה יורד מהקווינטה. הקשיבו לצעדים.",
       items: [
         { kind: "ear", prompt: "כמה חצאי טונים נוספו?", ...SW, ...EB7[1], options: ["אף אחד", "אחד", "שלושה"], answer: 1, scores: EB7, is: [{ rule: "leap", max: 2, voices: TOP }], why: "רה, בין מי♭ לרה♭. הקו מסתיים על סי♭, אוקטבה מתחת להתחלה." },
-        { kind: "ear", prompt: "ועכשיו?", ...SW, ...EB7[2], options: ["אף אחד", "אחד", "שלושה"], answer: 2, scores: EB7, is: [{ rule: "leap", max: 2, voices: TOP }], why: "מהאמצע והלאה הכול בחצאי טונים." },
+        { kind: "ear", prompt: "כמה חצאי טונים נוספו?", ...SW, ...EB7[2], options: ["אף אחד", "אחד", "שלושה"], answer: 2, scores: EB7, is: [{ rule: "leap", max: 2, voices: TOP }], why: "מהאמצע והלאה הכול בחצאי טונים." },
         { kind: "ear", prompt: "איפה נוסף חצי הטון?", ...SW, s: "e Eb5 D5 C5 Bb4 A4 G4 F4 E4 | w Eb4", b: "w F2+Eb3+A3 | F2+Eb3+A3", options: ["בסוף התיבה", "בתחילת התיבה", "באמצע"], answer: 0, is: [{ rule: "leap", max: 2, voices: TOP }], why: "הקו מתחיל מהספטימה, ולכן המקום שבין השורש לספטימה מגיע אחרון." },
       ],
     },
@@ -63,7 +63,7 @@ export const JZ12: TcWorkbook = {
       title: "התיבה השנייה שלכם",
       instructions: "התיבה הראשונה כתובה. המשיכו את הקו.",
       items: [
-        { kind: "write", key: "פה מז'ור", prompt: "על כל פעמה 1, ‏3, ‏5 או 7 של C7. חצאי טונים רק בין הפעמות. הסוף: צליל של F6.", open: ["s"], hints: { s: [0, 1, 2, 3, 4, 5, 6, 7] }, ...SW, sig: -1, s: "e G4 Bb4 D5 F5 E5 D5 C5 B4 | Bb4 A4 G4 F4 E4 G4 Bb4 B4 | w C5", b: "w G2+F3+Bb3 | C3+E3+Bb3 | F2+D3+A3", changes: "Gm7 | C7 | F6", want: [{ rule: "lands", tones: "1 3 5 7", voices: TOP, cols: [8, 10, 12, 14] }, { rule: "lands", tones: "1 3 5 6", voices: TOP, cols: [16] }, { rule: "inside", pass: true, voices: TOP, cols: [8, 9, 10, 11, 12, 13, 14, 15, 16] }, { rule: "leap", max: 9, voices: TOP }, { rule: "still", voices: TOP }], why: "הקו לא חייב לרדת. גם עלייה בארפג' שומרת על האקורד בפעמות." },
+        { kind: "write", key: "פה מז׳ור", prompt: "על כל פעמה 1, ‏3, ‏5 או 7 של C7. חצאי טונים רק בין הפעמות. הסוף: צליל של F6.", open: ["s"], hints: { s: [0, 1, 2, 3, 4, 5, 6, 7] }, ...SW, sig: -1, s: "e G4 Bb4 D5 F5 E5 D5 C5 B4 | Bb4 A4 G4 F4 E4 G4 Bb4 B4 | w C5", b: "w G2+F3+Bb3 | C3+E3+Bb3 | F2+D3+A3", changes: "Gm7 | C7 | F6", want: [{ rule: "lands", tones: "1 3 5 7", voices: TOP, cols: [8, 10, 12, 14] }, { rule: "lands", tones: "1 3 5 6", voices: TOP, cols: [16] }, { rule: "inside", pass: true, voices: TOP, cols: [8, 9, 10, 11, 12, 13, 14, 15, 16] }, { rule: "leap", max: 9, voices: TOP }, { rule: "still", voices: TOP }], why: "הקו לא חייב לרדת. גם עלייה בארפג׳ שומרת על האקורד בפעמות." },
       ],
     },
     {

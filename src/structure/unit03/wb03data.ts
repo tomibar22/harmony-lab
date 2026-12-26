@@ -12,9 +12,9 @@ export const ST03: StWorkbook = {
       title: "באיזו דרך הלך הבס?",
       instructions: "אותו סולם, דרכים שונות. שירו את הבס בלב.",
       items: [
-        { kind: "ear", prompt: "ראשון.", sig: 2, meter: [4, 4], bpm: 76, s: "h F#5 E5 | E5 D5", a: "h A4 G4 | E4 F#4", t: "h D4 B3 | C#4 D4", b: "h D3 G2 | A2 D3", options: WAYS, answer: 1, why: "רה, סול, לה, רה. מעל סול נשמע מי, ולכן זה ii6." },
-        { kind: "ear", prompt: "שני.", sig: 2, meter: [4, 4], bpm: 76, s: "h F#5 F#5 | E5 D5", a: "h A4 A4 | A4 F#4", t: "h D4 C#4 | C#4 D4", b: "h D3 F#3 | A3 D3", options: WAYS, answer: 3, why: "רה, פה♯, לה, רה. הבס מטפס על האקורד." },
-        { kind: "ear", prompt: "שלישי.", sig: 2, meter: [4, 4], bpm: 76, s: "h F#5 F#5 | E5 D5", a: "h A4 A4 | A4 F#4", t: "h D4 D4 | C#4 D4", b: "h D3 D3 | A2 D3", options: WAYS, answer: 0, why: "הבס נשאר בבית, ואז רק דומיננטה וחזרה." },
+        { kind: "ear", prompt: "באיזו דרך הלך הבס?", sig: 2, meter: [4, 4], bpm: 76, s: "h F#5 E5 | E5 D5", a: "h A4 G4 | E4 F#4", t: "h D4 B3 | C#4 D4", b: "h D3 G2 | A2 D3", options: WAYS, answer: 1, why: "רה, סול, לה, רה. מעל סול נשמע מי, ולכן זה ii6." },
+        { kind: "ear", prompt: "באיזו דרך הלך הבס?", sig: 2, meter: [4, 4], bpm: 76, s: "h F#5 F#5 | E5 D5", a: "h A4 A4 | A4 F#4", t: "h D4 C#4 | C#4 D4", b: "h D3 F#3 | A3 D3", options: WAYS, answer: 3, why: "רה, פה♯, לה, רה. הבס מטפס על האקורד." },
+        { kind: "ear", prompt: "באיזו דרך הלך הבס?", sig: 2, meter: [4, 4], bpm: 76, s: "h F#5 F#5 | E5 D5", a: "h A4 A4 | A4 F#4", t: "h D4 D4 | C#4 D4", b: "h D3 D3 | A2 D3", options: WAYS, answer: 0, why: "הבס נשאר בבית, ואז רק דומיננטה וחזרה." },
       ],
     },
     {
@@ -22,9 +22,9 @@ export const ST03: StWorkbook = {
       title: "לכתוב את הבס",
       instructions: "המנגינה נתונה. כתבו את הבס של השלד.",
       items: [
-        { kind: "write", key: "סול מז'ור", prompt: "I–ii6–V–I.", open: ["b"], sig: 1, meter: [4, 4], bpm: 80, s: "h B4 A4 | A4 G4", a: "h G4 E4 | F#4 D4", b: "h G3 C3 | D3 G2", want: [{ rule: "bass", notes: "G C D G" }], why: "סול, דו, רה, סול. דו הוא הבס של ii6." },
+        { kind: "write", key: "סול מז׳ור", prompt: "I–ii6–V–I.", open: ["b"], sig: 1, meter: [4, 4], bpm: 80, s: "h B4 A4 | A4 G4", a: "h G4 E4 | F#4 D4", b: "h G3 C3 | D3 G2", want: [{ rule: "bass", notes: "G C D G" }], why: "סול, דו, רה, סול. דו הוא הבס של ii6." },
         { kind: "write", key: "מי מינור", prompt: "i–III–V–i. המנגינה יורדת חמש מדרגות.", open: ["b"], hints: { b: [1] }, sig: 1, meter: [4, 4], bpm: 72, s: "h B4 A4 | G4 F#4 | w E4", a: "h G4 E4 | D4 D#4 | w B3", b: "h E3 C3 | G2 B2 | w E3", want: [{ rule: "bass", notes: "E C G B E" }], why: "מי, סול, סי, מי. דו הוא תחנה בדרך." },
-        { kind: "write", key: "לה♭ מז'ור", prompt: "I–IV–I–V–I.", open: ["b"], sig: -4, meter: [4, 4], bpm: 76, s: "h Eb5 Db5 | C5 Bb4 | w Ab4", a: "h Ab4 F4 | Eb4 G4 | w Eb4", b: "h Ab2 Db3 | Ab2 Eb3 | w Ab2", want: [{ rule: "bass", notes: "Ab Db Ab Eb Ab" }], why: "הדרגה הרביעית מקבלת את IV, והשאר חוזרים לבית ולדומיננטה." },
+        { kind: "write", key: "לה♭ מז׳ור", prompt: "I–IV–I–V–I.", open: ["b"], sig: -4, meter: [4, 4], bpm: 76, s: "h Eb5 Db5 | C5 Bb4 | w Ab4", a: "h Ab4 F4 | Eb4 G4 | w Eb4", b: "h Ab2 Db3 | Ab2 Eb3 | w Ab2", want: [{ rule: "bass", notes: "Ab Db Ab Eb Ab" }], why: "הדרגה הרביעית מקבלת את IV, והשאר חוזרים לבית ולדומיננטה." },
       ],
     },
     {
@@ -32,7 +32,7 @@ export const ST03: StWorkbook = {
       title: "לקלף את הבס",
       instructions: "הפעם הקישו על צלילי השלד של הבס.",
       items: [
-        { kind: "peel", key: "סי♭ מז'ור", prompt: "ארבעה צלילים.", voice: "b", find: { deep: 0 }, tonic: "Bb", sig: -2, meter: [4, 4], bpm: 88, s: "h D5 q D5 Eb5 | h C5 C5 | w Bb4", a: "h F4 q F4 G4 | h G4 F4 | w F4", b: "q Bb3 A3 Bb3 D3 | Eb3 D3 F3 F2 | w Bb2", deep: { s: "0 1 2 | 0 1 | 0", b: "0 2 1 1 | 0 1 0 1R | 0" }, roots: "0:I . 1:I . | 0:ii6 . 0:V . | 0:I", ends: "free", why: "סי♭, מי♭, פה, סי♭. כל השאר מחבר ביניהם." },
+        { kind: "peel", key: "סי♭ מז׳ור", prompt: "ארבעה צלילים.", voice: "b", find: { deep: 0 }, tonic: "Bb", sig: -2, meter: [4, 4], bpm: 88, s: "h D5 q D5 Eb5 | h C5 C5 | w Bb4", a: "h F4 q F4 G4 | h G4 F4 | w F4", b: "q Bb3 A3 Bb3 D3 | Eb3 D3 F3 F2 | w Bb2", deep: { s: "0 1 2 | 0 1 | 0", b: "0 2 1 1 | 0 1 0 1R | 0" }, roots: "0:I . 1:I . | 0:ii6 . 0:V . | 0:I", ends: "free", why: "סי♭, מי♭, פה, סי♭. כל השאר מחבר ביניהם." },
         { kind: "peel", key: "פה♯ מינור", prompt: "שוב ארבעה.", voice: "b", find: { deep: 0 }, tonic: "F#", sig: 3, meter: [4, 4], bpm: 76, s: "h C#5 q C#5 B4 | h A4 q A4 A4 | h G#4 q G#4 E#4 | w F#4", a: "h A4 q F#4 F#4 | h E4 q C#4 F#4 | h C#4 q C#4 B3 | w A3", b: "q F#3 E#3 F#3 D3 | A2 G#2 A2 B2 | C#3 B2 C#3 C#3 | w F#2", deep: { s: "0 1 0 | 0 1 2 | 0 1 1 | 0", b: "0 2 1 1 | 0 2 1 1 | 0 2 1 1 | 0" }, roots: "0:i . 1:i . | 0:III . 1:III . | 0:V . 1:V . | 0:i", why: "פה♯, לה, דו♯, פה♯: הבס עולה על האקורד הביתי." },
       ],
     },

@@ -32,7 +32,7 @@ export function PathLab() {
   const text = tally.map(([c, n]) => (n === 1 ? COUNT[c][0] : `${n} ${COUNT[c][1]}`)).join(", ");
   return (
     <Widget title="דרך של שורשים">
-      <Levels name="האקורד הבא" labels={["מז'ורי", "מינורי"]} at={q === "M" ? 0 : 1} onPick={(i) => setQ(i ? "m" : "M")} />
+      <Levels name="האקורד הבא" labels={["מז׳ורי", "מינורי"]} at={q === "M" ? 0 : 1} onPick={(i) => setQ(i ? "m" : "M")} />
       <div className="tc-duo">
         <Wheel path={roots} at={player.index === null ? null : roots[player.index]} onPick={(root) => road.length < MOST && change([...road, { root, q }])} label="גלגל השורשים, לפי קווינטות. כל הקשה מוסיפה אקורד לדרך" />
         <MusicView music={music} player={player} about label={`הדרך: ${roots.map(pcHe).join(", ")}`} />

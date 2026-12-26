@@ -19,7 +19,7 @@ export const CP05: CpWorkbook = {
         {
           kind: "ear", key: ["פה", "major"], starts: false, ends: false, voices: ["2 C5 D5 | E5", "1 A4 Bb4", "cf F4 G4"],
           prompt: "מה קורה לאקורד באמצע התיבה הראשונה?", options: ["הוא מתחלף", "עובר דרכו דיסוננס", "נוסף לו צליל חסר"], answer: 0,
-          why: "קווינטה עולה לסקסטה: פה מז'ור הופך לסקסט־אקורד של רה מינור.",
+          why: "קווינטה עולה לסקסטה: פה מז׳ור הופך לסקסט־אקורד של רה מינור.",
         },
         {
           kind: "ear", key: ["רה", "major"], starts: false, voices: ["cf E5 D5", "1 A4 A4", "2 A3 C#4 | D4"],

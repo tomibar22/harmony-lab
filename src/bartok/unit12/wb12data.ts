@@ -1,6 +1,6 @@
 import type { TcWorkbook } from "../../twentieth/workbook/tasks";
 
-const SC = ["מז'ור", "לידי", "אקוסטי"];
+const SC = ["מז׳ור", "לידי", "אקוסטי"];
 const drone = (x: string) => `w ${x} | ${x} | ${x}`;
 
 export const BB12: TcWorkbook = {
@@ -14,8 +14,8 @@ export const BB12: TcWorkbook = {
       instructions: "הקשיבו לשני מקומות: הדרגה הרביעית והדרגה השביעית.",
       items: [
         { kind: "ear", prompt: "איזה סולם שמעתם?", meter: [4, 4], s: "q G4 A4 B4 C#5 | D5 E5 F5 D5 | h G5 G5", b: drone("G2+D3"), bpm: 108, options: SC, answer: 2, is: [{ rule: "scale", tonic: "G", scale: "overtone" }], why: "דו♯ גבוה, פה נמוך." },
-        { kind: "ear", prompt: "ועכשיו?", meter: [4, 4], s: "q A4 B4 C#5 D5 | E5 F#5 G#5 E5 | h A5 A5", b: drone("A2+E3"), bpm: 108, options: SC, answer: 0, is: [{ rule: "scale", tonic: "A", scale: "ionian" }], why: "קוורטה רגילה וצליל מוביל." },
-        { kind: "ear", prompt: "והפעם?", meter: [4, 4], s: "q F4 G4 A4 B4 | C5 D5 E5 C5 | h F5 F5", b: drone("F2+C3"), bpm: 108, options: SC, answer: 1, is: [{ rule: "scale", tonic: "F", scale: "lydian" }], why: "קוורטה גבוהה, אבל הספטימה גבוהה גם היא." },
+        { kind: "ear", prompt: "איזה סולם שמעתם?", meter: [4, 4], s: "q A4 B4 C#5 D5 | E5 F#5 G#5 E5 | h A5 A5", b: drone("A2+E3"), bpm: 108, options: SC, answer: 0, is: [{ rule: "scale", tonic: "A", scale: "ionian" }], why: "קוורטה רגילה וצליל מוביל." },
+        { kind: "ear", prompt: "איזה סולם שמעתם?", meter: [4, 4], s: "q F4 G4 A4 B4 | C5 D5 E5 C5 | h F5 F5", b: drone("F2+C3"), bpm: 108, options: SC, answer: 1, is: [{ rule: "scale", tonic: "F", scale: "lydian" }], why: "קוורטה גבוהה, אבל הספטימה גבוהה גם היא." },
       ],
     },
     {
@@ -31,7 +31,7 @@ export const BB12: TcWorkbook = {
       title: "אקוסטי או לא",
       instructions: "הקישו לפי ההוראה.",
       items: [
-        { kind: "tap", key: "על לה", prompt: "הסולם: לה, סי, דו♯, רה♯, מי, פה♯, סול. הקישו על צלילים זרים.", find: { out: ["A", "overtone"] }, meter: [4, 4], s: "q A4 C#5 D#5 E5 | D5 C#5 B4 G4 | G#4 A4 h E5", bpm: 100, why: "רה וסול♯. שניהם שייכים ללה מז'ור." },
+        { kind: "tap", key: "על לה", prompt: "הסולם: לה, סי, דו♯, רה♯, מי, פה♯, סול. הקישו על צלילים זרים.", find: { out: ["A", "overtone"] }, meter: [4, 4], s: "q A4 C#5 D#5 E5 | D5 C#5 B4 G4 | G#4 A4 h E5", bpm: 100, why: "רה וסול♯. שניהם שייכים ללה מז׳ור." },
         { kind: "tap", key: "אקורדים", prompt: "הקישו על כל אקורד אקוסטי. חפשו את הקוורטה המוגדלת מעל השורש.", find: { is: "acoustic" }, meter: [4, 4], s: "h E4+Bb4+D5+F#5 E4+Bb4+D5 | Ab4+Eb5+G5+C6 A4+Eb5+G5+B5 | B4+F5+A5+C#6 B4+D5+F5+A5", b: "h C3+G3 C3+G3 | F2+C3 F2+C3 | G2+D3 G2+D3", bpm: 60, why: "הראשון עם פה♯, הרביעי עם סי והחמישי עם דו♯." },
       ],
     },
@@ -58,7 +58,7 @@ export const BB12: TcWorkbook = {
       title: "איפה נסגר החלון?",
       instructions: "הקישו על המקום שבו התוכנית נשברה, או קבעו שהכול תקין.",
       items: [
-        { kind: "hunt", key: "על מי", prompt: "התוכנית: הסולם האקוסטי על מי.", want: [{ rule: "scale", tonic: "E", scale: "overtone" }], plant: "scale", meter: [4, 4], s: "q E4 F#4 G#4 A4 | B4 C#5 D5 B4 | A#4 G#4 h E4", bpm: 104, fix: { s: "q E4 F#4 G#4 A#4 | B4 C#5 D5 B4 | A#4 G#4 h E4" }, why: "לה הוא הקוורטה של מי מז'ור. כאן צריך לה♯." },
+        { kind: "hunt", key: "על מי", prompt: "התוכנית: הסולם האקוסטי על מי.", want: [{ rule: "scale", tonic: "E", scale: "overtone" }], plant: "scale", meter: [4, 4], s: "q E4 F#4 G#4 A4 | B4 C#5 D5 B4 | A#4 G#4 h E4", bpm: 104, fix: { s: "q E4 F#4 G#4 A#4 | B4 C#5 D5 B4 | A#4 G#4 h E4" }, why: "לה הוא הקוורטה של מי מז׳ור. כאן צריך לה♯." },
         { kind: "hunt", key: "אקורדים", prompt: "התוכנית: כל האקורדים אקוסטיים.", want: [{ rule: "chords", are: ["acoustic"] }], plant: "chords", meter: [4, 4], s: "h E4+Bb4+F#5 C#4+G4+D#5 | F#4+C5+G5 F4+B4+C#5", b: "h C3+G3 A2+E3 | D3+A3 G2+D3", bpm: 60, fix: { s: "h E4+Bb4+F#5 C#4+G4+D#5 | F#4+C5+G#5 F4+B4+C#5", b: "h C3+G3 A2+E3 | D3+A3 G2+D3" }, why: "מעל רה הטריטון הוא סול♯. עם סול האקורד נתקע." },
         { kind: "hunt", key: "על סי♭", prompt: "התוכנית: הסולם האקוסטי על סי♭.", want: [{ rule: "scale", tonic: "Bb", scale: "overtone" }], plant: null, meter: [4, 4], s: "q Bb4 D5 F5 E5 | D5 C5 Ab4 G4 | h Bb4 Bb4", b: drone("Bb2+F3"), bpm: 100, why: "סי♭, דו, רה, מי, פה, סול, לה♭." },
       ],

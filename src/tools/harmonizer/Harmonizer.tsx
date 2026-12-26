@@ -310,12 +310,12 @@ export function Harmonizer() {
     <div className="tool-wrap">
       <div className="workbook">
         <a className="wb-back" href="#/">
-          ← חזרה למפת הלמידה
+          → לדף הבית
         </a>
       </div>
       <div className="kicker">כלי · הרמוניזציה</div>
       <h1>סדנת ההרמוניזציה</h1>
-      <p className="lede">כתבו קו, והסדנה תציע כמה דרכים שונות להרמן אותו: בארבעה קולות טונליים, בשפות של המאה העשרים או בג'אז. בכל הצעה אפשר להחליף אקורד, לנעול אותו ולשאול למה הוא שם.</p>
+      <p className="lede">כתבו קו, והסדנה תציע כמה דרכים שונות להרמן אותו: בארבעה קולות טונליים, בשפות של המאה העשרים או בג׳אז. בכל הצעה אפשר להחליף אקורד, לנעול אותו ולשאול למה הוא שם.</p>
 
       <section className="hz-panel">
         <div className="hz-row">
@@ -326,8 +326,8 @@ export function Harmonizer() {
               </button>
             ))}
           </div>
-          <select className="hz-select" value={mode} onChange={(e) => setKey(sharps, e.target.value as Mode)} aria-label="מז'ור או מינור">
-            <option value="major">מז'ור</option>
+          <select className="hz-select" value={mode} onChange={(e) => setKey(sharps, e.target.value as Mode)} aria-label="מז׳ור או מינור">
+            <option value="major">מז׳ור</option>
             <option value="minor">מינור</option>
           </select>
           <select className="hz-select" value={sharps} onChange={(e) => setKey(Number(e.target.value), mode)} aria-label="סולם">
@@ -570,7 +570,7 @@ export function Harmonizer() {
           <li>הקישוטים נבדקים שוב בכל רגע, גם בין הפעמות, ולכן הם לא יוצרים מקבילות או צלילים בלי פתרון. הקו שכתבתם נשאר כמו שהוא.</li>
           <li>כל הצעה עוברת את אותה בדיקה של חוברות התרגול: טווחים, הכפלות, מקבילות, צליל מוביל, ספטימות והצלבות כרומטיות.</li>
           <li>בשפות האחרות הסדנה בונה סביב כל צליל את כל האקורדים שהשפה מכירה, ומחפשת דרך אחת לכל הקו: תנועה חלקה, גיוון, וסיום שמרגישים בו שהגענו.</li>
-          <li>בג'אז אקורד נכנס פעם בתיבה או פעמיים. כל צליל ארוך במנגינה שייך לאקורד שלו או מוסיף לו צבע, והדומיננטות נבחרות לפי האקורד שבא אחריהן.</li>
+          <li>בג׳אז אקורד נכנס פעם בתיבה או פעמיים. כל צליל ארוך במנגינה שייך לאקורד שלו או מוסיף לו צבע, והדומיננטות נבחרות לפי האקורד שבא אחריהן.</li>
           <li>האחוזים מבאך באים מניתוח אוטומטי של כ־370 כורלים, ולכן הם בקירוב.</li>
         </ul>
       </details>
@@ -827,7 +827,7 @@ function Workbench({ round, taste, onTaste, busy, player, onMore, onAround }: {
           tones={page.tones}
           figures={page.figures}
           numerals={perCol(setting.labels)}
-          numeralKeys={setting.keys.length > 1 ? setting.keys.map((k) => k.key.nameHe.replace(/ מז'ור$/, "")) : undefined}
+          numeralKeys={setting.keys.length > 1 ? setting.keys.map((k) => k.key.nameHe.replace(/ מז׳ור$/, "")) : undefined}
           numeralTones={tones}
           fermatas={page.slotOf.map((i, c) => page.colOf[i] === c && ends.has(i) && i < n - 1)}
           marks={anyLock ? perCol(setting.chords.map((_, i) => (held[i] ? "נעול" : null))) : undefined}

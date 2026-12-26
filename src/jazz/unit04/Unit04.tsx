@@ -6,7 +6,7 @@ import { Examples, Lesson, Onward, Review } from "../lesson";
 import { FORMS, MINOR, PLACE } from "./examples";
 
 const ROOT: Question[] = [
-  { prompt: "פה, לה, דו, מי. איזה אקורד בלי שורש זה, אם הוא ii של דו מז'ור?", options: ["Dm9", "Fmaj7", "Am7"], answer: "Dm9", explain: "3, ‏5, ‏7 ו־9 של רה. מי שמנגן אותו לבד שומע Fmaj7." },
+  { prompt: "פה, לה, דו, מי. איזה אקורד בלי שורש זה, אם הוא ii של דו מז׳ור?", options: ["Dm9", "Fmaj7", "Am7"], answer: "Dm9", explain: "3, ‏5, ‏7 ו־9 של רה. מי שמנגן אותו לבד שומע Fmaj7." },
   { prompt: "פה, לה, סי, מי מעל בס סול:", options: ["G13", "Fmaj7", "Em7"], answer: "G13", explain: "7, ‏9, ‏3 ו־13 של סול." },
   { prompt: "מי, סול, סי, רה מעל בס דו:", options: ["Cmaj9", "Em7", "G6"], answer: "Cmaj9", explain: "3, ‏5, ‏7 ו־9." },
   { prompt: "איזה צליל מחליף את הקווינטה בדומיננטה?", options: ["13", "11", "השורש"], answer: "13", explain: "כך זז רק קול אחד מה־ii אל ה־V." },
@@ -43,14 +43,14 @@ export const Unit04 = () => (
       </p>
       <Examples title="ii–V–i" items={MINOR} />
       <Callout label="בלי לנחש">
-        <p style={{ margin: 0 }}>פריסה בלי שורש יכולה להיות יותר מאקורד אחד. לכן באפליקציה בודקים תמיד מול הסימן, ולא שואלים "מה השם של זה".</p>
+        <p style={{ margin: 0 }}>פריסה בלי שורש יכולה להיות יותר מאקורד אחד. לכן באפליקציה בודקים תמיד מול הסימן, ולא שואלים ״מה השם של זה״.</p>
       </Callout>
     </Section>
 
     <Section id="review" num="4.4" title="נקודות לחזרה">
       <Review
         items={[
-          ["פריסה A", "3–5–7–9 במז'ור ובמינור."],
+          ["פריסה A", "3–5–7–9 במז׳ור ובמינור."],
           ["פריסה B", "7–9–3–5. אותם צלילים, התחלה אחרת."],
           ["דומיננטה", "13 במקום 5."],
           ["התזוזה", "מ־ii ל־V זז קול אחד. מ־V ל־I יורדים בצעד."],

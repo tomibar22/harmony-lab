@@ -2,7 +2,7 @@ import type { Peeled } from "../lesson";
 
 /** A dominant for a guest. */
 export const APPLIED: Peeled[] = [
-  { label: "בדרך אל V", start: 0, tonic: "F", sig: -1, meter: [4, 4], bpm: 76, s: "h A4 G4 | G4 F4", a: "h C4 F4 | E4 C4", t: "h A3 D4 | C4 A3", b: "h F3 B2 | C3 F2", deep: { s: "0 1 | 0 0", b: "0 1 | 0 0" }, roots: "0:I 1:V65/V 0:V 0:I", note: "סי בקר לא שייך לפה מז'ור. הוא הצליל המוביל של דו, והוא דוחף את הבס חצי טון למעלה, ישר אל V." },
+  { label: "בדרך אל V", start: 0, tonic: "F", sig: -1, meter: [4, 4], bpm: 76, s: "h A4 G4 | G4 F4", a: "h C4 F4 | E4 C4", t: "h A3 D4 | C4 A3", b: "h F3 B2 | C3 F2", deep: { s: "0 1 | 0 0", b: "0 1 | 0 0" }, roots: "0:I 1:V65/V 0:V 0:I", note: "סי בקר לא שייך לפה מז׳ור. הוא הצליל המוביל של דו, והוא דוחף את הבס חצי טון למעלה, ישר אל V." },
   { label: "בדרך אל IV", start: 0, tonic: "D", sig: 2, meter: [4, 4], bpm: 76, s: "h F#5 F#5 | G5 E5 | w D5", a: "h A4 C5 | B4 A4 | w F#4", t: "h D4 D4 | D4 C#4 | w D4", b: "h D3 D3 | G2 A2 | w D3", deep: { s: "0 1 | 2 0 | 0", b: "0 1 | 1 0 | 0" }, roots: "0:I 1:V7/IV | 1:IV 0:V | 0:I", note: "דו בקר הופך את הבית עצמו לדומיננטה. I כבר לא יציב, והוא חייב ללכת אל IV." },
   { label: "בדרך אל vi", start: 0, tonic: "G", sig: 1, meter: [4, 4], bpm: 76, s: "q B4 B4 B4 A4 | h A4 G4", a: "q D4 F#4 G4 E4 | h F#4 D4", b: "q G3 D#3 E3 C3 | h D3 G2", deep: { s: "0 1 1 1 | 0 0", b: "0 2 1 1 | 0 0" }, roots: "0:I 2:V6/vi 1:vi 1:ii6 | 0:V 0:I", note: "רה♯ מכוון אל מי. לרגע מי מינור נשמע חשוב, ומיד ממשיכים אל הדומיננטה של הבית." },
 ];

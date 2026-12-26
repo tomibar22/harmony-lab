@@ -16,7 +16,7 @@ export const Lesson = ({ num, title, lede, children }: { num: number; title: str
   <Tell.Provider value={describe}>
     <div>
       <div className="lesson-hero">
-        <div className="unit-label">ג'אז בפסנתר · יחידה {num}</div>
+        <div className="unit-label">ג׳אז בפסנתר · יחידה {num}</div>
         <h1>{title}</h1>
         <p className="lede">{lede}</p>
       </div>
@@ -27,7 +27,7 @@ export const Lesson = ({ num, title, lede, children }: { num: number; title: str
 
 export const Workbook = ({ data }: { data: TcWorkbook }) => (
   <Tell.Provider value={describe}>
-    <TcWorkbookPage data={data} home={{ label: "ג'אז בפסנתר", href: HREF, store: "jz" }} />
+    <TcWorkbookPage data={data} home={{ label: "ג׳אז בפסנתר", href: HREF, store: "jz" }} />
   </Tell.Provider>
 );
 

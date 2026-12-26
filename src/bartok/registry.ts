@@ -39,7 +39,7 @@ export const BB_UNITS: BbUnitMeta[] = [
   {
     id: "03", num: 3, part: 1, ready: true,
     title: "מהקלאסיקה אל הציר",
-    blurb: "יחסי מז'ור ומינור, צלילים עיליים וצלילים מובילים: שלוש דרכים אל אותו מקום.",
+    blurb: "יחסי מז׳ור ומינור, צלילים עיליים וצלילים מובילים: שלוש דרכים אל אותו מקום.",
     component: lazy(() => import("./unit03/Unit03").then((m) => ({ default: m.Unit03 }))),
     workbook: lazy(() => import("./unit03/Workbook03").then((m) => ({ default: m.Workbook03 }))),
   },
@@ -59,7 +59,7 @@ export const BB_UNITS: BbUnitMeta[] = [
   },
   {
     id: "06", num: 6, part: 2, ready: true,
-    title: "פיבונאצ'י והגל",
+    title: "פיבונאצ׳י והגל",
     blurb: "מספרים שגדלים כמו צמח, ופרק שעולה ויורד כמו גל.",
     component: lazy(() => import("./unit06/Unit06").then((m) => ({ default: m.Unit06 }))),
     workbook: lazy(() => import("./unit06/Workbook06").then((m) => ({ default: m.Workbook06 }))),
@@ -73,7 +73,7 @@ export const BB_UNITS: BbUnitMeta[] = [
   },
   {
     id: "08", num: 8, part: 3, ready: true,
-    title: "אקורד מז'ור־מינור",
+    title: "אקורד מז׳ור־מינור",
     blurb: "שתי טרצות על שורש אחד, ומשפחה של אקורדים שנולדת מהן.",
     component: lazy(() => import("./unit08/Unit08").then((m) => ({ default: m.Unit08 }))),
     workbook: lazy(() => import("./unit08/Workbook08").then((m) => ({ default: m.Workbook08 }))),

@@ -16,9 +16,9 @@ export const RH07: RhWorkbook = {
       instructions: "אפשר לשמוע כל אחת מהאפשרויות אחרי שעניתם. קודם נסו לבד.",
       items: [
         { kind: "which", prompt: "איזו קלאבה זו?", play: RUMBA, bpm: 84, beats: FOUR, options: NAMES, answer: 1, why: "ההקשה השלישית מאחרת, והרווח שאחריה מתקצר." },
-        { kind: "which", prompt: "ועכשיו?", play: SON, bpm: 84, beats: FOUR, options: NAMES, answer: 0, why: "הסוף נוחת על 4, והשלוש הראשונות במרחקים שווים." },
-        { kind: "which", prompt: "ועכשיו?", play: GAHU, bpm: 84, beats: FOUR, options: NAMES, answer: 3, why: "ההקשה האחרונה על ה״ו״ של 4. היא כבר מביטה אל הסיבוב הבא." },
-        { kind: "which", prompt: "ואחרונה?", play: BOSSA, bpm: 84, beats: FOUR, options: NAMES, answer: 2, why: "ההקשה האחרונה על ה״אי״ של 4. קרובה לסון, ורכה יותר." },
+        { kind: "which", prompt: "איזו קלאבה זו?", play: SON, bpm: 84, beats: FOUR, options: NAMES, answer: 0, why: "הסוף נוחת על 4, והשלוש הראשונות במרחקים שווים." },
+        { kind: "which", prompt: "איזו קלאבה זו?", play: GAHU, bpm: 84, beats: FOUR, options: NAMES, answer: 3, why: "ההקשה האחרונה על ה״ו״ של 4. היא כבר מביטה אל הסיבוב הבא." },
+        { kind: "which", prompt: "איזו קלאבה זו?", play: BOSSA, bpm: 84, beats: FOUR, options: NAMES, answer: 2, why: "ההקשה האחרונה על ה״אי״ של 4. קרובה לסון, ורכה יותר." },
       ],
     },
     {

@@ -22,7 +22,7 @@ export type Written = { key: Key; meter: [number, number]; page: Pick<Page, "voi
 const KINDS: Record<string, [string, ...[string, number, number][]]> = {
   "": ["major"], "6": ["major-sixth"], "69": ["major-sixth", ["add", 9, 0]], maj7: ["major-seventh"], maj9: ["major-ninth"], maj13: ["major-13th"], "maj7#11": ["major-seventh", ["add", 11, 1]], "maj7#5": ["major-seventh", ["alter", 5, 1]],
   m: ["minor"], m6: ["minor-sixth"], m7: ["minor-seventh"], m9: ["minor-ninth"], m11: ["minor-11th"], mM7: ["major-minor"], m7b5: ["half-diminished"], dim7: ["diminished-seventh"],
-  "7": ["dominant"], "9": ["dominant-ninth"], "13": ["dominant-13th"], "7b9": ["dominant", ["add", 9, -1]], "13b9": ["dominant-13th", ["alter", 9, -1]], "7#9": ["dominant", ["add", 9, 1]], "7#11": ["dominant", ["add", 11, 1]], "13#11": ["dominant-13th", ["alter", 11, 1]],
+  "7": ["dominant"], "9": ["dominant-ninth"], "13": ["dominant-13th"], "7b9": ["dominant", ["add", 9, -1]], "13b9": ["dominant-13th", ["alter", 9, -1]], "13b9#11": ["dominant-13th", ["alter", 9, -1], ["alter", 11, 1]], "7#9": ["dominant", ["add", 9, 1]], "7#11": ["dominant", ["add", 11, 1]], "13#11": ["dominant-13th", ["alter", 11, 1]],
   "7#5": ["dominant", ["alter", 5, 1]], "7b13": ["dominant", ["add", 13, -1]], "7alt": ["dominant", ["add", 9, -1], ["add", 9, 1], ["add", 13, -1]], "7sus": ["suspended-fourth", ["add", 7, 0]], susb9: ["suspended-fourth", ["add", 7, 0], ["add", 9, -1]],
 };
 export function harmonyXml(sym: string): string {

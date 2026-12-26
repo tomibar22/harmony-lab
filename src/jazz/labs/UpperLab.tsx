@@ -19,12 +19,12 @@ export function UpperLab() {
     : u.members.includes("11") ? "במשולש יש פה, 11 רגילה, והוא מתנגש בטרצה מי. לא מתאים לדומיננטה." : "במשולש יש סי, והוא מתנגש בספטימה סי♭. לא מתאים לדומיננטה.";
   return (
     <Widget title="משולש מעל C7">
-      <Levels name="סוג המשולש" labels={["מז'ורי", "מינורי"]} at={minor} onPick={(i) => { player.stop(); setMinor(i); }} />
+      <Levels name="סוג המשולש" labels={["מז׳ורי", "מינורי"]} at={minor} onPick={(i) => { player.stop(); setMinor(i); }} />
       <div className="tc-duo">
         <Wheel order="chromatic" marks={good} at={pc} onPick={(x) => { player.stop(); setPc(x); }} label="שורש המשולש. הזהובים מתאימים לדומיננטה" />
         <MusicView music={u.music} player={player} label={`משולש על ${pcHe(pc)} מעל דומיננטה על דו`} />
       </div>
-      <p className="cp-note" aria-live="polite"><Rich text={`*משולש ${u.name}: ${pcHe(pc)} ${minor ? "מינור" : "מז'ור"}.* ${text}`} /></p>
+      <p className="cp-note" aria-live="polite"><Rich text={`*משולש ${u.name}: ${pcHe(pc)} ${minor ? "מינור" : "מז׳ור"}.* ${text}`} /></p>
     </Widget>
   );
 }

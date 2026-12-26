@@ -13,7 +13,7 @@ export const BB18: TcWorkbook = {
       instructions: "הקשיבו לצלילים, לאקורד ולמשקל יחד.",
       items: [
         { kind: "ear", prompt: "סגור או פתוח?", meter: [3, 4], s: "e A4 C5 Bb4 C#5 q C5 | h G4 q Bb4 | h. A4", b: "h. C#3+E3+A3+C4 | C#3+E3+A3+C4 | C#3+E3+A3+C4", bpm: 92, options: SIDE, answer: 0, is: [{ rule: "scale", tonic: "A", scale: "octatonic" }], why: "מודל 1:2 מלה, אקורד גמא, שלוש פעמות וסיום חזק." },
-        { kind: "ear", prompt: "ועכשיו?", meter: [2, 4], s: "e D5 B4 C#5 D5 | q E5 D5 | A4 G4", b: "h G2+D3+B3 | G2+D3+B3 | G2+D3+B3", bpm: 104, options: SIDE, answer: 1, is: [{ rule: "scale", tonic: "G", scale: "overtone" }], why: "הסולם האקוסטי על סול, משולש מז'ורי, שתי פעמות וסיום חלש." },
+        { kind: "ear", prompt: "סגור או פתוח?", meter: [2, 4], s: "e D5 B4 C#5 D5 | q E5 D5 | A4 G4", b: "h G2+D3+B3 | G2+D3+B3 | G2+D3+B3", bpm: 104, options: SIDE, answer: 1, is: [{ rule: "scale", tonic: "G", scale: "overtone" }], why: "הסולם האקוסטי על סול, משולש מז׳ורי, שתי פעמות וסיום חלש." },
         { kind: "ear", prompt: "שתי תיבות. מה התחלף בשנייה?", meter: [4, 4], s: "q C5 E5 C5 G4 | C5 E5 C5 G4", b: "w E3+G3+Eb4 | C3+G3+Bb3", bpm: 88, options: ["האקורד", "המנגינה", "המשקל"], answer: 0, is: [{ rule: "top", notes: "C E C G C E C G" }], why: "אותה מנגינה. קודם אקורד גמא על דו, ואחריו אקורד מהצלילים העיליים." },
       ],
     },
@@ -68,7 +68,7 @@ export const BB18: TcWorkbook = {
       instructions: "נגנו וענו.",
       items: [
         { kind: "quiz", key: "מאותו עולם", prompt: "אותה מנגינה, שני אקורדים. באיזו גרסה המנגינה והאקורד באים מאותו עולם?", scores: [{ meter: [4, 4], s: "q D5 F5 Eb5 F#5 | w D5", b: "w D3+A3+C4+E4 | D3+A3+C4+E4", bpm: 80 }, { meter: [4, 4], s: "q D5 F5 Eb5 F#5 | w D5", b: "w F#3+A3+D4+F4 | F#3+A3+D4+F4", bpm: 80 }], options: ["הראשונה", "השנייה"], answer: 1, is: [{ rule: "scale", tonic: "D", scale: "octatonic" }], why: "אקורד גמא על רה, וכל הצלילים במודל 1:2 מרה. בראשונה מי בא מהעולם הפתוח." },
-        { kind: "quiz", key: "הפוגה", prompt: "הפוגה ב\"מוזיקה לכלי מיתר, כלי הקשה וצ'לסטה\" מתחילה בלה, והשיא שלה על מי♭. מה הקשר ביניהם?", options: ["קטבים על ציר אחד", "דומיננטה וטוניקה", "שכנים בסולם"], answer: 0, why: "טריטון, חצי הדרך סביב מעגל הקווינטות. משם הפוגה חוזרת ללה." },
+        { kind: "quiz", key: "הפוגה", prompt: "הפוגה ב״מוזיקה לכלי מיתר, כלי הקשה וצ׳לסטה״ מתחילה בלה, והשיא שלה על מי♭. מה הקשר ביניהם?", options: ["קטבים על ציר אחד", "דומיננטה וטוניקה", "שכנים בסולם"], answer: 0, why: "טריטון, חצי הדרך סביב מעגל הקווינטות. משם הפוגה חוזרת ללה." },
       ],
     },
     {

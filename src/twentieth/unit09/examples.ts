@@ -10,7 +10,7 @@ export const EDGES: Chord[] = [
   { label: "6", notes: "C3 G3 C4 E4 A4", note: "לה במרחק טון מסול. מתון, ורך יותר." },
   { label: "4", notes: "C3 G3 C4 E4 F4", note: "פה במרחק חצי טון ממי. עכשיו יש חיכוך." },
   { label: "מוגבהת", notes: "C3 G3 C4 E4 F#4", note: "פה♯ יוצר טריטון עם דו וחצי טון עם סול. זוהר וחריף יחד." },
-  { label: "שתי טרצות", notes: "C3 G3 Eb4 E4", note: "מי ומי♭ באותו אקורד: מז'ור ומינור בבת אחת." },
+  { label: "שתי טרצות", notes: "C3 G3 Eb4 E4", note: "מי ומי♭ באותו אקורד: מז׳ור ומינור בבת אחת." },
 ];
 
 export const TWICE: Example[] = [

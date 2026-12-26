@@ -12,7 +12,7 @@ export const KIND_HE: Record<Kind, string> = { 1: "סוג ראשון", 2: "סו�
 
 const ROLE_NAME: Record<Role, string> = {
   free: "קונסוננס", passing: "צליל עובר", neighbour: "צליל שכן", double: "שכן כפול", cambiata: "קמביאטה", suspension: "השהיה",
-  seventh: "ספטימה מעל הבס", appoggiatura: "אפוג'טורה", chromatic: "מעבר כרומטי", sharp: "דיסוננס חד",
+  seventh: "ספטימה מעל הבס", appoggiatura: "אפוג׳טורה", chromatic: "מעבר כרומטי", sharp: "דיסוננס חד",
 };
 const ROLE_TEXT: Record<Role, string> = {
   free: "",

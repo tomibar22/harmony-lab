@@ -15,7 +15,7 @@ export const WAYS_HE: { id: Way; label: string; hint: string; unit: string }[] =
   { id: "shell", label: "שלד", hint: "ביד שמאל שורש ועוד צליל אחד: הטרצה או הספטימה. נשאר הרבה אוויר.", unit: "16" },
   { id: "rootless", label: "בלי שורש", hint: "ביד שמאל ארבעה צלילים צמודים סביב דו האמצעי. הבס שייך לנגן אחר.", unit: "04" },
   { id: "upper", label: "מבנים עליונים", hint: "המנגינה היא הצליל העליון של משולש, והמשולש מוסיף צבע לאקורד שמתחתיו.", unit: "09" },
-  { id: "block", label: "בלוק קורדס", hint: "כל צליל של המנגינה מביא איתו שלושה קולות. צליל עובר מקבל אקורד מוקטן.", unit: "15" },
+  { id: "block", label: "אקורדי בלוק", hint: "כל צליל של המנגינה מביא איתו שלושה קולות. צליל עובר מקבל אקורד מוקטן.", unit: "15" },
 ];
 
 const he = (root: string) => nameHeOf(readSymbol(root).root);

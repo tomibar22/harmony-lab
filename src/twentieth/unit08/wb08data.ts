@@ -11,7 +11,7 @@ export const TC08: TcWorkbook = {
     {
       id: "ear",
       title: "טרצות או קוורטות",
-      instructions: "הקשיבו אם יש באקורד מז'ור או מינור. אם אין, אלה כנראה קוורטות.",
+      instructions: "הקשיבו אם יש באקורד מז׳ור או מינור. אם אין, אלה כנראה קוורטות.",
       items: [
         { kind: "ear", prompt: "ממה בנוי האקורד?", s: "w D4+G4+C5", bpm: 60, options: ["מטרצות", "מקוורטות"], answer: 1, is: [{ rule: "chords", are: ["PP"] }], why: "רה–סול–דו. פתוח, לא שמח ולא עצוב." },
         { kind: "ear", prompt: "באיזה אקורד יש טריטון?", s: "w G4+C5+F5 G4+C5+F#5", bpm: 60, options: TWO, answer: 1, is: [{ rule: "kinds", are: ["PP", "PA"] }], why: "דו–פה♯. הקוורטה העליונה התרחבה בחצי טון." },
@@ -54,7 +54,7 @@ export const TC08: TcWorkbook = {
       items: [
         { kind: "write", key: "האמצעי", prompt: "כתבו את הקול האמצעי. בכל אקורד שתי קוורטות זכות.", open: ["a"], meter: [4, 4], s: "h C5 D5 | Bb4 A4 | w G4", a: "h G4 A4 | F4 E4 | w D4", b: "h D3 E3 | C3 B2 | w A2", bpm: 72, want: [{ rule: "chords", are: ["PP"] }], why: "הבס והקול העליון זזים יחד, והקול שביניהם מצטרף אליהם." },
         { kind: "write", key: "נגד הזרם", prompt: "הערימה עולה. כתבו בס שיורד בכל צעד, וכל אקורד יישאר בקוורטות זכות.", open: ["b"], meter: [4, 4], s: "h A4 B4 | C5 D5 | w E5", a: "h B3+E4 C#4+F#4 | D4+G4 E4+A4 | w F#4+B4", b: "h B3 F#3 | D3 B2 | w A2", bpm: 72, want: [{ rule: "contrary" }, { rule: "chords", are: ["P4"] }], why: "הבס יכול להכפיל צליל מהערימה, או להוסיף קוורטה בקצה שלה." },
-        { kind: "write", key: "אל משולש", prompt: "כתבו את הקול העליון. ארבעה אקורדים בקוורטות זכות, ובסוף רה מז'ור שלם.", open: ["s"], meter: [4, 4], s: "h G4 F4 | Bb4 G4 | w A4", a: "h A3+D4 G3+C4 | C4+F4 D4+E4 | w D4+F#4", b: "h E3 D3 | G3 A2 | w D3", bpm: 72, want: [{ rule: "kinds", are: ["P4", "P4", "P4", "P4", "M"] }, { rule: "close", notes: "D F# A", bass: "D" }, { rule: "leap", max: 7, voices: ["s"] }], why: "הטרצה הראשונה בכל הקטע היא פה♯ של הסוף. לכן היא נשמעת כמו הגעה." },
+        { kind: "write", key: "אל משולש", prompt: "כתבו את הקול העליון. ארבעה אקורדים בקוורטות זכות, ובסוף רה מז׳ור שלם.", open: ["s"], meter: [4, 4], s: "h G4 F4 | Bb4 G4 | w A4", a: "h A3+D4 G3+C4 | C4+F4 D4+E4 | w D4+F#4", b: "h E3 D3 | G3 A2 | w D3", bpm: 72, want: [{ rule: "kinds", are: ["P4", "P4", "P4", "P4", "M"] }, { rule: "close", notes: "D F# A", bass: "D" }, { rule: "leap", max: 7, voices: ["s"] }], why: "הטרצה הראשונה בכל הקטע היא פה♯ של הסוף. לכן היא נשמעת כמו הגעה." },
       ],
     },
     {

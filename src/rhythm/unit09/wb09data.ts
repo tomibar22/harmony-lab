@@ -18,8 +18,8 @@ export const RH09: RhWorkbook = {
       instructions: "הצליל הנמוך הוא הרגל. כמה פעמים היא מקישה בסיבוב אחד של הפעמון?",
       items: [
         { kind: "which", prompt: "כמה פעמות?", ...under[2], beats: under, options: FEET, answer: 2, why: "כל ארבע משבצות. שלוש פעמות רחבות." },
-        { kind: "which", prompt: "ועכשיו?", ...under[0], beats: under, options: FEET, answer: 0, why: "כל שלוש משבצות, והרגל פוגשת את הפעמון רק פעמיים." },
-        { kind: "which", prompt: "ועכשיו?", ...under[1], beats: under, options: FEET, answer: 1, why: "כל שתי משבצות. בחצי הראשון הן יחד, ובשני הן מתחלפות." },
+        { kind: "which", prompt: "כמה פעמות?", ...under[0], beats: under, options: FEET, answer: 0, why: "כל שלוש משבצות, והרגל פוגשת את הפעמון רק פעמיים." },
+        { kind: "which", prompt: "כמה פעמות?", ...under[1], beats: under, options: FEET, answer: 1, why: "כל שתי משבצות. בחצי הראשון הן יחד, ובשני הן מתחלפות." },
       ],
     },
     {

@@ -10,7 +10,7 @@ export const TO_VI: LessonExample = {
   b: "h C3 D3 | E3 A2 | D3 E3 | w A2",
   rn: "I ii=iv V7 i ii°6 V i",
   bpm: 84,
-  label: "מודולציה מדו מז'ור אל לה מינור",
+  label: "מודולציה מדו מז׳ור אל לה מינור",
 };
 
 export const TO_IV: LessonExample = {
@@ -23,7 +23,7 @@ export const TO_IV: LessonExample = {
   b: "h C3 F2 | C3 Bb2 | A2 Bb2 | w C3 | F2",
   rn: "I IV I=V V42 I6 ii6 V7 I",
   bpm: 84,
-  label: "מודולציה מדו מז'ור אל פה מז'ור",
+  label: "מודולציה מדו מז׳ור אל פה מז׳ור",
 };
 
 /* from the repertoire */

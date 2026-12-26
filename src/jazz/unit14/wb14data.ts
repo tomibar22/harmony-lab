@@ -15,7 +15,7 @@ export const JZ14: TcWorkbook = {
       items: [
         { kind: "ear", prompt: "קול אחד מאחר ואז יורד. איזה?", ...C, s: "h G4+Bb4+D5+Eb5 F4+Bb4+D5+Eb5", b: "w Eb3", options: ["התחתון ביד ימין", "העליון", "השני מלמעלה"], answer: 0, is: [{ rule: "smooth", max: 2, voices: TOP }], why: "סול ירד לפה, והשאר חיכו." },
         { kind: "ear", prompt: "מה נשמע בין האקורד הראשון לאחרון?", ...C, sig: -2, s: "q D4+F4+G4+Bb4 Eb4+Gb4+A4+C5 h F4+G4+Bb4+D5", b: "w G2", options: ["אקורד מוקטן שמחבר", "דומיננטה חדשה בבס", "אותו אקורד בלי שינוי"], answer: 0, is: [{ rule: "slide", tonic: "Bb", scale: "sixthDim", voices: TOP }], why: "Gm7 בשני היפוכים, ומוקטן קצר ביניהם." },
-        { kind: "ear", prompt: "ארבעה צלילים מעל בס. איזה אקורד יצא?", ...C, s: "w D4+F4+G#4+B4", b: "w E2", options: ["דומיננטה", "מינור", "מז'ור"], answer: 0, is: [{ rule: "fits", to: "E7b9" }], why: "המוקטן מעל מי הוא E7♭9." },
+        { kind: "ear", prompt: "ארבעה צלילים מעל בס. איזה אקורד יצא?", ...C, s: "w D4+F4+G#4+B4", b: "w E2", options: ["דומיננטה", "מינור", "מז׳ור"], answer: 0, is: [{ rule: "fits", to: "E7b9" }], why: "המוקטן מעל מי הוא E7♭9." },
       ],
     },
     {
@@ -50,7 +50,7 @@ export const JZ14: TcWorkbook = {
       instructions: "השלימו את הקולות החסרים.",
       items: [
         { kind: "write", key: "Gm7", prompt: "הסולם של B♭6. כל הקולות עולים מדרגה, עוד מדרגה, וחוזרים. הבס והאקורד הראשון כתובים.", open: ["s", "a", "t"], hints: { s: [0], a: [0], t: [0] }, ...C, sig: -2, s: "h D4 Eb4 | F4 Eb4 | w D4", a: "h Bb3 C4 | D4 C4 | w Bb3", t: "h G3 A3 | Bb3 A3 | w G3", b: "h F3 Gb3 | G3 Gb3 | w F3", want: [{ rule: "slide", tonic: "Bb", scale: "sixthDim" }], why: "בית, מוקטן, בית, מוקטן, בית. הבס סיפר לכם בכל פעם איפה אתם." },
-        { kind: "write", key: "מי♭ מז'ור", prompt: "Fm7–B♭7alt–E♭maj9–C7alt–Fm7, בלי שורשים. השלימו שני קולות עליונים. אף קול לא זז יותר מטון.", open: ["s", "a"], hints: { s: [0], a: [0] }, ...C, sig: -3, s: "h F4 Gb4 | F4 E4 | w F4", a: "h Eb4 D4 | D4 Db4 | w Eb4", t: "h C4 B3 | Bb3 Bb3 | w C4", b: "h Ab3 Ab3 | G3 Ab3 | w Ab3", changes: "Fm7 Bb7alt | Ebmaj9 C7alt | Fm7", want: [{ rule: "fits" }, { rule: "smooth", max: 2 }], why: "A♭6, ‏Bm6, ‏B♭6, ‏D♭m6, ‏A♭6. חמש סקסטות שמסתובבות במקום." },
+        { kind: "write", key: "מי♭ מז׳ור", prompt: "Fm7–B♭7alt–E♭maj9–C7alt–Fm7, בלי שורשים. השלימו שני קולות עליונים. אף קול לא זז יותר מטון.", open: ["s", "a"], hints: { s: [0], a: [0] }, ...C, sig: -3, s: "h F4 Gb4 | F4 E4 | w F4", a: "h Eb4 D4 | D4 Db4 | w Eb4", t: "h C4 B3 | Bb3 Bb3 | w C4", b: "h Ab3 Ab3 | G3 Ab3 | w Ab3", changes: "Fm7 Bb7alt | Ebmaj9 C7alt | Fm7", want: [{ rule: "fits" }, { rule: "smooth", max: 2 }], why: "A♭6, ‏Bm6, ‏B♭6, ‏D♭m6, ‏A♭6. חמש סקסטות שמסתובבות במקום." },
       ],
     },
     {
@@ -58,7 +58,7 @@ export const JZ14: TcWorkbook = {
       title: "סקסטה לא נכונה",
       instructions: "הקישו על אקורד שלא מתאים לסימן שלו, או קבעו שהכול תקין.",
       items: [
-        { kind: "hunt", key: "סי♭ מז'ור", prompt: "Cm7–F7alt–B♭maj9.", want: [{ rule: "fits" }], plant: "fits", ...C, sig: -2, s: "h Eb4+G4+Bb4+C5 Eb4+G4+A4+Db5 | w D4+F4+A4+C5", b: "h C3 F2 | w Bb2", changes: "Cm7 F7alt | Bbmaj9", fix: { s: "h Eb4+G4+Bb4+C5 Eb4+Gb4+A4+Db5 | w D4+F4+A4+C5", b: "h C3 F2 | w Bb2" }, why: "G♭m6 מתחיל בסול♭. סול טבעי הוא 9 רגילה, והיא לא חלק מ־alt." },
+        { kind: "hunt", key: "סי♭ מז׳ור", prompt: "Cm7–F7alt–B♭maj9.", want: [{ rule: "fits" }], plant: "fits", ...C, sig: -2, s: "h Eb4+G4+Bb4+C5 Eb4+G4+A4+Db5 | w D4+F4+A4+C5", b: "h C3 F2 | w Bb2", changes: "Cm7 F7alt | Bbmaj9", fix: { s: "h Eb4+G4+Bb4+C5 Eb4+Gb4+A4+Db5 | w D4+F4+A4+C5", b: "h C3 F2 | w Bb2" }, why: "G♭m6 מתחיל בסול♭. סול טבעי הוא 9 רגילה, והיא לא חלק מ־alt." },
         { kind: "hunt", key: "סול מינור", prompt: "Am7♭5–D7alt–Gm6.", want: [{ rule: "fits" }], plant: null, ...C, sig: -2, s: "h C4+Eb4+G4+A4 C4+Eb4+F#4+Bb4 | w Bb3+D4+E4+G4", b: "h A2 D3 | w G2", changes: "Am7b5 D7alt | Gm6", why: "Cm6, ‏E♭m6, ‏Gm6. שלוש סקסטות מינוריות." },
       ],
     },

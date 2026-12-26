@@ -28,8 +28,8 @@ export const WB14: WorkbookData = {
         {
           kind: "ear", key: ["לה", "minor"], rhythm: "h h | h h", rn: "i III iv V", open: true,
           lines: { s: "A4 G4 F4 E4", a: "E4 E4 D4 B3", t: "C4 C4 A3 G#3", b: "A2 C3 D3 E3" },
-          prompt: "במינור. האם אקורד 2 מינורי או מז'ורי?", options: ["[i VI iv V]", "[i III iv V]", "[i V iv V]"], answer: 1,
-          why: "‏III במינור הוא מז'ורי: דו–מי–סול, הטוניקה של הסולם הרלטיבי. סול טבעי, וסול♯ מחכה ל־V.",
+          prompt: "במינור. האם אקורד 2 מינורי או מז׳ורי?", options: ["[i VI iv V]", "[i III iv V]", "[i V iv V]"], answer: 1,
+          why: "‏III במינור הוא מז׳ורי: דו–מי–סול, הטוניקה של הסולם הרלטיבי. סול טבעי, וסול♯ מחכה ל־V.",
         },
         {
           kind: "ear", key: ["פה", "major"], rhythm: "h h | h h | w", rn: "I V vi iii IV", open: true,
@@ -41,7 +41,7 @@ export const WB14: WorkbookData = {
           kind: "ear", key: ["מי", "minor"], rhythm: "h h | h h | h h", rn: "i VI III iv V i",
           lines: { s: "B4 C5 B4 A4 F#4 G4", a: "G4 G4 G4 E4 D#4 E4", t: "E4 E4 D4 C4 B3 B3", b: "E3 C3 G2 A2 B2 E3" },
           prompt: "שישה אקורדים. חפשו את הרגע המואר.", options: ["[i VI III iv V i]", "[i iv III iv V i]", "[i VI iv ii°6 V i]"], answer: 0,
-          why: "‏VI–III הם שני משולשים מז'וריים בקווינטה זה מזה, והאוזן כמעט משתכנעת שהגענו לסול מז'ור.",
+          why: "‏VI–III הם שני משולשים מז׳וריים בקווינטה זה מזה, והאוזן כמעט משתכנעת שהגענו לסול מז׳ור.",
         },
       ],
     },
@@ -198,7 +198,7 @@ export const WB14: WorkbookData = {
             t: "C#4 C#4 A3 B3 G#3 A3 G#3 B3 A3",
             b: "F#3 A3 D3 B2 C#3 A2 B2 C#3 F#2",
           },
-          prompt: "במינור. ‏III ו־VI מצלצלים לרגע כמו לה מז'ור.",
+          prompt: "במינור. ‏III ו־VI מצלצלים לרגע כמו לה מז׳ור.",
         },
       ],
     },

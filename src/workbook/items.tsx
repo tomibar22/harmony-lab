@@ -46,7 +46,7 @@ const FORM_HE: Record<MinorForm, string> = {
   melodic: "מלודי (בעלייה)",
 };
 
-const modeHe = (mode: Mode) => (mode === "major" ? "מז'ור" : "מינור");
+const modeHe = (mode: Mode) => (mode === "major" ? "מז׳ור" : "מינור");
 
 /* =========================================================================
  * 1. Scale writing: given one pitch + its degree, write the full scale 1̂–8̂.
@@ -130,7 +130,7 @@ export function ScaleWriteItem({
         <div className="wb-prompt-text">
           הצליל המסומן הוא דרגה <Deg n={spec.givenDegree} /> בסולם{" "}
           <b>
-            {spec.mode === "major" ? "מז'ורי" : `מינורי ${FORM_HE[spec.form ?? "natural"]}`}
+            {spec.mode === "major" ? "מז׳ורי" : `מינורי ${FORM_HE[spec.form ?? "natural"]}`}
           </b>
           . זהו את הסולם וכתבו אותו במלואו, מ־<Deg n={1} /> עד <Deg n={8} />.
           {solved && <span className="wb-solvedmark"> ✓ נפתר</span>}

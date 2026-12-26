@@ -13,7 +13,7 @@ export const BB05: TcWorkbook = {
       instructions: "בכל קטע 16 פעימות. ספרו עד הצליל הגבוה ביותר.",
       items: [
         { kind: "ear", prompt: "איפה הגיע השיא?", meter: [4, 4], s: "q G4 B4 A4 C5 | B4 D5 C5 D5 | C5 E5 G5 E5 | D5 B4 h G4", b: "w G2+D3 | G2+D3 | C3+G3 | D3+G3", bpm: 116, options: WHERE, answer: 0, is: [{ rule: "golden", sign: "+", within: 0.5 }], why: "עשר פעימות, ואז סול הגבוה. 10 מתוך 16." },
-        { kind: "ear", prompt: "ועכשיו?", meter: [4, 4], s: "q F4 A4 Bb4 C5 | D5 E5 F5 D5 | C5 D5 Bb4 C5 | A4 G4 h F4", b: "w F2+C3 | Bb2+F3 | C3+G3 | F2+C3", bpm: 116, options: WHERE, answer: 2, is: [{ rule: "golden", sign: "-", within: 0.5 }], why: "שש פעימות עד פה הגבוה, ועשר אחריו." },
+        { kind: "ear", prompt: "איפה הגיע השיא?", meter: [4, 4], s: "q F4 A4 Bb4 C5 | D5 E5 F5 D5 | C5 D5 Bb4 C5 | A4 G4 h F4", b: "w F2+C3 | Bb2+F3 | C3+G3 | F2+C3", bpm: 116, options: WHERE, answer: 2, is: [{ rule: "golden", sign: "-", within: 0.5 }], why: "שש פעימות עד פה הגבוה, ועשר אחריו." },
         { kind: "ear", prompt: "ובמנגינה הזאת?", meter: [4, 4], s: "q A4 C5 B4 D5 | C5 E5 D5 F5 | h A5 q F5 D5 | E5 C5 h A4", b: "w A2+E3 | A2+E3 | D3+A3 | A2+E3", bpm: 116, options: WHERE, answer: 1, why: "שמונה מכל צד. לה הגבוה פותח את התיבה השלישית." },
       ],
     },

@@ -17,8 +17,8 @@ export const RH16: RhWorkbook = {
       instructions: "שלוש קבוצות בתיבה. שימו לב לשתי ההקשות האחרונות מול הרגל.",
       items: [
         { kind: "which", prompt: "איזה מהשלושה?", play: A, bpm: 80, options: WHERE, beats: seen, answer: 2, why: "שתי קבוצות של חמש, והאחרונה מתעכבת לפני ״אחת״." },
-        { kind: "which", prompt: "ועכשיו?", play: C, bpm: 80, options: WHERE, beats: seen, answer: 0, why: "ההקשה השנייה על ״ו״ של 2. הארוכה פתחה." },
-        { kind: "which", prompt: "ועכשיו?", play: B, bpm: 80, options: WHERE, beats: seen, answer: 1, why: "השנייה רגע אחרי 2, והשלישית רגע לפני 4." },
+        { kind: "which", prompt: "איזה מהשלושה?", play: C, bpm: 80, options: WHERE, beats: seen, answer: 0, why: "ההקשה השנייה על ״ו״ של 2. הארוכה פתחה." },
+        { kind: "which", prompt: "איזה מהשלושה?", play: B, bpm: 80, options: WHERE, beats: seen, answer: 1, why: "השנייה רגע אחרי 2, והשלישית רגע לפני 4." },
       ],
     },
     {

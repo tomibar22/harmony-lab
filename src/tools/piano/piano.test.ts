@@ -74,11 +74,11 @@ describe("modulations", () => {
       }
   });
   it("lead where the ear expects them", () => {
-    expect(names("m1", "major", 0)).toBe("דו מז'ור סול מז'ור");
-    expect(names("n1", "minor", -3)).toBe("דו מינור רה♭ מז'ור");
-    expect(names("n6", "major", 0)).toBe("דו מז'ור סי מינור");
+    expect(names("m1", "major", 0)).toBe("דו מז׳ור סול מז׳ור");
+    expect(names("n1", "minor", -3)).toBe("דו מינור רה♭ מז׳ור");
+    expect(names("n6", "major", 0)).toBe("דו מז׳ור סי מינור");
     expect(names("f12", "minor", -3)).toBe("דו מינור סי♭ מינור");
-    expect(names("m9", "minor", -3)).toBe("דו מינור לה♭ מז'ור");
+    expect(names("m9", "minor", -3)).toBe("דו מינור לה♭ מז׳ור");
   });
   it("carry a chord over a held bass, and two notes that are late together", () => {
     const d = turning.find((x) => x.id === "m7")!;

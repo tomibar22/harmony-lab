@@ -30,7 +30,7 @@ export const WB07: WorkbookData = {
         {
           kind: "ear", key: ["פה", "major"], rhythm: "h h | h h | w", rn: "I V7 I V7 I",
           lines: { s: "A4 G4 A4 Bb4 A4", a: "C4 Bb3 A3 C4 C4", t: "F3 E3 F3 E3 F3", b: "F2 C3 F2 C3 F2" },
-          prompt: "ועכשיו?", options: CADENCES, answer: 1,
+          prompt: "איך נגמר המשפט?", options: CADENCES, answer: 1,
           why: "הבס סוגר, אבל הסופרן נשאר על {3}: סגירה רכה.",
         },
         {

@@ -4,7 +4,7 @@ const D4 = "w C3+G3 | C3+G3 | C3+G3 | C3+G3";
 
 /** Two tunes from one scale: only one of them lets it be heard. */
 export const SHAPES: Example[] = [
-  { label: "בלי הרווחים", meter: [4, 4], s: "q G4 F4 E4 G4 | h C5 G4 | q F4 E4 G4 E4 | w C4", b: D4, bpm: 96, is: [{ rule: "scale", tonic: "C", scale: "doubleHarmonic" }, { rule: "scale", tonic: "C", scale: "ionian" }], note: "כל הצלילים שייכים להרמוני כפול, אבל גם לדו מז'ור. אי אפשר לדעת איזה סולם זה." },
+  { label: "בלי הרווחים", meter: [4, 4], s: "q G4 F4 E4 G4 | h C5 G4 | q F4 E4 G4 E4 | w C4", b: D4, bpm: 96, is: [{ rule: "scale", tonic: "C", scale: "doubleHarmonic" }, { rule: "scale", tonic: "C", scale: "ionian" }], note: "כל הצלילים שייכים להרמוני כפול, אבל גם לדו מז׳ור. אי אפשר לדעת איזה סולם זה." },
   { label: "עם הרווחים", meter: [4, 4], s: "q G4 Ab4 B4 C5 | B4 Ab4 h G4 | q F4 E4 Db4 E4 | h Db4 C4", b: D4, bpm: 96, is: [{ rule: "all", tonic: "C", scale: "doubleHarmonic" }, { rule: "scale", tonic: "C", scale: "doubleHarmonic" }], note: "לה♭–סי ורה♭–מי: שני רווחים של טון וחצי. עכשיו הסולם ברור." },
 ];
 
@@ -15,9 +15,9 @@ export const TUNES: Example[] = [
 ];
 
 export const CADENCES: Example[] = [
-  { label: "הרמוני כפול", meter: [4, 4], s: "h E4+G4+C5 F4+Ab4+Db5 | F4+Ab4+C5 F4+Ab4+Db5 | w E4+G4+C5", b: "h C3 Db3 | F2 Db3 | w C3", rn: "I II | iv II | I", bpm: 72, is: [{ rule: "scale", tonic: "C", scale: "doubleHarmonic" }, { rule: "chords", are: ["Mm"] }], note: "שני משולשים מז'וריים במרחק חצי טון. יחד יש בהם כבר חמישה מצלילי הסולם." },
+  { label: "הרמוני כפול", meter: [4, 4], s: "h E4+G4+C5 F4+Ab4+Db5 | F4+Ab4+C5 F4+Ab4+Db5 | w E4+G4+C5", b: "h C3 Db3 | F2 Db3 | w C3", rn: "I II | iv II | I", bpm: 72, is: [{ rule: "scale", tonic: "C", scale: "doubleHarmonic" }, { rule: "chords", are: ["Mm"] }], note: "שני משולשים מז׳וריים במרחק חצי טון. יחד יש בהם כבר חמישה מצלילי הסולם." },
   { label: "סולם העיליים", meter: [4, 4], s: "h E4+G4+C5 F#4+A4+D5 | D4+G4+Bb4 F#4+A4+D5 | w E4+G4+C5", b: "h C3 D3 | G2 D3 | w C3", rn: "I II | v II | I", bpm: 72, is: [{ rule: "scale", tonic: "C", scale: "overtone" }, { rule: "chords", are: ["Mm"] }], note: "II מביא את פה♯, ו־v מביא את סי♭. שניהם יחד הם הסולם." },
-  { label: "הונגרי מינורי", meter: [4, 4], s: "h Eb4+G4+C5 Eb4+Ab4+C5 | D4+F#4+B4 D4+G4+B4 | w Eb4+G4+C5", b: "h C3 Ab2 | B2 G2 | w C3", rn: "i VI | vii V | i", bpm: 72, is: [{ rule: "scale", tonic: "C", scale: "hungarianMinor" }, { rule: "chords", are: ["Mm"] }], note: "המשולש על {7} מינורי, עם פה♯. אקורד כזה לא קיים בשום מז'ור או מינור." },
+  { label: "הונגרי מינורי", meter: [4, 4], s: "h Eb4+G4+C5 Eb4+Ab4+C5 | D4+F#4+B4 D4+G4+B4 | w Eb4+G4+C5", b: "h C3 Ab2 | B2 G2 | w C3", rn: "i VI | vii V | i", bpm: 72, is: [{ rule: "scale", tonic: "C", scale: "hungarianMinor" }, { rule: "chords", are: ["Mm"] }], note: "המשולש על {7} מינורי, עם פה♯. אקורד כזה לא קיים בשום מז׳ור או מינור." },
 ];
 
 /** Chords from one scale that are not triads. */
@@ -40,7 +40,7 @@ export const MIRRORS: Example[] = [
 
 export const EIGHT: Example[] = [
   { label: "הסולם", meter: [4, 4], s: "q C4 Db4 Eb4 E4 | F#4 G4 A4 Bb4 | w C5", bpm: 120, is: [{ rule: "all", tonic: "C", scale: "octatonic" }, { rule: "scale", tonic: "C", scale: "octatonic" }], note: "חצי טון, טון, חצי טון, טון. אחרי כל טרצה קטנה הדגם מתחיל מחדש." },
-  { label: "ארבעה בתים", meter: [4, 4], s: "h E4+G4+C5 G4+Bb4+Eb5 | F#4+A#4+C#5 E4+A4+C#5 | w E4+G4+C5", b: "h C3 Eb3 | F#3 A2 | w C3", bpm: 72, is: [{ rule: "scale", tonic: "C", scale: "octatonic" }, { rule: "chords", are: ["M"] }, { rule: "roots", cycle: ["thirds"] }], note: "דו, מי♭, פה♯ ולה, כולם מז'וריים, כולם מהסולם הזה. אף אחד מהם לא יותר בית מהאחרים." },
+  { label: "ארבעה בתים", meter: [4, 4], s: "h E4+G4+C5 G4+Bb4+Eb5 | F#4+A#4+C#5 E4+A4+C#5 | w E4+G4+C5", b: "h C3 Eb3 | F#3 A2 | w C3", bpm: 72, is: [{ rule: "scale", tonic: "C", scale: "octatonic" }, { rule: "chords", are: ["M"] }, { rule: "roots", cycle: ["thirds"] }], note: "דו, מי♭, פה♯ ולה, כולם מז׳וריים, כולם מהסולם הזה. אף אחד מהם לא יותר בית מהאחרים." },
 ];
 
 export const VERDI: Example[] = [

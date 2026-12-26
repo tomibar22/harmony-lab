@@ -51,7 +51,7 @@ export function Regions() {
     <div className="tool-wrap">
       <div className="workbook">
         <a className="wb-back" href="#/">
-          ← חזרה למפת הלמידה
+          → לדף הבית
         </a>
       </div>
       <div className="kicker">כלי · כל הסולמות מסביב לבית אחד</div>
@@ -126,7 +126,7 @@ function Travel({ home, regions, set, onSet }: { home: Key; regions: Region[]; s
     <>
       <MapView regions={regions} route={route} marks={marks} onPick={pick} label={`האזורים סביב ${home.nameHe}`} />
       <div className="rg-legend" aria-hidden>
-        <span><i className="major" />מז'ור</span>
+        <span><i className="major" />מז׳ור</span>
         <span><i className="minor" />מינור</span>
         {[1, 2, 3].map((k) => (
           <span key={k}><i className={`major ring${k}`} />{RINGS[k]}</span>
@@ -249,7 +249,7 @@ function Guess({ home, regions }: { home: Key; regions: Region[] }) {
     : found
       ? `${target.key.nameHe}. ${tried.length ? "" : "מהפעם הראשונה. "}${workAt(home, target) ? `כך גם: ${workAt(home, target)}` : ""}`
       : lastWrong
-        ? `זה היה ${lastWrong.key.nameHe}. ${lastWrong.mode !== target.mode ? `המקום שהגענו אליו הוא ${target.mode === "major" ? "מז'ור" : "מינור"}.` : "הצבע נכון. שירו את הטוניקה האחרונה, והשוו אותה לבית."}`
+        ? `זה היה ${lastWrong.key.nameHe}. ${lastWrong.mode !== target.mode ? `המקום שהגענו אליו הוא ${target.mode === "major" ? "מז׳ור" : "מינור"}.` : "הצבע נכון. שירו את הטוניקה האחרונה, והשוו אותה לבית."}`
         : "לאן הגענו? הקישו על המפה. הקשה גם משמיעה את הטוניקה של האזור.";
   return (
     <>

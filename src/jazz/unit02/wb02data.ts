@@ -13,7 +13,7 @@ export const JZ02: TcWorkbook = {
       instructions: "השלד זהה בכל האפשרויות. הקשיבו לצליל העליון.",
       items: [
         { kind: "ear", prompt: "דומיננטה שנפתרת. מה נוסף לה?", ...M, s: "h Eb4+A4+D5 Eb4+A4+Db5 | w D4+A4+C5", b: "h F2 F2 | w Bb2", options: ["13 ואז ♭13", "♭13 ואז 13", "9 ואז ♭9"], answer: 0, is: [{ rule: "fits", to: "F13 F7b13 Bbmaj9" }], why: "רה ירד לרה♭ בדרך לדו. קו כרומטי שיורד אל 9 של האקורד הבא." },
-        { kind: "ear", prompt: "אקורד מז'ורי אחד. מה הצליל העליון?", ...M, s: "w B4+F#5+C#6", b: "w G3", options: ["9", "11", "♯11"], answer: 2, is: [{ rule: "fits", to: "Gmaj7#11" }], why: "דו♯ מעל סול. הצליל בהיר ומרחף, ואין התנגשות עם סי." },
+        { kind: "ear", prompt: "אקורד מז׳ורי אחד. מה הצליל העליון?", ...M, s: "w B4+F#5+C#6", b: "w G3", options: ["9", "11", "♯11"], answer: 2, is: [{ rule: "fits", to: "Gmaj7#11" }], why: "דו♯ מעל סול. הצליל בהיר ומרחף, ואין התנגשות עם סי." },
         { kind: "ear", prompt: "באיזו מהדומיננטות יש ♯9?", ...M, s: "w F#4+C5+F5", b: "w D3", options: ["הראשונה", "השנייה", "השלישית"], answer: 1, is: [{ rule: "fits", to: "D7#9" }], scores: [{ ...M, s: "w F#4+C5+E5", b: "w D3" }, { ...M, s: "w F#4+C5+F5", b: "w D3" }, { ...M, s: "w F#4+C5+Eb5", b: "w D3" }], why: "פה♯ למטה ופה למעלה. הראשונה הייתה עם 9 והשלישית עם ♭9." },
       ],
     },
@@ -42,7 +42,7 @@ export const JZ02: TcWorkbook = {
       title: "קו של צבעים",
       instructions: "השלד כתוב. הוסיפו קול עליון לפי המספרים שמעל התווים.",
       items: [
-        { kind: "write", key: "לה♭ מז'ור", prompt: "9, ואז 13, ואז 9, ואז 13.", ...M, sig: -4, open: ["s"], s: "h C5 C5 | Bb4 F4", a: "h Ab3+Db4 G3+Db4 | G3+C4 G3+C4", b: "h Bb2 Eb3 | Ab2 Ab2", words: ["9", "13", "9", "13"], changes: "Bbm9 Eb13 | Abmaj9 Abmaj13", want: [{ rule: "fits" }, { rule: "member", at: "high", are: ["9", "13", "9", "13"] }, { rule: "leap", max: 7, voices: ["s"] }], why: "דו נשאר במקום כשהאקורד מתחלף, ואז סי♭ ופה. שוב: מי שהיה 9 נהיה 13." },
+        { kind: "write", key: "לה♭ מז׳ור", prompt: "9, ואז 13, ואז 9, ואז 13.", ...M, sig: -4, open: ["s"], s: "h C5 C5 | Bb4 F4", a: "h Ab3+Db4 G3+Db4 | G3+C4 G3+C4", b: "h Bb2 Eb3 | Ab2 Ab2", words: ["9", "13", "9", "13"], changes: "Bbm9 Eb13 | Abmaj9 Abmaj13", want: [{ rule: "fits" }, { rule: "member", at: "high", are: ["9", "13", "9", "13"] }, { rule: "leap", max: 7, voices: ["s"] }], why: "דו נשאר במקום כשהאקורד מתחלף, ואז סי♭ ופה. שוב: מי שהיה 9 נהיה 13." },
         { kind: "write", key: "לה מינור", prompt: "קו שיורד: 9, ואז ♭13, ואז 9.", ...M, open: ["s"], hints: {}, s: "h C#5 C5 | w B4", a: "h D4+F4+A4 D4+G#4 | w C4+G4", b: "h B2 E3 | w A2", words: ["9", "♭13", "9"], changes: "Bm7b5 E7b13 | Am9", want: [{ rule: "fits" }, { rule: "member", at: "high", are: ["9", "♭13", "9"] }, { rule: "leap", max: 2, voices: ["s"] }], why: "דו♯, דו, סי. שלושה צלילים שיורדים בחצאי טונים וטון, וכל אחד מהם צבע." },
       ],
     },
@@ -51,9 +51,9 @@ export const JZ02: TcWorkbook = {
       title: "הצבע הלא נכון",
       instructions: "הקישו על אקורד שלא מתאים לסימן שלו, או קבעו שהכול תקין.",
       items: [
-        { kind: "hunt", key: "רה מז'ור", prompt: "Em9–A13–Dmaj9.", want: [{ rule: "fits" }], plant: "fits", ...M, sig: 2, s: "h G4+D5+F#5 G4+C#5+F5 | w F#4+C#5+E5", b: "h E3 A2 | w D3", changes: "Em9 A13 | Dmaj9", fix: { s: "h G4+D5+F#5 G4+C#5+F#5 | w F#4+C#5+E5", b: "h E3 A2 | w D3" }, why: "13 של לה היא פה♯. פה רגיל הוא ♭13." },
-        { kind: "hunt", key: "דו מז'ור", prompt: "אקורד אחד שמחליף גוונים.", want: [{ rule: "fits" }], plant: null, ...M, s: "h E4+B4+D5 E4+B4+A5 | w E4+B4+F#5", b: "h C3 C3 | w C3", changes: "Cmaj9 Cmaj13 | Cmaj7#11", why: "9, ‏13 ו־♯11. כל אחד במקומו." },
-        { kind: "hunt", key: "סול מינור", prompt: "Am7♭5–D7♭9–Gm9.", want: [{ rule: "fits" }], plant: "fits", ...M, sig: -2, s: "h G4+C5+Eb5 F#4+C5+E5 | w F4+Bb4+D5", b: "h A2 D3 | w G2", changes: "Am7b5 D7b9 | Gm7", fix: { s: "h G4+C5+Eb5 F#4+C5+Eb5 | w F4+Bb4+D5", b: "h A2 D3 | w G2" }, why: "♭9 של רה היא מי♭. מי רגיל הוא 9, והוא שייך לדרך אל המז'ור." },
+        { kind: "hunt", key: "רה מז׳ור", prompt: "Em9–A13–Dmaj9.", want: [{ rule: "fits" }], plant: "fits", ...M, sig: 2, s: "h G4+D5+F#5 G4+C#5+F5 | w F#4+C#5+E5", b: "h E3 A2 | w D3", changes: "Em9 A13 | Dmaj9", fix: { s: "h G4+D5+F#5 G4+C#5+F#5 | w F#4+C#5+E5", b: "h E3 A2 | w D3" }, why: "13 של לה היא פה♯. פה רגיל הוא ♭13." },
+        { kind: "hunt", key: "דו מז׳ור", prompt: "אקורד אחד שמחליף גוונים.", want: [{ rule: "fits" }], plant: null, ...M, s: "h E4+B4+D5 E4+B4+A5 | w E4+B4+F#5", b: "h C3 C3 | w C3", changes: "Cmaj9 Cmaj13 | Cmaj7#11", why: "9, ‏13 ו־♯11. כל אחד במקומו." },
+        { kind: "hunt", key: "סול מינור", prompt: "Am7♭5–D7♭9–Gm9.", want: [{ rule: "fits" }], plant: "fits", ...M, sig: -2, s: "h G4+C5+Eb5 F#4+C5+E5 | w F4+Bb4+D5", b: "h A2 D3 | w G2", changes: "Am7b5 D7b9 | Gm7", fix: { s: "h G4+C5+Eb5 F#4+C5+Eb5 | w F4+Bb4+D5", b: "h A2 D3 | w G2" }, why: "♭9 של רה היא מי♭. מי רגיל הוא 9, והוא שייך לדרך אל המז׳ור." },
       ],
     },
     {

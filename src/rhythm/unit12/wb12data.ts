@@ -16,8 +16,8 @@ export const RH12: RhWorkbook = {
       instructions: "ספרו כמה הקשות יש לכל יד עד שהן נפגשות.",
       items: [
         { kind: "which", prompt: "מה מול מה?", play: ["xxxx*3", "x x x"], pulse: false, bar: 3, bpm: 60, options: ["3 מול 2", "4 מול 3", "6 מול 3"], answer: 1, why: "ארבע למעלה, שלוש למטה, ומפגש אחד." },
-        { kind: "which", prompt: "ועכשיו?", play: ["xx xx xx", "x x x"], pulse: false, bar: 3, bpm: 72, options: ["3 מול 2", "4 מול 3", "6 מול 3"], answer: 2, why: "כל הקשה של שמאל פוגשת את ימין. אין התנגשות, רק חלוקה." },
-        { kind: "which", prompt: "ועכשיו?", play: ["xxx*2", "x x"], pulse: false, bar: 2, bpm: 52, options: ["3 מול 2", "4 מול 3", "6 מול 3"], answer: 0, why: "ארבעה רגעים בלבד. המשפט הקצר." },
+        { kind: "which", prompt: "מה מול מה?", play: ["xx xx xx", "x x x"], pulse: false, bar: 3, bpm: 72, options: ["3 מול 2", "4 מול 3", "6 מול 3"], answer: 2, why: "כל הקשה של שמאל פוגשת את ימין. אין התנגשות, רק חלוקה." },
+        { kind: "which", prompt: "מה מול מה?", play: ["xxx*2", "x x"], pulse: false, bar: 2, bpm: 52, options: ["3 מול 2", "4 מול 3", "6 מול 3"], answer: 0, why: "ארבעה רגעים בלבד. המשפט הקצר." },
         { kind: "which", prompt: "ארבע מול שלוש. *עם מי הרגל?*", play: "x.. xx. x.x x..", bar: 4, bpm: 72, options: ["עם השלוש", "עם הארבע"], answer: 1, why: "אפשר לספור ארבע פעמות בין ״אחת״ ל״אחת״." },
       ],
     },

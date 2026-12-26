@@ -13,8 +13,8 @@ export const BB11: TcWorkbook = {
       instructions: "כל דוגמה חוזרת על מרווח אחד.",
       items: [
         { kind: "ear", prompt: "באיזה צעד עולים?", meter: [4, 4], s: "q E4 F#4 G#4 A#4 | C5 D5 h E5", bpm: 104, options: CHAIN, answer: 0, is: [{ rule: "moves", semis: [2] }], why: "טונים שלמים, ממי עד מי." },
-        { kind: "ear", prompt: "ועכשיו?", meter: [4, 4], s: "q B3 E4 A4 D5 | w B3+E4+A4+D5", bpm: 92, options: CHAIN, answer: 2, is: [{ rule: "stack", semis: [5, 5, 5], cols: [4] }], why: "סי, מי, לה, רה." },
-        { kind: "ear", prompt: "והפעם?", meter: [4, 4], s: "q F4 Db5 A5 Db5 | w F4+Db5+A5", bpm: 92, options: CHAIN, answer: 3, is: [{ rule: "stack", semis: [8, 8], cols: [4] }], why: "פה, רה♭, לה. משולש מוגדל פרוש." },
+        { kind: "ear", prompt: "באיזה צעד עולים?", meter: [4, 4], s: "q B3 E4 A4 D5 | w B3+E4+A4+D5", bpm: 92, options: CHAIN, answer: 2, is: [{ rule: "stack", semis: [5, 5, 5], cols: [4] }], why: "סי, מי, לה, רה." },
+        { kind: "ear", prompt: "באיזה צעד עולים?", meter: [4, 4], s: "q F4 Db5 A5 Db5 | w F4+Db5+A5", bpm: 92, options: CHAIN, answer: 3, is: [{ rule: "stack", semis: [8, 8], cols: [4] }], why: "פה, רה♭, לה. משולש מוגדל פרוש." },
       ],
     },
     {
@@ -83,7 +83,7 @@ export const BB11: TcWorkbook = {
           steps: [
             "פתחו בשתי תיבות של מנגינה בסולם ברור.",
             "המשיכו בתיבה אחת או שתיים של צעדים שווים, 2 או 3, שעולים.",
-            "נחתו על אקורד מז'ורי שלא ציפו לו.",
+            "נחתו על אקורד מז׳ורי שלא ציפו לו.",
             "נסו את אותה נחיתה בלי ההמסה. כמה ממנה נשאר?",
           ],
         },

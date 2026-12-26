@@ -22,7 +22,7 @@ export const WB10: WorkbookData = {
         {
           kind: "ear", key: ["סול", "major"], rhythm: "h h | h h", rn: "I ii6 V7 I",
           lines: { s: "B4 A4 A4 G4", a: "G4 E4 F#4 D4", t: "D4 C4 C4 B3", b: "G3 C3 D3 G2" },
-          prompt: "ועכשיו?", options: ["[I IV V7 I]", "[I ii6 V7 I]", "[I ii V7 I]"], answer: 1,
+          prompt: "איזה אקורד בא לפני V?", options: ["[I IV V7 I]", "[I ii6 V7 I]", "[I ii V7 I]"], answer: 1,
           why: "אותו בס כמו IV, אבל למעלה {2}: היא נשארת גם מעל V7, ורק אז יורדת.",
         },
         {

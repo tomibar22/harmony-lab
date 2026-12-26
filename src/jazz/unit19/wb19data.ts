@@ -13,8 +13,8 @@ export const JZ19: TcWorkbook = {
       instructions: "קודם המקור בראש: F6, ‏Dm7, ‏Gm7, ‏C7, ‏F6. ואז הקשיבו לבס.",
       items: [
         { kind: "ear", prompt: "מה עשו כאן?", ...C, sig: -1, s: "h A4 A4 | Bb4 G4 | w A4", t: "h D4 C4 | D4 E4 | w D4", b: "h F3 F#3 | G3 C3 | w F2", options: ["הוסיפו מוקטן מחבר", "החליפו בתחליף טריטון", "הוסיפו ii–V"], answer: 0, is: [{ rule: "fits", loose: true, to: "F6 F#dim7 Gm7 C7 F6" }], why: "הבס מטפס פה, פה♯, סול." },
-        { kind: "ear", prompt: "ומה כאן?", ...C, sig: -1, s: "h A4 F4 | Bb4 Bb4 | w A4", t: "h D4 C4 | F4 E4 | w D4", b: "h F3 D3 | G2 Gb2 | w F2", options: ["הוסיפו מוקטן מחבר", "החליפו בתחליף טריטון", "לא השתנה כלום"], answer: 1, is: [{ rule: "fits", loose: true, to: "F6 Dm7 Gm7 Gb7 F6" }], why: "G♭7 במקום C7. הבס יורד סול, סול♭, פה." },
-        { kind: "ear", prompt: "ארבעה אקורדים מז'וריים. מה המרחק ביניהם?", ...C, s: "w G4+Bb4+D5 | F#4+A#4+D#5 | F#4+B4+D5 | G4+Bb4+D5", b: "w Eb3 | B2 | G2 | Eb3", options: ["טרצות גדולות", "קווינטות", "טונים שלמים"], answer: 0, is: [{ rule: "fits", loose: true, to: "Ebmaj7 Bmaj7 Gmaj7 Ebmaj7" }], why: "מי♭, סי, סול, מי♭. אחרי שלושה צעדים חזרנו." },
+        { kind: "ear", prompt: "מה עשו כאן?", ...C, sig: -1, s: "h A4 F4 | Bb4 Bb4 | w A4", t: "h D4 C4 | F4 E4 | w D4", b: "h F3 D3 | G2 Gb2 | w F2", options: ["הוסיפו מוקטן מחבר", "החליפו בתחליף טריטון", "לא השתנה כלום"], answer: 1, is: [{ rule: "fits", loose: true, to: "F6 Dm7 Gm7 Gb7 F6" }], why: "G♭7 במקום C7. הבס יורד סול, סול♭, פה." },
+        { kind: "ear", prompt: "ארבעה אקורדים מז׳וריים. מה המרחק ביניהם?", ...C, s: "w G4+Bb4+D5 | F#4+A#4+D#5 | F#4+B4+D5 | G4+Bb4+D5", b: "w Eb3 | B2 | G2 | Eb3", options: ["טרצות גדולות", "קווינטות", "טונים שלמים"], answer: 0, is: [{ rule: "fits", loose: true, to: "Ebmaj7 Bmaj7 Gmaj7 Ebmaj7" }], why: "מי♭, סי, סול, מי♭. אחרי שלושה צעדים חזרנו." },
       ],
     },
     {
@@ -22,7 +22,7 @@ export const JZ19: TcWorkbook = {
       title: "איזה כלי זה?",
       instructions: "הקישו על אקורד מסומן ובחרו מאיפה הוא בא.",
       items: [
-        { kind: "label", key: "סי♭ מז'ור", prompt: "המקור, תיבה אחרי תיבה: B♭maj7 | Cm7–F7 | B♭maj7 | F7.", ask: { given: [null, "מוקטן מחבר", null, "תחליף טריטון", null, "דומיננטה משנית", "ii שנוסף", null] }, palette: ["מוקטן מחבר", "תחליף טריטון", "דומיננטה משנית", "ii שנוסף"], ...C, sig: -2, s: "h D4+A4+C5 D4+Ab4+B4 | Eb4+Bb4+D5 Eb4+A4+B4 | D4+A4+C5 F4+B4+D5 | Eb4+Bb4+D5 F4+C5+Eb5", b: "h Bb2 B2 | C3 B2 | Bb2 G2 | C3 F2", changes: "Bbmaj7 Bdim7 | Cm7 B7 | Bbmaj7 G7 | Cm7 F7", why: "B°7 מחבר, B7 מחליף את F7, ‏G7 הוא V של Cm7, ו־Cm7 האחרון הוא ii לפני F7." },
+        { kind: "label", key: "סי♭ מז׳ור", prompt: "המקור, תיבה אחרי תיבה: B♭maj7 | Cm7–F7 | B♭maj7 | F7.", ask: { given: [null, "מוקטן מחבר", null, "תחליף טריטון", null, "דומיננטה משנית", "ii שנוסף", null] }, palette: ["מוקטן מחבר", "תחליף טריטון", "דומיננטה משנית", "ii שנוסף"], ...C, sig: -2, s: "h D4+A4+C5 D4+Ab4+B4 | Eb4+Bb4+D5 Eb4+A4+B4 | D4+A4+C5 F4+B4+D5 | Eb4+Bb4+D5 F4+C5+Eb5", b: "h Bb2 B2 | C3 B2 | Bb2 G2 | C3 F2", changes: "Bbmaj7 Bdim7 | Cm7 B7 | Bbmaj7 G7 | Cm7 F7", why: "B°7 מחבר, B7 מחליף את F7, ‏G7 הוא V של Cm7, ו־Cm7 האחרון הוא ii לפני F7." },
         { kind: "label", key: "באיזה בית אנחנו?", prompt: "שלושה מרכזים. לאיזה מהם שייך כל אקורד?", ask: { given: ["סול♭", "סי♭", "סי♭", "רה", "רה", "סול♭", "סול♭"] }, palette: ["סול♭", "רה", "סי♭"], ...C, s: "h F4+Bb4+Db5 F4+A4+C5 | F4+A4+D5 G4+A4+C#5 | F#4+A4+C#5 F4+Ab4+Cb5 | w F4+Bb4+Db5", b: "h Gb2 F2 | Bb2 A2 | D3 Db3 | w Gb2", changes: "Gbmaj7 F7 | Bbmaj7 A7 | Dmaj7 Db7 | Gbmaj7", why: "כל דומיננטה כבר שייכת לבית שאליו היא הולכת." },
       ],
     },

@@ -41,8 +41,8 @@ export const WB25: WorkbookData = {
         {
           kind: "ear", key: ["פה", "major"], rhythm: "q q h | h h | w", rn: "I vi Ger65 Cad64 V7 I",
           lines: { s: "C5 D5 B4 C5 Bb4 A4", a: "F4 F4 F4 F4 E4 C4", t: "A3 F3 Ab3 A3 G3 F3", b: "F3 D3 Db3 C3 C3 F2" },
-          prompt: "פה מז'ור, ובכל זאת רה♭ בבס. מאיפה הוא הגיע?", options: ["מפה מינור, בהשאלה", "מן הסולם של הדומיננטה"], answer: 0,
-          why: "{♭6} של המיקסטורה. במז'ור צריך לשאול אותה קודם, ורק אז להלביש עליה את הסקסטה.",
+          prompt: "פה מז׳ור, ובכל זאת רה♭ בבס. מאיפה הוא הגיע?", options: ["מפה מינור, בהשאלה", "מן הסולם של הדומיננטה"], answer: 0,
+          why: "{♭6} של המיקסטורה. במז׳ור צריך לשאול אותה קודם, ורק אז להלביש עליה את הסקסטה.",
         },
         {
           kind: "ear", key: ["מי", "minor"], rhythm: "h h | h h", rn: "i v6 It6 V", open: true,
@@ -76,7 +76,7 @@ export const WB25: WorkbookData = {
             t: "A3 A3 F3 G#3 A3 G3 F#3",
             b: "D3 A2 Bb2 Bb2 A2 A2 D3",
           },
-          prompt: "ובמז'ור, אחרי קדנצה נמנעת.", palette: "I ii6 IV vi ♭VI V V7 It6 Ger65 Fr43 Cad64", fixed: [0],
+          prompt: "ובמז׳ור, אחרי קדנצה נמנעת.", palette: "I ii6 IV vi ♭VI V V7 It6 Ger65 Fr43 Cad64", fixed: [0],
           why: "הבס נשאר על סי♭. צליל אחד נוסף, סול♯, הפך את [♭VI] לחץ שמכוון אל לה.",
         },
         {
@@ -93,8 +93,8 @@ export const WB25: WorkbookData = {
         },
         {
           kind: "quiz",
-          prompt: "[Ger65] של דו מז'ור נשמעת בפסנתר בדיוק כמו ספטאקורד דומיננטי. של איזה סולם?",
-          options: ["סול מז'ור", "רה♭ מז'ור", "לה♭ מז'ור"], answer: 1,
+          prompt: "[Ger65] של דו מז׳ור נשמעת בפסנתר בדיוק כמו ספטאקורד דומיננטי. של איזה סולם?",
+          options: ["סול מז׳ור", "רה♭ מז׳ור", "לה♭ מז׳ור"], answer: 1,
           why: "לה♭–דו–מי♭–סול♭ הוא [V7] של רה♭. אותם קלידים, ושתי יציאות: אחת החוצה ואחת פנימה.",
         },
       ],
@@ -127,7 +127,7 @@ export const WB25: WorkbookData = {
         {
           kind: "write", key: ["סי♭", "major"], rhythm: "h h | h h", rn: "I It6 V I", given: "b", harmony: "labels",
           lines: { s: "F4 E4 F4 D4", a: "D4 Bb3 C4 Bb3", t: "Bb3 Bb3 A3 F3", b: "Bb2 Gb2 F2 Bb2" },
-          prompt: "במז'ור. שני הצלילים הזרים, סול♭ ומי, נפגשים על פה.",
+          prompt: "במז׳ור. שני הצלילים הזרים, סול♭ ומי, נפגשים על פה.",
         },
         {
           kind: "write", key: ["פה♯", "minor"], rhythm: "h h | h h", rn: "i Fr43 V i", given: "s", hints: { b: [0] }, harmony: "choose",
@@ -197,7 +197,7 @@ export const WB25: WorkbookData = {
             t: "Bb3 Bb3 Bb3 Eb4 Eb4 Eb4 D4 Bb3",
             b: "Eb3 F3 G3 C3 Cb3 Bb2 Bb2 Eb3",
           },
-          prompt: "במז'ור. הבס עצמו גולש בחצאי טונים: דו, דו♭, סי♭.",
+          prompt: "במז׳ור. הבס עצמו גולש בחצאי טונים: דו, דו♭, סי♭.",
         },
       ],
     },

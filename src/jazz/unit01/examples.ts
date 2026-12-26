@@ -3,7 +3,7 @@ import type { Example } from "../lesson";
 const C = { meter: [4, 4] as [number, number], bpm: 72 };
 
 export const KINDS: Example[] = [
-  { label: "Cmaj7", ...C, s: "w E4+B4", b: "w C3", changes: "Cmaj7", is: [{ rule: "fits" }], note: "*מז'ור עם ספטימה גדולה.* הטרצה מי והספטימה סי. ביניהן קווינטה זכה, ולכן האקורד רגוע. כותבים אותו גם עם משולש קטן: C△." },
+  { label: "Cmaj7", ...C, s: "w E4+B4", b: "w C3", changes: "Cmaj7", is: [{ rule: "fits" }], note: "*מז׳ור עם ספטימה גדולה.* הטרצה מי והספטימה סי. ביניהן קווינטה זכה, ולכן האקורד רגוע. כותבים אותו גם עם משולש קטן: C△." },
   { label: "Cm7", ...C, s: "w Eb4+Bb4", b: "w C3", changes: "Cm7", is: [{ rule: "fits" }], note: "*מינור עם ספטימה קטנה.* שני הצלילים ירדו בחצי טון, ושוב יש ביניהם קווינטה זכה. יש מי שכותב מינוס במקום m." },
   { label: "C7", ...C, s: "w E4+Bb4", b: "w C3", changes: "C7", is: [{ rule: "fits" }, { rule: "sizes", semis: [6], voices: ["s"] }], note: "*דומיננטה.* טרצה גדולה וספטימה קטנה. המרחק ביניהן הוא טריטון, וממנו בא הרצון לזוז." },
   { label: "Cm7♭5", ...C, s: "w Eb4+Gb4+Bb4", b: "w C3", changes: "Cm7b5", is: [{ rule: "fits" }], note: "*חצי מוקטן.* כאן צריך גם את הקווינטה המוקטנת, כי 3 ו־7 זהות לאלה של Cm7. הסימן המקוצר הוא עיגול עם קו: ø." },

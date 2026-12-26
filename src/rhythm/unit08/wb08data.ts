@@ -14,9 +14,9 @@ export const RH08: RhWorkbook = {
       instructions: "הרגל על כל פעמה. הקשיבו ליד.",
       items: [
         { kind: "which", prompt: "אוף־ביט, בקביט, או שניהם?", play: ".... x... .... x...", bpm: 104, options: ["אוף־ביט", "בקביט", "שניהם"], answer: 1, why: "רק 2 ו־4, יחד עם הרגל." },
-        { kind: "which", prompt: "ועכשיו?", play: "..x. x.x. ..x. x.x.", bpm: 100, options: ["אוף־ביט", "בקביט", "שניהם"], answer: 2, why: "כל ה״ו״, ובנוסף 2 ו־4." },
+        { kind: "which", prompt: "אוף־ביט, בקביט, או שניהם?", play: "..x. x.x. ..x. x.x.", bpm: 100, options: ["אוף־ביט", "בקביט", "שניהם"], answer: 2, why: "כל ה״ו״, ובנוסף 2 ו־4." },
         { kind: "which", prompt: "ממה בנוי המסלול הזה?", play: "x.x. .x.x ..x. x...", bpm: 84, options: ["רק בודדים", "רק זוגות", "גם וגם"], answer: 0, why: "אף פעם אין שתי הקשות צמודות." },
-        { kind: "which", prompt: "וזה?", play: ".xx. xx.. xx.x x...", bpm: 76, options: ["רק בודדים", "רק זוגות", "גם וגם"], answer: 1, why: "ארבעה זוגות, במרחקים שונים." },
+        { kind: "which", prompt: "ממה בנוי המסלול הזה?", play: ".xx. xx.. xx.x x...", bpm: 76, options: ["רק בודדים", "רק זוגות", "גם וגם"], answer: 1, why: "ארבעה זוגות, במרחקים שונים." },
       ],
     },
     {

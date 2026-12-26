@@ -9,7 +9,7 @@ const CH = "Gm7 | C7 | Fmaj7";
 
 export const PLACE: Example[] = [
   { label: "על הפעמה", ...SW, sig: -1, s: `h ${GM} ${GM} | ${C7} ${C7} | w ${F}`, b: WALK, changes: CH, is: [{ rule: "strikes", at: [[1, 3], [1, 3], [1]], voices: TOP }], note: "כל אקורד על 1 ועל 3. נכון, ברור, וקצת כבד. הבס כבר מסמן את הפעמות, ולא צריך לסמן אותן שוב." },
-  { label: "צ'רלסטון", ...SW, sig: -1, s: `q. ${GM} e ${GM} h - | q. ${C7} e ${C7} h - | q. ${F} e ${F} h -`, b: WALK, changes: CH, is: [{ rule: "strikes", at: [[1, 2.5]], voices: TOP }], note: "אקורד על 1, ועוד אחד אחרי 2. חצי מהתיבה ריקה, ובכל זאת זה רוקד." },
+  { label: "צ׳רלסטון", ...SW, sig: -1, s: `q. ${GM} e ${GM} h - | q. ${C7} e ${C7} h - | q. ${F} e ${F} h -`, b: WALK, changes: CH, is: [{ rule: "strikes", at: [[1, 2.5]], voices: TOP }], note: "אקורד על 1, ועוד אחד אחרי 2. חצי מהתיבה ריקה, ובכל זאת זה רוקד." },
   { label: "הקדמה", ...SW, sig: -1, s: `q ${GM} q - q - e - ${C7}~ | q ${C7} q - q - e - ${F}~ | h ${F} -`, b: WALK, changes: CH, is: [{ rule: "strikes", at: [[1, 4.5], [4.5], []], voices: TOP }, { rule: "fits", loose: true, voices: TOP }], note: "כל אקורד מגיע חצי פעמה לפני התיבה שלו. האוזן מקבלת את ההרמוניה החדשה לפני הבס, וזה מושך קדימה." },
 ];
 

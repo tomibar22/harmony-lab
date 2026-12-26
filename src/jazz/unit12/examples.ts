@@ -25,10 +25,10 @@ export const EVEN: Example[] = [
 ];
 
 export const MAJOR: Example[] = [
-  { label: "על דו מז'ור", ...SW, s: "e C5 B4 A4 G#4 G4 F4 E4 D4 | w C4", b: "w C3+E3+A3 | C3+E3+A3", changes: "C6 | .", mark: BEATS, markIn: "s", is: [{ rule: "lands", tones: "1 3 5 6", voices: TOP }], note: "באקורד הבית אין ספטימה קטנה, ולכן חצי הטון עובר למקום אחר: בין 6 ל־5. זכרו את סול♯ הזה, הוא יחזור ביחידה הבאה." },
+  { label: "על דו מז׳ור", ...SW, s: "e C5 B4 A4 G#4 G4 F4 E4 D4 | w C4", b: "w C3+E3+A3 | C3+E3+A3", changes: "C6 | .", mark: BEATS, markIn: "s", is: [{ rule: "lands", tones: "1 3 5 6", voices: TOP }], note: "באקורד הבית אין ספטימה קטנה, ולכן חצי הטון עובר למקום אחר: בין 6 ל־5. זכרו את סול♯ הזה, הוא יחזור ביחידה הבאה." },
 ];
 
 export const ENTRY: Example[] = [
-  { label: "ארפג' וירידה", ...SW, s: "e D4 F4 A4 C5 B4 A4 G4 F#4 | F4 E4 D4 C4 B3 D4 F4 A4 | w G4", b: "w D3+F3+C4 | G2+F3+B3 | C3+E3+A3", changes: "Dm7 | G7 | C6", is: [{ rule: "lands", tones: "1 3 5 7", voices: TOP, cols: [8, 10, 12, 14, 16] }], note: "עולים בארפג' של Dm7 ויורדים בסולם של G7. חצי הטון מכניס את פה בדיוק לתחילת התיבה השנייה." },
-  { label: "טריולה בהתחלה", ...SW, s: "3e G4 B4 D5 e F5 E5 D5 C5 B4 A4 | G4 F#4 F4 E4 D4 C4 B3 A3 | w G3", b: "w G2+F3+B3 | G2+F3+B3 | C3+E3", changes: "G7 | . | C6", is: [{ rule: "lands", tones: "1 3 5 7", voices: TOP }], note: "הארפג' נכנס כולו לפעמה אחת. מכאן ואילך שתי תיבות של ירידה, וכל הפעמות נקיות." },
+  { label: "ארפג׳ וירידה", ...SW, s: "e D4 F4 A4 C5 B4 A4 G4 F#4 | F4 E4 D4 C4 B3 D4 F4 A4 | w G4", b: "w D3+F3+C4 | G2+F3+B3 | C3+E3+A3", changes: "Dm7 | G7 | C6", is: [{ rule: "lands", tones: "1 3 5 7", voices: TOP, cols: [8, 10, 12, 14, 16] }], note: "עולים בארפג׳ של Dm7 ויורדים בסולם של G7. חצי הטון מכניס את פה בדיוק לתחילת התיבה השנייה." },
+  { label: "טריולה בהתחלה", ...SW, s: "3e G4 B4 D5 e F5 E5 D5 C5 B4 A4 | G4 F#4 F4 E4 D4 C4 B3 A3 | w G3", b: "w G2+F3+B3 | G2+F3+B3 | C3+E3", changes: "G7 | . | C6", is: [{ rule: "lands", tones: "1 3 5 7", voices: TOP }], note: "הארפג׳ נכנס כולו לפעמה אחת. מכאן ואילך שתי תיבות של ירידה, וכל הפעמות נקיות." },
 ];

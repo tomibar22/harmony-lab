@@ -10,8 +10,8 @@ export const CP14: CpWorkbook = {
       id: "ear", title: "מה קורה באמצע?", instructions: "שלושה אקורדים. הראשון והאחרון שייכים לאותה הרמוניה.",
       items: [
         {kind: "ear", prompt: "שלושה אקורדים, והראשון והאחרון הם אותו אקורד. הקשיבו לבס: מה עושה האקורד באמצע?", options: ["אקורד עובר", "אקורד שכן", "אקורד מקשט בקפיצה"], answer: 1, why: "הבס יורד חצי טון וחוזר.", key: ["פה", "major"], starts: false, ends: false, light: true, voices: ["1 C5 C5 C5", "1 A4 G4 A4", "cf F3 E3 F3"]},
-        {kind: "ear", prompt: "וכאן?", options: ["אקורד עובר", "אקורד שכן", "אקורד מקשט בקפיצה"], answer: 0, why: "הבס הולך בצעדים מסול לסי, והסופרן עושה את הדרך ההפוכה.", key: ["סול", "major"], starts: false, ends: false, light: true, voices: ["1 B4 A4 G4", "1 D4 C4 D4", "cf G3 A3 B3"]},
-        {kind: "ear", prompt: "וכאן?", options: ["אקורד עובר", "אקורד שכן", "אקורד מקשט בקפיצה"], answer: 2, why: "הבס קופץ קווינטה למטה וחוזר, והקולות העליונים זזים רק צעד.", key: ["רה", "major"], starts: false, ends: false, light: true, voices: ["1 F#5 G5 F#5", "1 A4 B4 A4", "cf D4 G3 D4"]},
+        {kind: "ear", prompt: "שלושה אקורדים, והראשון והאחרון הם אותו אקורד. הקשיבו לבס: מה עושה האקורד באמצע?", options: ["אקורד עובר", "אקורד שכן", "אקורד מקשט בקפיצה"], answer: 0, why: "הבס הולך בצעדים מסול לסי, והסופרן עושה את הדרך ההפוכה.", key: ["סול", "major"], starts: false, ends: false, light: true, voices: ["1 B4 A4 G4", "1 D4 C4 D4", "cf G3 A3 B3"]},
+        {kind: "ear", prompt: "שלושה אקורדים, והראשון והאחרון הם אותו אקורד. הקשיבו לבס: מה עושה האקורד באמצע?", options: ["אקורד עובר", "אקורד שכן", "אקורד מקשט בקפיצה"], answer: 2, why: "הבס קופץ קווינטה למטה וחוזר, והקולות העליונים זזים רק צעד.", key: ["רה", "major"], starts: false, ends: false, light: true, voices: ["1 F#5 G5 F#5", "1 A4 B4 A4", "cf D4 G3 D4"]},
         {kind: "ear", prompt: "ובמינור?", options: ["אקורד עובר", "אקורד שכן", "אקורד מקשט בקפיצה"], answer: 0, why: "הבס יורד מדו אל לה דרך סי, והסופרן עולה מולו מלה לדו.", key: ["לה", "minor"], starts: false, ends: false, light: true, voices: ["1 A4 B4 C5", "1 E4 D4 E4", "cf C4 B3 A3"]},
       ],
     },

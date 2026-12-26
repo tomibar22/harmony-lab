@@ -23,5 +23,5 @@ export const MOVING: Example[] = [
 ];
 
 export const DVORAK: Example[] = [
-  { label: "פתיחת הלארגו", credit: "דבוז'אק, סימפוניה מס׳ 9, פרק שני: סדר האקורדים. סידור הקולות שלנו", meter: [4, 4], s: "h G#4+B4+E5 F4+Bb4+D5 | G#4+B4+E5 F4+Ab4+Db5 | E4+A4+C#5 F#4+A4+C#5 | w F4+Ab4+Db5", b: "h E3 Bb2 | E3 Db3 | A2 F#2 | w Db3", excerpt: true, bpm: 52, is: [{ rule: "chords", are: ["Mm"] }, { rule: "rootline", notes: "E Bb E Db A F# Db" }], note: "מי, סי♭, מי, רה♭, ואז לה (בתווים: סי כפול במול), פה♯ מינור ורה♭. שבעה אקורדים, בלי דומיננטה אחת." },
+  { label: "פתיחת הלארגו", credit: "דבוז׳אק, סימפוניה מס׳ 9, פרק שני: סדר האקורדים. סידור הקולות שלנו", meter: [4, 4], s: "h G#4+B4+E5 F4+Bb4+D5 | G#4+B4+E5 F4+Ab4+Db5 | E4+A4+C#5 F#4+A4+C#5 | w F4+Ab4+Db5", b: "h E3 Bb2 | E3 Db3 | A2 F#2 | w Db3", excerpt: true, bpm: 52, is: [{ rule: "chords", are: ["Mm"] }, { rule: "rootline", notes: "E Bb E Db A F# Db" }], note: "מי, סי♭, מי, רה♭, ואז לה (בתווים: סי כפול במול), פה♯ מינור ורה♭. שבעה אקורדים, בלי דומיננטה אחת." },
 ];

@@ -10,7 +10,7 @@ export const GATES: Example[] = [
 
 export const FEWER: Example[] = [
   { label: "אשכול מתדלל", meter: [4, 4], s: "h C4+D4+E4+F4+G4 C4+D4+E4+G4 | w C4+E4+G4", b: "h C3 C3 | w C3", bpm: 60, is: [{ rule: "kinds", are: ["seconds", "add2", M] }, { rule: "curve", shape: "down" }], note: "פה יוצא, ואז רה. מה שנשאר היה שם כל הזמן." },
-  { label: "משולש מתאדה", meter: [4, 4], s: "h F#4+A#4+C#5 A#4+C#5 | C#5 -", b: "h C3+E3+G3 C3+E3+G3 | C3+E3+G3 C3+E3+G3", bpm: 60, is: [{ rule: "kinds", are: ["poly"], cols: [0] }, { rule: "close", notes: "C E G", bass: "C" }], note: "פוליאקורד של דו ופה♯. המשולש העליון נעלם צליל אחרי צליל, ודו מז'ור נשאר לבד." },
+  { label: "משולש מתאדה", meter: [4, 4], s: "h F#4+A#4+C#5 A#4+C#5 | C#5 -", b: "h C3+E3+G3 C3+E3+G3 | C3+E3+G3 C3+E3+G3", bpm: 60, is: [{ rule: "kinds", are: ["poly"], cols: [0] }, { rule: "close", notes: "C E G", bass: "C" }], note: "פוליאקורד של דו ופה♯. המשולש העליון נעלם צליל אחרי צליל, ודו מז׳ור נשאר לבד." },
   { label: "לדלל מנגינה", meter: [4, 4], s: "e D5 F5 A5 G5 E5 C5 D5 F5 | q D5 G5 h C5 | w G4+C5", b: "w D3+A3 | w - | w A2+D3", bpm: 84, is: [{ rule: "kinds", are: [P4], cols: [11] }], note: "בתיבה הראשונה שומעים רה מינור. בשנייה נשארו רק רה, סול ודו, והם בדיוק האקורד הבא." },
 ];
 

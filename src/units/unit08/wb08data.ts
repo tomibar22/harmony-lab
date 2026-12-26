@@ -22,7 +22,7 @@ export const WB08: WorkbookData = {
         {
           kind: "ear", key: ["סול", "major"], rhythm: "h h | w", rn: "I vii°6 I6",
           lines: { s: "B4 A4 G4", a: "D4 C4 D4", t: "G3 F#3 G3", b: "G2 A2 B2" },
-          prompt: "ועכשיו?", options: ["[I V6 I]", "[I V I]", "[I vii°6 I6]"], answer: 2,
+          prompt: "מה שמעתם?", options: ["[I V6 I]", "[I V I]", "[I vii°6 I6]"], answer: 2,
           why: "הבס מטפס סול–לה–סי, והסופרן יורד מולו סי–לה–סול. האקורד האמצעי הוא גשר.",
         },
         {

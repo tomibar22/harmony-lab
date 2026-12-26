@@ -11,7 +11,7 @@ export const BB09: TcWorkbook = {
       instructions: "הקשיבו אם יש במנגינה חצי טון.",
       items: [
         { kind: "ear", prompt: "פנטטוני או לא?", meter: [4, 4], s: "q D5 F5 G5 A5 | C6 A5 G5 F5 | h D5 D5", bpm: 116, options: ["פנטטוני", "לא פנטטוני"], answer: 0, is: [{ rule: "scale", tonic: "D", scale: "minorPentatonic" }], why: "רה, פה, סול, לה, דו. אין אף חצי טון." },
-        { kind: "ear", prompt: "ועכשיו?", meter: [4, 4], s: "q D5 F5 G5 A5 | Bb5 A5 G5 E5 | h D5 D5", bpm: 116, options: ["פנטטוני", "לא פנטטוני"], answer: 1, why: "לה וסי♭ הם חצי טון, וגם מי מצטרף. זה כבר סולם של שבעה." },
+        { kind: "ear", prompt: "פנטטוני או לא?", meter: [4, 4], s: "q D5 F5 G5 A5 | Bb5 A5 G5 E5 | h D5 D5", bpm: 116, options: ["פנטטוני", "לא פנטטוני"], answer: 1, why: "לה וסי♭ הם חצי טון, וגם מי מצטרף. זה כבר סולם של שבעה." },
         { kind: "ear", prompt: "שני משפטים. לאן זז השני?", meter: [2, 4], s: "e E5 D5 B4 D5 | q E5 B4 | e A4 G4 E4 G4 | q A4 E4", bpm: 92, options: ["קווינטה למטה", "אוקטבה למטה", "נשאר במקום"], answer: 0, is: [{ rule: "scale", tonic: "E", scale: "minorPentatonic" }], why: "מי הפך ללה. אותה מנגינה, חמש דרגות נמוך יותר." },
       ],
     },
@@ -65,7 +65,7 @@ export const BB09: TcWorkbook = {
       title: "לחבר",
       instructions: "נגנו וענו.",
       items: [
-        { kind: "quiz", key: "איזה ליווי", prompt: "אותה מנגינה, שני ליוויים. באיזה מהם כל הצלילים לקוחים מהסולם של המנגינה?", scores: [{ meter: [4, 4], s: "q E5 D5 B4 A4 | h G4 E4", b: "w E3+B3+D4 | E3+B3+D4", bpm: 92 }, { meter: [4, 4], s: "q E5 D5 B4 A4 | h G4 E4", b: "w E3+G#3+B3 | E3+G#3+B3", bpm: 92 }], options: ["הראשון", "השני"], answer: 0, is: [{ rule: "scale", tonic: "E", scale: "minorPentatonic" }], why: "בשני יש סול♯, והוא מתנגש עם סול. גם זה יפה, וזה מז'ור־מינור." },
+        { kind: "quiz", key: "איזה ליווי", prompt: "אותה מנגינה, שני ליוויים. באיזה מהם כל הצלילים לקוחים מהסולם של המנגינה?", scores: [{ meter: [4, 4], s: "q E5 D5 B4 A4 | h G4 E4", b: "w E3+B3+D4 | E3+B3+D4", bpm: 92 }, { meter: [4, 4], s: "q E5 D5 B4 A4 | h G4 E4", b: "w E3+G#3+B3 | E3+G#3+B3", bpm: 92 }], options: ["הראשון", "השני"], answer: 0, is: [{ rule: "scale", tonic: "E", scale: "minorPentatonic" }], why: "בשני יש סול♯, והוא מתנגש עם סול. גם זה יפה, וזה מז׳ור־מינור." },
         { kind: "quiz", key: "חסרים", prompt: "פנטטוני על לה ופנטטוני על רה♯ נותנים יחד עשרה צלילים. אילו שניים חסרים?", options: ["סי ופה", "דו וסול", "רה♯ ולה"], answer: 0, why: "סי ופה הם טריטון, ולכן גם הם קטבים." },
       ],
     },

@@ -24,7 +24,7 @@ export const JZ_UNITS: JzUnitMeta[] = [
   {
     id: "01", num: 1, part: 1, ready: true,
     title: "ii–V–I בשלושה צלילים",
-    blurb: "המהלך של הג'אז בשלד הקטן ביותר: שורש, טרצה וספטימה.",
+    blurb: "המהלך של הג׳אז בשלד הקטן ביותר: שורש, טרצה וספטימה.",
     component: lazy(() => import("./unit01/Unit01").then((m) => ({ default: m.Unit01 }))),
     workbook: lazy(() => import("./unit01/Workbook01").then((m) => ({ default: m.Workbook01 }))),
   },
@@ -121,7 +121,7 @@ export const JZ_UNITS: JzUnitMeta[] = [
   },
   {
     id: "15", num: 15, part: 3, ready: true,
-    title: "בלוק קורדס",
+    title: "אקורדי בלוק",
     blurb: "מנגינה שכל צליל שלה גורר אחריו אקורד שלם.",
     component: lazy(() => import("./unit15/Unit15").then((m) => ({ default: m.Unit15 }))),
     workbook: lazy(() => import("./unit15/Workbook15").then((m) => ({ default: m.Workbook15 }))),
@@ -142,8 +142,8 @@ export const JZ_UNITS: JzUnitMeta[] = [
   },
   {
     id: "18", num: 18, part: 4, ready: true,
-    title: "בלוז ו\"ריתם\"",
-    blurb: "שתי צורות שכל נגן ג'אז מכיר בעל פה.",
+    title: "בלוז ו״ריתם״",
+    blurb: "שתי צורות שכל נגן ג׳אז מכיר בעל פה.",
     component: lazy(() => import("./unit18/Unit18").then((m) => ({ default: m.Unit18 }))),
     workbook: lazy(() => import("./unit18/Workbook18").then((m) => ({ default: m.Workbook18 }))),
   },

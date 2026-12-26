@@ -86,7 +86,7 @@ export function layOut(s: Score): Page {
   return { voices, clefs: clefsOf(piece.parts, look), bars, onsets, cols, owner: lines.map((l) => l.owner), first: lines.map((l) => l.first), piece };
 }
 
-export const ROLE_SHORT: Record<Role, string> = { free: "", passing: "עובר", neighbour: "שכן", double: "שכן", cambiata: "קמביאטה", suspension: "השהיה", seventh: "ספטימה", appoggiatura: "אפוג'", chromatic: "כרומטי", sharp: "" };
+export const ROLE_SHORT: Record<Role, string> = { free: "", passing: "עובר", neighbour: "שכן", double: "שכן", cambiata: "קמביאטה", suspension: "השהיה", seventh: "ספטימה", appoggiatura: "אפוג׳", chromatic: "כרומטי", sharp: "" };
 
 /** Where the clash of a note is heard: a suspension clashes after it began. */
 function clashCol(s: Score, page: Page, v: number, i: number, role: Role): number {

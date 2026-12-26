@@ -21,6 +21,6 @@ export const TWO: Example[] = [
 
 export const HARMONY: Example[] = [
   { label: "בקוורטות", meter: [4, 4], s: "q A4+D5 C5+F5 D5+G5 C5+F5 | A4+D5 G4+C5 h A4+D5", bpm: 92, is: [{ rule: "apart", semis: 5 }], note: "הקול השני בקוורטה. הליווי באותה שפה של המנגינה." },
-  { label: "מז'ור־מינור", meter: [4, 4], s: "q C5 E5 D5 C5 | A4 G4 h A4", a: "w C#4+E4+A4 | C#4+E4+A4", b: "w A2+E3 | A2+E3", bpm: 92, is: [{ rule: "kinds", are: ["majmin"], cols: [0] }], note: "המנגינה עם דו, והליווי עם דו♯. האקורד מיחידה 8 נולד מעצמו." },
+  { label: "מז׳ור־מינור", meter: [4, 4], s: "q C5 E5 D5 C5 | A4 G4 h A4", a: "w C#4+E4+A4 | C#4+E4+A4", b: "w A2+E3 | A2+E3", bpm: 92, is: [{ rule: "kinds", are: ["majmin"], cols: [0] }], note: "המנגינה עם דו, והליווי עם דו♯. האקורד מיחידה 8 נולד מעצמו." },
   { label: "עוגב", meter: [4, 4], s: "q A4 C5 D5 E5 | D5 C5 h A4", b: "w A2+E3+G3+D4 | A2+E3+G3+D4", bpm: 92, is: [{ rule: "scale", tonic: "A", scale: "minorPentatonic" }], note: "כל המנגינה נחה על אקורד אחד מצלילי הסולם. הוא לא זז, והיא חופשית." },
 ];

@@ -12,7 +12,7 @@ export const MOST_OPEN: Example[] = [
 export const SEVENTHS: Example[] = [
   { label: "עם טרצה גדולה", ...W, s: "q D4 F#4 A4 C#5 | w D4+F#4+A4+C#5", is: [{ rule: "kinds", are: ["M7"], cols: [4] }], note: "4, 3, 4. שתי קווינטות זכות משתלבות זו בזו: רה–לה ופה♯–דו♯." },
   { label: "עם טרצה קטנה", ...W, s: "q D4 F4 A4 C#5 | w D4+F4+A4+C#5", is: [{ rule: "kinds", are: ["mM7"], cols: [4] }], note: "3, 4, 4. מינורי מלמטה ומוגדל מלמעלה. יותר מתוח, ועדיין רחב." },
-  { label: "כמוטיב", meter: [3, 4], s: "e D4 F#4 A4 C#5 q A4 | e F#4 D4 q A4 F#4 | h. C#5", b: "h. D3+A3 | D3+A3 | D3+A3", bpm: 96, is: [{ rule: "has", notes: "D F# A C#", only: true }], note: "מנגינה שכולה האקורד הזה. ברטוק הצעיר חזר אליו בכמה יצירות, ובראשן הקונצ'רטו הראשון לכינור. הספטימה הגדולה נשארת תלויה בסוף." },
+  { label: "כמוטיב", meter: [3, 4], s: "e D4 F#4 A4 C#5 q A4 | e F#4 D4 q A4 F#4 | h. C#5", b: "h. D3+A3 | D3+A3 | D3+A3", bpm: 96, is: [{ rule: "has", notes: "D F# A C#", only: true }], note: "מנגינה שכולה האקורד הזה. ברטוק הצעיר חזר אליו בכמה יצירות, ובראשן הקונצ׳רטו הראשון לכינור. הספטימה הגדולה נשארת תלויה בסוף." },
 ];
 
 export const FIFTHS: Example[] = [

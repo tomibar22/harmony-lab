@@ -114,7 +114,7 @@ export const DRESS: Story[] = [
 export const DISSONANCE: Example[] = [
   { label: "עובר", key: C, ...light, voices: ["2 G5 F5 | E5w", "2 C5 B4 | C5w", "2 C4 G3 | C4w"], mark: [[0, 1]], allow: ["dissonance"], note: "פה הוא ספטימה מעל סול. הוא מגיע בצעד מסול ויורד בצעד למי. צליל עובר רגיל." },
   { label: "קפיצה פנימה", key: C, ...light, voices: ["2 C5 F5 | E5w", "2 G4 B4 | C5w", "2 C4 G3 | C4w"], mark: [[0, 1]], allow: ["dissonance", "leap"], note: "בבארוק אותה ספטימה כבר נכנסת בקפיצה. את ההכנה מבינים לבד. הפתרון עדיין חובה." },
-  { label: "אפוג'טורה", key: C, ...light, voices: ["x C5q E5q A5q. G5e | G5w", "x G4h G4h | G4w", "x E4h C4h | E4w"], mark: [[0, 2]], note: "לה נוחת על הפעמה בלי הכנה, חזק יותר מהצליל שהוא נפתר אליו." },
+  { label: "אפוג׳טורה", key: C, ...light, voices: ["x C5q E5q A5q. G5e | G5w", "x G4h G4h | G4w", "x E4h C4h | E4w"], mark: [[0, 2]], note: "לה נוחת על הפעמה בלי הכנה, חזק יותר מהצליל שהוא נפתר אליו." },
   { label: "נשאר", key: ["רה", "major"], ...light, voices: ["x F#5w | E5w | F#5w", "x D5w | C#5w | D5w", "x G4w | A4w | G4w"], mark: [[0, 0], [0, 2]], note: "ספטימה פותחת וספטימה סוגרת. אף אחד לא מחכה לפתרון." },
 ];
 

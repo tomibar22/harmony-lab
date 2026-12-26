@@ -22,8 +22,8 @@ const GOALS: Record<Mode, Goal[]> = {
     { goal: "vi", name: "אל הסובמדיאנטה", semis: 9, mode: "minor" },
     { goal: "iii", name: "אל המדיאנטה", semis: 4, mode: "minor" },
     { goal: "ii", name: "אל הסופרטוניקה", semis: 2, mode: "minor" },
-    { goal: "II", name: "טון למעלה, במז'ור", semis: 2, mode: "major", far: true },
-    { goal: "♭VII", name: "טון למטה, במז'ור", semis: 10, mode: "major", far: true },
+    { goal: "II", name: "טון למעלה, במז׳ור", semis: 2, mode: "major", far: true },
+    { goal: "♭VII", name: "טון למטה, במז׳ור", semis: 10, mode: "major", far: true },
     { goal: "vii", name: "חצי טון למטה, במינור", semis: 11, mode: "minor", far: true },
   ],
   minor: [
@@ -103,7 +103,7 @@ export function search(query: string, at: At): Group[] {
   const said = q.replace(/[׳’]/g, "'");
   const words = said.split(" ");
   // the full name of a key asks for the ways that lead to it
-  const toKey = /^(?:דו|רה|מי|פה|סול|לה|סי)[♭♯]? (?:מז'ור|מינור)$/.test(said);
+  const toKey = /^(?:דו|רה|מי|פה|סול|לה|סי)[♭♯]? (?:מז׳ור|מינור)$/.test(said);
   const seen = new Set<string>();
   return [at.mode, other(at.mode)].flatMap((mode) => {
     const home = inMode(at, mode);
@@ -118,7 +118,7 @@ export function search(query: string, at: At): Group[] {
           if (fits) seen.add(e.id);
           return fits;
         });
-        return entries.length ? [{ ...g, id: `${mode}-${g.id}`, name: g.goal ? `${mode === "major" ? "ממז'ור" : "ממינור"}: ${g.name}` : g.name, entries }] : [];
+        return entries.length ? [{ ...g, id: `${mode}-${g.id}`, name: g.goal ? `${mode === "major" ? "ממז׳ור" : "ממינור"}: ${g.name}` : g.name, entries }] : [];
       })
     );
   });

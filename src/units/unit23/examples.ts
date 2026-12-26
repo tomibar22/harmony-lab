@@ -9,7 +9,7 @@ export const VII_MAJOR: LessonExample = {
   b: "h C3 F3 | B2 C3",
   rn: "I IV viiø7 I",
   bpm: 80,
-  label: "viiø7 נפתר אל I בדו מז'ור",
+  label: "viiø7 נפתר אל I בדו מז׳ור",
 };
 
 export const VII_MINOR: LessonExample = {
@@ -36,5 +36,5 @@ export const OP28_7: LessonExample = {
   excerpt: true,
   tight: true,
   bpm: 72,
-  label: "שופן, פרלוד בלה מז'ור, תיבות 13 עד 16",
+  label: "שופן, פרלוד בלה מז׳ור, תיבות 13 עד 16",
 };

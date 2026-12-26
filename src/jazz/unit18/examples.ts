@@ -18,6 +18,6 @@ export const BLUE: Example[] = [
 
 const BRIDGE = { sig: -2, ...SW };
 export const BRIDGES: Example[] = [
-  { label: "חצי ראשון", ...BRIDGE, s: "e - A4 C5 E5 D5 C5 B4 A4 | h F#4 - | e - D5 F5 A5 G5 F5 E5 D5 | h B4 -", b: "w D3+F#3 | D3+C4 | G2+F3 | G2+F3", changes: "D7 | . | G7 | .", is: [{ rule: "inside", voices: TOP }, { rule: "lands", tones: "3", beats: [1], voices: TOP, cols: [8, 17] }, SHELL], note: "רעיון אחד: עולים בארפג', יורדים בסולם, ונוחתים על הטרצה. ואז אותו רעיון על האקורד הבא." },
+  { label: "חצי ראשון", ...BRIDGE, s: "e - A4 C5 E5 D5 C5 B4 A4 | h F#4 - | e - D5 F5 A5 G5 F5 E5 D5 | h B4 -", b: "w D3+F#3 | D3+C4 | G2+F3 | G2+F3", changes: "D7 | . | G7 | .", is: [{ rule: "inside", voices: TOP }, { rule: "lands", tones: "3", beats: [1], voices: TOP, cols: [8, 17] }, SHELL], note: "רעיון אחד: עולים בארפג׳, יורדים בסולם, ונוחתים על הטרצה. ואז אותו רעיון על האקורד הבא." },
   { label: "חצי שני", ...BRIDGE, s: "e - G4 Bb4 D5 C5 Bb4 A4 G4 | h E4 - | e - C5 Eb5 G5 F5 Eb5 D5 C5 | h A4 -", b: "w C3+E3 | C3+Bb3 | F2+Eb3 | F2+Eb3", changes: "C7 | . | F7 | .", is: [{ rule: "inside", voices: TOP }, SHELL], note: "ועוד פעמיים. מי שיש לו רעיון אחד טוב, יש לו גשר שלם." },
 ];

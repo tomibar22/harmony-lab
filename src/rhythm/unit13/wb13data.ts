@@ -14,9 +14,9 @@ export const RH13: RhWorkbook = {
       instructions: "הקשיבו אם הידיים נפגשות. אף פעם? מדי פעם? תמיד?",
       items: [
         { kind: "which", prompt: "קיבוץ, הזזה או הסכמה?", play: ["...x ...x ...x ...x", feet], pulse: false, bpm: 80, options: KINDS, answer: 1, why: "אותו מרחק, וימין תמיד רגע לפני שמאל. הן לא נפגשות." },
-        { kind: "which", prompt: "ועכשיו?", play: ["x..x ..x. .x..", "x... x... x..."], pulse: false, bar: 3, bpm: 72, options: KINDS, answer: 0, why: "ארבע מול שלוש. מפגש אחד בסיבוב." },
-        { kind: "which", prompt: "ועכשיו?", play: ["x.x. x.x. x.x. x.x.", feet], pulse: false, bpm: 80, options: KINDS, answer: 2, why: "ימין מהירה פי שניים, וכל הקשה של שמאל פוגשת אותה." },
-        { kind: "which", prompt: "ואחרון?", play: ["..x. ..x. ..x. ..x.", feet], pulse: false, bpm: 92, options: KINDS, answer: 1, why: "אוף־ביט. הזזה של חצי פעמה." },
+        { kind: "which", prompt: "קיבוץ, הזזה או הסכמה?", play: ["x..x ..x. .x..", "x... x... x..."], pulse: false, bar: 3, bpm: 72, options: KINDS, answer: 0, why: "ארבע מול שלוש. מפגש אחד בסיבוב." },
+        { kind: "which", prompt: "קיבוץ, הזזה או הסכמה?", play: ["x.x. x.x. x.x. x.x.", feet], pulse: false, bpm: 80, options: KINDS, answer: 2, why: "ימין מהירה פי שניים, וכל הקשה של שמאל פוגשת אותה." },
+        { kind: "which", prompt: "קיבוץ, הזזה או הסכמה?", play: ["..x. ..x. ..x. ..x.", feet], pulse: false, bpm: 92, options: KINDS, answer: 1, why: "אוף־ביט. הזזה של חצי פעמה." },
       ],
     },
     {
@@ -25,8 +25,8 @@ export const RH13: RhWorkbook = {
       instructions: "הסימון הקצר. G לקיבוץ, D להזזה. סופרים בשש־עשריות.",
       items: [
         { kind: "ask", prompt: "מה הסימון?", beat: { play: [".x.. .x.. .x.. .x..", feet], pulse: false, bpm: 72 }, options: ["⁦D4+1⁩", "⁦D4+3⁩", "⁦G4/1⁩"], answer: 0, why: "שתי שכבות של ארבע, וימין מאחרת באחת." },
-        { kind: "ask", prompt: "ומה כאן? סופרים ב*שמיניות*.", beat: { play: ["x.x .x.", "x.. x.."], pulse: false, bar: 2, unit: "q.", bpm: 80 }, options: ["⁦G3/2⁩", "⁦D3+2⁩", "⁦G6/2⁩"], answer: 0, why: "אחת כל שלוש, אחת כל שתיים." },
-        { kind: "ask", prompt: "ומה כאן?", beat: { play: ["x... .x.. ..x. ...x", feet], pulse: false, bpm: 72 }, options: ["⁦G5/4⁩", "⁦D5+4⁩", "⁦G4/3⁩"], answer: 0, why: "ימין כל חמש. בתיבה אחת הן עוד לא הספיקו להיפגש שוב: זה ייקח חמש פעמות." },
+        { kind: "ask", prompt: "מה הסימון? הפעם סופרים ב*שמיניות*.", beat: { play: ["x.x .x.", "x.. x.."], pulse: false, bar: 2, unit: "q.", bpm: 80 }, options: ["⁦G3/2⁩", "⁦D3+2⁩", "⁦G6/2⁩"], answer: 0, why: "אחת כל שלוש, אחת כל שתיים." },
+        { kind: "ask", prompt: "מה הסימון?", beat: { play: ["x... .x.. ..x. ...x", feet], pulse: false, bpm: 72 }, options: ["⁦G5/4⁩", "⁦D5+4⁩", "⁦G4/3⁩"], answer: 0, why: "ימין כל חמש. בתיבה אחת הן עוד לא הספיקו להיפגש שוב: זה ייקח חמש פעמות." },
       ],
     },
     {

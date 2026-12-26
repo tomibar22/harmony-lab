@@ -37,14 +37,14 @@ describe("the map", () => {
     expect([minor.get("I").x, minor.get("I").y]).toEqual([-1, 0]);
   });
   it("knows the neighbours of C major and of A minor", () => {
-    expect(names(at(0, "major").all.filter((r) => r.ring === 1))).toEqual(["לה מינור", "מי מינור", "סול מז'ור", "פה מז'ור", "רה מינור"].sort());
-    expect(names(at(0, "minor").all.filter((r) => r.ring === 1))).toEqual(["דו מז'ור", "מי מינור", "סול מז'ור", "פה מז'ור", "רה מינור"].sort());
+    expect(names(at(0, "major").all.filter((r) => r.ring === 1))).toEqual(["לה מינור", "מי מינור", "סול מז׳ור", "פה מז׳ור", "רה מינור"].sort());
+    expect(names(at(0, "minor").all.filter((r) => r.ring === 1))).toEqual(["דו מז׳ור", "מי מינור", "סול מז׳ור", "פה מז׳ור", "רה מינור"].sort());
   });
   it("spells a region by its degree", () => {
     const { get } = at(-3, "major");
-    expect(get("♭VI").key.nameHe).toBe("דו♭ מז'ור");
+    expect(get("♭VI").key.nameHe).toBe("דו♭ מז׳ור");
     expect(get("iv").key.nameHe).toBe("לה♭ מינור");
-    expect(at(0, "major").get("♯IV").key.nameHe).toBe("פה♯ מז'ור");
+    expect(at(0, "major").get("♯IV").key.nameHe).toBe("פה♯ מז׳ור");
   });
   it("counts the tones two keys share", () => {
     expect(sharedTones(keyOf(0, "major"), keyOf(1, "major"))).toHaveLength(6);
@@ -102,7 +102,7 @@ describe("words", () => {
   it("call chords by their names", () => {
     const C = [keyOf(0, "major")];
     const he = (l: string) => chordHe(read(l, C)[0].spec);
-    expect(["I", "ii6", "V7", "vii°7", "iv", "Ger65"].map(he)).toEqual(["דו מז'ור", "רה מינור", "סול ספט", "סי מוקטן, ארבעה צלילים", "פה מינור", "סקסטה מוגדלת על לה♭"]);
+    expect(["I", "ii6", "V7", "vii°7", "iv", "Ger65"].map(he)).toEqual(["דו מז׳ור", "רה מינור", "סול ספט", "סי מוקטן, ארבעה צלילים", "פה מינור", "סקסטה מוגדלת על לה♭"]);
   });
   it("point to pieces only where a region has one", () => {
     const { home, get } = at(0, "major");

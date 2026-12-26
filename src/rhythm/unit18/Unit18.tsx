@@ -32,7 +32,7 @@ export const Unit18 = () => (
       </p>
       <BendLab />
       <Callout label="מה לא מתכופף">
-        <p style={{ margin: 0 }}>הרגל. כשגם היא זזה, זו כבר לא תחושה, זה פשוט <b>לא יציב</b>.</p>
+        <p style={{ margin: 0 }}>הרגל. כשגם היא זזה, הנגינה נשמעת פשוט <b>לא יציבה</b>.</p>
       </Callout>
     </Section>
 

@@ -47,10 +47,10 @@ export function ZoneLab() {
       <Levels name="המרחק בין הידיים" labels={["צפוף", "מרווח"]} at={near} onPick={setNear} />
       <div className="tc-duo">
         <Wheel marks={[0]} also={[key]} onPick={setKey} label="מעגל הקווינטות. הקישו על הטונליות של היד העליונה" />
-        <MusicView key={music.s} music={music} label={`דו מז'ור למטה, ${pcHe(key)} מז'ור למעלה`} />
+        <MusicView key={music.s} music={music} label={`דו מז׳ור למטה, ${pcHe(key)} מז׳ור למעלה`} />
       </div>
       <p className="cp-note" aria-live="polite">
-        <Rich text={`*${pcHe(key)} מז'ור מעל דו מז'ור, ${both} צלילים משותפים.* ${FAR[steps]}${near ? "" : " בצפיפות הזאת הידיים נדבקות זו לזו, והגבול מיטשטש."}`} />
+        <Rich text={`*${pcHe(key)} מז׳ור מעל דו מז׳ור, ${both} צלילים משותפים.* ${FAR[steps]}${near ? "" : " בצפיפות הזאת הידיים נדבקות זו לזו, והגבול מיטשטש."}`} />
       </p>
     </Widget>
   );

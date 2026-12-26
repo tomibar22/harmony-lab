@@ -53,7 +53,7 @@ export const TC10: TcWorkbook = {
       items: [
         { kind: "write", key: "קול אמצעי", prompt: "הקצוות במרחק ספטימה. הוסיפו קול אמצעי, כך שכל אקורד יהיה בסקונדות ובקלידים לבנים.", open: ["a"], meter: [4, 4], s: "h C5 D5 | E5 D5 | w C5", a: "h E4 F4 | G4 F4 | w E4", b: "h D3 E3 | F3 E3 | w D3", bpm: 66, want: [{ rule: "chords", are: ["seconds"] }, { rule: "scale", tonic: "C", scale: "ionian" }], why: "יש יותר מאפשרות אחת בכל מקום. הקו האמצעי יכול ללכת עם כולם, או נגדם." },
         { kind: "write", key: "קצה תחתון", prompt: "הקול העליון הוא הקצה של קלאסטר לבן. כתבו את הקצה התחתון, בתנועה נגדית.", open: ["a"], meter: [4, 4], s: "h B4 C5 | D5 C5 | w B4", a: "h G4 F4 | E4 F4 | w G4", bpm: 66, want: [{ rule: "contrary" }, { rule: "scale", tonic: "C", scale: "ionian" }, { rule: "leap", max: 4, voices: ["a"] }], why: "המסגרת נפתחת ונסגרת. כל מה שביניכם לבין המנגינה אפשר עכשיו למלא." },
-        { kind: "write", key: "אל משולש", prompt: "כתבו את הקול העליון: שתי סקונדות גדולות, גדולה וקטנה, ובסוף דו מז'ור.", open: ["s"], meter: [4, 4], s: "h E4 F4 | w G4", a: "h C4+D4 D4+E4 | w C4+E4", bpm: 66, want: [{ rule: "kinds", are: ["MM", "Mmm", "M"] }], why: "מי, פה, סול. הקו פשוט, והוא זה שפותח את האקורד." },
+        { kind: "write", key: "אל משולש", prompt: "כתבו את הקול העליון: שתי סקונדות גדולות, גדולה וקטנה, ובסוף דו מז׳ור.", open: ["s"], meter: [4, 4], s: "h E4 F4 | w G4", a: "h C4+D4 D4+E4 | w C4+E4", bpm: 66, want: [{ rule: "kinds", are: ["MM", "Mmm", "M"] }], why: "מי, פה, סול. הקו פשוט, והוא זה שפותח את האקורד." },
       ],
     },
     {
@@ -62,7 +62,7 @@ export const TC10: TcWorkbook = {
       instructions: "הקישו על המקום שבו קרה משהו, או קבעו שהכול תקין.",
       items: [
         { kind: "hunt", key: "טונים בלבד", prompt: "כל האקורדים היו אמורים להיות שתי סקונדות גדולות.", want: [{ rule: "chords", are: ["MM"] }], plant: "chords", meter: [4, 4], s: "h F4+G4+A4 G4+A4+B4 | A4+B4+C5 G4+A4+B4 | w F4+G4+A4", bpm: 66, fix: { s: "h F4+G4+A4 G4+A4+B4 | A4+B4+C#5 G4+A4+B4 | w F4+G4+A4" }, why: "סי–דו הוא חצי טון. כדי לשמור על הצבע צריך לצאת מהסולם אל דו♯." },
-        { kind: "hunt", key: "גוש", prompt: "שלושת הקולות היו אמורים לזוז יחד בדו מז'ור.", want: [{ rule: "planing", tonic: "C", scale: "ionian" }], plant: "planing", meter: [4, 4], s: "q G5 A5 B5 A5 | h G5 F5", a: "q F4 G4 A4 A4 | h F4 E4", b: "q E3 F3 G3 F3 | h E3 D3", bpm: 72, fix: { s: "q G5 A5 B5 A5 | h G5 F5", a: "q F4 G4 A4 G4 | h F4 E4", b: "q E3 F3 G3 F3 | h E3 D3" }, why: "הקול האמצעי נשאר על לה כשהשאר ירדו, ולרגע נשארו רק שני צלילים." },
+        { kind: "hunt", key: "גוש", prompt: "שלושת הקולות היו אמורים לזוז יחד בדו מז׳ור.", want: [{ rule: "planing", tonic: "C", scale: "ionian" }], plant: "planing", meter: [4, 4], s: "q G5 A5 B5 A5 | h G5 F5", a: "q F4 G4 A4 A4 | h F4 E4", b: "q E3 F3 G3 F3 | h E3 D3", bpm: 72, fix: { s: "q G5 A5 B5 A5 | h G5 F5", a: "q F4 G4 A4 G4 | h F4 E4", b: "q E3 F3 G3 F3 | h E3 D3" }, why: "הקול האמצעי נשאר על לה כשהשאר ירדו, ולרגע נשארו רק שני צלילים." },
         { kind: "hunt", key: "נושם", prompt: "הקלאסטר היה אמור להתרחב עד האמצע, ואז להצטמצם.", want: [{ rule: "curve", shape: "arch" }, { rule: "scale", tonic: "C", scale: "ionian" }], plant: null, meter: [4, 4], s: "h G4+A4 F4+G4+A4+B4 | E4+F4+G4+A4+B4+C5 F4+G4+A4+B4 | w G4+A4", bpm: 66, why: "שניים, ארבעה, שישה, ארבעה, שניים. הכול לבן, והקשת סימטרית." },
       ],
     },

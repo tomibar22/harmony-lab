@@ -3,6 +3,7 @@
 
 import * as Tone from "tone";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { enterStage, leaveStage } from "../../engine/stage";
 import { Kit, loadKit } from "./kit";
 import { barOf, beatsOf, bpmOf, countOf } from "./line";
 import { Spec, momentsOf, soundsIn } from "./sounds";
@@ -65,8 +66,6 @@ class Loop {
   };
 }
 
-let current: (() => void) | null = null;
-
 export type LoopState = {
   playing: boolean;
   /** the cell that is heard now, as its place within one round, in beats */
@@ -102,14 +101,15 @@ export function useLoop(spec: Spec, onEnd?: () => void): LoopState {
     turn.current++;
     loop.current?.stop();
     loop.current = null;
+    leaveStage(stop);
     setPlaying(false);
     setShow({ at: null, bar: null, count: null });
   }, []);
 
   const start = useCallback(() => {
-    if (current !== stop) current?.();
-    current = stop;
+    enterStage(stop);
     stop();
+    enterStage(stop);
     const mine = turn.current;
     setPlaying(true);
     void loadKit().then((k) => {

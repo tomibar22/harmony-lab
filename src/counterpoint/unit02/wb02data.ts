@@ -166,7 +166,7 @@ export const CP02: CpWorkbook = {
       items: [
         {
           kind: "write", key: ["פה", "major"], voices: ["1 C4 C4 E4 D4 E4 F4 Bb4 G4 F4 E4 F4", "cf F3 A3 G3 Bb3 C4 D4 Bb3 C4 A3 G3 F3"], open: [0],
-          prompt: "מעל הקאנטוס, במז'ור.",
+          prompt: "מעל הקאנטוס, במז׳ור.",
         },
         {
           kind: "write", key: ["דו", "major"], voices: ["cf C5 E5 D5 F5 G5 E5 A5 G5 E5 D5 C5", "1 C5 G4 F4 D4 E4 E4 F4 G4 A4 B4 C5"], open: [1],

@@ -14,7 +14,7 @@ export const DEPENDS: Example[] = [
   },
   {
     label: "טריטון בסולם", meter: [4, 4], s: "h F5 E5", a: "h B4 C5", b: "h G3 C3", bpm: 60, mark: [0],
-    note: "בדו מז'ור, סי עולה לדו ופה יורד למי. הטריטון חסר מנוחה.",
+    note: "בדו מז׳ור, סי עולה לדו ופה יורד למי. הטריטון חסר מנוחה.",
   },
   {
     label: "טריטון בין טריטונים", meter: [4, 4], s: "q F5 E5 Eb5 D5 | w Db5", a: "q B4 Bb4 A4 Ab4 | w G4", bpm: 76,
@@ -75,7 +75,7 @@ export const SERIES: Example[] = [
   },
   {
     label: "1 עד 5", b: "w C2+C3+G3", s: "w C4+E4", bpm: 60, is: [{ rule: "chords", are: ["M"] }],
-    note: "המשולש המז'ורי יושב בתחתית הסדרה. מכאן ההדהוד שלו.",
+    note: "המשולש המז׳ורי יושב בתחתית הסדרה. מכאן ההדהוד שלו.",
   },
   {
     label: "עד 9", b: "w C2+C3+G3", s: "w C4+E4+G4+Bb4+D5", bpm: 60, is: [{ rule: "chords", are: ["ninth"] }],

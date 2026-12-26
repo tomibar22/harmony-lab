@@ -23,7 +23,7 @@ export function BendLab() {
       <Levels name="הדפוס" labels={BENDS.map((x) => x.he)} at={k} onPick={setK} />
       <label className="rh-bend">
         <span>ארבע</span>
-        <input type="range" min={0} max={100} step={5} value={by} onChange={(e) => setBy(Number(e.target.value))} aria-label="כמה הרשת מכופפת, מארבע לשלוש" />
+        <input type="range" dir="ltr" min={0} max={100} step={5} value={by} onChange={(e) => setBy(Number(e.target.value))} aria-label="כמה הרשת מכופפת, מארבע לשלוש" />
         <span>שלוש</span>
       </label>
       <BeatView beat={beat} ways={["ring"]} />

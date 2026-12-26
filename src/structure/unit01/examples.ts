@@ -61,6 +61,6 @@ export const DRESSED: Peeled[] = [
 ];
 
 export const FIRST: Planted[] = [
-  { label: "דו מז'ור", tonic: "C", meter: [4, 4], bpm: 84, s: "h E5 E5 | D5 D5 | w C5", a: "w G4 | h A4 B4 | w G4", b: "w C3 | h F3 G3 | w C3", roots: "0:I . 1:ii6 0:V 0:I", ends: "free", note: "שלושה צלילים שיורדים הביתה. הקישו על צליל, ובחרו מה יקרה אחריו." },
+  { label: "דו מז׳ור", tonic: "C", meter: [4, 4], bpm: 84, s: "h E5 E5 | D5 D5 | w C5", a: "w G4 | h A4 B4 | w G4", b: "w C3 | h F3 G3 | w C3", roots: "0:I . 1:ii6 0:V 0:I", ends: "free", note: "שלושה צלילים שיורדים הביתה. הקישו על צליל, ובחרו מה יקרה אחריו." },
   { label: "רה מינור", tonic: "D", sig: -1, mode: "minor", meter: [3, 4], bpm: 84, s: "h. F5 | E5 | D5", a: "h. A4 | A4 | F4", b: "h. D3 | A2 | D3", roots: "0:i 0:V 0:i", note: "אותו רעיון במינור, במשקל של שלוש." },
 ];

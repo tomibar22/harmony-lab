@@ -16,7 +16,7 @@ export const PAIR: Example[] = [
 export const BRAUL: Example[] = [
   {
     label: "Brâul",
-    credit: "בלה ברטוק, ריקודים רומניים, מס' 2 (1915), תיבות 9–16.",
+    credit: "בלה ברטוק, ריקודים רומניים, מס׳ 2 (1915), תיבות 9–16.",
     meter: [2, 4],
     s: "e G4 A4 B4 G4 | q C5 s C5 B4 A4 G4 | e F4 E4 F4 G4 | F4 E4 q D4 | e D4 E4 F4 A4 | G4 F4 E4 F4 | q D4 e D4 s - A3 | h D4",
     b: "q F2 G3+D4 | E2 B3+C4 | F3+A3+C4 A3+C#4 | Bb3+D4 Bb2+F3 | G2 D3+B3 | A2 G3+C#4 | D2 D3+F3+A3 | h D3+F3+A3",

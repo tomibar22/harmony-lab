@@ -15,7 +15,7 @@ export function bars(from: number, to: number) {
   return { s: line((x) => x[4]), a: line((x) => `${x[3]}+${x[2].split("+").reverse().join("+")}`), t: line((x) => x[1]), b: line((x) => x[0]) };
 }
 
-const WHO = "י. ס. באך, פרלוד בדו מז'ור מתוך הפסנתר המושווה, ספר ראשון, BWV 846";
+const WHO = "י. ס. באך, פרלוד בדו מז׳ור מתוך הפסנתר המושווה, ספר ראשון, BWV 846";
 const common = { tonic: "C", meter: [4, 4], excerpt: true, ends: "free" } as const;
 
 export const OPENING: Peeled[] = [

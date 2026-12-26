@@ -209,7 +209,7 @@ function Panel({ ask, offer, at, swaps, locked, onLock, onSwap, onClose }: {
         <span className="hz-chord-name">
           {jazzOf(offer) ? <span dir="ltr">{c.label}</span> : <NumeralText n={c.label} />}
         </span>
-        <b>{story ? <Rich text={story.role} /> : jazzOf(offer) ? "אקורד ג'אז" : "האקורד הטונלי"}</b>
+        <b>{story ? <Rich text={story.role} /> : jazzOf(offer) ? "אקורד ג׳אז" : "האקורד הטונלי"}</b>
         {locked !== null && (
           <button className={"wb-chip" + (locked ? " sel" : "")} aria-pressed={locked} onClick={onLock}>
             {locked ? "נעול" : "נעילה"}
@@ -220,7 +220,7 @@ function Panel({ ask, offer, at, swaps, locked, onLock, onSwap, onClose }: {
         </button>
       </div>
       <p>
-        {story ? <Rich text={story.lines.join(" ")} /> : `כדי לראות מה תפקידו ולהחליף אותו, בחרו למעלה ${jazzOf(offer) ? "בג'אז" : "בשפה הטונלית"}.`}{" "}
+        {story ? <Rich text={story.lines.join(" ")} /> : `כדי לראות מה תפקידו ולהחליף אותו, בחרו למעלה ${jazzOf(offer) ? "בג׳אז" : "בשפה הטונלית"}.`}{" "}
         {unit?.ready && (
           <a className="hz-link" href={`#/${story!.unit.book}/${unit.id}`}>
             {unit.title}

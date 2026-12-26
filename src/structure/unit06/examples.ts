@@ -10,7 +10,7 @@ export const HIDDEN: Peeled[] = [
 /** A cello alone. */
 export const CELLO: Peeled[] = [
   {
-    label: "באך", credit: "י. ס. באך, פרלוד מסוויטה לצ'לו בסול מז'ור, BWV 1007, תיבות 1–4", start: 1, ends: "free", tonic: "G", sig: 1, meter: [4, 4], bpm: 66, excerpt: true, clefs: ["bass", "bass"],
+    label: "באך", credit: "י. ס. באך, פרלוד מסוויטה לצ׳לו בסול מז׳ור, BWV 1007, תיבות 1–4", start: 1, ends: "free", tonic: "G", sig: 1, meter: [4, 4], bpm: 66, excerpt: true, clefs: ["bass", "bass"],
     s: "s G2 D3 B3 A3 B3 D3 B3 D3 G2 D3 B3 A3 B3 D3 B3 D3 | G2 E3 C4 B3 C4 E3 C4 E3 G2 E3 C4 B3 C4 E3 C4 E3 | G2 F#3 C4 B3 C4 F#3 C4 F#3 G2 F#3 C4 B3 C4 F#3 C4 F#3 | G2 G3 B3 A3 B3 G3 B3 G3 G2 G3 B3 A3 B3 G3 B3 F#3",
     deep: { s: "0b 1t 0 3 2 3t 3 3t 3b 3t 3 3 3 3t 3 3t | 3b 2t 1 3 2 3t 3 3t 3b 3t 3 3 3 3t 3 3t | 3b 2t 1 3 2 3t 3 3t 3b 3t 3 3 3 3t 3 3t | 0b 1t 0 3 2 3t 3 3t 3b 3t 3 3 3 3t 3 3t" },
     note: "תו אחד בכל רגע, ושלושה קולות. למטה סול עומד. באמצע רה, מי, פה♯, סול. למעלה סי, דו, דו, סי. בתרשים כל קול מקבל מקום משלו.",
@@ -18,5 +18,5 @@ export const CELLO: Peeled[] = [
 ];
 
 export const LEAPS: Planted[] = [
-  { label: "רה מז'ור", tonic: "D", sig: 2, meter: [4, 4], bpm: 84, s: "h F#4 F#4 | E4 E4 | w D4", a: "h D4 D4 | B3 C#4 | w A3", b: "h D3 F#3 | G2 A2 | w D3", roots: "0:I 0:I6 0:ii6 0:V 0:I", ends: "free", note: "הוסיפו רק קפיצות באקורד. עוד מעט יופיע קול שני." },
+  { label: "רה מז׳ור", tonic: "D", sig: 2, meter: [4, 4], bpm: 84, s: "h F#4 F#4 | E4 E4 | w D4", a: "h D4 D4 | B3 C#4 | w A3", b: "h D3 F#3 | G2 A2 | w D3", roots: "0:I 0:I6 0:ii6 0:V 0:I", ends: "free", note: "הוסיפו רק קפיצות באקורד. עוד מעט יופיע קול שני." },
 ];

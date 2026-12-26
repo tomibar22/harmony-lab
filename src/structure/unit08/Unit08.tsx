@@ -5,11 +5,11 @@ import { Layers, Lesson, Onward, Review } from "../lesson";
 import { APPLIED, CHAINS, HAYDN } from "./examples";
 
 const GOAL: Question[] = [
-  { prompt: "בדו מז'ור, לאן מוביל לה7?", options: ["ii", "V", "vi"], answer: "ii", explain: "לה הוא הדומיננטה של רה." },
-  { prompt: "בסול מז'ור, לאן מוביל לה7?", options: ["V", "ii", "IV"], answer: "V", explain: "לה הוא הדומיננטה של רה, ורה הוא V." },
-  { prompt: "בפה מז'ור, לאן מוביל פה7?", options: ["IV", "V", "vi"], answer: "IV", explain: "פה הוא הדומיננטה של סי♭." },
-  { prompt: "בדו מז'ור הופיע פתאום פה♯. מה כנראה היעד?", options: ["סול", "פה", "מי"], answer: "סול", explain: "פה♯ הוא הצליל המוביל של סול." },
-  { prompt: "בדו מז'ור הופיע פתאום סול♯. מה כנראה היעד?", options: ["לה", "סול", "רה"], answer: "לה", explain: "סול♯ הוא הצליל המוביל של לה." },
+  { prompt: "בדו מז׳ור, לאן מוביל לה7?", options: ["ii", "V", "vi"], answer: "ii", explain: "לה הוא הדומיננטה של רה." },
+  { prompt: "בסול מז׳ור, לאן מוביל לה7?", options: ["V", "ii", "IV"], answer: "V", explain: "לה הוא הדומיננטה של רה, ורה הוא V." },
+  { prompt: "בפה מז׳ור, לאן מוביל פה7?", options: ["IV", "V", "vi"], answer: "IV", explain: "פה הוא הדומיננטה של סי♭." },
+  { prompt: "בדו מז׳ור הופיע פתאום פה♯. מה כנראה היעד?", options: ["סול", "פה", "מי"], answer: "סול", explain: "פה♯ הוא הצליל המוביל של סול." },
+  { prompt: "בדו מז׳ור הופיע פתאום סול♯. מה כנראה היעד?", options: ["לה", "סול", "רה"], answer: "לה", explain: "סול♯ הוא הצליל המוביל של לה." },
 ];
 
 const DEEP: Question[] = [

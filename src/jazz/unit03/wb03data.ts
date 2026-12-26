@@ -13,7 +13,7 @@ export const JZ03: TcWorkbook = {
       instructions: "נגנו כמה פעמים שצריך.",
       items: [
         { kind: "ear", prompt: "האם הקוורטה יורדת לטרצה?", ...M, s: "h Eb4+Bb4+D5 Eb4+A4+D5 | w D4+A4+C5", b: "h F2 F2 | w Bb2", options: ["כן, לפני הסיום", "לא, היא מדלגת עליה", "אין כאן sus"], answer: 0, is: [{ rule: "fits", to: "F7sus F13 Bbmaj9" }], why: "סי♭ יורד ללה בזמן שהבס מחזיק את פה." },
-        { kind: "ear", prompt: "ומה כאן?", ...M, s: "w C5+E5+G5 | Bb4+D5+F5 | C5+E5+G5", b: "w D3 | C3 | D3", options: ["כל האקורדים מרחפים", "האמצעי נפתר", "כולם דומיננטות רגילות"], answer: 0, is: [{ rule: "fits", to: "D7sus C7sus D7sus" }], why: "שלושה אקורדי sus. בכל אחד משולש טון מתחת לבס." },
+        { kind: "ear", prompt: "האם הקוורטה יורדת לטרצה?", ...M, s: "w C5+E5+G5 | Bb4+D5+F5 | C5+E5+G5", b: "w D3 | C3 | D3", options: ["כל האקורדים מרחפים", "האמצעי נפתר", "כולם דומיננטות רגילות"], answer: 0, is: [{ rule: "fits", to: "D7sus C7sus D7sus" }], why: "שלושה אקורדי sus. בכל אחד משולש טון מתחת לבס." },
         { kind: "ear", prompt: "איזה אקורד זה?", ...M, s: "w Bb4+D5+E5+A5", b: "w A2", options: ["sus♭9", "7sus", "m7"], answer: 0, is: [{ rule: "fits", to: "Asusb9" }], why: "סי♭ מעל לה: חצי טון מעל השורש. זה הגוון הפריגי." },
       ],
     },
@@ -32,8 +32,8 @@ export const JZ03: TcWorkbook = {
       instructions: "השורש אפור. הוסיפו שלושה צלילים.",
       items: [
         { kind: "keys", key: "E♭7sus", prompt: "בנו E♭7sus.", given: "Eb3", range: ["D3", "A4"], flats: true, want: [{ rule: "fits", to: "Eb7sus" }, { rule: "count", n: 4 }], model: "Eb3 Ab3 Db4 F4", why: "רה♭, פה, לה♭: משולש טון מתחת למי♭." },
-        { kind: "keys", key: "A7sus", prompt: "בנו A7sus.", given: "A3", range: ["A3", "D5"], want: [{ rule: "fits", to: "A7sus" }, { rule: "count", n: 4 }], model: "A3 D4 G4 B4", why: "משולש סול מז'ור מעל לה." },
-        { kind: "keys", key: "Bsus♭9", prompt: "בנו Bsus♭9.", given: "B3", range: ["B3", "E5"], want: [{ rule: "fits", to: "Bsusb9" }, { rule: "count", n: 4 }], model: "B3 E4 G4 C5", why: "משולש דו מז'ור מעל סי, חצי טון מתחת לשורש שלו." },
+        { kind: "keys", key: "A7sus", prompt: "בנו A7sus.", given: "A3", range: ["A3", "D5"], want: [{ rule: "fits", to: "A7sus" }, { rule: "count", n: 4 }], model: "A3 D4 G4 B4", why: "משולש סול מז׳ור מעל לה." },
+        { kind: "keys", key: "Bsus♭9", prompt: "בנו Bsus♭9.", given: "B3", range: ["B3", "E5"], want: [{ rule: "fits", to: "Bsusb9" }, { rule: "count", n: 4 }], model: "B3 E4 G4 C5", why: "משולש דו מז׳ור מעל סי, חצי טון מתחת לשורש שלו." },
       ],
     },
     {

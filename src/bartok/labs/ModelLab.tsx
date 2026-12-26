@@ -12,7 +12,7 @@ import { midiOf } from "../../workbook/pitch";
 
 const MODELS: { label: string; id: ScaleId; tell: string }[] = [
   { label: "1:2", id: "octatonic", tell: "שני צירים שלמים. הצליל התחתון של כל חצי טון שייך לציר של הבית." },
-  { label: "1:3", id: "hexaSymmetric", tell: "שני משולשים מוגדלים. יש בו מז'ור ומינור על שלושה שורשים." },
+  { label: "1:3", id: "hexaSymmetric", tell: "שני משולשים מוגדלים. יש בו מז׳ור ומינור על שלושה שורשים." },
   { label: "1:5", id: "oneFive", tell: "שני טריטונים. ארבעה צלילים בלבד, והחריף שבשלושה." },
 ];
 const ROOTS = ["C4", "C#4", "D4", "Eb4", "E4", "F4", "F#4", "G4", "Ab4", "A4", "Bb4", "B4"];

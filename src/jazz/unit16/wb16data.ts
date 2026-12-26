@@ -21,8 +21,8 @@ export const JZ16: TcWorkbook = {
       instructions: "המנגינה זהה. הקשיבו רק למה שמתחתיה.",
       items: [
         { kind: "ear", prompt: "איזו יד שמאל?", ...SW, sig: -2, ...HANDS[2], options: ["shells", "דצימות", "סטרייד"], answer: 2, scores: HANDS, is: [{ rule: "clear", min: 1 }], why: "היד זזה בכל פעמה: בס, אקורד." },
-        { kind: "ear", prompt: "ועכשיו?", ...SW, sig: -2, ...HANDS[0], options: ["shells", "דצימות", "סטרייד"], answer: 0, scores: HANDS, is: [{ rule: "clear", min: 1 }], why: "שני צלילים בתוך אוקטבה אחת." },
-        { kind: "ear", prompt: "ועכשיו?", ...SW, sig: -2, ...HANDS[1], options: ["shells", "דצימות", "סטרייד"], answer: 1, scores: HANDS, is: [{ rule: "clear", min: 1 }], why: "הטרצה רחוקה מהשורש, וקרובה למנגינה." },
+        { kind: "ear", prompt: "איזו יד שמאל?", ...SW, sig: -2, ...HANDS[0], options: ["shells", "דצימות", "סטרייד"], answer: 0, scores: HANDS, is: [{ rule: "clear", min: 1 }], why: "שני צלילים בתוך אוקטבה אחת." },
+        { kind: "ear", prompt: "איזו יד שמאל?", ...SW, sig: -2, ...HANDS[1], options: ["shells", "דצימות", "סטרייד"], answer: 1, scores: HANDS, is: [{ rule: "clear", min: 1 }], why: "הטרצה רחוקה מהשורש, וקרובה למנגינה." },
       ],
     },
     {

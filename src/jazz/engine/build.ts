@@ -62,7 +62,8 @@ export function subMusic(swap: boolean[]): Music {
   const plain = ["E7", "A7", "D7", "G7"];
   const other = ["Bb7", "Eb7", "Ab7", "Db7"];
   const syms = plain.map((x, i) => (swap[i] ? other[i] : x));
-  const low = syms.map((x) => bassOf(x, 37));
+  // one place for every root, a chromatic scale that ends on this C: the bass can fall all the way by semitones
+  const low = syms.map((x) => bassOf(x, 43));
   return {
     meter: [4, 4],
     s: "h G#4+D5 G4+C#5 | F#4+C5 F4+B4 | w E4+B4",
@@ -122,11 +123,18 @@ const up = (p: SpelledPitch, semis: number, letters: number): SpelledPitch => {
   const q = { letter: ((n % 7) + 7) % 7, alter: 0, octave: p.octave + Math.floor(n / 7) };
   return simple({ ...q, alter: midiOf(p) + semis - midiOf(q) });
 };
+/** A key of the piano under the name it has in a scale. */
+const named = (midi: number, scale: SpelledPitch[]): SpelledPitch => {
+  const p = simple(scale.find((x) => (midiOf(x) - midi) % 12 === 0)!);
+  return { ...p, octave: p.octave + (midi - midiOf(p)) / 12 };
+};
 export const FOUR_ROOTS = ["G", "Bb", "Db", "E"];
 const CLIMB = ["Ab3", "B3", "E4", "F4"].map(note);
 /** The same shape four times, always inside one diminished scale; the bass may be any of four. */
 export function thirdsMusic(root: number): Music {
-  const chords = [0, 1, 2, 3].map((k) => text(CLIMB.map((p) => up(p, 3 * k, 2 * k))));
+  // the keys are the same over all four roots; their names come from the scale of the root
+  const names = spell(`${FOUR_ROOTS[root]}4`, "octatonic");
+  const chords = [0, 1, 2, 3].map((k) => text(CLIMB.map((p) => named(midiOf(p) + 3 * k, names))));
   const sym = `${FOUR_ROOTS[root]}7b9`;
   const b = bassOf(sym, 36);
   return { meter: [4, 4], s: `h ${chords[0]} ${chords[1]} | ${chords[2]} ${chords[3]}`, b: `w ${b} | ${b}`, changes: `${sym} | .`, bpm: 80 };
@@ -171,13 +179,17 @@ export function planeMusic(shape: number, way: number): Music {
 
 /* ---------- one diminished chord, four dominants ---------- */
 
+/** A key of the piano as a member of a dominant chord. */
+const pileName = (sym: string, midi: number): SpelledPitch => named(midi, ["1", "3", "5", "7"].map((x) => toneOf(sym, x, 60)));
+
 export const DIMS = ["B", "C", "C#"];
 /** A diminished chord, and the dominant that comes when one of its notes falls a semitone. */
 export function dimMusic(dim: number, low: number): { music: Music; sym: string; names: string[] } {
   const shape = [["B3", "D4", "F4", "Ab4"], ["C4", "Eb4", "Gb4", "A4"], ["C#4", "E4", "G4", "Bb4"]][dim].map(note);
   const down = shape.map((p, i) => (i === low ? KEYS[(midiOf(p) - 1) % 12] : null));
   const root = down[low]!;
-  const moved = shape.map((p, i) => (i === low ? { ...note(`${root}4`), octave: Math.floor((midiOf(p) - 1) / 12) - 1 } : p));
+  // the three that stay are now 3, 5 and 7, and take the names of the new chord
+  const moved = shape.map((p, i) => pileName(`${root}7`, midiOf(p) - (i === low ? 1 : 0)));
   // the root is the note that moved: the bass takes it too
   return {
     music: { meter: [4, 4], s: `h ${text(shape)} ${text(moved)}`, b: `h ${bassOf(`${DIMS[dim]}dim7`, 36)} ${bassOf(root, 36)}`, changes: `${DIMS[dim]}dim7 ${root}7`, bpm: 60 },

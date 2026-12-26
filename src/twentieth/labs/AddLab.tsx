@@ -31,7 +31,7 @@ export function AddLab() {
     return [...triad, ...extra].sort((a, b) => midiOf(a) - midiOf(b));
   }, [q, on, under]);
   const midis = notes.map(midiOf);
-  const name = `משולש דו ${q ? "מינור" : "מז'ור"}`;
+  const name = `משולש דו ${q ? "מינור" : "מז׳ור"}`;
   const drawer = drawerOf(midis);
   const about = !on.length
     ? "עוד בלי שום תוספת."
@@ -41,7 +41,7 @@ export function AddLab() {
   const flip = (i: number) => setOn((l) => (l.includes(i) ? l.filter((x) => x !== i) : [...l, i].sort((a, b) => a - b).slice(-3)));
   return (
     <Widget title="משולש ואורחים">
-      <Levels name="המשולש" labels={["דו מז'ור", "דו מינור"]} at={q} onPick={setQ} />
+      <Levels name="המשולש" labels={["דו מז׳ור", "דו מינור"]} at={q} onPick={setQ} />
       <div className="tc-steps" dir="rtl" role="group" aria-label="מה להוסיף">
         {EXTRA.map((e, i) => (
           <button key={e.at} className={`wb-chip${on.includes(i) ? " sel" : ""}`} aria-pressed={on.includes(i)} onClick={() => flip(i)}>

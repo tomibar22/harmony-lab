@@ -96,7 +96,7 @@ const BOOKS = {
     parts: PARTS,
     units: UNITS,
     source: "Harmony & Voice Leading",
-    edition: " (מהד' 5)",
+    edition: " (מהד׳ 5)",
     subject: "בהרמוניה",
   },
   counterpoint: {
@@ -138,14 +138,14 @@ const BOOKS = {
   jazz: {
     href: "#/jazz",
     unitHref: "#/jazz/",
-    title: "ג'אז בפסנתר",
-    link: "ספר הג'אז",
+    title: "ג׳אז בפסנתר",
+    link: "ספר הג׳אז",
     cover: [[34, -1], [34, 5], [34, 8], [92, 2], [92, 5], [92, 7], [150, -2], [150, 4], [150, 7], [192, 3]] as [number, number][],
     parts: JZ_PARTS,
     units: JZ_UNITS,
     source: "The Jazz Piano Book",
     edition: " (Mark Levine) ובשיטה של בארי האריס",
-    subject: "בהרמוניה של הג'אז",
+    subject: "בהרמוניה של הג׳אז",
   },
   rhythm: {
     href: "#/rhythm",

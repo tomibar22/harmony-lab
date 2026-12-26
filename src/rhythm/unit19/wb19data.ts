@@ -15,8 +15,8 @@ export const RH19: RhWorkbook = {
       instructions: "הצליל הגבוה הוא כל פעמה, מ״אחת״. הצליל הנמוך הוא המטרונום.",
       items: [
         { kind: "which", prompt: "איפה המטרונום?", play: [quarters.replace("x", "X"), ". x . x"], pulse: false, bpm: 92, options: PLACE, answer: 1, why: "ההדגשה היא ״אחת״, והמטרונום בא מיד אחריה." },
-        { kind: "which", prompt: "ועכשיו?", play: ["X... x... x... x...", "..x. ..x. ..x. ..x."], pulse: false, bpm: 76, options: PLACE, answer: 2, why: "הוא נשמע בין הפעמות, ואף פעם לא יחד איתן." },
-        { kind: "which", prompt: "ועכשיו?", play: [quarters.replace("x", "X"), "x . x ."], pulse: false, bpm: 92, options: PLACE, answer: 0, why: "יחד עם ההדגשה, ושוב שתי פעמות אחריה." },
+        { kind: "which", prompt: "איפה המטרונום?", play: ["X... x... x... x...", "..x. ..x. ..x. ..x."], pulse: false, bpm: 76, options: PLACE, answer: 2, why: "הוא נשמע בין הפעמות, ואף פעם לא יחד איתן." },
+        { kind: "which", prompt: "איפה המטרונום?", play: [quarters.replace("x", "X"), "x . x ."], pulse: false, bpm: 92, options: PLACE, answer: 0, why: "יחד עם ההדגשה, ושוב שתי פעמות אחריה." },
       ],
     },
     {

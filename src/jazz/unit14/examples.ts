@@ -6,12 +6,12 @@ const TOP = ["s" as const];
 const F6 = { tonic: "F", scale: "sixthDim" as const, voices: TOP };
 
 export const SAME: Example[] = [
-  { label: "C6 ו־Am7", ...C, s: "h C4+E4+G4+A4 C4+E4+G4+A4", b: "h C3 A2", changes: "C6 Am7", is: [{ rule: "fits" }], note: "אותם ארבעה צלילים. רק הבס אומר אם זה מז'ור או מינור. לכן Am7 הוא C6, וכל m7 הוא הסקסטה של הטרצה שלו." },
+  { label: "C6 ו־Am7", ...C, s: "h C4+E4+G4+A4 C4+E4+G4+A4", b: "h C3 A2", changes: "C6 Am7", is: [{ rule: "fits" }], note: "אותם ארבעה צלילים. רק הבס אומר אם זה מז׳ור או מינור. לכן Am7 הוא C6, וכל m7 הוא הסקסטה של הטרצה שלו." },
   { label: "Cm6, ארבעה בסים", ...C, s: "h C4+Eb4+G4+A4 C4+Eb4+G4+A4 | C4+Eb4+G4+A4 C4+Eb4+G4+A4", b: "h C3 A2 | F2 B2", changes: "Cm6 Am7b5 | F9 B7alt", is: [{ rule: "fits" }], note: "Cm6 הוא גם Am7♭5, גם F9, וגם B7alt. אקורד אחד ביד, וארבעה שמות על הדף." },
 ];
 
 export const ROAD: Example[] = [
-  { label: "במז'ור", ...C, s: "h F4+A4+C5+D5 F4+Ab4+B4+Eb5 | w E4+G4+B4+D5", b: "h D3 G2 | w C3", changes: "Dm7 G7alt | Cmaj9", is: [{ rule: "fits" }, { rule: "smooth", max: 2, voices: TOP }], note: "F6, אחר כך A♭m6, אחר כך G6. שלוש סקסטות. A♭m6 יושב חצי טון מעל סול, ומביא את כל הצבעים של alt." },
+  { label: "במז׳ור", ...C, s: "h F4+A4+C5+D5 F4+Ab4+B4+Eb5 | w E4+G4+B4+D5", b: "h D3 G2 | w C3", changes: "Dm7 G7alt | Cmaj9", is: [{ rule: "fits" }, { rule: "smooth", max: 2, voices: TOP }], note: "F6, אחר כך A♭m6, אחר כך G6. שלוש סקסטות. A♭m6 יושב חצי טון מעל סול, ומביא את כל הצבעים של alt." },
   { label: "במינור", ...C, sig: -3, s: "h F4+Ab4+C5+D5 F4+Ab4+B4+Eb5 | w Eb4+G4+A4+C5", b: "h D3 G2 | w C3", changes: "Dm7b5 G7alt | Cm6", is: [{ rule: "fits" }, { rule: "smooth", max: 3, voices: TOP }], note: "Fm6, ‏A♭m6, ‏Cm6. כל המהלך הוא סוג אחד של אקורד, משלושה שורשים." },
 ];
 

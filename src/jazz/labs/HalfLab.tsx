@@ -26,7 +26,7 @@ export function HalfLab() {
   const n = adds.filter(Boolean).length;
   return (
     <Widget title="מה נופל על הפעמה">
-      <Levels name="הסולם" labels={["G7", "דו מז'ור"]} at={which} onPick={(i) => set(() => { setWhich(i); setFrom(0); setAdds([false, false, false]); })} />
+      <Levels name="הסולם" labels={["G7", "דו מז׳ור"]} at={which} onPick={(i) => set(() => { setWhich(i); setFrom(0); setAdds([false, false, false]); })} />
       <Levels name="מתחילים מ" labels={h.names.map(num)} at={from} onPick={(i) => set(() => setFrom(i))} />
       <div className="wb-chips compact tc-acts" role="group" aria-label="חצאי טונים להוספה">
         {h.gaps.map((g, i) => (

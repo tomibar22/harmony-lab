@@ -13,8 +13,8 @@ export const BB10: TcWorkbook = {
       instructions: "הקשיבו לצעד הגדול שאחרי כל חצי טון.",
       items: [
         { kind: "ear", prompt: "איזה מודל שמעתם?", meter: [4, 4], s: "q G4 Ab4 Bb4 B4 | C#5 D5 E5 F5 | h G5 G5", bpm: 112, options: M, answer: 0, is: [{ rule: "scale", tonic: "G", scale: "octatonic" }], why: "חצי טון וטון לאורך כל הדרך." },
-        { kind: "ear", prompt: "ועכשיו?", meter: [4, 4], s: "q D4 D#4 F#4 G4 | A#4 B4 h D5", bpm: 112, options: M, answer: 1, is: [{ rule: "scale", tonic: "D", scale: "hexaSymmetric" }], why: "חצי טון וטרצה קטנה." },
-        { kind: "ear", prompt: "והפעם?", meter: [4, 4], s: "q E4 F4 A#4 B4 | E5 F5 h E5", bpm: 112, options: M, answer: 2, is: [{ rule: "scale", tonic: "E", scale: "oneFive" }], why: "חצי טון וקוורטה." },
+        { kind: "ear", prompt: "איזה מודל שמעתם?", meter: [4, 4], s: "q D4 D#4 F#4 G4 | A#4 B4 h D5", bpm: 112, options: M, answer: 1, is: [{ rule: "scale", tonic: "D", scale: "hexaSymmetric" }], why: "חצי טון וטרצה קטנה." },
+        { kind: "ear", prompt: "איזה מודל שמעתם?", meter: [4, 4], s: "q E4 F4 A#4 B4 | E5 F5 h E5", bpm: 112, options: M, answer: 2, is: [{ rule: "scale", tonic: "E", scale: "oneFive" }], why: "חצי טון וקוורטה." },
       ],
     },
     {
@@ -41,7 +41,7 @@ export const BB10: TcWorkbook = {
       items: [
         { kind: "keys", key: "1:5 על סול", prompt: "ארבעה צלילים בסך הכול.", given: "G4", range: ["F4", "G5"], want: [{ rule: "all", tonic: "G", scale: "oneFive" }, { rule: "count", n: 4 }], model: "G4 G#4 C#5 D5", why: "סול, סול♯, דו♯, רה." },
         { kind: "keys", key: "1:3 על פה", prompt: "שישה צלילים בסך הכול.", given: "F4", range: ["F4", "G5"], want: [{ rule: "all", tonic: "F", scale: "hexaSymmetric" }, { rule: "count", n: 6 }], model: "F4 F#4 A4 A#4 C#5 D5", why: "פה, פה♯, לה, לה♯, דו♯, רה. שני משולשים מוגדלים." },
-        { kind: "keys", key: "אקורד מתוך 1:2", prompt: "המודל הוא 1:2 על דו. בנו מתוכו מז'ור־מינור על מי♭, בסדר 3+5+3.", given: "G4", range: ["F4", "A5"], flats: true, want: [{ rule: "chords", are: ["majmin"] }, { rule: "stack", semis: [3, 5, 3] }, { rule: "scale", tonic: "C", scale: "octatonic" }], model: "G4 Bb4 Eb5 Gb5", why: "סול, סי♭, מי♭, סול♭. מי♭ נמצא על הציר של דו." },
+        { kind: "keys", key: "אקורד מתוך 1:2", prompt: "המודל הוא 1:2 על דו. בנו מתוכו מז׳ור־מינור על מי♭, בסדר 3+5+3.", given: "G4", range: ["F4", "A5"], flats: true, want: [{ rule: "chords", are: ["majmin"] }, { rule: "stack", semis: [3, 5, 3] }, { rule: "scale", tonic: "C", scale: "octatonic" }], model: "G4 Bb4 Eb5 Gb5", why: "סול, סי♭, מי♭, סול♭. מי♭ נמצא על הציר של דו." },
       ],
     },
     {
@@ -50,7 +50,7 @@ export const BB10: TcWorkbook = {
       instructions: "כתבו את הצלילים החסרים.",
       items: [
         { kind: "write", key: "סיבוב", prompt: "5 למטה, 2 למעלה, וחוזר חלילה. המשיכו עד שמגיעים לרה.", open: ["s"], hints: { s: [0, 1, 2] }, meter: [4, 4], s: "q D6 A5 B5 F#5 | G#5 D#5 F5 C5 | w D5", bpm: 96, want: [{ rule: "line", notes: "D6 A5 B5 F#5 G#5 D#5 F5 C5 D5" }], why: "הפעמות החזקות עוברות על רה, סי, סול♯ ופה, ציר שלם." },
-        { kind: "write", key: "בס על ציר", prompt: "ביד הימנית משולשים מז'וריים. כתבו לכל אחד את השורש שלו בבס.", open: ["b"], hints: { b: [0] }, meter: [4, 4], s: "h B4+D5+G5 D5+F5+Bb5 | G#4+C#5+E#5 G#4+B4+E5", b: "h G2 Bb2 | C#3 E3", bpm: 72, want: [{ rule: "bass", notes: "G Bb C# E" }, { rule: "chords", are: ["M"] }], why: "סול, סי♭, דו♯, מי. ארבעת השורשים של ציר הדומיננטה, וכולם מתוך מודל 1:2 על סול." },
+        { kind: "write", key: "בס על ציר", prompt: "ביד הימנית משולשים מז׳וריים. כתבו לכל אחד את השורש שלו בבס.", open: ["b"], hints: { b: [0] }, meter: [4, 4], s: "h B4+D5+G5 D5+F5+Bb5 | G#4+C#5+E#5 G#4+B4+E5", b: "h G2 Bb2 | C#3 E3", bpm: 72, want: [{ rule: "bass", notes: "G Bb C# E" }, { rule: "chords", are: ["M"] }], why: "סול, סי♭, דו♯, מי. ארבעת השורשים של ציר הדומיננטה, וכולם מתוך מודל 1:2 על סול." },
       ],
     },
     {
@@ -70,7 +70,7 @@ export const BB10: TcWorkbook = {
       items: [
         { kind: "quiz", key: "איזה סולם", prompt: "אקורד G7 עומד לפני דו. באיזה סולם 1:2 תבחרו כדי לאלתר עליו?", options: ["1:2 על סול", "1:2 על דו", "1:2 על רה"], answer: 0, why: "סול, לה♭, סי♭, סי, דו♯, רה, מי, פה. כל צלילי האקורד בפנים, והסולם הוא של ציר הדומיננטה." },
         { kind: "quiz", key: "חלוקה", prompt: "במודל 1:5 שני טריטונים. מה המרחק ביניהם?", options: ["חצי טון", "טון", "קוורטה"], answer: 0, why: "דו–פה♯, ודו♯–סול." },
-        { kind: "quiz", key: "בלי סולם", prompt: "באיזה מודל אין אף משולש מז'ורי או מינורי?", options: ["1:5", "1:3", "1:2"], answer: 0, why: "ארבעת הצלילים שלו לא מכילים טרצות בכלל." },
+        { kind: "quiz", key: "בלי סולם", prompt: "באיזה מודל אין אף משולש מז׳ורי או מינורי?", options: ["1:5", "1:3", "1:2"], answer: 0, why: "ארבעת הצלילים שלו לא מכילים טרצות בכלל." },
       ],
     },
     {
@@ -84,7 +84,7 @@ export const BB10: TcWorkbook = {
           steps: [
             "קבעו מקצב פשוט ואל תשנו אותו.",
             "התחילו ב־1:5. יש לכם ארבעה צלילים בלבד, אז השתמשו בשתיקות.",
-            "ב־1:3 חפשו מקום להשמיע מז'ור ומינור על אותו שורש.",
+            "ב־1:3 חפשו מקום להשמיע מז׳ור ומינור על אותו שורש.",
             "ב־1:2 סיימו על הצליל התחתון של זוג, ואחר כך על העליון. איזה סוף יציב יותר?",
           ],
         },

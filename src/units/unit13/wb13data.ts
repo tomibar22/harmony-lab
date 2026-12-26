@@ -22,7 +22,7 @@ export const WB13: WorkbookData = {
         {
           kind: "ear", key: ["לה", "major"], rhythm: "h h | h h", rn: "I ii6 V7 I",
           lines: { s: "C#5 B4 G#4 A4", a: "A4 F#4 E4 E4", t: "E4 D4 D4 C#4", b: "A2 D3 E3 A2" },
-          prompt: "ועכשיו?", options: ["[I ii6 V7 I]", "[I ii65 V7 I]", "[I IV7 V7 I]"], answer: 0,
+          prompt: "איך נשמעת ההכנה?", options: ["[I ii6 V7 I]", "[I ii65 V7 I]", "[I IV7 V7 I]"], answer: 0,
           why: "הכנה נקייה, משולש בלבד. החיכוך הראשון מגיע רק ב־V7.",
         },
         {
@@ -68,7 +68,7 @@ export const WB13: WorkbookData = {
         },
         {
           kind: "quiz",
-          prompt: "למה ii7 במז'ור הוא דיסוננס רך יותר מ־V7?",
+          prompt: "למה ii7 במז׳ור הוא דיסוננס רך יותר מ־V7?",
           options: ["כי אין בו טריטון", "כי אין בו ספטימה", "כי הספטימה שלו עולה"], answer: 0,
           why: "ספטימה קטנה מעל משולש מינורי, בלי טריטון. ב־V7 הטריטון מוסיף דחיפות.",
         },
@@ -81,7 +81,7 @@ export const WB13: WorkbookData = {
             "הבס שלהם יורד בקווינטה",
           ],
           answer: 0,
-          why: "בדו מז'ור: לה–מי יורדות יחד אל סול–רה. הפכו את הסדר, מי מתחת ללה, והקווינטה נעשית קוורטה.",
+          why: "בדו מז׳ור: לה–מי יורדות יחד אל סול–רה. הפכו את הסדר, מי מתחת ללה, והקווינטה נעשית קוורטה.",
         },
         {
           kind: "label", key: ["סי", "minor"], rhythm: "h h | h h | h h | w", rn: "i VI iiø65 V V42 i6 iiø65",

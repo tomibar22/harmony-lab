@@ -37,13 +37,13 @@ export function CadenceLab() {
   }, [from, q]);
   return (
     <Widget title="הדרכים הביתה">
-      <Levels name="האקורד שלפני הסוף" labels={["מז'ורי", "מינורי"]} at={q} onPick={(i) => { player.stop(); setQ(i); }} />
+      <Levels name="האקורד שלפני הסוף" labels={["מז׳ורי", "מינורי"]} at={q} onPick={(i) => { player.stop(); setQ(i); }} />
       <div className="tc-duo">
         <Wheel marks={[0]} also={[from]} at={player.index === null ? null : roots[player.index]} onPick={(pc) => { player.stop(); if (pc) setFrom(pc); }} label="גלגל השורשים. הקישו על השורש של האקורד שלפני הסוף" />
         <MusicView music={music} player={player} about label={`${pcHe(from)}, ואז דו`} />
       </div>
       <p className="cp-note" aria-live="polite">
-        <Rich text={`*${pcHe(from)} ${q ? "מינור" : "מז'ור"} אל דו.* ${HOME[from]} ${COMMON[shared(triadAt(from, qs[1]), triadAt(mod12(0), "M"))]} בין שני האקורדים.`} />
+        <Rich text={`*${pcHe(from)} ${q ? "מינור" : "מז׳ור"} אל דו.* ${HOME[from]} ${COMMON[shared(triadAt(from, qs[1]), triadAt(mod12(0), "M"))]} בין שני האקורדים.`} />
       </p>
     </Widget>
   );

@@ -10,7 +10,7 @@ import { closeAbove, shared, triadAt } from "../engine/chords";
 import { mod12, pairsOf } from "../engine/sonority";
 
 const LOW = [
-  { he: "דו מז'ור", minor: false, places: [["C3", "E3", "G3"], ["G2", "C3", "E3"]] },
+  { he: "דו מז׳ור", minor: false, places: [["C3", "E3", "G3"], ["G2", "C3", "E3"]] },
   { he: "דו מינור", minor: true, places: [["C3", "Eb3", "G3"], ["G2", "C3", "Eb3"]] },
 ];
 const FAR = [
@@ -35,12 +35,12 @@ export function PolyLab() {
   const music = useMemo(() => ({ s: `w ${upper.map(noteText).join("+")}`, b: `w ${lower.map(noteText).join("+")}`, bpm: 72 }), [lower, upper]);
   const steps = Math.min(mod12(root * 7), 12 - mod12(root * 7));
   const sharp = pairsOf([...lower, ...upper].map(midiOf)).filter((p) => p.tension === "sharp").length;
-  const name = `${nameHeOf(triadAt(root, q ? "m" : "M")[0])} ${q ? "מינור" : "מז'ור"}`;
+  const name = `${nameHeOf(triadAt(root, q ? "m" : "M")[0])} ${q ? "מינור" : "מז׳ור"}`;
   return (
     <Widget title="אקורד לכל יד">
       <Levels name="יד שמאל" labels={LOW.map((l) => l.he)} at={low} onPick={setLow} />
       <Levels name="המצב שלה" labels={["השורש בבס", "הקווינטה בבס"]} at={place} onPick={setPlace} />
-      <Levels name="יד ימין" labels={["משולש מז'ורי", "משולש מינורי"]} at={q} onPick={setQ} />
+      <Levels name="יד ימין" labels={["משולש מז׳ורי", "משולש מינורי"]} at={q} onPick={setQ} />
       <div className="tc-duo">
         <Wheel marks={[0]} also={[root]} at={root} onPick={setRoot} label="מעגל הקווינטות. הקישו על השורש של יד ימין" />
         <MusicView music={music} label={`${LOW[low].he} ומעליו ${name}`} />

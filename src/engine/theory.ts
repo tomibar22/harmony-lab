@@ -56,11 +56,11 @@ export function signatureLabel(sharps: number): string {
 
 /** The seven diatonic ("white-key") modes, in scale-degree order on C–B. */
 export const MODES = [
-  { he: "יוני", en: "Ionian", startMidi: 60, note: "זהה למז'ור" },
+  { he: "יוני", en: "Ionian", startMidi: 60, note: "זהה למז׳ור" },
   { he: "דורי", en: "Dorian", startMidi: 62, note: "מינורי עם 6̂ גבוהה" },
   { he: "פריגי", en: "Phrygian", startMidi: 64, note: "חצי טון מעל הטוניקה" },
-  { he: "לידי", en: "Lydian", startMidi: 65, note: "מז'ורי עם 4̂ מוגבהת" },
-  { he: "מיקסולידי", en: "Mixolydian", startMidi: 67, note: "מז'ורי עם 7̂ נמוכה" },
+  { he: "לידי", en: "Lydian", startMidi: 65, note: "מז׳ורי עם 4̂ מוגבהת" },
+  { he: "מיקסולידי", en: "Mixolydian", startMidi: 67, note: "מז׳ורי עם 7̂ נמוכה" },
   { he: "אאולי", en: "Aeolian", startMidi: 69, note: "זהה למינור הטבעי" },
   { he: "לוקרי", en: "Locrian", startMidi: 71, note: "כמעט תאורטי בלבד" },
 ] as const;
