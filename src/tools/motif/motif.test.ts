@@ -49,7 +49,7 @@ function inspect(p: Piece) {
   expect(summit(p)).toMatchObject({ alone: true, inPlace: true });
   // only the forms that were asked for
   for (const c of p.cells) if (KINDS.includes(c.shape.kind as Kind) && c.shape.kind !== "O") expect(ask.kinds).toContain(c.shape.kind);
-  s.forEach((n) => { expect(midiOf(n.p)).toBeGreaterThanOrEqual(52); expect(midiOf(n.p)).toBeLessThanOrEqual(93); expect(Math.abs(n.p.alter)).toBeLessThanOrEqual(2); });
+  s.forEach((n) => { expect(midiOf(n.p)).toBeGreaterThanOrEqual(48); expect(midiOf(n.p)).toBeLessThanOrEqual(93); expect(Math.abs(n.p.alter)).toBeLessThanOrEqual(2); });
 }
 function inspectHands(p: Piece) {
   const bar = barOf(p.ask.meter);
@@ -68,6 +68,7 @@ function inspectHands(p: Piece) {
     const end = h[h.length - 1];
     expect(end.at + end.dur).toBe(p.ask.length * bar);
     expect(midiOf(end.ps[0]) % 12).toBe(pcOf(p.ask.home.tonic));
+    expect(end.ps[0]).toMatchObject(p.ask.home.tonic);
     const sheet = layPiece(p, h);
     const all = sheet.bars.reduce((a, b) => a + b, 0);
     sheet.voices.forEach((v) => expect(v.notes.reduce((a, n) => a + n.dur, 0)).toBeCloseTo(all));

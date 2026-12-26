@@ -160,6 +160,8 @@ function answer(p: Piece, song: Sung[]): Struck[] {
   const line: Voice[] = [];
   for (let r: Road | null = roads[0]; r; r = r.before) line.unshift(...r.option.notes);
   const names = home.scale === "chromatic" ? spellLine(line.map((n) => n.m)) : null;
+  // the home note is written like the home note of the melody
+  if (names) for (const i of [0, line.length - 1]) names[i] = [0, 1, 2, 3, 4].map((octave) => ({ ...home.tonic, octave })).find((q) => midiOf(q) === line[i].m) ?? names[i];
   return line.map((n, i) => ({ ps: [names ? names[i] : n.p!], at: n.at, dur: n.dur, ...(n.echo && { echo: n.echo }) }));
 }
 
