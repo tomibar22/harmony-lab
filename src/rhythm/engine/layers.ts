@@ -57,3 +57,21 @@ export const STEPS: { id: Step; he: string; line: string; pull: number; say: str
   { id: "three", he: "כל שלוש", line: "x..x ..x. .x.. x..x", pull: 3, say: "קיבוץ, עם מפגש פעם בשלוש פעמות" },
   { id: "five", he: "כל חמש", line: "x... .x.. ..x. ...x", pull: 4, say: "קיבוץ, בלי אף מפגש אחרי ההתחלה" },
 ];
+
+/* ---------------- figures that do not care about the bar ---------------- */
+
+/** A figure said again and again over so many bars of sixteen, cut where the last bar ends. */
+export const crossed = (figure: string, bars: number): string => layOut(Array.from({ length: bars * 16 }, (_, i) => figure[i % figure.length]), 4, 4);
+/** Bars until a figure of so many cells begins a bar again. */
+export const barsToMeet = (cells: number): number => { let b = 1; while ((b * 16) % cells) b++; return b; };
+
+/** Three groups over sixteen cells, the long one in any place, all of it moved on by some cells. */
+export function threeGroups(long: 0 | 1 | 2, by = 0, figure: number[] = [0]): string {
+  const signs = Array.from({ length: 16 }, () => ".");
+  let t = by;
+  for (let i = 0; i < 3; i++) {
+    for (const f of figure) signs[(t + f) % 16] = "x";
+    t += i === long ? 6 : 5;
+  }
+  return layOut(signs, 4, 4);
+}
