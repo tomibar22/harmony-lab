@@ -36,4 +36,11 @@ export const TOOLS: ToolMeta[] = [
     ready: true,
     component: lazy(() => import("./motif/Workshop").then((m) => ({ default: m.Workshop }))),
   },
+  {
+    id: "piano",
+    title: "הרמוניה ליד הפסנתר",
+    blurb: "מנגנים מהלכים מבס מסופרר, מדרגות ומהזיכרון, בכל הסולמות ובשלוש עמדות. הכלי שומע כל מעבר, ואומר מי נשאר ומי זז.",
+    ready: true,
+    component: lazy(() => import("./piano/Piano").then((m) => ({ default: m.Piano }))),
+  },
 ];

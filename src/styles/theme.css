@@ -1243,3 +1243,65 @@ button.rh-cell:hover { border-color: var(--ink-soft); }
 .st-cross line { stroke: var(--stable); stroke-width: 1.4; }
 .st-layers .cp-levels { margin-top: 0.7rem; }
 .st-ops { margin: 0.7rem 0; display: flex; flex-wrap: wrap; gap: 0.45rem; min-height: 2.4rem; align-items: center; }
+
+/* ---------- harmony at the piano ---------- */
+.pn-panel { grid-template-columns: 15.5rem 1fr; gap: 1.6rem; align-items: center; }
+.pn-wheel { width: 100%; max-width: 15.5rem; display: block; margin: 0 auto; }
+.pn-spot { cursor: pointer; outline: none; }
+.pn-spot circle { fill: var(--card); stroke: var(--line); stroke-width: 1.5; transition: fill 0.15s, stroke 0.15s; }
+.pn-spot text { fill: var(--ink); font-family: var(--font-body); font-weight: 600; pointer-events: none; }
+.pn-spot:hover circle { stroke: var(--ink-soft); }
+.pn-spot.done circle { fill: var(--stable-soft); stroke: var(--stable); }
+.pn-spot.here circle { fill: var(--ink); stroke: var(--ink); }
+.pn-spot.here text { fill: var(--paper); }
+.pn-spot.here.done circle { stroke: var(--stable); stroke-width: 3.5; }
+.pn-spot.off { opacity: 0.28; cursor: default; }
+.pn-spot:focus-visible circle { stroke: var(--focus); stroke-width: 3.5; }
+.pn-count { fill: var(--ink-soft); font-family: var(--font-body); font-weight: 600; }
+.pn-choice { display: grid; gap: 0.75rem; justify-items: start; min-width: 0; }
+.pn-choice .cp-levels { margin: 0; }
+.pn-what { font-size: 1.05rem; padding: 0.5rem 0.8rem; max-width: 100%; }
+.pn-say { margin: 0; line-height: 1.65; max-width: 52ch; min-height: 3.3em; }
+.pn-level { margin: -0.35rem 0 0; }
+.pn-pos { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.pn-stage { margin-top: 1.6rem; scroll-margin-top: 4.5rem; }
+.pn-head { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 0.4rem; }
+.pn-head h2 { margin: 0; font-size: 1.25rem; }
+.pn-task { display: flex; align-items: center; gap: 1rem; min-height: 4rem; margin: 0.5rem 0 0.7rem; }
+.pn-task b { flex: 0 0 auto; min-width: 4.6rem; font-size: 1.5rem; font-weight: 600; display: grid; justify-items: center; line-height: 1.25; }
+.pn-task b small { font-size: 0.74rem; font-weight: 600; color: var(--ink-soft); }
+.pn-task p { margin: 0; line-height: 1.6; max-width: 58ch; }
+.pn-task p.bad { color: var(--accent); }
+.pn-task p.ok { color: var(--stable); }
+.pn-end { margin: 0.8rem 0; font-size: 1.05rem; }
+.pn-listen { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.6rem; }
+.pn-listen .cp-levels { margin: 0; }
+.pn-hands { display: grid; grid-template-columns: 14fr 16fr; gap: 0.9rem; direction: ltr; }
+.pn-keys { position: relative; height: 8.4rem; border-radius: 0 0 8px 8px; user-select: none; touch-action: manipulation; }
+.pn-key { position: absolute; top: 0; padding: 0; border: 1px solid var(--line); border-radius: 0 0 5px 5px; cursor: pointer; transition: background 0.1s; -webkit-tap-highlight-color: transparent; }
+.pn-key.white { height: 100%; background: #fffdf8; }
+.pn-key.black { height: 61%; background: #232b36; border-color: #232b36; z-index: 1; border-radius: 0 0 4px 4px; }
+.pn-key small { position: absolute; bottom: 4px; inset-inline: 0; text-align: center; font-size: 0.62rem; color: #8b9199; }
+.pn-key.down { background: var(--stable); border-color: var(--stable); }
+.pn-key.ok { background: color-mix(in srgb, var(--stable) 45%, #fffdf8); }
+.pn-key.lock { background: var(--gold); border-color: var(--gold); }
+.pn-key.bad { background: var(--accent); border-color: var(--accent); }
+.pn-key.show { box-shadow: inset 0 0 0 3px var(--gold); background: color-mix(in srgb, var(--gold) 35%, #fffdf8); }
+.pn-key:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; z-index: 2; }
+.pn-key:disabled { cursor: default; }
+.pn-acts { margin-top: 1rem; align-items: center; }
+.pn-options { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.9rem; direction: ltr; justify-content: flex-end; }
+.pn-options p { direction: rtl; margin: 0; }
+@media (max-width: 640px) {
+  .pn-panel { grid-template-columns: 1fr; gap: 1rem; }
+  .pn-wheel { max-width: 14.5rem; }
+  .pn-hands { grid-template-columns: 1fr; }
+  .pn-hands .pn-keys:first-child { order: 2; height: 6rem; }
+  .pn-hands .pn-keys { height: 7.4rem; }
+  .pn-task { align-items: flex-start; }
+  /* the hands stay at the bottom of the screen while the music scrolls above them */
+  .pn-dock { position: sticky; bottom: 0; z-index: 3; background: var(--card); margin-inline: -0.6rem; padding: 0.1rem 0.6rem 0.7rem; border-top: 1px solid var(--card-line); border-radius: 0 0 var(--radius) var(--radius); }
+  .pn-stage { padding-bottom: 0; }
+  .pn-acts { margin-top: 0.7rem; }
+  .pn-choice .cp-levels .wb-chip, .pn-listen .cp-levels .wb-chip { padding-inline: 0.6rem; font-size: 0.84rem; }
+}
