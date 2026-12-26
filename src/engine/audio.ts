@@ -89,6 +89,24 @@ export async function playNote(midi: number | number[], durSec = 0.9, vel = 0.8)
   );
 }
 
+/** Keys held down on a connected keyboard. */
+const held = new Set<number>();
+
+/** A key goes down and sounds until it is let go. */
+export async function pressNote(midi: number, vel = 0.8) {
+  // before the first tap on the page the browser keeps silent; do not let notes pile up
+  if (typeof navigator !== "undefined" && navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+  held.add(midi);
+  const s = await ensureAudio();
+  const note = Tone.Frequency(midi, "midi").toFrequency();
+  if (held.has(midi)) s.triggerAttack(note, Tone.now(), vel);
+  else s.triggerAttackRelease(note, 0.3, Tone.now(), vel);
+}
+export function releaseNote(midi: number) {
+  if (!held.delete(midi) || !voice) return;
+  voice.triggerRelease(Tone.Frequency(midi, "midi").toFrequency(), Tone.now());
+}
+
 /** Hook: play a sequence with per-event highlight callbacks. */
 export function useSequencePlayer() {
   const [playing, setPlaying] = useState(false);

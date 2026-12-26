@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Accidental, Formatter, GhostNote, Renderer, Stave, StaveNote, Voice, Barline } from "vexflow";
 import { playNote } from "../engine/audio";
 import { SpelledPitch, diaOf, midiOf, pitchFromDia, vexKeyOf } from "./pitch";
+import { PianoKeysButton, usePianoKeys } from "./PianoKeys";
+import { otherName, reach, spellKey } from "./spelling";
 
 export type SlotStatus = "ok" | "bad" | null;
 
@@ -208,6 +210,7 @@ export function StaffInput({ clef, slots, value, onChange, given, status, highli
           const loc = pt.matrixTransform(svg.getScreenCTM()!.inverse());
           const bottomY = stave.getYForLine(4);
           const step = Math.round((bottomY - loc.y) / (lineGap / 2));
+          aim();
           setActive(i);
           place(i, bottomDia + step, 0);
         });
@@ -254,6 +257,41 @@ export function StaffInput({ clef, slots, value, onChange, given, status, highli
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [highlight, status]);
 
+  /* ---------- a piano keyboard ---------- */
+  const typing = useRef(false);
+  /** the active slot was chosen by hand, and may be written over */
+  const aimed = useRef(false);
+  const played = (midis: number[]) => {
+    if (disabled) return;
+    const free = shown.map((_, i) => i).filter((i) => !isLocked(i));
+    const alters = snapAlter && Array.from({ length: 7 }, (_, l) => snapAlter(bottomDia - (bottomDia % 7) + l));
+    const nameKey = (now: (SpelledPitch | null)[], i: number, midi: number) => {
+      const near = [...now.slice(0, i).reverse(), ...now.slice(i + 1)].filter((p): p is SpelledPitch => !!p);
+      return spellKey(reach(midi, [minDia, maxDia]), { alters, near });
+    };
+    // a chord fills the staff from its lowest note up
+    if (midis.length > 1 && midis.length === free.length) {
+      const next = [...value];
+      free.forEach((i, k) => (next[i] = nameKey(shown.map((p, j) => (isLocked(j) ? p : j < i ? next[j] ?? null : null)), i, midis[k])));
+      typing.current = true;
+      setActive(free[free.length - 1]);
+      onChange(next);
+      return;
+    }
+    const going = typing.current && !!value[active];
+    if (!going && value[active] && !aimed.current) return;
+    const i = going ? free.find((x) => x > active) : active;
+    if (i === undefined || isLocked(i)) return;
+    typing.current = true;
+    setActive(i);
+    set(i, nameKey(shown, i, midis[midis.length - 1]), false);
+  };
+  const piano = usePianoKeys(hostRef, !disabled, played);
+  const aim = () => {
+    typing.current = false;
+    aimed.current = true;
+  };
+
   /* ---------- keyboard ---------- */
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (disabled) return;
@@ -275,6 +313,7 @@ export function StaffInput({ clef, slots, value, onChange, given, status, highli
     } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
       // the staff is LTR: ArrowRight = next slot; locked slots are skipped
       const delta = e.key === "ArrowRight" ? 1 : -1;
+      aim();
       setActive((a) => {
         let n = a + delta;
         while (n >= 0 && n < slots && isLocked(n)) n += delta;
@@ -291,6 +330,7 @@ export function StaffInput({ clef, slots, value, onChange, given, status, highli
     } else if (e.key === "0" || e.key === "=") {
       if (cur) set(active, { ...cur, alter: 0 });
     } else if (e.key === "Tab" && !e.shiftKey && active < slots - 1) {
+      aim();
       setActive((a) => {
         let n = a + 1;
         while (n < slots && isLocked(n)) n += 1;
@@ -359,6 +399,7 @@ export function StaffInput({ clef, slots, value, onChange, given, status, highli
           <button className="si-acc si-del" onClick={() => set(active, null, false)} disabled={!value[active]}>
             מחיקה
           </button>
+          <PianoKeysButton me={piano} className="si-acc" other={value[active] && otherName(value[active]!, true)} onRename={(p) => set(active, p)} />
           <span className="si-hint">לחיצה על החמשה מניחה תו · חיצים מזיזים · A–G במקלדת</span>
         </div>
       )}

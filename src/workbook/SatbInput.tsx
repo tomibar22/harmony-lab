@@ -3,6 +3,8 @@ import { Accidental, Formatter, Renderer, Stave, StaveConnector, StaveNote, Voic
 import { playNote } from "../engine/audio";
 import { VOICE_HE, VoiceName } from "../engine/voiceLeading";
 import { SpelledPitch, diaOf, midiOf, pitchFromDia, vexKeyOf } from "./pitch";
+import { PianoKeysButton, usePianoKeys } from "./PianoKeys";
+import { otherName, reach, spellKey } from "./spelling";
 
 export type SatbValue = Record<VoiceName, SpelledPitch | null>;
 export type SatbStatus = Partial<Record<VoiceName, "ok" | "bad" | null>>;
@@ -221,6 +223,7 @@ export function SatbInput({
             )[0];
           const exactHit = near && Math.abs(diaOf(value[near]!) - dia) === 0;
           const target: VoiceName = near && (exactHit || value[fallback]) ? near : fallback;
+          aim();
           setActive(target);
           setTimeout(() => set(target, pitchFromDia(dia, 0)), 0);
         });
@@ -256,6 +259,39 @@ export function SatbInput({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [JSON.stringify(value), JSON.stringify(status ?? null), active, disabled, themeVersion]);
 
+  /* ---------- a piano keyboard ---------- */
+  const typing = useRef(false);
+  /** the active voice was chosen by hand, and may be written over */
+  const aimed = useRef(false);
+  const aim = () => {
+    typing.current = false;
+    aimed.current = true;
+  };
+  const played = (midis: number[]) => {
+    if (disabled) return;
+    const nameKey = (now: SatbValue, voice: VoiceName, midi: number) => {
+      const low = STAFF_OF[voice] === "treble" ? TREBLE_BOTTOM : BASS_BOTTOM;
+      return spellKey(reach(midi, [low - 6, low + 13]), { near: FILL_ORDER.filter((v) => v !== voice && now[v]).map((v) => now[v]!) });
+    };
+    // four keys together are the whole chord, from the bass up
+    if (midis.length === 4) {
+      let next: SatbValue = { s: null, a: null, t: null, b: null };
+      FILL_ORDER.forEach((v, i) => (next = { ...next, [v]: nameKey(next, v, midis[i]) }));
+      typing.current = true;
+      setActive("s");
+      onChange(next);
+      return;
+    }
+    const going = typing.current && !!value[active];
+    if (!going && value[active] && !aimed.current) return;
+    const voice = going ? FILL_ORDER[FILL_ORDER.indexOf(active) + 1] : active;
+    if (!voice) return;
+    typing.current = true;
+    setActive(voice);
+    set(voice, nameKey(value, voice, midis[midis.length - 1]), false);
+  };
+  const piano = usePianoKeys(hostRef, !disabled, played);
+
   /* ---------- keyboard ---------- */
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (disabled) return;
@@ -283,6 +319,7 @@ export function SatbInput({
     } else if (e.key === "0" || e.key === "=") {
       if (cur) set(active, { ...cur, alter: 0 }, true);
     } else if (e.key === "Tab") {
+      aim();
       const order = e.shiftKey ? [...FILL_ORDER].reverse() : FILL_ORDER;
       const i = order.indexOf(active);
       setActive(order[(i + 1) % 4]);
@@ -304,7 +341,10 @@ export function SatbInput({
           <button
             key={vn}
             className={"si-voice" + (active === vn ? " on" : "") + (value[vn] ? " filled" : "")}
-            onClick={() => setActive(vn)}
+            onClick={() => {
+              aim();
+              setActive(vn);
+            }}
             disabled={disabled}
           >
             {VOICE_HE[vn]}
@@ -361,6 +401,7 @@ export function SatbInput({
           <button className="si-acc si-del" onClick={() => set(active, null, false)} disabled={!value[active]}>
             מחיקה
           </button>
+          <PianoKeysButton me={piano} className="si-acc" other={value[active] && otherName(value[active]!, true)} onRename={(p) => set(active, p)} />
           <span className="si-hint">בונים מהבס למעלה · הקשה על תו קיים בוחרת אותו · ▲▼ מכווננים</span>
         </div>
       )}

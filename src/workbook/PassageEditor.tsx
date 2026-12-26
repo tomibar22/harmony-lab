@@ -5,6 +5,8 @@ import { NumeralText } from "./Rich";
 import { playNote } from "../engine/audio";
 import { nearestTo } from "../engine/tonal";
 import { SpelledPitch, diaOf, midiOf, nameHeOf, pitchFromDia } from "./pitch";
+import { PianoKeysButton, usePianoKeys } from "./PianoKeys";
+import { otherName, reach, spellKey } from "./spelling";
 
 /** One line of the texture: where it is written and how far it may go. */
 export type EditorVoice = {
@@ -149,6 +151,8 @@ export function PassageEditor({
     return { voice, note: Math.max(0, empty >= 0 ? empty : first, asked) };
   });
   const typing = useRef(false);
+  /** the active cell was chosen by hand, and may be written over */
+  const aimed = useRef(false);
   const hostRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const col = grid.cols[focus.voice][focus.note];
@@ -160,6 +164,8 @@ export function PassageEditor({
     const { voice, col: c } = focusRequest;
     const vi = voice != null && openVoices.includes(voice) ? voice : focus.voice;
     const at = Math.max(0, Math.min(nCols - 1, c));
+    typing.current = false;
+    aimed.current = true;
     setFocus({ voice: vi, note: noteAt(vi, at) });
     setReveal((x) => x + 1);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -249,6 +255,7 @@ export function PassageEditor({
   /** previous / next note of the same voice that can be written */
   const travel = (dir: 1 | -1) => {
     typing.current = false;
+    aimed.current = true;
     for (let k = focus.note + dir; k >= 0 && k < notes[focus.voice].length; k += dir)
       if (stops(k)) {
         setFocus({ voice: focus.voice, note: k });
@@ -266,6 +273,7 @@ export function PassageEditor({
   const tap = ({ col: c, staff, dia }: PassageTap) => {
     hostRef.current?.focus({ preventScroll: true });
     typing.current = false;
+    aimed.current = true;
     if (disabled) return;
     if (staff === null) {
       setFocus({ voice: focus.voice, note: noteAt(focus.voice, c) });
@@ -297,6 +305,53 @@ export function PassageEditor({
     const d = clampDia(target.voice, dia);
     write(target, pitchFromDia(d, alterAt(target.voice, grid.cols[target.voice][target.note], d)));
   };
+
+  /* ---- a piano keyboard ---- */
+  const minor = /m$/.test(keySig);
+  const nameKey = (f: Focus, midi: number): SpelledPitch => {
+    const c = grid.cols[f.voice][f.note];
+    const near = [...notes[f.voice].slice(0, f.note).reverse(), ...notes[f.voice].slice(f.note + 1)].filter((p): p is SpelledPitch => !!p);
+    return spellKey(reach(midi, voices[f.voice].span), { alters, minor, near: near.slice(0, 1), inForce: (dia) => alterAt(f.voice, c, dia) });
+  };
+  /** the open voices that begin a note in a column, from the top down */
+  const opensAt = (c: number): Focus[] => openVoices.map((voice) => ({ voice, note: noteAt(voice, c) })).filter((f) => isOpen(f) && grid.cols[f.voice][f.note] === c);
+  const played = (midis: number[]) => {
+    if (disabled || !openVoices.length) return;
+    // go on from the note just written; a note that was there before is changed only if it was picked
+    const going = typing.current && !!cur;
+    if (!going && cur && !aimed.current) return;
+    if (midis.length > 1 && openVoices.length > 1) {
+      let c = col;
+      if (going) do c += 1; while (c < nCols && !opensAt(c).length);
+      if (c >= nCols) return;
+      const printed = voices.flatMap((v, vi) => (locked[vi][noteAt(vi, c)] ? [notes[vi][noteAt(vi, c)], ...(v.more?.[noteAt(vi, c)] ?? [])] : [])).flatMap((p) => (p ? [midiOf(p)] : []));
+      const all = opensAt(c);
+      const empty = all.filter((f) => !notes[f.voice][f.note]);
+      const down = [...midis].sort((a, b) => b - a);
+      // the chord may be played as it is missing, or whole, together with what is printed
+      const rest = down.filter((m) => !printed.includes(m));
+      const fresh = [down, rest].find((l) => l.length === all.length || l.length === empty.length);
+      if (!fresh?.length) return;
+      const to = fresh.length === all.length ? all : empty;
+      const next = notes.map((line) => [...line]);
+      to.forEach((f, i) => (next[f.voice][f.note] = nameKey(f, fresh[i])));
+      typing.current = true;
+      const last = to.find((f) => f.voice === focus.voice) ?? to[to.length - 1];
+      onChange(next, last);
+      setFocus(last);
+      setReveal((x) => x + 1);
+      return;
+    }
+    const after = notes[focus.voice].findIndex((_, i) => i > focus.note && isOpen({ voice: focus.voice, note: i }));
+    if (going && after < 0) return;
+    const at = going ? { voice: focus.voice, note: after } : focus;
+    if (!isOpen(at)) return;
+    typing.current = true;
+    write(at, nameKey(at, midis[midis.length - 1]), false);
+    if (at !== focus) setReveal((x) => x + 1);
+  };
+  const piano = usePianoKeys(hostRef, !disabled && openVoices.length > 0, played);
+  const other = cur && editable ? otherName(cur, doubles) : null;
 
   /* ---- keyboard ---- */
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -412,7 +467,11 @@ export function PassageEditor({
                     <button
                       key={vi}
                       className={"si-voice" + (focus.voice === vi ? " on" : "") + (notes[vi][noteAt(vi, col)] ? " filled" : "")}
-                      onClick={() => setFocus({ voice: vi, note: noteAt(vi, col) })}
+                      onClick={() => {
+                        typing.current = false;
+                        aimed.current = true;
+                        setFocus({ voice: vi, note: noteAt(vi, col) });
+                      }}
                     >
                       {voices[vi].name}
                     </button>
@@ -422,6 +481,7 @@ export function PassageEditor({
               <span className="pe-name" aria-live="polite">
                 {cur ? nameHeOf(cur) : ""}
               </span>
+              <PianoKeysButton me={piano} other={other} onRename={(p) => write(focus, p)} />
               {slot}
             </div>
           )}
