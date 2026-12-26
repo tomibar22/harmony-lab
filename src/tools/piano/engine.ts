@@ -17,18 +17,22 @@ export type Step = {
   spec: ChordSpec;
   /** what a player reads over the bass */
   figs: string[];
-  /** a tone held over from the chord before, on its way down by step */
-  held?: number;
+  /** tones held over from the chord before, on their way by step */
+  held?: number[];
 };
 
 /** Four keys of the piano: the bass, then the right hand from below. */
 export type Hands = { b: number; r: [number, number, number] };
 
-const SUS = /^(.*)\{(4|9|7)\}$/;
+const SUS = /^(.*)\{(4|9|7|1)\}$/;
 
-/** A chord whose third (4), root (9) or, in a sixth chord, root over the bass (7) is late. */
+/** A chord whose third (4), root (9) or, in a sixth chord, root over the bass (7) is late.
+ *  1 is no delay: the chord passes over the tonic, which stays in the bass. */
 function suspend(s: ChordSpec, what: string, key: Key): ChordSpec {
-  const [root, third, fifth] = s.tones;
+  const [root, third, fifth, seventh] = s.tones;
+  if (what === "1")
+    // five tones for four voices: the root and the seventh speak for the chord, and one of the others
+    return { ...s, id: `${s.id}{1}`, tones: [{ ...key.tonic, octave: 4 }, ...s.tones], bassIdx: 0, optional: [2, 3], family: `ped${s.rootPc}` };
   const base = { ...s, id: `${s.id}{${what}}`, ltPc: null, resolvePc: null, upPcs: [], optional: [], family: `sus${what}${s.rootPc}` };
   if (what === "4") {
     const t = spellUp(root, 3, 5);
@@ -39,6 +43,16 @@ function suspend(s: ChordSpec, what: string, key: Key): ChordSpec {
   const { alter } = spellScale({ ...key.tonic, octave: 4 }, key.mode).find((p) => p.letter === letter)!;
   const whole = spellUp(root, 1, 2);
   const t = { ...whole, alter };
+  if (what === "9" && s.kind === "cad64") {
+    // over the dominant both upper notes are late: the sixth above the tonic falls, the second rises
+    const [nine, five] = [5, 1].map((n) => spellScale({ ...key.tonic, octave: 4 }, key.mode, "natural")[n]);
+    return { ...base, tones: [root, five, fifth, nine], kind: "seventh", isSeventh: true, bassIdx: 2, downPcs: [chroma(nine)] };
+  }
+  if (what === "7" && seventh) {
+    // the third of a 4/3 chord, a sixth over the bass, is late
+    const c = spellScale({ ...key.tonic, octave: 4 }, key.mode, "natural").find((p) => p.letter === (third.letter + 1) % 7)!;
+    return { ...base, tones: [root, { ...spellUp(third, 1, 2), alter: c.alter }, fifth, seventh], downPcs: [chroma(c), chroma(seventh)], seventhPc: chroma(seventh) };
+  }
   if (what === "9") return { ...base, tones: [root, third, fifth, t], downPcs: [chroma(t)] };
   return { ...base, tones: [third, fifth, t], bassIdx: 0, downPcs: [chroma(t)] };
 }
@@ -57,11 +71,13 @@ export function read(text: string, keys: Key[]): Step[] {
       // the note a suspension falls to is worth a figure of its own
       const before = i > 0 && SUS.exec(tokens[i - 1]);
       const own = figuresFor(specs[i], key);
-      const figs = before && before[1] === t ? (before[2] === "4" ? [own.length ? own[0].replace(/3$/, "") + "3" : "3"] : before[2] === "9" ? ["8"] : own) : own;
+      const figs = specs[i].kind === "cad64" && before && before[1] === t ? ["8", "6", "4"] : before && before[1] === t ? (before[2] === "4" ? [own.length ? own[0].replace(/3$/, "") + "3" : "3"] : before[2] === "9" ? ["8"] : own) : own;
       return { label: t, spec: specs[i], figs };
     }
     const spec = suspend(specs[i], what, key);
-    return { label: plain[i], spec, figs: [what], held: spec.downPcs[0] };
+    if (what === "1") return { label: plain[i], spec, figs: figuresFor(spec, key) };
+    if (specs[i].kind === "cad64") return { label: "V", spec, figs: ["9", "5", "4"], held: [spec.tones[3], spec.tones[1]].map(chroma) };
+    return { label: plain[i], spec, figs: specs[i].isSeventh ? ["7", "4", "3"] : [what], held: [spec.downPcs[0]] };
   });
 }
 
@@ -97,9 +113,9 @@ export function faults(at: { step: Step; hands: Hands }, from: { step: Step; han
   if (from) {
     const there = voicesOf(from.hands, from.step.spec);
     out.push(...moveViolations(there, here, from.step.spec, at.step.spec, 0, ending));
-    if (at.step.held !== undefined) {
+    if (at.step.held) {
       for (const v of ["s", "a", "t"] as VoiceName[])
-        if (chroma(here[v]) === at.step.held && midiOf(here[v]) !== midiOf(there[v]))
+        if (at.step.held.includes(chroma(here[v])) && midiOf(here[v]) !== midiOf(there[v]))
           out.push({ rule: "preparation", severity: "error", chordIndex: 0, voices: [v], message: `ההשהיה נשארת מהאקורד הקודם, באותו קול ובאותו קליד` });
     }
   }

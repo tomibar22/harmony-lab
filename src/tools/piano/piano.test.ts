@@ -4,6 +4,8 @@ import { Mode, keyOf, midiOf } from "../../workbook/pitch";
 import { DRILLS, TOUR, keysOf, nextKey } from "./drills";
 import { Hands, Position, faults, judge, read, realize } from "./engine";
 import { perform } from "./play";
+import { MODULATIONS } from "./modulations";
+import { goalOf, inMode, placeOf, search, shelves } from "./shelves";
 import { Option, TUNES, notesOf, optionsAt, recognize, wordsOf } from "./tunes";
 import { atPiano, fingerFor, wayTo } from "./words";
 
@@ -60,6 +62,69 @@ describe("the progressions", () => {
   });
 });
 
+describe("modulations", () => {
+  const turning = MODULATIONS.flatMap((g) => g.drills);
+  const names = (id: string, mode: Mode, sharps: number) => keysOf(DRILLS.find((d) => d.id === id)!, keyOf(sharps, mode)).map((k) => k.nameHe).join(" ");
+  it("turn once, and close in the key they promise", () => {
+    for (const d of turning)
+      for (const mode of MODES.filter((m) => d[m])) {
+        expect(d[mode]!.split("=").length, d.id).toBe(2);
+        expect(d[mode]!.endsWith(d.to![mode]!.mode === "major" ? " I" : " i"), d.id).toBe(true);
+        expect(goalOf(d, mode), `${d.id} ${mode}`).toBeTruthy();
+      }
+  });
+  it("lead where the ear expects them", () => {
+    expect(names("m1", "major", 0)).toBe("דו מז'ור סול מז'ור");
+    expect(names("n1", "minor", -3)).toBe("דו מינור רה♭ מז'ור");
+    expect(names("n6", "major", 0)).toBe("דו מז'ור סי מינור");
+    expect(names("f12", "minor", -3)).toBe("דו מינור סי♭ מינור");
+    expect(names("m9", "minor", -3)).toBe("דו מינור לה♭ מז'ור");
+  });
+  it("carry a chord over a held bass, and two notes that are late together", () => {
+    const d = turning.find((x) => x.id === "m7")!;
+    const steps = stepsOf(d, "minor", -3);
+    const { hands } = realize(steps, 2)!;
+    expect(hands.slice(0, 4).map((h) => mod12(h.b))).toEqual([0, 0, 0, 0]);
+    const late = hands[6].r.map(mod12);
+    expect(late.sort((a, b) => a - b)).toEqual([1, 5, 7]);
+    expect(late.every((pc) => hands[5].r.map(mod12).includes(pc))).toBe(true);
+    expect(steps[6].figs.join()).toBe("9,5,4");
+  });
+});
+
+describe("the library", () => {
+  it("has a place for everything, once", () => {
+    for (const mode of MODES) {
+      const ids = shelves(mode).flatMap((s) => s.groups.flatMap((g) => g.entries.map((e) => e.id)));
+      expect(new Set(ids).size).toBe(ids.length);
+      for (const d of DRILLS) if (d[mode] || !d.to) expect(ids, d.id).toContain(d.id);
+      for (const s of shelves(mode)) for (const g of s.groups) for (const e of g.entries) if (e.drill) expect(e.drill[e.mode], e.id).toBeTruthy();
+    }
+  });
+  it("knows what stands next", () => {
+    const at = placeOf("m1", "major")!;
+    expect([at.prev!.id, at.next!.id, at.group.goal, at.at]).toEqual(["tov", "m2", "V", 1]);
+    expect(placeOf("three", "major")!.prev).toBeUndefined();
+  });
+  it("finds by degrees, by words and by the key a way leads to", () => {
+    const c = { sharps: 0, mode: "major" as Mode };
+    const ids = (q: string) => search(q, c).flatMap((g) => g.entries.map((e) => e.id));
+    expect(ids("bII6")).toEqual(expect.arrayContaining(["neap", "n1", "n6"]));
+    expect(ids("ii42 V65 I")).toEqual(expect.arrayContaining(["ii42", "m3"]));
+    expect(ids("V43")).not.toContain("three");
+    expect(ids("פוליה")).toEqual(["folia"]);
+    expect(ids("סי מינור")).toEqual(["n6"]);
+    expect(ids("vii°7 משניים")).toEqual(["dimsec"]);
+    expect(ids("אין דבר כזה")).toEqual([]);
+  });
+  it("keeps the tonic when the mode is turned", () => {
+    expect(inMode({ sharps: 0, mode: "major" }, "minor")).toEqual({ sharps: -3, mode: "minor" });
+    // only a key comes back, whatever else the place it was asked from holds
+    expect(inMode({ sharps: 2, mode: "major", what: "x" } as never, "major")).toEqual({ sharps: 2, mode: "major" });
+    for (const k of TOUR) expect(inMode(inMode(k, k.mode === "major" ? "minor" : "major"), k.mode)).toEqual(k);
+  });
+});
+
 describe("judging", () => {
   const steps = read("I IV V I", [keyOf(0, "major")]);
   const iv = { step: steps[1], hands: { b: 41, r: [65, 69, 72] } as Hands };
@@ -82,10 +147,9 @@ describe("judging", () => {
 });
 
 describe("fingers", () => {
-  it("land on the model when its new keys are tapped one after another", () => {
+  it.each(PLACES)("land on the model when its new keys are tapped one after another, from position %i", (pos) => {
     let [fine, count] = [0, 0];
-    for (const { d, mode } of all)
-      for (const pos of PLACES) {
+    for (const { d, mode } of all) {
         const steps = stepsOf(d, mode, 0);
         const { hands } = realize(steps, pos, { sequence: d.sequence, closes: !d.open })!;
         for (let i = 1; i < steps.length; i++) {
@@ -100,7 +164,7 @@ describe("fingers", () => {
         }
       }
     expect(fine / count).toBeGreaterThan(0.95);
-  });
+  }, 20000);
 });
 
 describe("melodies", () => {

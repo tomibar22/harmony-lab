@@ -1,7 +1,7 @@
 /** Four ways to play the same chords: blocks, and three figures that composers make of them. */
 
 import type { SeqEvent } from "../../engine/audio";
-import { Hands } from "./engine";
+import { Hands, Step } from "./engine";
 
 export type Feel = "block" | "prelude" | "alberti" | "waltz";
 export const FEELS: { id: Feel; name: string }[] = [
@@ -11,6 +11,9 @@ export const FEELS: { id: Feel; name: string }[] = [
   { id: "waltz", name: "ואלס" },
 ];
 export const PACE: Record<Feel, number> = { block: 84, prelude: 76, alberti: 104, waltz: 132 };
+
+/** The dominant and what is late lean forward, the tonic lets go. */
+export const loudOf = (steps: Step[]): number[] => steps.map((s) => (s.spec.resolvePc !== null || s.spec.kind === "cad64" || s.held ? 1 : s.spec.degree === 1 ? 0 : 0.5));
 
 /** `loud` 1 is where the line leans: chords that want to go on are a little stronger than those that rest. */
 export function perform(all: Hands[], feel: Feel, loud: number[] = []): SeqEvent[] {

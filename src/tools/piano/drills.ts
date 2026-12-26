@@ -3,6 +3,7 @@
  *  every key is as near as any other. */
 
 import { Key, Mode, keyOf } from "../../workbook/pitch";
+import { MODULATIONS } from "./modulations";
 
 export type Drill = {
   id: string;
@@ -16,6 +17,8 @@ export type Drill = {
   sequence?: boolean;
   /** stops in the middle: no ending */
   open?: boolean;
+  /** the chord tone it opens with on top, when it was thought out from there: 0 the root, 1 the third, 2 the fifth */
+  pos?: 0 | 1 | 2;
   /** the key it is known in */
   home?: { sharps: number; mode: Mode };
 };
@@ -98,13 +101,6 @@ export const TOPICS: Topic[] = [
     ],
   },
   {
-    name: "מודולציה",
-    drills: [
-      { id: "tov", name: "אל הדומיננטה", say: "אקורד אחד שייך לשני הסולמות. נגנו אותו פעמיים בראש: פעם כאן, פעם שם.", major: "I V6 vi=ii V7 I", minor: "i V6 i=iv V7 i", to: { major: { by: 1, mode: "major" }, minor: { by: 1, mode: "minor" } } },
-      { id: "torel", name: "אל הסולם היחסי", say: "אותם סימני היתק, בית אחר. הכול תלוי בצליל המוביל החדש.", major: "I V7 I ii=iv V7 i", minor: "i V7 i iv=ii V7 I", to: { major: { by: 0, mode: "minor" }, minor: { by: 0, mode: "major" } } },
-    ],
-  },
-  {
     name: "צבעים כרומטיים",
     drills: [
       { id: "neap", name: "האקורד הנפוליטני", say: "הבס כמו ב־iv, ובמקום הקווינטה צליל אחד גבוה ומפתיע. הוא יורד אל הצליל המוביל.", minor: "i ♭II6 V7 i", major: "I ♭II6 V7 I" },
@@ -114,6 +110,7 @@ export const TOPICS: Topic[] = [
       { id: "mix", name: "צל של מינור", say: "אצבע אחת יורדת בחצי טון, והאור משתנה.", major: "I V7/IV IV iv I" },
     ],
   },
+  ...MODULATIONS,
   {
     name: "בסים ויצירות",
     drills: [
@@ -129,12 +126,16 @@ export const TOPICS: Topic[] = [
 
 export const DRILLS = TOPICS.flatMap((t) => t.drills);
 
-/** The keys a drill lives in, first the home, then where a pivot leads. */
+/** A number of sharps that is on the page: seven at most, or the same keys by their other name. */
+const wrap = (sharps: number) => (sharps > 7 ? sharps - 12 : sharps < -7 ? sharps + 12 : sharps);
+/** The keys a drill lives in, first the home, then where a pivot leads. A home whose way
+ *  would lead past seven sharps is written by its other name, so that the way stays legible. */
 export function keysOf(d: Drill, key: Key): Key[] {
   const to = d.to?.[key.mode];
   if (!to) return [key];
-  const at = key.sharps + to.by;
-  return [key, keyOf(at > 7 ? at - 12 : at, to.mode)];
+  const far = Math.abs(key.sharps + to.by) > 7 && Math.abs(key.sharps) >= 5;
+  const home = far ? keyOf(key.sharps - 12 * Math.sign(key.sharps), key.mode) : key;
+  return [home, keyOf(wrap(home.sharps + to.by), to.mode)];
 }
 export const textOf = (d: Drill, mode: Mode) => d[mode];
 
