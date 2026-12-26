@@ -50,7 +50,8 @@ export type PNote = {
 };
 export type PVoice = { staff: 0 | 1; stem?: 1 | -1; notes: PNote[] };
 
-export type CellTone = "ok" | "bad" | "warn" | "soft" | "active" | "mark";
+/** The last four are the roles of a note in a line: a colour of the chord, a tension, a way into a target, the next chord early. */
+export type CellTone = "ok" | "bad" | "warn" | "soft" | "active" | "mark" | "colour" | "tense" | "lead" | "shift";
 export type Bracket = { from: number; to: number; text: string };
 
 export type PassageTap = { col: number; staff: 0 | 1 | null; dia: number };
@@ -230,6 +231,10 @@ export function Passage(props: Props) {
       warn: cssVar("--gold"),
       active: cssVar("--gold"),
       mark: cssVar("--accent"),
+      colour: cssVar("--role-colour"),
+      tense: cssVar("--role-tense"),
+      lead: cssVar("--role-lead"),
+      shift: cssVar("--role-shift"),
       band: cssVar("--gold-soft"),
     };
     let scale = cssWidth < 480 ? (props.tight && props.roomy ? 1 : 1.14) : 1.24;
