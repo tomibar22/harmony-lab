@@ -1,13 +1,11 @@
-/** A finished setting as MusicXML, for any notation program: two staves, two
- *  voices on each, with the rhythm, the ties and the bars of the page. */
+/** A finished setting as MusicXML, for any notation program: two staves and the
+ *  voices of the page, chords included, with its rhythm, its ties and its bars. */
 
 import { displayLabel } from "../../engine/chords";
-import { VOICES, VoiceName } from "../../engine/voiceLeading";
 import { Key, SpelledPitch } from "../../workbook/pitch";
 import type { Page } from "./page";
 
 const LETTERS = "CDEFGAB";
-const STEM: Record<VoiceName, string> = { s: "up", a: "down", t: "up", b: "down" };
 /** parts of a quarter note */
 const DIVISIONS = 4;
 const TYPES: Record<number, string> = {
@@ -16,7 +14,9 @@ const TYPES: Record<number, string> = {
 };
 const xml = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-export function toMusicXml(o: { key: Key; meter: [number, number]; page: Page; labels: string[]; ends: ReadonlySet<number>; title: string }): string {
+export type Written = { key: Key; meter: [number, number]; page: Pick<Page, "voices" | "bars" | "onsets" | "colOf">; labels: string[]; ends: ReadonlySet<number>; title: string; part?: string };
+
+export function toMusicXml(o: Written): string {
   const { page, meter } = o;
   const pitch = (p: SpelledPitch) =>
     `<pitch><step>${LETTERS[p.letter]}</step>${p.alter ? `<alter>${p.alter}</alter>` : ""}<octave>${p.octave}</octave></pitch>`;
@@ -33,25 +33,28 @@ export function toMusicXml(o: { key: Key; meter: [number, number]; page: Page; l
     });
   });
   const slotAt = new Map(page.colOf.map((c, i) => [page.onsets[c], i]));
+  // the name of a chord is written once, with the lowest voice that comes in with it
+  const teller = new Map(page.colOf.map((c, i) => [i, lines.reduce((k, v, vi) => (v.some((n) => n.p && n.at === page.onsets[c]) ? vi : k), 0)]));
 
   let start = 0;
   const upbeat = page.bars.length > 1 && page.bars[0] < meter[0];
   const body = page.bars.map((len, k) => {
     const [from, to] = [start, start + len];
     start = to;
-    const parts = VOICES.map((name, vi) =>
+    const parts = page.voices.map((v, vi) =>
       lines[vi]
         .filter((n) => n.at >= from - 1e-6 && n.at < to - 1e-6)
         .map((n) => {
+          if (!n.p) return `<forward><duration>${n.dur * DIVISIONS}</duration></forward>`;
           const slot = slotAt.get(n.at);
-          const fermata = name === "s" && slot != null && o.ends.has(slot);
+          const fermata = vi === 0 && slot != null && o.ends.has(slot);
           const ties = (n.from ? `<tie type="stop"/>` : "") + (n.tie ? `<tie type="start"/>` : "");
           const tied = (n.from ? `<tied type="stop"/>` : "") + (n.tie ? `<tied type="start"/>` : "");
-          const signs = tied + (fermata ? "<fermata/>" : "");
-          return (
-            (name === "b" && slot != null ? words(slot) : "") +
-            `<note>${pitch(n.p!)}<duration>${n.dur * DIVISIONS}</duration>${ties}<voice>${vi + 1}</voice>${TYPES[n.dur]}<stem>${STEM[name]}</stem><staff>${vi < 2 ? 1 : 2}</staff>${signs ? `<notations>${signs}</notations>` : ""}</note>`
-          );
+          const one = (p: SpelledPitch, k: number) => {
+            const signs = tied + (fermata && !k ? "<fermata/>" : "");
+            return `<note>${k ? "<chord/>" : ""}${pitch(p)}<duration>${n.dur * DIVISIONS}</duration>${ties}<voice>${vi + 1}</voice>${TYPES[n.dur]}${v.stem ? `<stem>${v.stem > 0 ? "up" : "down"}</stem>` : ""}<staff>${v.staff + 1}</staff>${signs ? `<notations>${signs}</notations>` : ""}</note>`;
+          };
+          return (slot != null && teller.get(slot) === vi ? words(slot) : "") + [n.p, ...(n.more ?? [])].map(one).join("");
         })
         .join("")
     );
@@ -68,10 +71,20 @@ export function toMusicXml(o: { key: Key; meter: [number, number]; page: Page; l
 <!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
 <score-partwise version="4.0">
 <work><work-title>${xml(o.title)}</work-title></work>
-<part-list><score-part id="P1"><part-name>SATB</part-name></score-part></part-list>
+<part-list><score-part id="P1"><part-name>${o.part ?? "SATB"}</part-name></score-part></part-list>
 <part id="P1">
 ${body.join("\n")}
 </part>
 </score-partwise>
 `;
+}
+
+/** Hands the file to the browser's downloads. */
+export function saveMusicXml(o: Written, name: string) {
+  const url = URL.createObjectURL(new Blob([toMusicXml(o)], { type: "application/vnd.recordare.musicxml+xml" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${name}.musicxml`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
 }

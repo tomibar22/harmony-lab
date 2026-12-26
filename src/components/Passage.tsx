@@ -681,8 +681,14 @@ export function Passage(props: Props) {
         if (!n.tie || !n.p || !next?.p) return;
         const [a, b] = [noteOf[vi][ni]!, noteOf[vi][ni + 1]!];
         const same = systemOfCol.get(cols[vi][ni]) === systemOfCol.get(cols[vi][ni + 1]);
+        // in a chord every note that stays is tied to itself
+        const heads = (x: PNote) => [x.p!, ...(x.more ?? [])].sort((p, q) => diaOf(p) - diaOf(q)).map((p) => `${diaOf(p)}:${p.alter}`);
+        const [from, to] = [heads(n), heads(next)];
+        const kept = from.length > 1 ? from.filter((h) => to.includes(h)) : [];
+        const firstIndexes = kept.length ? kept.map((h) => from.indexOf(h)) : [0];
+        const lastIndexes = kept.length ? kept.map((h) => to.indexOf(h)) : [0];
         const draw = (firstNote: StaveNote | null, lastNote: StaveNote | null) =>
-          new StaveTie({ firstNote: firstNote ?? undefined, lastNote: lastNote ?? undefined, firstIndexes: [0], lastIndexes: [0] } as never)
+          new StaveTie({ firstNote: firstNote ?? undefined, lastNote: lastNote ?? undefined, firstIndexes, lastIndexes } as never)
             .setDirection(shared ? -v.stem! : (firstNote ?? lastNote)!.getStemDirection())
             .setContext(ctx)
             .draw();

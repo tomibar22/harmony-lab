@@ -12,11 +12,15 @@ import { UNITS } from "../../units/registry";
 import { Alternative, Answer, Character, Family, Level, Lock, Proposal, Refusal, Request, Setting, alternatives, propose } from "./engine";
 import { CADENCE_HE, captions, flavour, storyOf } from "./explain";
 import { EXAMPLES, Example, rhythmOf } from "./examples";
-import { toMusicXml } from "./musicxml";
 import { Choice, Figure, Kind, KINDS, Motion, Taste, choicesAt, decorate, pinKey, tell } from "./ornament";
 import { Page, layOut, writeLine } from "./page";
 import { Remark, readLine } from "./reading";
 import { Meter, Timed, barsOf, requestTime, timeLine } from "./time";
+import { saveMusicXml } from "./musicxml";
+import type { Ask, Bite, Offer } from "./worlds/engine";
+import { offer, tour } from "./worlds/engine";
+import { BITES, LANGUAGES, Language } from "./worlds/explain";
+import { WorldBench, inTonal } from "./worlds/WorldBench";
 
 const MOST = 40;
 /** over a note that has a remark: a digit there would read as a fingering or a figure */
@@ -98,6 +102,9 @@ type Entry = {
   perBeat: boolean;
   level: Level;
   character: Character;
+  language: Language;
+  /** how sharp the chords of the other languages may be */
+  bite: Bite;
 };
 
 /** Always one empty place after the last note, so the line grows by itself. */
@@ -112,6 +119,7 @@ const fromExample = (e: Example): Entry => {
     given: e.given, sharps: e.key[0], mode: e.key[1], cells: open(cells),
     ends: cells.map((_, i) => e.ends.includes(i)), level: e.level, character: "free",
     durs: rhythmOf(e), meter: e.meter ?? [4, 4], upbeat: e.upbeat ?? 0, perBeat: false,
+    language: "tonal", bite: 2,
   };
 };
 
@@ -124,7 +132,7 @@ function restore(): Entry {
       const meter = METERS.find((m) => m[0] === s.meter?.[0]) ?? METERS[0];
       const durs = cells.map((_, i) => (DURS.some((d) => d.dur === s.durs?.[i]) ? s.durs[i] : !s.durs && ends[i] ? 2 : 1));
       if (cells.some(Boolean) && GIVEN.includes(s.given) && LEVELS.some((l) => l.id === s.level) && Math.abs(s.sharps) <= 6)
-        return { ...s, mode: s.mode === "minor" ? "minor" : "major", cells: open(cells), ends, durs, meter, upbeat: Math.min(Number(s.upbeat) || 0, meter[0] - 1), perBeat: !!s.perBeat, character: s.character ?? "free" };
+        return { ...s, mode: s.mode === "minor" ? "minor" : "major", cells: open(cells), ends, durs, meter, upbeat: Math.min(Number(s.upbeat) || 0, meter[0] - 1), perBeat: !!s.perBeat, character: s.character ?? "free", language: LANGUAGES.some((l) => l.id === s.language) ? s.language : "tonal", bite: [1, 2, 3].includes(s.bite) ? s.bite : 2 };
     }
   } catch {
     /* a line saved by an older version, or no storage at all */
@@ -132,6 +140,8 @@ function restore(): Entry {
   return fromExample(EXAMPLES[0]);
 }
 
+/** the same, in the other languages */
+type Tour = { time: Timed; ask: Omit<Ask, "world">; language: Exclude<Language, "tonal">; offers: Offer[]; dry: boolean; stamp: number };
 type Round = { time: Timed; req: Request; net: NonNullable<Answer["net"]>; proposals: Proposal[]; dry: boolean };
 
 export function Harmonizer() {
@@ -145,12 +155,13 @@ export function Harmonizer() {
   const [strictness, setStrictness] = useState<"book" | "bach">("book");
   const [busy, setBusy] = useState(false);
   const [round, setRound] = useState<Round | null>(null);
+  const [abroad, setAbroad] = useState<Tour | null>(null);
   const [taste, setTaste] = useState<Taste>({ motion: "gentle" });
   const [trouble, setTrouble] = useState<{ text: string; level?: Level } | null>(null);
   const player = usePlayer();
   const outRef = useRef<HTMLElement>(null);
 
-  const { given, sharps, mode, cells, ends, durs, meter, upbeat, perBeat, level, character } = entry;
+  const { given, sharps, mode, cells, ends, durs, meter, upbeat, perBeat, level, character, language, bite } = entry;
   const key = keyOf(sharps, mode);
 
   useEffect(() => {
@@ -165,6 +176,7 @@ export function Harmonizer() {
     player.stop();
     setEntry((e) => ({ ...e, ...patch }));
     setRound(null);
+    setAbroad(null);
     setTrouble(null);
     if (fresh) setStamp((s) => s + 1);
   };
@@ -222,6 +234,33 @@ export function Harmonizer() {
     }, 30);
   };
 
+  /** the other languages: their chords, and for the grand tour the tonal one beside them */
+  const travel = (locks?: Ask["locks"]) => {
+    if (!time || language === "tonal") return;
+    player.stop();
+    setBusy(true);
+    setTrouble(null);
+    setTimeout(() => {
+      const ask = { key, given, time, bite, locks };
+      let offers: Offer[];
+      if (language === "all") {
+        const req: Request = { key, given, line: time.slots.map((s) => s.p), ends: time.ends, level, character, without, finish, strictness, time: requestTime(time) };
+        const home = propose(req, 1).proposals[0];
+        offers = [...(home ? [inTonal(home.setting, given)] : []), ...tour(ask)];
+      } else offers = offer({ ...ask, world: language }, 3);
+      setAbroad(offers.length ? { time, ask, language, offers, dry: language === "all" || offers.length < 2, stamp: Date.now() } : null);
+      if (offers.length) requestAnimationFrame(() => outRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      else setTrouble({ text: "הקו הזה לא נכנס לשפה הזאת עם ההגדרות האלה. נסו אקורדים אחרים, או שפה אחרת." });
+      setBusy(false);
+    }, 30);
+  };
+
+  const further = () => {
+    if (!abroad || abroad.language === "all") return;
+    const next = offer({ ...abroad.ask, world: abroad.language }, 3, abroad.offers);
+    setAbroad({ ...abroad, offers: [...abroad.offers, ...next], dry: !next.length });
+  };
+
   const more = () => {
     if (!round) return;
     setBusy(true);
@@ -242,9 +281,9 @@ export function Harmonizer() {
           ← חזרה למפת הלמידה
         </a>
       </div>
-      <div className="kicker">כלי · הרמוניזציה בארבעה קולות</div>
+      <div className="kicker">כלי · הרמוניזציה</div>
       <h1>סדנת ההרמוניזציה</h1>
-      <p className="lede">כתבו קו, והסדנה תציע כמה דרכים שונות להרמן אותו ולקשט אותו. בכל הצעה אפשר להחליף אקורד, לנעול אותו ולשאול למה הוא שם.</p>
+      <p className="lede">כתבו קו, והסדנה תציע כמה דרכים שונות להרמן אותו: בארבעה קולות טונליים, או בשפות של המאה העשרים. בכל הצעה אפשר להחליף אקורד, לנעול אותו ולשאול למה הוא שם.</p>
 
       <section className="hz-panel">
         <div className="hz-row">
@@ -342,6 +381,32 @@ export function Harmonizer() {
 
       <section className="hz-settings">
         <div className="hz-row">
+          <span className="wb-chips-label">שפה</span>
+          <div className="wb-chips" role="group" aria-label="שפה הרמונית">
+            {LANGUAGES.map((l) => (
+              <button key={l.id} className={"wb-chip" + (language === l.id ? " sel" : "")} aria-pressed={language === l.id} onClick={() => change({ language: l.id })}>
+                {l.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        {language !== "tonal" && (
+          <>
+            <p className="hz-note hz-hint">{LANGUAGES.find((l) => l.id === language)!.hint}</p>
+            <div className="hz-row">
+              <span className="wb-chips-label">אקורדים</span>
+              <div className="wb-chips" role="group" aria-label="אילו אקורדים">
+                {([1, 2, 3] as Bite[]).map((b) => (
+                  <button key={b} className={"wb-chip" + (bite === b ? " sel" : "")} aria-pressed={bite === b} onClick={() => change({ bite: b })}>
+                    {BITES[language][b]}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
+        {language === "tonal" && (<>
+        <div className="hz-row">
           <span className="wb-chips-label">מורכבות</span>
           <div className="wb-chips">
             {LEVELS.map((l) => (
@@ -364,6 +429,7 @@ export function Harmonizer() {
             ))}
           </div>
         </div>
+        </>)}
         <details className="hz-more">
           <summary>עוד</summary>
           <div className="hz-row">
@@ -377,6 +443,7 @@ export function Harmonizer() {
               </button>
             </div>
           </div>
+          {language === "tonal" && (<>
           <div className="hz-row">
             <span className="wb-chips-label">הסיום</span>
             <div className="wb-chips compact">
@@ -413,9 +480,10 @@ export function Harmonizer() {
               </div>
             </div>
           )}
+          </>)}
         </details>
         <div className="wb-actions">
-          <button className="hz-go" onClick={() => run()} disabled={!ready || busy}>
+          <button className="hz-go" onClick={() => (language === "tonal" ? run() : travel())} disabled={!ready || busy}>
             {busy ? "מחפש…" : "הציעו הרמוניות"}
           </button>
           {!ready && <span className="hz-note">{hole >= 0 ? `חסר צליל במקום ${hole + 1}` : "צריך לפחות שלושה צלילים"}</span>}
@@ -442,6 +510,7 @@ export function Harmonizer() {
 
       <section ref={outRef} className="hz-results" aria-live="polite">
         {round && <Workbench key={`${round.proposals[0].setting.labels.join()}${round.req.level}`} round={round} taste={taste} onTaste={setTaste} busy={busy} player={player} onMore={more} onAround={(locks) => run(level, locks)} />}
+        {abroad && <WorldBench key={abroad.stamp} time={abroad.time} ask={abroad.ask} offers={abroad.offers} all={abroad.language === "all"} dry={abroad.dry} busy={busy} player={player} onMore={further} onAround={(locks) => travel(locks)} />}
       </section>
 
       <details className="hz-details">
@@ -451,6 +520,7 @@ export function Harmonizer() {
           <li>הסדנה מתכננת קודם את הקדנצות, אחר כך את הבס והסופרן יחד, אז את הקולות הפנימיים, ורק בסוף את הקישוטים.</li>
           <li>הקישוטים נבדקים שוב בכל רגע, גם בין הפעמות, ולכן הם לא יוצרים מקבילות או צלילים בלי פתרון. הקו שכתבתם נשאר כמו שהוא.</li>
           <li>כל הצעה עוברת את אותה בדיקה של חוברות התרגול: טווחים, הכפלות, מקבילות, צליל מוביל, ספטימות והצלבות כרומטיות.</li>
+          <li>בשפות האחרות הסדנה בונה סביב כל צליל את כל האקורדים שהשפה מכירה, ומחפשת דרך אחת לכל הקו: תנועה חלקה, גיוון, וסיום שמרגישים בו שהגענו.</li>
           <li>האחוזים מבאך באים מניתוח אוטומטי של כ־370 כורלים, ולכן הם בקירוב.</li>
         </ul>
       </details>
@@ -682,15 +752,7 @@ function Workbench({ round, taste, onTaste, busy, player, onMore, onAround }: {
   const perCol = <T,>(xs: (T | null)[]): (T | null)[] => page.slotOf.map((i, c) => (page.colOf[i] === c ? xs[i] : null));
   const tones = perCol(setting.opts.map((o, i): CellTone | null => (o.sound !== base.opts[i].sound ? "active" : null)));
   const off = KINDS.filter((k) => taste.kinds && !taste.kinds.includes(k));
-  const save = () => {
-    const file = toMusicXml({ key: req.key, meter: time.meter, page, labels: setting.labels, ends, title: names[at].title });
-    const url = URL.createObjectURL(new Blob([file], { type: "application/vnd.recordare.musicxml+xml" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `harmony-${at + 1}.musicxml`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-  };
+  const save = () => saveMusicXml({ key: req.key, meter: time.meter, page, labels: setting.labels, ends, title: names[at].title }, `harmony-${at + 1}`);
 
   return (
     <>
