@@ -9,6 +9,9 @@
 (`src/bartok`, ‏[תוכנית](docs/bartok-plan.md)).
 ספר חמישי, ג'אז, מתוכנן ועוד לא נבנה (‏[תוכנית](docs/jazz-plan.md)).
 
+לצד הספרים יש כלי עבודה (`src/tools`): סדנת ההרמוניזציה ([תיעוד](docs/harmonizer.md)),
+סדנת הקונטרפונקט ([תיעוד](docs/counterpoint-tool.md)) וסדנת המוטיב ([תיעוד](docs/motif.md)).
+
 ## What the tool teaches
 Classical tonal harmony from the ground up — keys, scales, scale degrees,
 stable vs. active tones, key signatures, minor forms, modes — as an

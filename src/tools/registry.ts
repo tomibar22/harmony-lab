@@ -29,4 +29,11 @@ export const TOOLS: ToolMeta[] = [
     ready: true,
     component: lazy(() => import("./counterpoint/Composer").then((m) => ({ default: m.Composer }))),
   },
+  {
+    id: "motif",
+    title: "סדנת המוטיב",
+    blurb: "כותבים 3 עד 6 צלילים, רואים מה אפשר לעשות מהם, ומקבלים קטע שלם שהשיא שלו בחתך הזהב.",
+    ready: true,
+    component: lazy(() => import("./motif/Workshop").then((m) => ({ default: m.Workshop }))),
+  },
 ];
