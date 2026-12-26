@@ -1,3 +1,4 @@
+import { StopIcon } from "../../components/icons";
 import { useCallback, useMemo, useState } from "react";
 import { Chips } from "../../workbook/exercise";
 import { Rich } from "../../workbook/Rich";
@@ -115,7 +116,7 @@ export function DrumTask({ item, solved, markSolved }: ItemProps & { item: DrumI
       {on && <Pads drum={drum} session={session} />}
       {verdict && !on && <Said verdict={verdict} beat={beat} session={session} />}
       <div className="wb-actions">
-        {on ? <button className="play-btn playing" onClick={drum.loop.stop}>◼ עצרו</button> : <button className="play-btn" onClick={() => { setVerdict(null); drum.begin(); }}>{verdict ? "עוד פעם" : "ספירה, ומתחילים"}</button>}
+        {on ? <button className="play-btn playing" onClick={drum.loop.stop}><StopIcon /> עצרו</button> : <button className="play-btn" onClick={() => { setVerdict(null); drum.begin(); }}>{verdict ? "עוד פעם" : "ספירה, ומתחילים"}</button>}
         {!on && <LoopButton loop={listen} ghost label="להקשיב קודם" />}
       </div>
       <div className="wb-feedback" aria-live="polite">{verdict?.ok && !on && <Well why={item.why} />}</div>

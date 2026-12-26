@@ -1,3 +1,4 @@
+import { PlayIcon } from "./icons";
 import { useState } from "react";
 import { MAJOR_KEYS, MajorKey, SCALE_PATTERNS, buildScale, signatureLabel } from "../engine/theory";
 import { useSequencePlayer } from "../engine/audio";
@@ -130,7 +131,7 @@ export function CircleOfFifths() {
           />
         </div>
         <button className="play-btn" onClick={playScale}>
-          <span aria-hidden>▶</span> נגנו את הסולם
+          <PlayIcon /> נגנו את הסולם
         </button>
       </div>
     </div>

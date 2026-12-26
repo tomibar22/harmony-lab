@@ -122,6 +122,8 @@ const TOOLS: Record<string, () => ReactNode> = {
   ),
   // three notes: as they are, upside down, wider
   motif: () => <>{[[[8, 28], [15, 20], [22, 24]], [[32, 20], [39, 28], [46, 24]], [[54, 34], [60, 14], [66, 24]]].flatMap((g, k) => [<path key={`l${k}`} className={`line thin ${k ? "a" : "b"} t${k}`} d={`M${g.map((p) => p.join(" ")).join(" L")}`} />, ...g.map(([x, y]) => dot(x, y, k, k ? "a" : "b", 2.8))])}</>,
+  // a line that climbs through colours and lands
+  line: () => <><path className="line thin a draw" d="M8 34 L17 27 L26 30 L35 20 L44 13 L53 17 L64 24" />{[[8, 34], [17, 27], [26, 30], [35, 20], [44, 13], [53, 17], [64, 24]].map(([x, y], i) => dot(x, y, i % 4, i % 3 ? "b" : "a", i === 6 ? 4.2 : 2.9))}</>,
   piano: () => (
     <>
       {[0, 1, 2, 3, 4, 5, 6].map((i) => <rect key={i} className={`key${[0, 2, 4].includes(i) ? " t0 press" : ""}`} x={5 + i * 9} y="8" width="8.2" height="33" rx="1.4" />)}

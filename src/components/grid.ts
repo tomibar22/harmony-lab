@@ -19,7 +19,8 @@ export type PNote = {
 };
 export type PVoice = { staff: 0 | 1; stem?: 1 | -1; notes: PNote[] };
 
-export type CellTone = "ok" | "bad" | "warn" | "soft" | "active" | "mark";
+/** The last four are the roles of a note in a line: a colour of the chord, a tension, a way into a target, the next chord early. */
+export type CellTone = "ok" | "bad" | "warn" | "soft" | "active" | "mark" | "colour" | "tense" | "lead" | "shift";
 
 export type Clefs = ["treble" | "bass", "treble" | "bass"];
 

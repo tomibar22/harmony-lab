@@ -1,3 +1,4 @@
+import { PlayIcon, StopIcon } from "../components/icons";
 import { ReactNode, useCallback, useMemo, useState } from "react";
 import { Levels } from "../counterpoint/Choice";
 import { Drum } from "./DrumBox";
@@ -20,7 +21,7 @@ export const waysOf = (b: Beat): Way[] => {
 
 export const LoopButton = ({ loop, label = "השמעה", ghost }: { loop: LoopState; label?: string; ghost?: boolean }) => (
   <button className={`play-btn${ghost ? " ghost" : ""}${loop.playing ? " playing" : ""}`} onClick={loop.playing ? loop.stop : loop.start}>
-    <span aria-hidden>{loop.playing ? "◼" : "▶"}</span> {loop.playing ? "עצרו" : label}
+    {loop.playing ? <StopIcon /> : <PlayIcon />} {loop.playing ? "עצרו" : label}
   </button>
 );
 

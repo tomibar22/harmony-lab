@@ -47,6 +47,15 @@ export const TOOLS: ToolMeta[] = [
     component: lazy(() => import("./motif/Workshop").then((m) => ({ default: m.Workshop }))),
   },
   {
+    id: "line",
+    title: "סדנת הקו",
+    line: "סולו מעל אקורדים, ומה עושה כל צליל.",
+    does: "write",
+    blurb: "קו סולו מעל אקורדים: כותבים אחד או מקבלים, וכל צליל נצבע לפי מה שהוא עושה. על כל צליל אפשר לראות עוד דרכים להגיע אליו.",
+    ready: true,
+    component: lazy(() => import("./line/Line").then((m) => ({ default: m.LineLab }))),
+  },
+  {
     id: "piano",
     title: "הרמוניה ליד הפסנתר",
     line: "מהלכים ומודולציות, בכל הסולמות.",

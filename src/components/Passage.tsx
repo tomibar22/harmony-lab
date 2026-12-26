@@ -180,6 +180,10 @@ export function Passage(props: Props) {
       warn: cssVar("--gold"),
       active: cssVar("--gold"),
       mark: cssVar("--accent"),
+      colour: cssVar("--role-colour"),
+      tense: cssVar("--role-tense"),
+      lead: cssVar("--role-lead"),
+      shift: cssVar("--role-shift"),
       band: cssVar("--gold-soft"),
     };
     let scale = cssWidth < 480 ? (props.tight && props.roomy ? 1 : 1.14) : 1.24;

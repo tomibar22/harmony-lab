@@ -1,5 +1,6 @@
 /** Everything there is to play, to look through and to listen to before choosing. */
 
+import { PlayIcon, StopIcon } from "../../components/icons";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePlayer } from "../../components/ui";
 import { Levels, Tabs } from "../../counterpoint/Choice";
@@ -94,7 +95,7 @@ export function Library({ at, what, done, onPick, onClose }: { at: At; what: str
         <Ring n={(done[e.id] ?? []).length} of={times} />
         {e.drill ? (
           <button className="pn-hear" onClick={() => hear(e)} aria-label={playing ? "לעצור" : `לשמוע: ${e.name}`}>
-            <span aria-hidden>{playing ? "◼" : "▶"}</span>
+            {playing ? <StopIcon /> : <PlayIcon />}
           </button>
         ) : <span />}
       </li>

@@ -1,3 +1,4 @@
+import { StopIcon } from "../components/icons";
 import { useCallback, useEffect, useState } from "react";
 import { Pads, Said, Session, useDrum } from "./Drum";
 import type { Beat } from "./engine/line";
@@ -18,7 +19,7 @@ export function Drum({ beat, session, way, onClose, onOk, auto = true }: { beat:
       {loop.playing && <Pads drum={drum} session={session} />}
       {verdict && !loop.playing && <Said verdict={verdict} beat={beat} session={session} />}
       <div className="wb-actions">
-        {loop.playing ? <button className="play-btn playing" onClick={loop.stop}>◼ עצרו</button> : <button className="play-btn" onClick={go}>{verdict ? "עוד פעם" : "ספירה, ומתחילים"}</button>}
+        {loop.playing ? <button className="play-btn playing" onClick={loop.stop}><StopIcon /> עצרו</button> : <button className="play-btn" onClick={go}>{verdict ? "עוד פעם" : "ספירה, ומתחילים"}</button>}
         {onClose && <button className="play-btn ghost" onClick={() => { loop.stop(); onClose(); }}>חזרה להקשבה</button>}
       </div>
     </div>

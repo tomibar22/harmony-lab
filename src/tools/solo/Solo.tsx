@@ -1,3 +1,4 @@
+import { PlayIcon, StopIcon } from "../../components/icons";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Passage } from "../../components/Passage";
 import { usePlayer } from "../../components/ui";
@@ -351,7 +352,7 @@ function Listen({ bars, home, name, set, tune, at, onAt, onNow, onSet, onColour 
       </div>
       <div className="so-play">
         <button className={`play-btn${player.playing ? " playing" : ""}`} onClick={() => (player.playing ? halt() : begin(0))}>
-          <span aria-hidden>{player.playing ? "◼" : "▶"}</span>
+          {player.playing ? <StopIcon /> : <PlayIcon />}
           {player.playing ? "עצרו" : "לנגן"}
         </button>
         <Levels name="כמה פעמים" labels={LAPS} at={laps} onPick={setLaps} />

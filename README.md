@@ -12,8 +12,8 @@
 
 לצד הספרים יש כלי עבודה (`src/tools`): סדנת ההרמוניזציה ([תיעוד](docs/harmonizer.md)),
 סדנת הקונטרפונקט ([תיעוד](docs/counterpoint-tool.md)), סדנת המוטיב ([תיעוד](docs/motif.md)),
-הרמוניה ליד הפסנתר ([תיעוד](docs/piano.md)), מפת האזורים ([תיעוד](docs/regions.md))
-ולבד ליד הפסנתר ([תיעוד](docs/solo.md)).
+הרמוניה ליד הפסנתר ([תיעוד](docs/piano.md)), מפת האזורים ([תיעוד](docs/regions.md)),
+לבד ליד הפסנתר ([תיעוד](docs/solo.md)) וסדנת הקו ([תיעוד](docs/line.md)).
 
 ## What the tool teaches
 Classical tonal harmony from the ground up — keys, scales, scale degrees,
