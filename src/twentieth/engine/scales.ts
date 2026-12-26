@@ -51,6 +51,17 @@ export const SCALES = {
   prometheusNeapolitan: { he: "פרומתאוס נפוליטני", en: "Prometheus Neapolitan", semis: [0, 1, 4, 6, 9, 10], letters: [0, 1, 2, 3, 5, 6] },
   hexaSymmetric: { he: "הקסטוני סימטרי", en: "Symmetrical hexatonic", semis: [0, 1, 4, 5, 8, 9], letters: [0, 1, 2, 3, 4, 5] },
   oneFive: { he: "מודל 1:5", en: "Model 1:5", semis: [0, 1, 6, 7], letters: [0, 0, 3, 4] },
+
+  // the working scales of jazz. Lydian dominant is `overtone`, the half-whole scale is `octatonic`
+  altered: { he: "אלטרד", en: "Altered", semis: [0, 1, 3, 4, 6, 8, 10], letters: [0, 1, 1, 2, 4, 5, 6] },
+  locrianNat2: { he: "חצי מוקטן עם 9", en: "Locrian natural 2", semis: [0, 2, 3, 5, 6, 8, 10] },
+  lydianAug: { he: "לידי מוגדל", en: "Lydian augmented", semis: [0, 2, 4, 6, 8, 9, 11] },
+  dorianFlat2: { he: "דורי עם ♭2", en: "Dorian flat 2", semis: [0, 1, 3, 5, 7, 9, 10] },
+  wholeHalf: { he: "מוקטן, טון וחצי", en: "Whole-half diminished", semis: [0, 2, 3, 5, 6, 8, 9, 11], letters: [0, 1, 2, 3, 4, 5, 5, 6] },
+  sixthDim: { he: "סקסטה־מוקטן במז'ור", en: "Major sixth diminished", semis: [0, 2, 4, 5, 7, 8, 9, 11], letters: [0, 1, 2, 3, 4, 5, 5, 6] },
+  minorSixthDim: { he: "סקסטה־מוקטן במינור", en: "Minor sixth diminished", semis: [0, 2, 3, 5, 7, 8, 9, 11], letters: [0, 1, 2, 3, 4, 5, 5, 6] },
+  blues: { he: "בלוז", en: "Blues", semis: [0, 3, 5, 6, 7, 10], letters: [0, 2, 3, 3, 4, 6] },
+  inSen: { he: "אין־סן", en: "In-sen", semis: [0, 1, 5, 7, 10], letters: [0, 1, 3, 4, 6] },
 } satisfies Record<string, Scale>;
 
 export type ScaleId = keyof typeof SCALES;

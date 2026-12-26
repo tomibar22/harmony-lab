@@ -54,6 +54,7 @@ export function PassageEditor({
   brackets,
   marks,
   markTones,
+  symbols,
   fermatas,
   doubles,
   lead,
@@ -89,6 +90,8 @@ export function PassageEditor({
   brackets?: Bracket[];
   marks?: (string | null)[];
   markTones?: (CellTone | null)[];
+  /** chord symbols over the staff */
+  symbols?: (string | null)[];
   fermatas?: boolean[];
   /** the voice whose notes the arrows follow when nothing is to be written */
   lead?: number;
@@ -425,6 +428,7 @@ export function PassageEditor({
           figures={figures}
           brackets={brackets}
           marks={marks}
+          symbols={symbols}
           markTones={markTones}
           fermatas={fermatas}
           tones={toneGrid}

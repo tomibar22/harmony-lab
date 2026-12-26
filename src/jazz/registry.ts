@@ -1,0 +1,126 @@
+import { ComponentType, lazy } from "react";
+
+/** The fifth book of the hub: jazz harmony at the piano. It has its own units and
+ *  addresses (#/jazz/01), so nothing here touches the other four. */
+export type JzUnitMeta = {
+  id: string;
+  num: number;
+  part: number;
+  title: string;
+  blurb: string;
+  ready: boolean;
+  component?: ComponentType;
+  workbook?: ComponentType;
+};
+
+export const JZ_PARTS: { num: number; title: string; desc: string }[] = [
+  { num: 1, title: "חלק ראשון · השלד", desc: "שלושה צלילים שמספיקים לכל שיר, והצבעים שמוסיפים להם." },
+  { num: 2, title: "חלק שני · אקורד וסולם", desc: "לכל אקורד סולם משלו: מה מנגנים מעליו, ואיך בונים ממנו." },
+  { num: 3, title: "חלק שלישי · הדרך של בארי האריס", desc: "אותם מהלכים מכיוון אחר: פחות אקורדים, יותר תנועה." },
+  { num: 4, title: "חלק רביעי · שתי ידיים וצורה", desc: "לנגן שיר שלם: יד שמאל, ליווי, בלוז והרמוניה חדשה." },
+];
+
+export const JZ_UNITS: JzUnitMeta[] = [
+  {
+    id: "01", num: 1, part: 1, ready: true,
+    title: "ii–V–I בשלושה צלילים",
+    blurb: "המהלך של הג'אז בשלד הקטן ביותר: שורש, טרצה וספטימה.",
+    component: lazy(() => import("./unit01/Unit01").then((m) => ({ default: m.Unit01 }))),
+    workbook: lazy(() => import("./unit01/Workbook01").then((m) => ({ default: m.Workbook01 }))),
+  },
+  {
+    id: "02", num: 2, part: 1, ready: false,
+    title: "9, 11 ו־13",
+    blurb: "הצלילים שמעל הספטימה, ומה מוסיפים לכל אקורד.",
+  },
+  {
+    id: "03", num: 3, part: 1, ready: false,
+    title: "sus ופריגי",
+    blurb: "אקורדים שמרחפים: קוורטה במקום טרצה, ומשולש מעל בס זר.",
+  },
+  {
+    id: "04", num: 4, part: 1, ready: false,
+    title: "יד שמאל בלי שורש",
+    blurb: "שתי פריסות של ארבעה צלילים, והדרך הקצרה ביניהן.",
+  },
+  {
+    id: "05", num: 5, part: 1, ready: false,
+    title: "תחליף הטריטון",
+    blurb: "שני צלילים שמשותפים לשתי דומיננטות, ובס שיורד בחצאי טונים.",
+  },
+  {
+    id: "06", num: 6, part: 2, ready: false,
+    title: "מודוס לכל אקורד",
+    blurb: "איזה סולם שייך לכל אקורד, ואיזה צליל בו מתנגש.",
+  },
+  {
+    id: "07", num: 7, part: 2, ready: false,
+    title: "מינור מלודי",
+    blurb: "סולם אחד שנותן שישה אקורדים, מ־alt ועד חצי מוקטן.",
+  },
+  {
+    id: "08", num: 8, part: 2, ready: false,
+    title: "הסולם המוקטן וטונים שלמים",
+    blurb: "סולמות שחוזרים על עצמם, ואקורדים שזזים בתוכם.",
+  },
+  {
+    id: "09", num: 9, part: 2, ready: false,
+    title: "מבנים עליונים",
+    blurb: "משולש פשוט ביד ימין שהופך דומיננטה לצבעונית.",
+  },
+  {
+    id: "10", num: 10, part: 2, ready: false,
+    title: "קוורטות ופנטטוניות",
+    blurb: "לבנות בקוורטות, לזוז במקביל, ולצאת מהסולם ולחזור.",
+  },
+  {
+    id: "11", num: 11, part: 3, ready: false,
+    title: "סולם אחד לשני אקורדים",
+    blurb: "שוכחים מה־ii: סולם הדומיננטה מכסה את שניהם.",
+  },
+  {
+    id: "12", num: 12, part: 3, ready: false,
+    title: "חצאי טונים שנופלים נכון",
+    blurb: "צליל אחד נוסף, וצלילי האקורד חוזרים אל הפעמה.",
+  },
+  {
+    id: "13", num: 13, part: 3, ready: false,
+    title: "סולם הסקסטה־מוקטן",
+    blurb: "שמונה מדרגות שמתחלפות בין בית לתנועה.",
+  },
+  {
+    id: "14", num: 14, part: 3, ready: false,
+    title: "אקורדים שזזים",
+    blurb: "במקום להחזיק אקורד, מזיזים כל קול מדרגה אחת.",
+  },
+  {
+    id: "15", num: 15, part: 3, ready: false,
+    title: "בלוק קורדס",
+    blurb: "מנגינה שכל צליל שלה גורר אחריו אקורד שלם.",
+  },
+  {
+    id: "16", num: 16, part: 4, ready: false,
+    title: "יד שמאל: סטרייד ו־shells",
+    blurb: "בס, אקורד, ושני צלילים שמספיקים להרמוניה שלמה.",
+  },
+  {
+    id: "17", num: 17, part: 4, ready: false,
+    title: "ליווי",
+    blurb: "איפה לשים אקורד בתיבה, ואיך לא להפריע למנגינה.",
+  },
+  {
+    id: "18", num: 18, part: 4, ready: false,
+    title: "בלוז ו\"ריתם\"",
+    blurb: "שתי צורות שכל נגן ג'אז מכיר בעל פה.",
+  },
+  {
+    id: "19", num: 19, part: 4, ready: false,
+    title: "לשנות הרמוניה, ועד קולטריין",
+    blurb: "להוסיף, להחליף ולחבר, עד שלושה מרכזים שווים.",
+  },
+  {
+    id: "20", num: 20, part: 4, ready: false,
+    title: "סינתזה",
+    blurb: "מנגינה אחת בחמש דרכים, ואיך בוחרים ביניהן.",
+  },
+];

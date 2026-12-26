@@ -11,6 +11,8 @@ import { reflectSpelled, spellMidi } from "../engine/rows";
 import { ORNAMENT_HE, crossings, ornaments } from "../engine/ornament";
 import { Remark, RuleId, Want, checkMusic } from "../engine/rules";
 import { CYCLE_HE, DRAWER_HE, addedOf, FAMILY_HE, FOURTHS_HE, SEVENTH_WORD, TRIAD_HE, Cycle, Tension, cycleOf, drawerOf, familyOf, fourthsOf, mod12, pairsOf, secondsOf, seventhOf, tensionOf, thirdsOf, triadOf } from "../engine/sonority";
+import { symbolAt, upperName } from "../engine/changes";
+import { memberOf, readSymbol, rootPc, showSort, showSymbol, sortOf } from "../engine/symbols";
 import { ScaleId, numeral, scaleOf, scalePcs, spell } from "../engine/scales";
 import { note } from "../../workbook/notes";
 
@@ -22,13 +24,21 @@ export type KeysItem = Named & { kind: "keys"; prompt: string; given?: string; r
 export type WriteItem = Music & Named & { kind: "write"; prompt: string; open: VoiceName[]; hints?: Partial<Record<VoiceName, number[]>>; want: Want[]; why: string };
 export type Ask =
   | "tension" | "triad" | "seventh" | "family" | "fourths" | "seconds" | "drawer" | "cycle" | "root" | "size" | "height" | "added" | "upper" | "lower" | "ornament" | "step" | "greek" | "tie"
+  /** the chord symbol itself, or only its kind; the symbols are then not shown */
+  | "symbol" | "sort"
+  /** which member of its chord the lowest or the highest note is */
+  | { member: "low" | "high" }
+  /** the triad of the right hand against the root of the symbol */
+  | "over"
   | { mirror: string }
   | { fn: string }
   | { degree: [string, ScaleId] }
   | { given: (string | null)[] };
 /** Name every chord, or every step between two. */
 export type LabelItem = Music & Named & { kind: "label"; prompt: string; ask: Ask; palette: string[]; fixed?: number[]; why: string };
-export type Find = { is: Kind } | { out: [string, ScaleId] } | { tell: [string, ScaleId] } | { cycle: Cycle } | { holds: Tension } | { ornament: true } | { cross: true } | { fn: [string, Fn] } | { step: number[] } | { tie: Tie } | { cols: number[] };
+export type Find = { is: Kind } | { out: [string, ScaleId] } | { tell: [string, ScaleId] } | { cycle: Cycle } | { holds: Tension } | { ornament: true } | { cross: true } | { fn: [string, Fn] } | { step: number[] } | { tie: Tie } | { cols: number[] }
+  /** notes of the melody that are these members of their chord, or that lie outside its scale */
+  | { member: string[] } | { outside: true };
 export type TapItem = Music & Named & { kind: "tap"; prompt: string; find: Find; why: string };
 export type HuntItem = Music & Named & { kind: "hunt"; /** what the passage set out to do */ prompt: string; want: Want[]; plant: RuleId | null; fix?: Pick<Music, "s" | "a" | "t" | "b">; why: string };
 export type EarItem = Music & { kind: "ear"; prompt: string; options: string[]; answer: number; why: string; scores?: Music[]; is?: Want[] };
@@ -50,6 +60,14 @@ export function labelAnswer(it: LabelItem): (string | null)[] {
   const ask = it.ask;
   if (typeof ask === "object" && "given" in ask) return ask.given;
   const each = (f: (x: number[], c: number) => string | null | undefined) => m.map((x, c) => (x.length ? (f(x, c) ?? null) : null));
+  // one answer for every symbol, at the place where it is written
+  const written = (c: number) => (c && symbolAt(it, c) === symbolAt(it, c - 1) ? null : symbolAt(it, c));
+  if (ask === "symbol" || ask === "sort") return m.map((_, c) => { const t = written(c); return t && (ask === "symbol" ? showSymbol(t) : showSort(t)); });
+  if (typeof ask === "object" && "member" in ask) return each((x, c) => { const t = symbolAt(it, c); return t && memberOf(readSymbol(t), ask.member === "low" ? x[0] : x[x.length - 1]); });
+  if (ask === "over") {
+    const s = r.names.indexOf("s");
+    return m.map((_, c) => { const n = r.voices[s].notes[r.cols[s].indexOf(c)]; const t = symbolAt(it, c); return n?.p && t ? upperName(readSymbol(t), [n.p, ...(n.more ?? [])].map(midiOf)) : null; });
+  }
   if (typeof ask === "object" && "mirror" in ask) return each((x, c) => (x.length === 1 ? nameHeOf(reflectSpelled(r.chords[c][0], note(ask.mirror))) : null));
   if (typeof ask === "object" && "fn" in ask) return each((x) => { const at = centreOf(x); return at === null ? null : fnOf(at, mod12(midiOf(note(`${ask.fn}4`)))); });
   if (typeof ask === "object") {
@@ -110,6 +128,17 @@ export function tapAnswer(it: TapItem): number[] {
   if ("step" in f) return at((x, c) => c > 0 && m[c - 1].length > 0 && f.step.includes(Math.abs(x[x.length - 1] - m[c - 1][m[c - 1].length - 1])));
   if ("holds" in f) return at((x) => pairsOf(x).some((p) => p.tension === f.holds));
   const fresh = (c: number) => r.voices.flatMap((v, vi) => { const n = v.notes[r.cols[vi].indexOf(c)]; return n?.p ? [n.p, ...(n.more ?? [])].map((p) => mod12(midiOf(p))) : []; });
+  if ("member" in f || "outside" in f) {
+    const s = r.names.indexOf("s");
+    return m.flatMap((_, c) => {
+      const n = r.voices[s].notes[r.cols[s].indexOf(c)];
+      const t = symbolAt(it, c);
+      if (!n?.p || !t || (r.voices[s].notes[r.cols[s].indexOf(c) - 1]?.tie)) return [];
+      const y = readSymbol(t);
+      const hit = "member" in f ? f.member.includes(memberOf(y, midiOf(n.p))) : !scaleOf(sortOf(y).scale).semis.includes(mod12(midiOf(n.p) - rootPc(y)));
+      return hit ? [c] : [];
+    });
+  }
   if ("out" in f) {
     const pcs = scalePcs(`${f.out[0]}4`, f.out[1]);
     return at((_, c) => fresh(c).some((x) => !pcs.includes(x)));
@@ -169,7 +198,7 @@ export function written(it: WriteItem, notes: Notes): Music {
       return [n, out.join(" ")];
     })
   );
-  return { sig: it.sig, meter: it.meter, ...lines };
+  return { sig: it.sig, meter: it.meter, ...(it.changes && { changes: it.changes }), ...lines };
 }
 
 export const checkWritten = (it: WriteItem, notes: Notes) => checkMusic(written(it, notes), it.want);

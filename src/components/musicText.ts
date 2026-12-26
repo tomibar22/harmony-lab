@@ -8,15 +8,20 @@
 const SIGN = "[♭♯♮]";
 const ROMAN = "(?:It|Ger|Fr|CT|[IVX]+|[ivx]+)";
 const CHORD = `${SIGN}?${ROMAN}[°ø⁺]?(?:\\d\\/?\\d|\\d)?(?:[♭♯]\\d?)?`;
+/** a chord symbol: "Dm7", "B♭7♭9", "G7sus", "D♭/C". A letter alone is only a letter. */
+const TAIL = `(?:m\\(maj7\\)|m(?!a)\\d{0,2}|maj\\d{1,2}|°7?|6\\/9|\\d{1,2})`;
+const ALTERED = `(?:alt|sus|[♭♯]\\d{1,2})`;
+const OVER = "\\/[A-G][♭♯]?";
+const SYMBOL = `[A-G][♭♯]?(?:${TAIL}${ALTERED}*(?:${OVER})?|${ALTERED}+(?:${OVER})?|${OVER})`;
 const FIGURE = "\\d(?:\\/\\d)?";
-const LABEL = `(?:${CHORD}(?:\\/${CHORD})?(?:\\(${FIGURE}(?:–${FIGURE})*\\))?|A6|°\\d(?:\\/?\\d)?)`;
+const LABEL = `(?:${SYMBOL}|${CHORD}(?:\\/${CHORD})?(?:\\(${FIGURE}(?:–${FIGURE})*\\))?|A6|°\\d(?:\\/?\\d)?)`;
 const NUMBER = `(?:${SIGN}?\\d{1,2}(?:\\/\\d{1,2})?)`;
 const LINK = `(?:${LABEL}|${NUMBER}|[TSD])`;
 
 /** a chain of labels, figures or degrees; a single label; a figure; an altered degree
  *  (but not the sign of a note's own name, as in רה♭7) */
 const RUN = new RegExp(
-  `(?<![A-Za-z\\d/])(?:${LINK}(?:[–—-]${LINK})+|${LABEL}|\\d{1,2}\\/\\d{1,2}|(?<![\u05d0-\u05ea])${SIGN}\\d)(?![A-Za-z\\d])`,
+  `(?<![A-Za-z\\d/])(?:${LINK}(?:[–—-]${LINK})+|${LABEL}|\\d{1,2}\\/\\d{1,2}|(?<![\u05d0-\u05ea])${SIGN}\\d{1,2})(?![A-Za-z\\d])`,
   "g"
 );
 

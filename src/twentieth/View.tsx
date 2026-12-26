@@ -6,12 +6,13 @@ import { playNote } from "../engine/audio";
 import { Rich } from "../workbook/Rich";
 import { SpelledPitch, midiOf, nameHeOf } from "../workbook/pitch";
 import { TapKeys } from "../counterpoint/Choice";
+import { shownSymbols, symbolAt } from "./engine/changes";
 import { Music, readMusic, seqOf, vexSig } from "./engine/music";
 import { describe } from "./engine/describe";
 import { Pair, TENSION_HE, Tension, pairsOf, semiHe, tensionLevel } from "./engine/sonority";
 
-/** What is said of a chord that was tapped. A book may have names of its own. */
-export const Tell = createContext(describe);
+/** What is said of a chord that was tapped, and of its symbol. A book may have names of its own. */
+export const Tell = createContext<(notes: SpelledPitch[], symbol?: string | null) => string | null>(describe);
 
 export const bpmOf = (m: Music) => m.bpm ?? 72;
 
@@ -57,7 +58,7 @@ export function MusicView({
   const [touched, setTouched] = useState<number | null>(null);
   const seq = useMemo(() => seqOf(music), [music]);
   const tell = useContext(Tell);
-  const said = about && touched !== null ? tell(r.chords[touched]) : null;
+  const said = about && touched !== null ? tell(r.chords[touched], symbolAt(music, touched)) : null;
   const view = (cursor: number | null) => (
     <Passage
       voices={r.voices}
@@ -68,6 +69,7 @@ export function MusicView({
       numerals={tokens(music.rn) ?? tokens(music.dyn)}
       marks={marks ?? music.words}
       markTones={markTones}
+      symbols={shownSymbols(music)}
       brackets={music.brackets}
       tones={tones ?? r.tones}
       fermatas={music.fermatas && r.onsets.map((_, c) => music.fermatas!.includes(c))}

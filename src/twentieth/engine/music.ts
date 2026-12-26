@@ -23,6 +23,14 @@ export type Music = Pick<LessonExample, "meter" | "s" | "a" | "t" | "b" | "rn" |
   groups?: number[] | number[][];
   /** strokes of a drum-like layer instead of pitches */
   beat?: true;
+  /** chord symbols: a bar is shared equally by those written in it, "Dm7 G7 | Cmaj7" */
+  changes?: string;
+  /** written in even eighths, played long and short */
+  swing?: true;
+  /** a tick on the second and fourth beat, as the drummer's foot has it */
+  click?: true;
+  /** a bar of ticks before the music */
+  count?: true;
 };
 
 export type Read = {
@@ -84,7 +92,34 @@ export function seqOf(m: Music, only?: number): SeqEvent[] {
   };
   const strong = new Set(m.accents?.map((c) => r.onsets[c]));
   const push = (t: number) => (!m.accents ? 1 : strong.has(t) ? 1.3 : 0.7);
-  return passageSeq(voices, r.onsets).map((e) => (Array.isArray(e.midi) && !e.midi.length ? e : { ...e, vel: Math.min(1, (e.vel ?? 0.6) * scale * push(e.time) * (marks ? at(e.time) / 0.8 : 1)), ...(m.beat && { perc: true }) }));
+  const seq = passageSeq(voices, r.onsets).map((e): SeqEvent => (Array.isArray(e.midi) && !e.midi.length ? e : { ...e, vel: Math.min(1, (e.vel ?? 0.6) * scale * push(e.time) * (marks ? at(e.time) / 0.8 : 1)), ...(m.beat && { perc: true }) }));
+  return m.swing || m.click || m.count ? feel(seq, m, r) : seq;
+}
+
+/** Where a moment of even eighths falls when it swings. Triplets are left as they are. */
+export function swung(t: number): number {
+  const beat = Math.floor(t + 1e-6);
+  const f = Math.round((t - beat) * 1000) / 1000;
+  const LONG = 0.64;
+  return beat + (f === 0.5 ? LONG : f === 0.25 ? LONG / 2 : f === 0.75 ? (1 + LONG) / 2 : f);
+}
+
+/** Long and short eighths, the foot on two and four, and a bar counted in. */
+function feel(seq: SeqEvent[], m: Music, r: Read): SeqEvent[] {
+  const bar = m.meter ? (m.meter[0] * 4) / m.meter[1] : 4;
+  const out = !m.swing ? seq : seq.map((e) => {
+    const time = swung(e.time);
+    // the short note is the one that speaks
+    const lean = Array.isArray(e.midi) ? 1 : e.time % 1 ? 1.08 : 0.94;
+    return { ...e, time, dur: Math.max(0.1, swung(e.time + e.dur) - time), ...(e.vel !== undefined && { vel: Math.min(1, e.vel * lean) }) };
+  });
+  const total = Math.max(...r.voices.map((v) => v.notes.reduce((a, n) => a + n.dur, 0)));
+  const lead = r.bars && r.bars[0] < bar ? bar - r.bars[0] : 0;
+  const tick = (time: number, vel: number): SeqEvent => ({ midi: 0, time, dur: 0.05, vel, perc: true });
+  const foot = m.click ? Array.from({ length: Math.ceil(total + lead) }, (_, i) => i).filter((i) => (i % bar) % 2 === 1 && i >= lead && i - lead < total).map((i) => tick(i - lead, 0.34)) : [];
+  if (!m.count) return [...out, ...foot];
+  const count = Array.from({ length: bar }, (_, i) => tick(i, i ? 0.4 : 0.7));
+  return [...count, ...[...out, ...foot].map((e) => ({ ...e, time: e.time + bar }))];
 }
 
 /** A chord on its own: "C3 G3 E4", one column, split between the two staves at middle C. */

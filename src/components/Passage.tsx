@@ -24,7 +24,7 @@ import { playNote } from "../engine/audio";
 import { keyPath, pivotOf } from "../engine/chords";
 import { SpelledPitch, diaOf, midiOf, vexKeyOf } from "../workbook/pitch";
 import { cssVar, signatureAlters, useThemeVersion } from "./engraveBase";
-import { drawBracket, drawDegree, drawFigures, drawNumeral, drawWord, svgEl } from "./engraveText";
+import { drawBracket, drawDegree, drawFigures, drawNumeral, drawSymbol, drawWord, svgEl, symbolWidth } from "./engraveText";
 
 /* A multi-measure, multi-voice passage on a grand staff.
  *
@@ -80,6 +80,8 @@ type Props = {
   /** a word above single columns, e.g. what a decorating note does */
   marks?: (string | null)[];
   markTones?: (CellTone | null)[];
+  /** chord symbols over the first staff, from their column to the right: "B♭7♭9" */
+  symbols?: (string | null)[];
   /** colour of one cell: tones[voice][note] */
   tones?: (CellTone | null)[][];
   /** a fermata over these columns, on the first voice: the end of a phrase */
@@ -209,7 +211,7 @@ export function Passage(props: Props) {
 
   const sig = JSON.stringify([
     voices, keySig, keyChange, meter, props.meters, bars, props.numerals, props.numeralTones, props.numeralKeys, props.figures, props.degrees,
-    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas, props.roomy, props.tight, props.clefs, props.levelBeams, props.excerpt, props.spaced, props.accents, props.groups,
+    props.marks, props.markTones, props.brackets, props.tones, props.activeCol, props.placeholders, props.steady, props.fermatas, props.roomy, props.tight, props.clefs, props.levelBeams, props.excerpt, props.spaced, props.accents, props.groups, props.symbols,
   ]);
 
   useEffect(() => {
@@ -352,6 +354,12 @@ export function Passage(props: Props) {
       let need = slash < 0 ? 0 : 20 + text.replace(/\d+/, "0").length * 5.4;
       // columns without a numeral of their own lend it their room
       if (barred) for (let k = c + 1; k < onsets.length && !props.numerals?.[k]; k++) need -= colWidth(durOf(k));
+      // a chord symbol reaches to the right as far as the next one
+      if (props.symbols?.[c]) {
+        let over = symbolWidth(props.symbols[c]!) + 5;
+        for (let k = c + 1; k < onsets.length && !props.symbols[k]; k++) over -= props.tight ? (barred ? 28 : 23) : colWidth(durOf(k));
+        need = Math.max(need, over);
+      }
       // two voices ending on one note stand side by side, clear of the double bar
       const twin = props.tight && barred && c === onsets.length - 1 && voices.some((v, i) => voices.some((u, j) => j < i && u.staff === v.staff && samePlace(u.notes[u.notes.length - 1]?.p, v.notes[v.notes.length - 1]?.p)));
       const next = barred && measures.some((m) => m.first === c + 1) ? 0 : before(c + 1);
@@ -427,7 +435,7 @@ export function Passage(props: Props) {
       const c1 = sys[sys.length - 1].last;
       const r = { 0: reach(0, c0, c1), 1: reach(1, c0, c1) };
       const hasBracket = props.brackets?.some((b) => b.from <= c1 && b.to >= c0);
-      const captions = (props.degrees ? 20 : 0) + (props.marks ? 17 : 0) + (hasBracket ? 24 : 0);
+      const captions = (props.degrees ? 20 : 0) + (props.marks ? 17 : 0) + (props.symbols ? 21 : 0) + (hasBracket ? 24 : 0);
       const floor = props.steady ? 30 : 12;
       const upTop = Math.max(floor, r[staves[0]].up) + captions;
       const upperTop = y + upTop; // y of the top line of the first staff
@@ -659,11 +667,15 @@ export function Passage(props: Props) {
         const tone = props.markTones?.[c];
         drawWord(svg, w, colX.get(c)! + 6, capY - (props.degrees ? 20 : 0) - 4, tone ? color[tone] : color.soft);
       });
+      const symY = capY - (props.degrees ? 20 : 0) - (props.marks ? 17 : 0) - 6;
+      props.symbols?.forEach((x, c) => {
+        if (x && c >= c0 && c <= c1) drawSymbol(svg, x, colX.get(c)! - 1, symY, color.ink);
+      });
       props.brackets?.forEach((b) => {
         const from = Math.max(b.from, c0);
         const to = Math.min(b.to, c1);
         if (from > to) return;
-        const by = capY - (props.degrees ? 20 : 0) - (props.marks ? 17 : 0) - 6;
+        const by = capY - (props.degrees ? 20 : 0) - (props.marks ? 17 : 0) - (props.symbols ? 21 : 0) - 6;
         drawBracket(svg, colX.get(from)! - 6, colX.get(to)! + 18, by, b.text, color.soft);
       });
 

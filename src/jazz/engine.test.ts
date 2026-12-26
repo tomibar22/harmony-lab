@@ -1,0 +1,157 @@
+import { describe, expect, it } from "vitest";
+import { cutSymbol } from "../components/engraveText";
+import { splitMusic } from "../components/musicText";
+import { changesOf, shownSymbols, symbolAt } from "../twentieth/engine/changes";
+import { Music, readMusic, seqOf, swung } from "../twentieth/engine/music";
+import { checkMusic } from "../twentieth/engine/rules";
+import { SCALES, scalePcs } from "../twentieth/engine/scales";
+import { SORTS, SortId, memberOf, misfit, readSymbol, showSymbol, sortOf } from "../twentieth/engine/symbols";
+import { note } from "../workbook/notes";
+import { midiOf } from "../workbook/pitch";
+import { guideMusic } from "./engine/build";
+import { KEYS, pile, toneOf, twoFiveOne } from "./engine/voicings";
+
+const midis = (t: string) => t.split(" ").map((x) => midiOf(note(x)));
+const fits = (sym: string, t: string) => misfit(readSymbol(sym), midis(t)) === null;
+
+describe("chord symbols", () => {
+  it("writes them as they are printed, and cuts them back into parts", () => {
+    expect(showSymbol("Bb7b9")).toBe("B♭7♭9");
+    expect(showSymbol("F#m7b5")).toBe("F♯m7♭5");
+    expect(showSymbol("CmM7")).toBe("Cm(maj7)");
+    expect(showSymbol("Db/C")).toBe("D♭/C");
+    expect(showSymbol("Bdim7")).toBe("B°7");
+    for (const id of Object.keys(SORTS) as SortId[]) {
+      const { root, body, small } = cutSymbol(showSymbol(`Bb${id}`));
+      expect(root, id).toBe("B♭");
+      expect(root + body + small, id).toBe(showSymbol(`Bb${id}`));
+      // a symbol inside Hebrew is one run, from left to right
+      if (id) expect(splitMusic(`האקורד ${showSymbol(`Eb${id}`)} כאן`)[1], id).toBe(showSymbol(`Eb${id}`));
+    }
+  });
+  it("refuses a symbol it does not know", () => expect(() => readSymbol("Cm7b9")).toThrow());
+  it("knows what belongs", () => {
+    expect(fits("C13", "Bb3 D4 E4 A4")).toBe(true);
+    // the same four notes under another symbol: nobody guesses
+    expect(fits("Gb7alt", "Bb3 D4 E4 A4")).toBe(true);
+    expect(fits("C7alt", "Bb3 D4 E4 A4")).toBe(false);
+    expect(fits("Cm7", "C3 E4 Bb4")).toBe(false);
+    expect(fits("C7sus", "C3 Bb3 D4 F4")).toBe(true);
+    expect(fits("C7sus", "C3 Bb3 E4 F4")).toBe(false);
+    expect(fits("G7alt", "G2 F3 B3 D4")).toBe(false);
+    expect(fits("Db/C", "C3 F4 Ab4 Db5")).toBe(true);
+  });
+  it("keeps every required and allowed note inside the scale of the chord, but for the passing sixths and sevenths", () => {
+    const free: Partial<Record<SortId, number[]>> = { "69": [6], maj7: [6], maj9: [6], "maj7#5": [], m7b5: [8], "7#9": [8], "7b13": [2, 7], m6: [], susb9: [9] };
+    for (const [id, s] of Object.entries(SORTS)) for (const x of [...s.must, ...s.may, ...(s.some ?? [])]) if (!free[id as SortId]?.includes(x)) expect(SCALES[s.scale].semis as readonly number[], `${id} ${x}`).toContain(x);
+  });
+  it("names the members", () => {
+    expect(midis("E4 Bb4 D5 A5 Db5 Eb5 F#5 Ab5").map((m) => memberOf(readSymbol("C7"), m)).join(" ")).toBe("3 7 9 13 ♭9 ♯9 ♯11 ♭13");
+    expect(memberOf(readSymbol("Bm7b5"), midiOf(note("F4")))).toBe("5");
+    expect(memberOf(readSymbol("Bdim7"), midiOf(note("Ab4")))).toBe("7");
+  });
+});
+
+describe("changes over music", () => {
+  const m: Music = { meter: [4, 4], s: "q D5 F5 e E5 D5 C5 E5~ | w E5", b: "h D3 G2 | w C3", changes: "Dm7 G7 | Cmaj7" };
+  it("shares a bar between its symbols", () => {
+    expect(changesOf(m).map((x) => [x.text, x.at, x.end])).toEqual([["Dm7", 0, 2], ["G7", 2, 4], ["Cmaj7", 4, 8]]);
+    expect(shownSymbols(m)).toEqual(["Dm7", null, "G7", null, null, null, "Cmaj7"]);
+    expect(symbolAt(m, 4)).toBe("G7");
+  });
+  it("takes an early note for the chord that comes", () => expect(checkMusic(m, [{ rule: "inside", voices: ["s"] }])).toEqual([]));
+  it("holds a chord with a dot", () => expect(changesOf({ ...m, changes: "Dm7 . | Cmaj7" }).map((x) => x.end)).toEqual([4, 8]));
+});
+
+describe("the feel", () => {
+  it("makes the first eighth long and leaves beats and triplets alone", () => {
+    expect([0, 1, 2.5, 1 / 3].map(swung)).toEqual([0, 1, 2.64, expect.closeTo(1 / 3, 2)]);
+  });
+  it("counts a bar in, and ticks on two and four", () => {
+    const plain: Music = { meter: [4, 4], s: "e C5 D5 E5 F5 G5 F5 E5 D5" };
+    const seq = seqOf({ ...plain, swing: true, click: true, count: true });
+    expect(seq.filter((e) => e.perc).map((e) => e.time)).toEqual([0, 1, 2, 3, 5, 7]);
+    expect(seq.filter((e) => e.idx !== undefined).map((e) => e.idx)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    expect(seq.find((e) => e.idx === 0)!.time).toBe(4);
+    expect(seq.find((e) => e.idx === 1)!.time).toBeCloseTo(4.64);
+    expect(readMusic(plain).onsets.length).toBe(8);
+  });
+});
+
+describe("the rules of the book", () => {
+  const two = { meter: [4, 4] as [number, number], changes: "Dm7 G7 | Cmaj7", b: "h D3 G2 | w C3" };
+  it("asks the seventh to fall", () => {
+    expect(checkMusic({ ...two, s: "h F4+C5 F4+B4 | w E4+B4" }, [{ rule: "guide" }, { rule: "fits" }])).toEqual([]);
+    expect(checkMusic({ ...two, s: "h F4+C5 B4+F5 | w E4+B4" }, [{ rule: "guide" }]).map((r) => r.cols)).toEqual([[2]]);
+  });
+  it("lands chord tones on the beats", () => {
+    const line = (s: string): Music => ({ meter: [4, 4], s, changes: "G7" });
+    expect(checkMusic(line("e G5 F#5 F5 E5 D5 C5 B4 A4"), [{ rule: "lands" }])).toEqual([]);
+    expect(checkMusic(line("e G5 F5 E5 D5 C5 B4 A4 G4"), [{ rule: "lands", tones: "1 3 5 7" }]).length).toBeGreaterThan(0);
+  });
+  it("slides along a scale", () => {
+    const s = (t: string): Music => ({ s: t });
+    const want = { rule: "slide" as const, tonic: "C", scale: "sixthDim" as const };
+    expect(checkMusic(s("w C4+E4+G4+A4 D4+F4+G#4+B4 E4+G4+A4+C5"), [want])).toEqual([]);
+    expect(checkMusic(s("w C4+E4+G4+A4 D4+F4+A4+B4"), [want]).length).toBe(1);
+  });
+  it("tells close from drop 2", () => {
+    expect(checkMusic({ s: "w E4+G4+A4+C5" }, [{ rule: "drop", how: "close" }])).toEqual([]);
+    expect(checkMusic({ s: "w A3+E4+G4+C5" }, [{ rule: "drop", how: "drop2" }])).toEqual([]);
+    expect(checkMusic({ s: "w G3+E4+A4+C5" }, [{ rule: "drop", how: "drop2" }]).length).toBe(1);
+  });
+});
+
+describe("what the lessons say of the scales", () => {
+  const pcs = (t: string, id: Parameters<typeof scalePcs>[1]) => scalePcs(`${t}4`, id);
+  const same = (a: number[], b: number[]) => [...a].sort((x, y) => x - y).join() === [...b].sort((x, y) => x - y).join();
+  it("finds six chords in one melodic minor", () => {
+    const c = pcs("C", "melodicMinor");
+    for (const [t, id] of [["D", "dorianFlat2"], ["Eb", "lydianAug"], ["F", "overtone"], ["A", "locrianNat2"], ["B", "altered"]] as const) expect(same(c, pcs(t, id)), id).toBe(true);
+  });
+  it("makes the sixth-diminished scale of two chords", () => {
+    const both = [...midis("C4 E4 G4 A4"), ...midis("B4 D4 F4 Ab4")].map((x) => x % 12);
+    expect(same(pcs("C", "sixthDim"), both)).toBe(true);
+    expect(same(pcs("C", "minorSixthDim"), [...midis("C4 Eb4 G4 A4"), ...midis("B4 D4 F4 Ab4")].map((x) => x % 12))).toBe(true);
+  });
+  it("has three diminished scales and two of whole tones", () => {
+    expect(new Set(KEYS.map((k) => [...pcs(k, "octatonic")].sort((a, b) => a - b).join())).size).toBe(3);
+    expect(new Set(KEYS.map((k) => [...pcs(k, "wholeTone")].sort((a, b) => a - b).join())).size).toBe(2);
+    expect(same(pcs("G", "octatonic"), pcs("Ab", "wholeHalf"))).toBe(true);
+  });
+  it("lowers one note of a diminished chord and gets a dominant, four times", () => {
+    const dim = midis("B3 D4 F4 Ab4");
+    const roots = dim.map((_, i) => (dim[i] + 11) % 12);
+    roots.forEach((r, i) => {
+      const name = KEYS[r];
+      expect(misfit(readSymbol(`${name}7`), dim.map((x, k) => (k === i ? x - 1 : x))), name).toBeNull();
+    });
+  });
+});
+
+describe("building from a symbol", () => {
+  it("spells and stacks", () => {
+    const t = (sym: string, x: string) => pile(sym, x, 52).map((p) => `${"CDEFGAB"[p.letter]}${p.alter}${p.octave}`).join(" ");
+    expect(t("Dm7", "3 5 7 9")).toBe("F03 A03 C04 E04");
+    expect(t("Bb7", "7 9 3 13")).toBe("A-13 C04 D04 G04");
+  });
+  it("fits its symbol in every key", () => {
+    for (let pc = 0; pc < 12; pc++) for (const minor of [false, true]) for (const x of twoFiveOne(pc, minor)) {
+      const names = ["1", "3", "7"].map((n) => (n === "7" && x.endsWith("m6") ? "6" : n)).concat(x.endsWith("alt") ? ["♭9"] : x.endsWith("b5") ? ["5"] : []);
+      expect(misfit(readSymbol(x), names.map((n) => midiOf(toneOf(x, n, 48)))), x).toBeNull();
+      for (const n of names) expect(Math.abs(toneOf(x, n, 48).alter)).toBeLessThanOrEqual(1);
+      expect(sortOf(readSymbol(x))).toBeDefined();
+    }
+  });
+});
+
+describe("the labs, in every key", () => {
+  const clean = (m: Music, w: Parameters<typeof checkMusic>[1], name: string) => {
+    expect(checkMusic(m, w).map((r) => r.message), name).toEqual([]);
+    for (const c of readMusic(m).chords) for (const p of c) expect(midiOf(p), name).toSatisfy((x: number) => x >= 28 && x <= 96);
+  };
+  const HOMES = KEYS.map((_, i) => i);
+  it("1: two voices that fall in turns", () => {
+    for (const h of HOMES) for (const f of [0, 1]) clean(guideMusic(h, f), [{ rule: "fits" }, { rule: "guide" }, { rule: "gaps", min: 4, voices: ["s"] }], `${KEYS[h]} ${f}`);
+  });
+});

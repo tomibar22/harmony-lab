@@ -1,7 +1,7 @@
-/** Goes through a unit of the twentieth-century book, or of the Bartók book, in a real browser:
+/** Goes through a unit of the twentieth-century book, of the Bartók book, or of the jazz book, in a real browser:
  *  every tab and lab of the lesson, then the workbook, a wrong answer first and then the right one.
  *
- *    node scripts/try-twentieth.cjs 01 [--book bartok] [--phone] [--dark] [--out DIR] [--only EXERCISE] [--lesson | --workbook] [--url http://localhost:5176] */
+ *    node scripts/try-twentieth.cjs 01 [--book bartok|jazz] [--phone] [--dark] [--out DIR] [--only EXERCISE] [--lesson | --workbook] [--url http://localhost:5176] */
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const os = require("os");
@@ -17,7 +17,7 @@ const out = value("out", null);
 const base = value("url", "http://localhost:5176");
 const only = value("only", null);
 const home = value("book", "twentieth");
-const short = { twentieth: "tc", bartok: "bb" }[home];
+const short = { twentieth: "tc", bartok: "bb", jazz: "jz" }[home];
 const root = path.join(__dirname, "..");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "tc-"));
 const store = path.join(root, "node_modules/.pnpm");

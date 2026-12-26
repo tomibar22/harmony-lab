@@ -13,7 +13,7 @@ import { TcItem, TcWorkbook, checkKeys, checkWritten, fixOf, keysNotes, labelAns
 const isMusic = (x: object): x is Music => ["s", "a", "t", "b"].some((k) => typeof (x as Record<string, unknown>)[k] === "string");
 const all = (x: unknown): object[] => (!x || typeof x !== "object" ? [] : [x, ...Object.values(x).flatMap(all)]);
 const print = (m: Music) => ["s", "a", "t", "b"].map((k) => (m as Record<string, string>)[k] ?? "").join(" / ");
-const DATA = new Set(["s", "a", "t", "b", "rn", "dyn", "kind", "id", "rule", "given", "model", "notes", "tonic", "scale", "range", "credit"]);
+const DATA = new Set(["s", "a", "t", "b", "rn", "dyn", "kind", "id", "rule", "given", "model", "notes", "tonic", "scale", "range", "credit", "changes", "to", "tones"]);
 const strings = (x: unknown): string[] => (typeof x === "string" ? [x] : x && typeof x === "object" ? Object.entries(x).flatMap(([k, v]) => (DATA.has(k) ? [] : strings(v))) : []);
 
 /** Every bar is as long as its meter says, in every voice. */

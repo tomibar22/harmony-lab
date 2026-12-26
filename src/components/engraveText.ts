@@ -133,6 +133,32 @@ export function drawWord(parent: SVGElement, word: string, x: number, y: number,
   });
 }
 
+/** A printed chord symbol ("B♭7♭9") cut into its root, its body, its small print and its bass. */
+const SYMBOL_CUT = /^([A-G][♭♯]?)(m\(maj7\)|°7|maj\d+|m?\d*)((?:alt|sus|[♭♯]\d+)*|\/9)(\/[A-G][♭♯]?)?$/;
+export const cutSymbol = (shown: string) => {
+  const m = SYMBOL_CUT.exec(shown);
+  return m ? { root: m[1], body: m[2], small: m[3], bass: m[4] ?? "" } : { root: shown, body: "", small: "", bass: "" };
+};
+/** About how wide a chord symbol is, for the columns to make room for it. */
+export function symbolWidth(shown: string): number {
+  const { root, body, small, bass } = cutSymbol(shown);
+  return 9.5 + (root.length - 1) * 6 + body.length * 6.6 + small.length * 5.4 + bass.length * 7;
+}
+/** A chord symbol over the staff, from its note to the right as on a lead sheet. */
+export function drawSymbol(parent: SVGElement, shown: string, x: number, y: number, color: string) {
+  const { root, body, small, bass } = cutSymbol(shown);
+  const el = svgEl(parent, "text", { x, y, fill: color, stroke: "none", direction: "ltr", "font-family": LABEL_FONT, "font-size": 14, "font-weight": 600 });
+  el.style.unicodeBidi = "isolate";
+  const put = (t: string, attrs: Record<string, string | number> = {}) => {
+    if (t) svgEl(el, "tspan", attrs).textContent = t;
+  };
+  put(root[0]);
+  put(root.slice(1), { "font-size": 13 });
+  put(body, { "font-size": 12 });
+  put(small, { "font-size": 10, dy: -4.5 });
+  put(bass, { "font-size": 13, ...(small && { dy: 4.5 }) });
+}
+
 /** Horizontal bracket with a centred Hebrew caption. */
 export function drawBracket(parent: SVGElement, x1: number, x2: number, y: number, caption: string, color: string) {
   svgEl(parent, "path", {

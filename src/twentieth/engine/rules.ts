@@ -10,6 +10,7 @@ import { KINDS, Kind, centreOf, isKind, rootOf } from "./kinds";
 import { Music, readMusic } from "./music";
 import { ORNAMENT_HE, Ornament, ornaments } from "./ornament";
 import { isRow } from "./rows";
+import { JAZZ_RULE_HE, JazzWant, checkJazz, isJazz } from "./changes";
 import { CYCLE_HE, Cycle, SEMI_HE, TENSION_HE, Tension, cycleOf, mod12, tensionLevel, tensionOf } from "./sonority";
 import { ScaleId, scaleOf, scalePcs, spell } from "./scales";
 
@@ -62,6 +63,8 @@ export type Want = Where &
     | { rule: "widen"; how: "wider" | "narrower" }
     /** the highest note comes at the golden section: "+" after the longer part, "-" after the shorter */
     | { rule: "golden"; sign: "+" | "-"; within?: number }
+    /** what the chord symbols ask of the music under them */
+    | JazzWant
   );
 export type RuleId = Want["rule"];
 
@@ -105,6 +108,7 @@ export const RULE_HE: Record<RuleId, string> = {
   stack: "מבנה אחר",
   widen: "ההתרחבות נשברת",
   golden: "השיא לא במקום",
+  ...JAZZ_RULE_HE,
 };
 
 export type Remark = { rule: RuleId; cols: number[]; message: string };
@@ -148,6 +152,7 @@ export function checkRule(m: Music, w: Want): Remark[] {
   const say = (cols: number | number[], message: string): Remark => ({ rule: w.rule, cols: [cols].flat(), message });
   const midis = (c: number) => s.chord(c).map(midiOf);
   const last = s.cols[s.cols.length - 1];
+  if (isJazz(w)) return checkJazz(m, w, s).map((r) => say(r.cols, r.message));
   switch (w.rule) {
     case "scale": {
       const pcs = scalePcs(`${w.tonic}4`, w.scale);

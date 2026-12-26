@@ -9,6 +9,7 @@ import { nearestTo } from "../../engine/tonal";
 import { midiOf, nameHeOf, SpelledPitch } from "../../workbook/pitch";
 import { Rich } from "../../workbook/Rich";
 import { ItemProps, Options, Remarks, Task, useChoice, useSaved } from "../../workbook/writing";
+import { shownSymbols } from "../engine/changes";
 import { Music, chordMusic, readMusic, seqOf, vexSig } from "../engine/music";
 import { RULE_HE, Remark, RuleId } from "../engine/rules";
 import { Piano, KeyTone } from "../Piano";
@@ -158,6 +159,7 @@ export function WriteTask({ item, saveKey, solved, markSolved }: ItemProps & { i
         bars={r.bars}
         numerals={item.rn?.split(/\s+/).filter((t) => t !== "|").map((t) => (t === "." ? null : t))}
         marks={item.words}
+        symbols={shownSymbols(item)}
         brackets={item.brackets}
         tones={tones}
         highlight={player.index}
@@ -239,6 +241,7 @@ export function LabelTask({ item, saveKey, solved, markSolved }: ItemProps & { i
         roomy
         tight={!!item.meter && roman}
         {...(roman ? { numerals: shown, numeralTones: tone } : { marks: shown, markTones: tone, chosen: open ? answers : labels })}
+        symbols={item.ask === "symbol" || item.ask === "sort" ? undefined : shownSymbols(item)}
         palette={item.palette}
         paletteText={roman ? undefined : (x) => x}
         onNumeral={(col, l) => {
