@@ -12,3 +12,5 @@ export const MAMBO = "x.xx .x.x x.x. x.x.";
 export const BELL = "x.x .xx .x. x.x";
 export const LONG_BELL = "x.x .x. xx. x.x";
 export const SIX_CLAVE = "x.x ..x .x. x..";
+export const SHIKO = "x... x.x. ..x. x...";
+export const SOUKOUS = "x..x ..x. ..xx ....";

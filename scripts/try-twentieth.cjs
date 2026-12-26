@@ -1,7 +1,7 @@
 /** Goes through a unit of the twentieth-century book, of the Bartók book, of the jazz book, or of the rhythm book, in a real browser:
  *  every tab and lab of the lesson, then the workbook, a wrong answer first and then the right one.
  *
- *    node scripts/try-twentieth.cjs 01 [--book bartok|jazz|rhythm] [--phone] [--dark] [--out DIR] [--only EXERCISE] [--lesson | --workbook] [--url http://localhost:5176] */
+ *    node scripts/try-twentieth.cjs 01 [--book bartok|jazz|rhythm] [--phone] [--dark] [--out DIR] [--only EXERCISE] [--still] [--lesson | --workbook] [--url http://localhost:5176] */
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const os = require("os");
@@ -13,6 +13,8 @@ const unit = argv[0].padStart(2, "0");
 const has = (n) => argv.includes(`--${n}`);
 const value = (n, d) => (has(n) ? argv[argv.indexOf(`--${n}`) + 1] : d);
 const phone = has("phone");
+// what is played needs a quiet machine: --still leaves it for a run of its own (--only drum)
+const still = process.argv.includes("--still");
 const rhythm = value("book", "") === "rhythm";
 const out = value("out", null);
 const base = value("url", "http://localhost:5176");
@@ -305,7 +307,7 @@ const tag = `${phone ? "-m" : ""}${has("dark") ? "-d" : ""}`;
   };
   const jobs = [];
   if (!has("workbook") && !only) jobs.push(lesson().catch((e) => report(false, "lesson", e.message)));
-  if (!has("lesson")) book.exercises.forEach((ex, k) => (!only || ex.id === only) && [null, ...ex.items.flatMap((it, i) => (it.kind === "drum" ? [i] : []))].forEach((one) => jobs.push(run(ex, k, one).catch((e) => report(false, ex.id, e.message)))));
+  if (!has("lesson")) book.exercises.forEach((ex, k) => (!only || ex.id === only) && [null, ...ex.items.flatMap((it, i) => (it.kind === "drum" && !still ? [i] : []))].forEach((one) => jobs.push(run(ex, k, one).catch((e) => report(false, ex.id, e.message)))));
   await Promise.all(jobs);
   console.log(`${home} ${unit}${tag}: ${good} good, ${bad} bad`);
   if (errors.length) console.log("page errors:", [...new Set(errors)].slice(0, 5));
