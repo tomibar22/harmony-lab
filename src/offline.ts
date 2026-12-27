@@ -25,9 +25,17 @@ export function keepOffline() {
     await navigator.serviceWorker.ready;
     const store = await caches.open(STORE);
     const has = await kept(store);
-    // the first visit loaded its files before anyone was there to keep them
-    const here = performance.getEntriesByType("resource").map((e) => new URL(e.name)).filter((u) => u.origin === window.location.origin && u.pathname.startsWith("/assets/")).map((u) => u.pathname);
-    await Promise.all([...new Set([...here, ...(has.has("/") ? [] : ["/"])])].filter((p) => !has.has(p)).map((p) => store.add(p).catch(() => undefined)));
+    const keep = (p: string) => {
+      if (has.has(p)) return;
+      has.add(p);
+      store.match(p).then(async (there) => { if (!there) await store.add(p); }).catch(() => has.delete(p));
+    };
+    keep("/");
+    // the first visit loads its files before anyone is there to keep them, and some are still on their way
+    new PerformanceObserver((seen) => seen.getEntries().forEach(({ name }) => {
+      const url = new URL(name);
+      if (url.origin === window.location.origin && url.pathname.startsWith("/assets/")) keep(url.pathname);
+    })).observe({ type: "resource", buffered: true });
     if (localStorage.getItem(BUILD) === build()) return;
     const list = await files();
     const names = new Set(list.map((f) => f[0]));

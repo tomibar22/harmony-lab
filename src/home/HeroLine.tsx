@@ -7,7 +7,9 @@ import { StaffLine, roomOf } from "./staff";
 
 /** What the page draws; the sound arrives a moment later. */
 export type HeroView = { line: Line; lit: number | null; playing: boolean; onPlay?: () => void; onNote?: (i: number) => void; onNext: () => void; room: number };
-const Sounding = lazy(() => import("./HeroSound").then((m) => ({ default: m.HeroSound })));
+const Silent = (view: Pick<HeroView, "line" | "onNext" | "room">) => <HeroStaff {...view} lit={null} playing={false} />;
+/** Without a network the sound may not come at all: the line is still there to be read. */
+const Sounding = lazy(() => import("./HeroSound").then((m) => ({ default: m.HeroSound }), () => ({ default: Silent })));
 
 const TURN = "hl-line";
 /** a new line for every visit; within a visit it stays */
@@ -56,7 +58,7 @@ export function HeroLine() {
   return (
     <div className="hero-line" ref={box}>
       {width > 0 && (
-        <Suspense fallback={<HeroStaff {...view} lit={null} playing={false} />}>
+        <Suspense fallback={<Silent {...view} />}>
           <Sounding key={`${at}-${line.s}`} {...view} />
         </Suspense>
       )}
