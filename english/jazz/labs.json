@@ -170,5 +170,7 @@
  "סוג המשולש": "The kind of triad",
  "שורש המשולש. הזהובים מתאימים לדומיננטה": "The root of the triad. The golden ones suit the dominant",
  "משולש על ${pcHe(pc)} מעל דומיננטה על דו": "A triad on ${pcHe(pc)} over a dominant on C",
- "*משולש ${u.name}: ${pcHe(pc)} ${#1}.* ${text}": "*Triad ${u.name}: ${pcHe(pc)} ${#1}.* ${text}"
+ "*משולש ${u.name}: ${pcHe(pc)} ${#1}.* ${text}": "*Triad ${u.name}: ${pcHe(pc)} ${#1}.* ${text}",
+ "סגור": "closed",
+ "הסולם": "The scale"
 }

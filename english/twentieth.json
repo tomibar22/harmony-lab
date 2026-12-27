@@ -1,6 +1,5 @@
 {
  "דו4": "C4",
- "סי♭3": "B♭3",
  "סול3": "G3",
  "/\\u0302|מושלמ|מושלם|—/": "/\\u0302|—/",
  "המאה העשרים · יחידה {num}": "Twentieth century · Unit {num}",
@@ -52,5 +51,6 @@
  "אחרי ": "After ",
  "תיבה ${b + 1}: ${#1}": "Bar ${b + 1}: ${#1}",
  "המרווחים שבתוך האקורד": "The intervals inside the chord",
- "הקישו על קשת כדי לשמוע את המרווח שלה.": "Tap an arc to hear its interval."
+ "הקישו על קשת כדי לשמוע את המרווח שלה.": "Tap an arc to hear its interval.",
+ "הפוגה": "rest"
 }

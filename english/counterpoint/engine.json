@@ -164,5 +164,6 @@
  "שלוש תיבות באותו ערך. הגיע הזמן לשנות": "Three bars in the same value. It is time to change",
  "אותו מקצב בשתי תיבות רצופות נשמע כמו מוטיב": "The same rhythm in two consecutive bars sounds like a motive",
  "מקבילות": "parallel",
- "בקפיצת ${IV_NUMBER_HE[Math.abs(d)]}": "by a leap (${IV_NUMBER_HE[Math.abs(d)]})"
+ "בקפיצת ${IV_NUMBER_HE[Math.abs(d)]}": "by a leap (${IV_NUMBER_HE[Math.abs(d)]})",
+ "ארבע": "Four"
 }

@@ -338,7 +338,7 @@ export function checkRule(m: Music, w: Want): Remark[] {
     case "widen":
       return s.lines.flatMap((l) => {
         const by = l.notes.slice(1).map((n, i) => Math.abs(midiOf(n.p) - midiOf(l.notes[i].p)));
-        return by.slice(1).flatMap((x, i) => ((w.how === "wider" ? x > by[i] : x < by[i]) ? [] : [say(l.notes[i + 2].col, `כאן המרווח צריך להיות ${w.how === "wider" ? "גדול" : "קטן"} מקודמו`)]));
+        return by.slice(1).flatMap((x, i) => ((w.how === "wider" ? x > by[i] : x < by[i]) ? [] : [say(l.notes[i + 2].col, `כאן המרווח צריך להיות ${w.how === "wider" ? "גדול יותר" : "קטן יותר"} מקודמו`)]));
       });
     case "golden": {
       const r = readMusic(m);

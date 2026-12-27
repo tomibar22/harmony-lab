@@ -70,5 +70,6 @@
  "הקטעים לבחירה": "The passages to choose from",
  "לא זה. האזינו לכל קול לבדו, ואז לכולם יחד.": "Not this one. Listen to each voice alone, and then to all of them together.",
  "כך זה כתוב, ב${piece.key.nameHe}": "This is how it is written, in ${piece.key.nameHe}",
- "לא מדויק. נסו שוב.": "Not accurate. Try again."
+ "לא מדויק. נסו שוב.": "Not accurate. Try again.",
+ "הפוגה": "rest"
 }

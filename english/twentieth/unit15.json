@@ -169,5 +169,7 @@
  "בחרו חלוקה של שבע או שמונה שמיניות, למשל ${ltr(\"3 + 2 + 2\")}.": "Choose a division of seven or eight eighths, for example ${ltr(\"3 + 2 + 2\")}.",
  "יד שמאל: אקורד אחד בלבד, קצר, רק על תחילת כל קבוצה.": "Left hand: one chord only, short, just at the beginning of each group.",
  "יד ימין: חמישה צלילים שחוזרים תמיד באותו סדר, במקצב שמשתנה.": "Right hand: five notes that always return in the same order, in a changing rhythm.",
- "הוסיפו תיבה אחת באורך אחר, ורבע אחד של שתיקה לפני הסוף.": "Add one bar of another length, and one quarter of silence before the end."
+ "הוסיפו תיבה אחת באורך אחר, ורבע אחד של שתיקה לפני הסוף.": "Add one bar of another length, and one quarter of silence before the end.",
+ "שלוש": "three",
+ "חמש": "five"
 }

@@ -264,5 +264,8 @@
  "נשארים": "the notes that stay are",
  "משולש": "triad",
  "יש ${#1} גשרים אפשריים.": "There are ${#1} possible bridges.",
- "*${#1} אקורדים, כל צליל פעם אחת.* ${same}": "*${#1} chords, each note once.* ${same}"
+ "*${#1} אקורדים, כל צליל פעם אחת.* ${same}": "*${#1} chords, each note once.* ${same}",
+ "הסולם": "The scale",
+ "סולם": "Scale",
+ "תיבה": "one bar"
 }

@@ -264,5 +264,8 @@
  "שתי": "Two",
  "שלוש": "Three",
  "ארבע": "Four",
- "כאן המרווח צריך להיות ${#1} מקודמו": "Here the interval should be ${#1} than the one before it"
+ "כאן המרווח צריך להיות ${#1} מקודמו": "Here the interval should be ${#1} than the one before it",
+ "גדול": "major",
+ "גדול יותר": "larger",
+ "קטן יותר": "smaller"
 }

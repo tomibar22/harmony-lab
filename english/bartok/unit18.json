@@ -140,5 +140,9 @@
  "קבעו אורך של 21 או 34 רבעים, וסמנו את חתך הזהב.": "Decide on a length of 21 or 34 quarters, and mark the golden section.",
  "לפני החתך: מודל 1:2, תיבות של שלוש, מנגינה שמסתובבת.": "Before the section: the 1:2 model, bars of three, a melody that turns.",
  "אחרי החתך: סולם אקוסטי, תיבות של שתיים, מנגינה שהולכת.": "After the section: the acoustic scale, bars of two, a melody that walks.",
- "נגנו אותה למישהו בלי להסביר כלום. שאלו איפה משהו קרה.": "Play it for someone without explaining anything. Ask where something happened."
+ "נגנו אותה למישהו בלי להסביר כלום. שאלו איפה משהו קרה.": "Play it for someone without explaining anything. Ask where something happened.",
+ "סגור": "closed",
+ "פתוח": "open",
+ "שלוש": "three",
+ "שתיים": "two"
 }

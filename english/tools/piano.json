@@ -1,9 +1,4 @@
 {
- "דו מז׳ור סול מז׳ור": "C major G major",
- "דו מינור רה♭ מז׳ור": "C minor D♭ major",
- "דו מז׳ור סי מינור": "C major B minor",
- "דו מינור סי♭ מינור": "C minor B♭ minor",
- "דו מינור לה♭ מז׳ור": "C minor A♭ major",
  "שלושה אקורדים": "Three chords",
  "בין I ל־IV ובין V ל־I יש צליל משותף, והוא נשאר במקום. בין IV ל־V אין, והיד יורדת כשהבס עולה.": "Between I and IV and between V and I there is a common tone, and it stays in place. Between IV and V there is none, and the hand goes down while the bass goes up.",
  "הבס יורד בטרצות": "The bass falls in thirds",
@@ -318,5 +313,6 @@
  "$1ה$2": "$1$2",
  "/ל(קול ה)/g": "/(?!)/g",
  "ל$1": "$1",
- "סקוונצות": "Sequences"
+ "סקוונצות": "Sequences",
+ "הסולם": "The key"
 }

@@ -35,7 +35,7 @@
  "${tight}: סטייה ממוצעת של ${ms(v.spread)}.${wrong ? ` ${wrong}.` : \"\"}${slid}": "${tight}: an average of ${ms(v.spread)} off.${wrong ? ` ${wrong}.` : \"\"}${slid}",
  "אין התנגשות": "no clash",
  "הזזה, הכי רחוק שאפשר מהרגל": "a displacement, as far from the foot as possible",
- "צמוד": "close",
+ "צמוד": "right after",
  "הזזה, צמוד לרגל": "a displacement, right next to the foot",
  "כל שלוש": "every three",
  "קיבוץ, עם מפגש פעם בשלוש פעמות": "a grouping that meets the foot once in three beats",
@@ -110,5 +110,15 @@
  "לחזור על קטע": "loop a part",
  "*המחצית הראשונה, פעמיים.* מה שהיה דרך הופך למקום.": "*The first half, twice.* What was a road becomes a place.",
  "להחליף לטריולה": "switch to a triplet",
- "*הפעמה האחרונה מתחלקת לשלוש.* לרגע הרשת כולה מתחלפת.": "*The last beat divides into three.* For a moment the whole grid changes."
+ "*הפעמה האחרונה מתחלקת לשלוש.* לרגע הרשת כולה מתחלפת.": "*The last beat divides into three.* For a moment the whole grid changes.",
+ "ציר": "timeline",
+ "דפוס": "pattern",
+ "פעמה": "beat",
+ "ימין": "right",
+ "שמאל": "left",
+ "גשר": "link",
+ "חזק": "loud",
+ "גבוה": "high",
+ "למלא": "fill in",
+ "אקורד": "chord"
 }

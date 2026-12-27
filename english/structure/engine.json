@@ -24,5 +24,7 @@
  "${who}: אותו צליל באוקטבה אחרת.": "${who}: the same note in another octave.",
  "${who}: צליל של קול פנימי.": "${who}: a note of an inner voice.",
  "${who}: בדרך אל ${at(n.to)}, הצליל הראשון של השלד.": "${who}: on the way to ${at(n.to)}, the first note of the skeleton.",
- "${who}: אחרי שהשלד כבר נסגר.": "${who}: after the skeleton has already closed."
+ "${who}: אחרי שהשלד כבר נסגר.": "${who}: after the skeleton has already closed.",
+ "חזרה": "repetition",
+ "צלילים עוברים": "passing tones"
 }

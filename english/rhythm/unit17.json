@@ -66,7 +66,6 @@
  "דמות של *חמש*: צמד, ושלוש משבצות ריקות. המשיכו לאורך תיבה.": "A figure of *five*: a pair, and three empty boxes. Continue along the bar.",
  "בסוף התיבה נכנסת רק חצי דמות. המשך הצמד כבר על ״אחת״ הבאה.": "At the end of the bar only half a figure fits. The rest of the pair is already on the next “one”.",
  "דמות של *שש*: הקשה, רווח, הקשה, ושלוש משבצות ריקות. שתי תיבות.": "A figure of *six*: a hit, a gap, a hit, and three empty boxes. Two bars.",
- "התיבה השנייה מתחילה שתי משבצות אחרי תחילת הדמות.": "The second bar begins four boxes into the figure.",
  "איפה מתחילה החזרה?": "Where does the repeat begin?",
  "דמות של חמש. סמנו את ההקשה *הראשונה בכל צמד*.": "A figure of five. Mark the *first hit of each pair*.",
  "על 1, אחרי 2, באמצע 3, ולפני ״אחת״ הבאה. ארבע משמעויות לאותו צמד.": "On 1, after 2, in the middle of 3, and before the next “one”. Four meanings for the same pair.",
@@ -93,5 +92,8 @@
  "נגנו אותה מעל בלוז של שתים־עשרה תיבות, בלי לשנות את המקצב.": "Play it over a twelve-bar blues, without changing the rhythm.",
  "תנו לצלילים לעקוב אחרי האקורדים.": "Let the notes follow the chords.",
  "החליטו מראש איפה אתם חותכים, ונחתו שם.": "Decide in advance where you will cut, and land there.",
- "בתיבה השנייה הדמות מתחילה מחדש שתי משבצות אחרי ״אחת״.": "In the second bar the figure begins again two boxes after “one”."
+ "בתיבה השנייה הדמות מתחילה מחדש שתי משבצות אחרי ״אחת״.": "In the second bar the figure begins again two boxes after “one”.",
+ "שלוש": "three",
+ "חמש": "five",
+ "שבע": "seven"
 }

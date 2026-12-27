@@ -63,7 +63,7 @@
  "פתוח, ישר": "open, straight",
  "שלוש כפול שלוש, ונושאים עם סיומים חזקים.": "Three times three, and themes with strong endings.",
  "והפרק האחרון, ב־2/4?": "And the last movement, in 2/4?",
- "סגור": "to the closed one",
+ "סגור": "closed",
  "שתיים כפול שתיים, וסיומים חלשים.": "Two times two, and weak endings.",
  "מה עושה ברטוק לנושא כשהוא חוזר לקראת הסוף?": "What does Bartók do to a theme when it returns toward the end?",
  "לפעמים מחליף לו משקל": "sometimes changes its meter",
@@ -127,5 +127,8 @@
  "משניים לשלושה": "From two to three",
  "שתי התיבות הראשונות הן הנושא: סול, לה, דו, רה, מי, דו. כתבו אותו שוב, באותו סדר, בתיבות של שלוש.": "The first two bars are the theme: G, A, C, D, E, C. Write it again, in the same order, in bars of three.",
  "בפעם הראשונה דו בא על פעמה חלשה. בפעם השנייה הוא נוחת על חזקה, והנושא נסגר.": "The first time C comes on a weak beat. The second time it lands on a strong one, and the theme closes.",
- "השלימו מנגינה בסולם האקוסטי על סול, רק בצעדי סולם, בלי צליל שחוזר מיד. היא נוחתת על סול בפעמה החזקה של התיבה האחרונה.": "Complete a melody in the acoustic scale on G, only by scale steps, with no repeated notes. It lands on G on the strong beat of the last bar."
+ "השלימו מנגינה בסולם האקוסטי על סול, רק בצעדי סולם, בלי צליל שחוזר מיד. היא נוחתת על סול בפעמה החזקה של התיבה האחרונה.": "Complete a melody in the acoustic scale on G, only by scale steps, with no repeated notes. It lands on G on the strong beat of the last bar.",
+ "פתוח": "open",
+ "זוגי": "even",
+ "מתחלף": "changing"
 }
