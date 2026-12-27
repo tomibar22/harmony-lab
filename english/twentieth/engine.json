@@ -263,5 +263,6 @@
  "קוורטות": "fourths",
  "שתי": "Two",
  "שלוש": "Three",
- "ארבע": "Four"
+ "ארבע": "Four",
+ "כאן המרווח צריך להיות ${#1} מקודמו": "Here the interval should be ${#1} than the one before it"
 }

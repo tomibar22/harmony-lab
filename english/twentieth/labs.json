@@ -262,5 +262,7 @@
  "שני": "second",
  "נשאר": "the note that stays is",
  "נשארים": "the notes that stay are",
- "משולש": "triad"
+ "משולש": "triad",
+ "יש ${#1} גשרים אפשריים.": "There are ${#1} possible bridges.",
+ "*${#1} אקורדים, כל צליל פעם אחת.* ${same}": "*${#1} chords, each note once.* ${same}"
 }
