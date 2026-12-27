@@ -131,7 +131,7 @@ export function slipOf(piece: Piece, ask: EchoAsk): (Slip & { voices: [number, n
   if (!near(a[k].t - a[0].t, b[k].t - b[0].t) || (k + 1 < need && !near(a[k].dur, b[k].dur) && diaOf(b[k].p) - diaOf(a[k].p) === e.by)) return out(k, "המקצב כאן שונה מהקול הראשון");
   const say = (x: Heard, y: Heard) => {
     const d = diaOf(y.p) - diaOf(x.p);
-    return !d ? "נשאר במקום" : `${d > 0 ? "עלה" : "ירד"} ${Math.abs(d) === 1 ? "בצעד" : IV_NUMBER_HE[Math.abs(d)]}`;
+    return !d ? "נשאר במקום" : `${d > 0 ? "עלה" : "ירד"} ${Math.abs(d) === 1 ? "בצעד" : `בקפיצת ${IV_NUMBER_HE[Math.abs(d)]}`}`;
   };
   return k ? out(k, `כאן הקול הראשון ${say(a[k - 1], a[k])}, והחיקוי ${say(b[k - 1], b[k])}`) : out(0, "הכניסה לא חוזרת על הקול הראשון");
 }

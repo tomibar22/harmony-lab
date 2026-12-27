@@ -3,6 +3,8 @@
  *  Spelling matters here - these are notation exercises - so comparisons are
  *  by letter+alter, never by midi/chroma alone. */
 
+import { EN } from "../lang";
+
 export type SpelledPitch = { letter: number; alter: number; octave: number };
 
 /** Semitone of each natural letter within the octave: C D E F G A B. */
@@ -185,7 +187,8 @@ export const IV_QUALITY_HE: Record<IvQuality, string> = {
 };
 
 export function ivNameHe(size: number, quality: IvQuality): string {
-  return `${IV_NUMBER_HE[size - 1]} ${IV_QUALITY_HE[quality]}`;
+  const [number, kind] = [IV_NUMBER_HE[size - 1], IV_QUALITY_HE[quality]];
+  return EN ? `${kind} ${number}` : `${number} ${kind}`;
 }
 
 const PERFECT_SIZES = new Set([1, 4, 5, 8, 11, 12]);
