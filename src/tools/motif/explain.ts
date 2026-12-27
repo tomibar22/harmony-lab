@@ -1,5 +1,6 @@
 /** What is said of the motif's family, of a whole piece, and of one place in it. */
 
+import { EN } from "../../lang";
 import { nameHeOf, nameOf } from "../../workbook/pitch";
 import { barOf } from "../counterpoint/score";
 import { Climb, Lean, Piece, summit } from "./compose";
@@ -84,7 +85,7 @@ export function textOf(p: Piece): string {
   const top = summit(p);
   const counts = new Map<string, number>();
   p.cells.forEach((c) => { if (!["O", "peak", "hold", "home"].includes(c.shape.kind)) counts.set(KIND_HE[c.shape.kind], (counts.get(KIND_HE[c.shape.kind]) ?? 0) + 1); });
-  const most = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => k);
+  const most = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => (EN ? k.toLowerCase() : k));
   return `השיא על ${nameHeOf(top.p)}, בתיבה ${barAt(p, top.at)}.${most.length ? ` בעיקר ${most.join(" ו")}.` : ""}`;
 }
 

@@ -3,6 +3,7 @@
 
 import { useSyncExternalStore } from "react";
 import { BOOKS, Book, keyOfUnit } from "./books";
+import { EN } from "./lang";
 
 export type Log = {
   /** the last time it was open */
@@ -13,7 +14,7 @@ export type Log = {
   ex?: Record<string, number>;
 };
 type Logs = Record<string, Log>;
-export type Last = { href: string; key: string; workbook: boolean; /** the section one was in */ sec?: string; secTitle?: string };
+export type Last = { href: string; key: string; workbook: boolean; /** the section one was in */ sec?: string; secTitle?: string; /** its name is English */ en?: boolean };
 
 const LOG = "hl-log";
 const LAST = "hl-last";
@@ -67,8 +68,12 @@ export function logCount(key: string, ex: string, count: number) {
   save(LOG, all);
   touch();
 }
-export const setLast = (last: Last) => save(LAST, last);
-export const getLast = () => parse<Last | null>(LAST, null);
+export const setLast = (last: Last) => save(LAST, { ...last, en: EN });
+/** The name of the section is left out when it was kept in the other language. */
+export const getLast = () => {
+  const last = parse<Last | null>(LAST, null);
+  return last && !!last.en !== EN ? { ...last, secTitle: undefined } : last;
+};
 
 /* ---------------- reading ---------------- */
 

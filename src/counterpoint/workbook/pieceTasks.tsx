@@ -1,4 +1,4 @@
-import { keepWork, readWork } from "../../workbook/saved";
+import { keepPicks, keepWork, readPicks, readWork } from "../../workbook/saved";
 import { useMemo, useState } from "react";
 import { CellTone, gridOf } from "../../components/Passage";
 import { PlayButton, usePlayer } from "../../components/ui";
@@ -330,15 +330,7 @@ export function PieceLabel({ item, saveKey, solved, markSolved }: ItemProps & { 
   const n = useMemo(() => Math.max(...colsOf(piece).flat()) + 1, [piece]);
   const byCol = useMemo(() => Array.from({ length: n }, (_, c) => { const i = cols.indexOf(c); return i < 0 ? null : answers[i]; }), [n, cols, answers]);
   const given = useMemo(() => byCol.map((a, c) => (a && item.fixed?.includes(cols.indexOf(c)) ? a : null)), [byCol, item, cols]);
-  const [labels, setLabels] = useState<(string | null)[]>(() => {
-    try {
-      const old = JSON.parse(readWork(saveKey) ?? "null") as (string | null)[] | null;
-      if (Array.isArray(old) && old.length === n) return old.map((x, c) => given[c] ?? x);
-    } catch {
-      /* start clean */
-    }
-    return given;
-  });
+  const [labels, setLabels] = useState<(string | null)[]>(() => readPicks(saveKey, labelPalette(item), n)?.map((x, c) => given[c] ?? x) ?? given);
   const [marks, setMarks] = useState<(CellTone | null)[] | null>(null);
   const [fails, setFails] = useState(0);
   const [note, setNote] = useState<string | null>(null);
@@ -392,7 +384,7 @@ export function PieceLabel({ item, saveKey, solved, markSolved }: ItemProps & { 
           const next = labels.map((x, i) => (i === col ? l : x));
           setLabels(next);
           setReveal(false);
-          keepWork(saveKey, JSON.stringify(next));
+          keepPicks(saveKey, next, labelPalette(item));
           setMarks((ms) => ms?.map((x, i) => (i === col ? null : x)) ?? null);
           setNote(null);
         }}

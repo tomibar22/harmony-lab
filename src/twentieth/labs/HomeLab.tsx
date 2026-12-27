@@ -52,7 +52,7 @@ export function BridgeLab() {
   }, [to, pivot]);
   const name = pivot && `${pcHe(pivot.root)} ${pivot.q === "M" ? "מז׳ור" : "מינור"}`;
   const text = pivot
-    ? `*${name} הוא הגשר.* בדו מז׳ור הוא ${numeral(pivot.from, pivot.q)}, וב${pcHe(to)} מז׳ור הוא ${numeral(pivot.to, pivot.q)}. ${common.length === 1 ? "אין גשר אחר." : `יש ${common.length === 2 ? "שני" : common.length} גשרים אפשריים.`}`
+    ? `*${name} הוא הגשר.* בדו מז׳ור הוא ${numeral(pivot.from, pivot.q)}, וב${pcHe(to)} מז׳ור הוא ${numeral(pivot.to, pivot.q)}. ${common.length === 1 ? "אין גשר אחר." : common.length === 2 ? "יש שני גשרים אפשריים." : `יש ${common.length} גשרים אפשריים.`}`
     : `*אין אקורד משותף לדו מז׳ור ול${pcHe(to)} מז׳ור.* קופצים ישר פנימה, ושלושה אקורדים מספיקים כדי להתיישב.`;
   return (
     <Widget title="גשר בין שני מרכזים">

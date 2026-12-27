@@ -1,4 +1,5 @@
-import { keepWork, readWork } from "../../workbook/saved";
+import { sentence } from "../../lang";
+import { keepPicks, readPicks } from "../../workbook/saved";
 import { useMemo, useState } from "react";
 import type { CellTone } from "../../components/Passage";
 import { PlayButton, usePlayer } from "../../components/ui";
@@ -91,7 +92,7 @@ export function KeysTask({ item, solved, markSolved }: ItemProps & { item: KeysI
         {fails >= 2 && !ok && <button className="play-btn ghost" onClick={() => setReveal((x) => !x)}>{reveal ? "הסתרת הפתרון" : "הצגת הפתרון"}</button>}
       </div>
       <div className="wb-feedback" aria-live="polite">
-        {ok ? <Well why={item.why} /> : remarks && <span className="wb-bad">{remarks[0].message}.</span>}
+        {ok ? <Well why={item.why} /> : remarks && <span className="wb-bad">{sentence(`${remarks[0].message}.`)}</span>}
       </div>
       {reveal && !ok && <div className="wb-solution"><MusicView music={chordMusic(model)} caption="פתרון אפשרי" /></div>}
     </div>
@@ -191,15 +192,7 @@ export function LabelTask({ item, saveKey, solved, markSolved }: ItemProps & { i
   const r = readMusic(item);
   const answers = useMemo(() => labelAnswer(item), [item]);
   const given = answers.map((a, c) => (a && item.fixed?.includes(c) ? a : null));
-  const [labels, setLabels] = useState<(string | null)[]>(() => {
-    try {
-      const old = JSON.parse(readWork(saveKey) ?? "null") as (string | null)[] | null;
-      if (Array.isArray(old) && old.length === answers.length) return old.map((x, c) => given[c] ?? x);
-    } catch {
-      /* start clean */
-    }
-    return given;
-  });
+  const [labels, setLabels] = useState<(string | null)[]>(() => readPicks(saveKey, item.palette, answers.length)?.map((x, c) => given[c] ?? x) ?? given);
   const [state, setState] = useState<(CellTone | null)[] | null>(null);
   const [text, setText] = useState<string | null>(null);
   const [fails, setFails] = useState(0);
@@ -251,7 +244,7 @@ export function LabelTask({ item, saveKey, solved, markSolved }: ItemProps & { i
           setReveal(false);
           setText(null);
           setState((s) => s?.map((x, i) => (i === col ? null : x)) ?? null);
-          keepWork(saveKey, JSON.stringify(next));
+          keepPicks(saveKey, next, item.palette);
         }}
         numeralLocked={answers.map((a, c) => !a || !!given[c])}
         highlight={player.index}

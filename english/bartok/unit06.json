@@ -41,7 +41,6 @@
  "זה חתך הזהב של סיבוב שלם.": "This is the golden section of a full turn.",
  "אי אפשר לכתוב 0.618 של תיבה. אבל יש מספרים שלמים שמתנהגים כמו חתך הזהב, ומי שסופר בהם מקבל צורה שגדלה מעצמה.": "We cannot write 0.618 of a bar. But there are whole numbers that behave like the golden section, and whoever counts with them gets a form that grows by itself.",
  "כל מספר הוא סכום": "Every number is a sum",
- "סדרת פיבונאצ׳י": "Fibonacci series",
  "סדרה שכל מספר בה הוא סכום שני הקודמים. היחס בין שכנים מתקרב לחתך הזהב.": "A series in which every number is the sum of the two before it. The ratio between neighbors approaches the golden section.",
  "2, 3, 5, 8, 13, 21, 34, 55, 89. ב<Term #1/> כל מספר הוא סכום השניים שלפניו, והיחס בין שכנים מתקרב מהר מאוד ל־0.618. לכן כל מספר בסדרה כבר חתוך לשניים.": "2, 3, 5, 8, 13, 21, 34, 55, 89. In the <Term #1/> every number is the sum of the two before it, and the ratio between neighbors very quickly approaches 0.618. So every number in the series is already cut in two.",
  "משפטים שגדלים ומתכווצים": "Phrases that grow and shrink",

@@ -49,9 +49,8 @@
  "בפריגי הדרגה השנייה נמוכה, והקוורטה זכה.": "In Phrygian the second degree is low, and the fourth is perfect.",
  "עד עכשיו הטרצה הייתה הצליל החשוב ביותר. הפעם מוציאים אותה, ומגלים אקורד שלא ממהר לשום מקום.": "Until now the third was the most important note. This time we take it out, and discover a chord that is in no hurry to go anywhere.",
  "קוורטה במקום טרצה": "A fourth instead of a third",
- "אקורד sus": "sus chord",
  "דומיננטה שבה הקוורטה באה במקום הטרצה. השם בא מהשהיה, אבל בג׳אז היא לא חייבת להיפתר.": "A dominant in which the fourth takes the place of the third. The name comes from the suspension, but in jazz it does not have to resolve.",
- "ב־<Term #1/> הקוורטה תופסת את מקום הטרצה. בהרמוניה קלאסית היא השהיה, והיא חייבת לרדת. בג׳אז היא יכולה לרדת, ויכולה גם להישאר.": "In a <Term #1/> the fourth takes the place of the third. In classical harmony it is a suspension, and it has to fall. In jazz it can fall, and it can also stay.",
+ "ב־<Term #1/> הקוורטה תופסת את מקום הטרצה. בהרמוניה קלאסית היא השהיה, והיא חייבת לרדת. בג׳אז היא יכולה לרדת, ויכולה גם להישאר.": "In a <Term #1 he=\"sus chord\"/> the fourth takes the place of the third. In classical harmony it is a suspension, and it has to fall. In jazz it can fall, and it can also stay.",
  "שלוש דרכים להשתמש ב־G7sus": "Three ways to use G7sus",
  "איך בונים": "How to build it",
  "הדרך הקלה היא לחשוב על משולש ביד ימין ועל בס ביד שמאל. המשולש נמצא טון מתחת לבס.": "The easy way is to think of a triad in the right hand and a bass in the left. The triad is a whole step below the bass.",
@@ -114,5 +113,6 @@
  "בחרו ארבעה אקורדי sus בלי קשר ביניהם. שתי תיבות לכל אחד.": "Choose four unrelated sus chords. Two bars for each.",
  "ביד שמאל רק הבס, ביד ימין המשולש.": "In the left hand only the bass, in the right hand the triad.",
  "שירו מעל זה מנגינה ארוכה, עם מעט צלילים.": "Sing a long melody over it, with few notes.",
- "בסיבוב האחרון הורידו את הקוורטה לטרצה באקורד האחרון, והקשיבו להבדל.": "In the last round lower the fourth to the third in the last chord, and listen to the difference."
+ "בסיבוב האחרון הורידו את הקוורטה לטרצה באקורד האחרון, והקשיבו להבדל.": "In the last round lower the fourth to the third in the last chord, and listen to the difference.",
+ "sus ופריגי": "Sus chords and Phrygian"
 }

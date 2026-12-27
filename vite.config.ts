@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { configDefaults, defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import path from "path";
 import { doorPlugin, englishPlugin, toEnglish } from "./vite.english";
@@ -13,6 +13,8 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 5176,
     },
+    // .english is the whole app in English, as scripts/english.ts writes it
+    test: { exclude: [...configDefaults.exclude, ".english/**"] },
     ...(english && { build: { outDir: "dist/en", copyPublicDir: false } }),
   };
 });

@@ -23,3 +23,17 @@ export function keepWork(key: string, work: string) {
     /* storage full or blocked: the exercise still works */
   }
 }
+
+/** Labels picked from a palette are kept by their place in it, so that they are read well in both languages. */
+export const keepPicks = (key: string, picks: (string | null)[], palette: string[]) =>
+  keepWork(key, JSON.stringify(picks.map((x) => (x === null ? null : palette.indexOf(x)))));
+export function readPicks(key: string, palette: string[], count: number): (string | null)[] | null {
+  try {
+    // an older version kept the words themselves
+    const old = JSON.parse(readWork(key) ?? "null") as (string | number | null)[] | null;
+    if (!Array.isArray(old) || old.length !== count) return null;
+    return old.map((x) => (typeof x === "number" ? palette[x] : palette.find((p) => p === x)) ?? null);
+  } catch {
+    return null;
+  }
+}

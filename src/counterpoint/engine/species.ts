@@ -485,7 +485,7 @@ export function analyse(piece: Piece): Analysis {
     }
   });
   for (const c of chains.filter((c, k) => !(chains[k + 1] && chains[k + 1].at[0] === c.at[0])))
-    say("interval-run", c.at.length > 4 ? "error" : "warning", c.at, `${c.at.length === 4 ? "ארבע" : "יותר מארבע"} פעמים ${c.kind} ברצף. אחרי שלוש כדאי לשבור את השרשרת`);
+    say("interval-run", c.at.length > 4 ? "error" : "warning", c.at, c.at.length === 4 ? `ארבע פעמים ${c.kind} ברצף. אחרי שלוש כדאי לשבור את השרשרת` : `יותר מארבע פעמים ${c.kind} ברצף. אחרי שלוש כדאי לשבור את השרשרת`);
 
   /* ---- too many hollow intervals ---- */
   const outerPair = [0, parts.length - 1];

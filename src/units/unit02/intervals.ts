@@ -1,5 +1,7 @@
 /** Interval data for unit 2. Comparisons are by semitone count / pitch class, never by string. */
 
+import { EN } from "../../lang";
+
 export type Quality = "perfect" | "major" | "minor" | "aug" | "dim";
 
 export const NUMBER_NAMES_HE = [
@@ -52,7 +54,8 @@ export function findInterval(number: number, quality: Quality): Interval {
 }
 
 export function nameHe(iv: Pick<Interval, "number" | "quality">): string {
-  return `${NUMBER_NAMES_HE[iv.number - 1]} ${QUALITY_HE[iv.quality]}`;
+  const [number, quality] = [NUMBER_NAMES_HE[iv.number - 1], QUALITY_HE[iv.quality]];
+  return EN ? `${quality} ${number}` : `${number} ${quality}`;
 }
 
 const QUALITY_INVERSION: Record<Quality, Quality> = {

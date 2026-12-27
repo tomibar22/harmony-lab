@@ -63,7 +63,6 @@
  "רק באותה טונליות": "only in the same key",
  "הכול אפשרי, והאוזן והצורה מחליטות.": "Everything is possible, and the ear and the form decide.",
  "יש לנו משולשים, קוורטות, אשכולות, פוליאקורדים ושורות. עכשיו שמים אותם באותו קטע.": "We have triads, fourths, clusters, polychords and rows. Now we put them in the same piece.",
- "מרווח אופייני": "characteristic interval",
  "המרווח שממנו בנויים האקורדים: טרצה, קוורטה או סקונדה.": "The interval of which the chords are built: a third, a fourth or a second.",
  "לכל סוג הרמוניה יש <Term #1/>. הוא כמעט תמיד מסתתר כבר באקורד הקודם, הפוך. מוציאים אותו החוצה, ועוברים דרכו.": "Each kind of harmony has a <Term #1/>. It is almost always already hiding in the previous chord, inverted. We bring it out, and pass through it.",
  "עוד שערים": "More gates",
@@ -159,5 +158,6 @@
  "בחרו שלושה מרקמים מהספר. לכל אחד ארבע עד שמונה תיבות.": "Choose three textures from the book. Four to eight bars for each.",
  "תכננו כל תפר: דלת, אוניסון, קישוט, אקורד שווה או חיסור.": "Plan each seam: a door, a unison, an ornament, an even chord or a subtraction.",
  "ציירו את קו המתח של הקטע לפני שאתם כותבים, ובדקו אחר כך אם הוא באמת שם.": "Draw the line of tension of the piece before you write, and check afterward whether it is really there.",
- "קשת": "Arch"
+ "קשת": "Arch",
+ "קוורטות": "fourths"
 }

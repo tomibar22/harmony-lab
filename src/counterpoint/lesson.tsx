@@ -1,3 +1,4 @@
+import { sentence } from "../lang";
 import { ReactNode, useMemo, useState } from "react";
 import { CellTone } from "../components/Passage";
 import { Widget, usePlayer } from "../components/ui";
@@ -136,7 +137,7 @@ function OneFit({ f }: { f: Fit }) {
         })}
       </div>
       <p className="cp-note" aria-live="polite">
-        {!now ? "צליל אחד חסר. נסו כל אחד מהצלילים ושמעו מה הוא עושה." : found.length ? found[0].message + "." : <Rich text={f.good?.[now] ?? "מתאים."} />}
+        {!now ? "צליל אחד חסר. נסו כל אחד מהצלילים ושמעו מה הוא עושה." : found.length ? sentence(found[0].message + ".") : <Rich text={f.good?.[now] ?? "מתאים."} />}
       </p>
     </>
   );

@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from "fs";
 import path from "path";
+import { capital } from "./src/lang.ts";
 import ts from "typescript";
 
 /** The English app is the Hebrew one with its words exchanged while it is built. The lessons are written once,
@@ -56,6 +57,13 @@ export function translate(code: string, file: string, look: Lookup, seen?: (m: M
     return apply(code, edits, n.getStart(src), n.end);
   };
 
+  /** what stands inside the tag of a term, in English */
+  const termParts = (n: ts.JsxOpeningElement | ts.JsxSelfClosingElement): string => {
+    const edits: Edit[] = [];
+    term(n, edits);
+    return apply(code, edits, n.attributes.getStart(src), n.attributes.end);
+  };
+
   const fill = (en: string, parts: string[], key: string) => {
     const used = new Set<number>();
     const out = en.replace(/#(\d+)/g, (all, d) => {
@@ -86,7 +94,7 @@ export function translate(code: string, file: string, look: Lookup, seen?: (m: M
       const whole = squeeze(raw(c));
       if (!heb(c) && whole.length > 48) return `<${part(ts.isJsxElement(c) ? `\u0001${render(c).slice(1, -1)}` : render(c).slice(1, -2))}/>`;
       const attrs = squeeze(raw(open.attributes));
-      const a = !attrs ? "" : !heb(open.attributes) && attrs.length <= 24 ? ` ${attrs}` : ` ${part(render(open.attributes))}`;
+      const a = !attrs ? "" : !heb(open.attributes) && attrs.length <= 24 ? ` ${attrs}` : ` ${part(tag === "Term" ? termParts(open) : render(open.attributes))}`;
       return ts.isJsxElement(c) ? `<${tag}${a}>${c.children.map(write).join("")}</${tag}>` : `<${tag}${a}/>`;
     };
     return { key: children.map(write).join(""), parts };
@@ -130,7 +138,10 @@ export function translate(code: string, file: string, look: Lookup, seen?: (m: M
       const attr = ts.isStringLiteral(n) && ts.isJsxAttribute(n.parent);
       // Hebrew that is written in escapes stays Hebrew: the name of the language itself
       if (isHeb(raw(n))) {
-        const en = ask(n.text, attr ? "attr" : "string", n.getStart(src));
+        const said = ask(n.text, attr ? "attr" : "string", n.getStart(src));
+        // the same words may be a choice in one place and a title, or the key word of an exercise, in another
+        const title = (ts.isPropertyAssignment(n.parent) || ts.isJsxAttribute(n.parent)) && /^(title|key)$/.test(raw(n.parent.name));
+        const en = said && title ? capital(said) : said;
         if (en !== undefined) edits.push({ from: n.getStart(src), to: n.end, text: attr ? (/["\\&{]/.test(en) ? `{${JSON.stringify(en)}}` : `"${en}"`) : JSON.stringify(en) });
       } else if (n.text === "rtl" && ts.isPropertyAssignment(n.parent) && n.parent.name.getText(src) === "direction") edits.push({ from: n.getStart(src), to: n.end, text: '"ltr"' });
       else if (POINTS.test(n.text) && ts.isStringLiteral(n)) edits.push({ from: n.getStart(src), to: n.end, text: attr ? `"${flip(n.text)}"` : JSON.stringify(flip(n.text)) });

@@ -100,10 +100,10 @@ export function search(query: string, at: At): Group[] {
   const q = query.trim().replace(/\s+/g, " ");
   if (!q) return [];
   const degrees = NUMERALS.test(q) && !/[א-ת]/.test(q) ? ` ${q.replace(/b(?=[ivIV])/g, "♭").replace(/#(?=[ivIV])/g, "♯")}` : null;
-  const said = q.replace(/[׳’]/g, "'");
+  const said = q.toLowerCase().replace(/[׳’]/g, "'");
   const words = said.split(" ");
   // the full name of a key asks for the ways that lead to it
-  const toKey = /^(?:דו|רה|מי|פה|סול|לה|סי)[♭♯]? (?:מז׳ור|מינור)$/.test(said);
+  const toKey = /^(?:דו|רה|מי|פה|סול|לה|סי)[♭♯]? (?:מז׳ור|מינור)$/i.test(said);
   const seen = new Set<string>();
   return [at.mode, other(at.mode)].flatMap((mode) => {
     const home = inMode(at, mode);
@@ -113,8 +113,8 @@ export function search(query: string, at: At): Group[] {
           if (seen.has(e.id)) return false;
           const chain = ` ${chainOf(e).replace(/\{\d\}/g, "").replace(/Cad64/g, "V64").replace(/=/g, " ")} `;
           const goal = g.goal && e.drill ? wayOf(e.drill, home)[1].nameHe : "";
-          const text = [e.name, e.drill?.say ?? e.tune?.credit, g.name, s.name, e.way, goal].join(" ");
-          const fits = toKey ? goal === said : degrees ? chain.includes(degrees) : words.every((w) => text.includes(w));
+          const text = [e.name, e.drill?.say ?? e.tune?.credit, g.name, s.name, e.way, goal].join(" ").toLowerCase();
+          const fits = toKey ? goal.toLowerCase() === said : degrees ? chain.includes(degrees) : words.every((w) => text.includes(w));
           if (fits) seen.add(e.id);
           return fits;
         });

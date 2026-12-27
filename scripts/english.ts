@@ -147,7 +147,7 @@ if (cmd === "missing" || cmd === "sheets") {
   for (const file of sourceFiles(SRC)) {
     const to = path.join(out, "src", path.relative(SRC, file));
     mkdirSync(path.dirname(to), { recursive: true });
-    writeFileSync(to, translate(readFileSync(file, "utf8"), file, of(catalogOf(SRC, file))));
+    writeFileSync(to, translate(readFileSync(file, "utf8"), file, of(catalogOf(SRC, file))).replace("EN: boolean = false", "EN: boolean = true"));
   }
   writeFileSync(path.join(out, "tsconfig.json"), JSON.stringify({ extends: "../tsconfig.json", include: ["src"] }));
 } else if (cmd === "tidy") {

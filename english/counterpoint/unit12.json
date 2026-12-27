@@ -147,5 +147,6 @@
  "כתבו את הבס: צליל אחד לתיבה.": "Write the bass: one note to a bar.",
  "בחרו מעליו צליל אחד לתיבה בסופרן. חפשו קו בצעדים.": "Choose one note to a bar above it in the soprano. Look for a stepwise line.",
  "נגנו רק את השניים. אם משהו נשמע לא הגיוני, נסו צליל אחר מאותה תיבה.": "Play only these two. If something does not make sense, try another note from the same bar.",
- "סמנו איפה הצליל העיקרי לא ראשון בתיבה.": "Mark where the main note is not first in the bar."
+ "סמנו איפה הצליל העיקרי לא ראשון בתיבה.": "Mark where the main note is not first in the bar.",
+ "נכון": "true"
 }

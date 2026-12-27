@@ -1,6 +1,6 @@
 /** Words: what a note does, and what sets one idea apart from the others. */
 
-import { IV_NUMBER_HE, IV_QUALITY_HE, SpelledPitch, diaOf, intervalBetween, midiOf, nameHeOf } from "../../workbook/pitch";
+import { SpelledPitch, diaOf, intervalBetween, ivNameHe, midiOf, nameHeOf } from "../../workbook/pitch";
 import type { Idea } from "./compose";
 import { bondStory, bondText } from "./modern";
 import { Reading, barNumber, unitOf } from "./judge";
@@ -33,7 +33,7 @@ export function intervalHe(a: SpelledPitch, b: SpelledPitch): string {
   const size = diaOf(high) - diaOf(low) + 1;
   const down = size > 10 ? Math.floor((size - 1) / 7) - ((size - 1) % 7 === 0 ? 1 : 0) : 0;
   const iv = intervalBetween(low, { ...high, octave: high.octave - down });
-  return iv ? (iv.size === 1 && iv.quality === "perfect" ? "אוניסון" : `${IV_NUMBER_HE[iv.size - 1]} ${IV_QUALITY_HE[iv.quality]}`) : "";
+  return iv ? (iv.size === 1 && iv.quality === "perfect" ? "אוניסון" : ivNameHe(iv.size, iv.quality)) : "";
 }
 
 const MOTION: Record<string, string> = { contrary: "הקולות נעים בכיוונים מנוגדים", similar: "הקולות נעים באותו כיוון", parallel: "הקולות נעים במקביל" };

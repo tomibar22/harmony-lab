@@ -228,7 +228,7 @@ export default function App() {
       </a>
       <header className={"topbar" + (place.at === "home" ? " bare" : "")}>
         {place.at !== "home" && <a className="brand" href="#/">{APP}</a>}
-        {up && <a className="book-link" href={up.href}><BackIcon />{up.link}</a>}
+        {up && <a className="book-link" href={up.href}><BackIcon /><span>{up.link}</span></a>}
         <span className="spacer" />
         <a className="icon-btn" href="#/words" aria-label="חיפוש ומילון" title="חיפוש ומילון"><SearchIcon /></a>
         <button className="icon-btn lang" onClick={turnLang} lang={EN ? "he" : "en"} title={EN ? "\u05e2\u05d1\u05e8\u05d9\u05ea" : "English"} aria-label={EN ? "\u05e2\u05d1\u05e8\u05d9\u05ea" : "English"}>{EN ? "\u05e2\u05d1" : "EN"}</button>

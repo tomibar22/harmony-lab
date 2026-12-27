@@ -1,4 +1,5 @@
 import { KeyboardEvent, ReactNode, useState } from "react";
+import { named } from "../lang";
 import { Rich } from "../workbook/Rich";
 
 /** Arrow keys walk along a row of buttons, and the row is one stop of the Tab key. */
@@ -22,7 +23,7 @@ export const Tabs = ({ labels, at, onPick }: { labels: string[]; at: number; onP
     <div className="tabs cp-tabs" role="tablist" dir="rtl" onKeyDown={walk}>
       {labels.map((x, i) => (
         <button key={x} role="tab" aria-selected={at === i} tabIndex={at === i ? 0 : -1} onClick={() => onPick(i)}>
-          <Rich text={x} />
+          <Rich text={named(x)} />
         </button>
       ))}
     </div>
@@ -33,7 +34,7 @@ export const Levels = ({ name, labels, at, onPick }: { name: string; labels: str
   <div className="cp-levels" dir="rtl" role="radiogroup" aria-label={name} onKeyDown={walk}>
     {labels.map((x, i) => (
       <button key={x} role="radio" aria-checked={at === i} tabIndex={at === i ? 0 : -1} className={"wb-chip" + (at === i ? " sel" : "")} onClick={() => onPick(i)}>
-        {x}
+        {named(x)}
       </button>
     ))}
   </div>

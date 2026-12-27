@@ -1,3 +1,4 @@
+import { sentence } from "../../lang";
 import { PlayIcon, StopIcon } from "../../components/icons";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { NoteIcon } from "../../components/NoteIcon";
@@ -269,7 +270,7 @@ export function LineLab() {
                 <span className="hz-chord-name" dir="ltr">{story.title}</span>
                 <b>{story.kind}</b>
               </div>
-              <p>{story.text}</p>
+              <p>{sentence(story.text)}</p>
               {roads && roads.ways.length > 0 && (
                 <div className="so-colours">
                   <span className="wb-chips-label">דרכים אחרות להגיע אליו</span>

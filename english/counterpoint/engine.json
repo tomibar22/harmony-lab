@@ -99,8 +99,6 @@
  "אותו מרווח זך על ${limit} פעמות חזקות רצופות": "The same perfect interval on ${limit} consecutive strong beats",
  "ארבע תיבות ברצף נפתחות באותו מרווח. עדיף לגוון": "Four bars in a row open with the same interval. It is better to vary",
  "${#1} משני צדי ההשהיה. הדיסוננס רק מדגיש אותן": "On both sides of the suspension there are ${#1}. The dissonance only emphasizes them",
- "יותר מארבע": "more than four",
- "${#1} פעמים ${c.kind} ברצף. אחרי שלוש כדאי לשבור את השרשרת": "${c.kind} ${#1} times in a row. After three it is better to break the chain",
  "רוב המרווחים כאן זכים, והצליל חלול. טרצות וסקסטות מזרימות את הקווים": "Most of the intervals here are perfect, and the sound is hollow. Thirds and sixths keep the lines flowing",
  "${nameHeOf(lt)} מופיע בשני קולות. שניהם ירצו לעלות לטוניקה, וייווצרו אוקטבות": "${nameHeOf(lt)} appears in two voices. Both will want to rise to the tonic, and octaves will result",
  "שלושת הקולות על אותו צליל. זה מתאים רק להתחלה או לסיום": "All three voices are on the same note. This suits only the beginning or the end",
@@ -165,5 +163,7 @@
  "אותו מקצב בשתי תיבות רצופות נשמע כמו מוטיב": "The same rhythm in two consecutive bars sounds like a motive",
  "מקבילות": "parallel",
  "בקפיצת ${IV_NUMBER_HE[Math.abs(d)]}": "by a leap (${IV_NUMBER_HE[Math.abs(d)]})",
- "ארבע": "Four"
+ "ארבע": "Four",
+ "ארבע פעמים ${c.kind} ברצף. אחרי שלוש כדאי לשבור את השרשרת": "${c.kind} four times in a row. After three it is better to break the chain",
+ "יותר מארבע פעמים ${c.kind} ברצף. אחרי שלוש כדאי לשבור את השרשרת": "${c.kind} more than four times in a row. After three it is better to break the chain"
 }

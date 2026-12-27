@@ -1,3 +1,4 @@
+import { sentence } from "../lang";
 import { ReactNode } from "react";
 import { Deg, Fig, FigText } from "../components/ui";
 import { displayLabel, parseLabel, pivotOf } from "../engine/chords";
@@ -64,7 +65,7 @@ function Plain({ text }: { text: string }) {
 /** Text of the workbooks. Three marks beside plain Hebrew:
  *  {3} a scale degree with its caret, [I V65 I] a chain of chords, *bold*. */
 export function Rich({ text }: { text: string }) {
-  const parts = text.split(/(\{[^}]+\}|\[[^\]]+\]|\*[^*]+\*)/);
+  const parts = sentence(text).split(/(\{[^}]+\}|\[[^\]]+\]|\*[^*]+\*)/);
   return (
     <>
       {parts.map((p, i) => {

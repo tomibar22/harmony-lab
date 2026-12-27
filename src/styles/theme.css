@@ -112,10 +112,12 @@ button { font-family: var(--font-body); }
 }
 .topbar .brand {
   font-family: var(--font-display); font-weight: 600; font-size: 1.12rem;
-  color: var(--ink); text-decoration: none; letter-spacing: 0.01em;
+  color: var(--ink); text-decoration: none; letter-spacing: 0.01em; white-space: nowrap;
 }
 .topbar .spacer { flex: 1; }
+.topbar .icon-btn { flex: none; }
 .topbar .book-link { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--ink-soft); font-size: 0.88rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+@media (max-width: 480px) { .topbar { gap: 0.6rem; } .topbar .book-link { min-width: 0; } .topbar .book-link span { overflow: hidden; text-overflow: ellipsis; } }
 .topbar .book-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .icon-btn {
   background: none; border: 1px solid var(--line); color: var(--ink);
@@ -868,7 +870,7 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .cp-ages-go { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
 .cp-ages-go:disabled { opacity: 0.3; cursor: default; }
 .cp-tabs { margin-bottom: 1rem; }
-.cp-levels { display: flex; flex-wrap: wrap; gap: 0.2rem; width: fit-content; max-width: 100%; margin: 0 0 1rem auto; padding: 0.22rem; border-radius: 12px; background: var(--paper-deep); }
+.cp-levels { display: flex; flex-wrap: wrap; gap: 0.2rem; width: fit-content; max-width: 100%; margin: 0 0 1rem; margin-inline-end: auto; padding: 0.22rem; border-radius: 12px; background: var(--paper-deep); }
 .cp-levels .wb-chip { border-color: transparent; background: none; border-radius: 9px; color: var(--ink-soft); }
 .cp-levels .wb-chip:hover { color: var(--ink); }
 .cp-levels .wb-chip.sel { background: var(--card); color: var(--ink); border-color: var(--line); }

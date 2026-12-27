@@ -93,7 +93,7 @@ export function SliceLab() {
       <Levels name="השורה" labels={ROWS.map((x) => x.he)} at={which} onPick={setWhich} />
       <Levels name="כמה צלילים באקורד" labels={SIZES.map(String)} at={size} onPick={setSize} />
       <MusicView key={music.s} music={music} about label="האקורדים שיוצאים מהשורה" />
-      <p className="cp-note" aria-live="polite"><Rich text={`*${n === 2 ? "שני" : { 3: "שלושה", 4: "ארבעה", 6: "שישה" }[n]} אקורדים, כל צליל פעם אחת.* ${same}`} /></p>
+      <p className="cp-note" aria-live="polite"><Rich text={`*${{ 2: "שני אקורדים", 3: "שלושה אקורדים", 4: "ארבעה אקורדים", 6: "שישה אקורדים" }[n]}, כל צליל פעם אחת.* ${same}`} /></p>
     </Widget>
   );
 }

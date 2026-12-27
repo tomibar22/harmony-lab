@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { named } from "../../lang";
 import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, Fig, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
@@ -309,7 +310,7 @@ export function Unit04() {
             ariaLabel={`משולש ${quality.he} על דו`}
           />
           <p style={{ direction: "rtl", color: "var(--ink-soft)", fontSize: "0.9rem", margin: "0.5rem 0 0" }}>
-            <b>{quality.he}:</b> {quality.build}; {quality.fifth}.
+            <b>{named(quality.he)}:</b> {quality.build}; {quality.fifth}.
           </p>
         </Widget>
       </Section>
@@ -424,7 +425,7 @@ export function Unit04() {
             ariaLabel={`ספטאקורד ${seventh.he} על דו`}
           />
           <p style={{ direction: "rtl", color: "var(--ink-soft)", fontSize: "0.9rem", margin: "0.5rem 0 0" }}>
-            <b>{seventh.he}</b> <span dir="ltr">({seventh.en})</span> – {seventh.note}
+            <b>{named(seventh.he)}</b> <span dir="ltr">({seventh.en})</span> – {seventh.note}
           </p>
         </Widget>
       </Section>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { named } from "../../lang";
 import { Score, ScoreNote } from "../../components/Score";
 import { Drill, Question, pick, shuffle } from "../../components/Drill";
 import { Callout, Deg, PlayButton, Section, Term, Widget, usePlayer } from "../../components/ui";
@@ -369,7 +370,7 @@ export function Unit07() {
             label={`קדנצה ${cadence.he}`}
           />
           <p style={{ direction: "rtl", color: "var(--ink-soft)", fontSize: "0.9rem", margin: "0.5rem 0 0" }}>
-            <b>{cadence.he}</b> <span dir="ltr">({cadence.en})</span> – {cadence.note}
+            <b>{named(cadence.he)}</b> <span dir="ltr">({cadence.en})</span> – {cadence.note}
           </p>
         </Widget>
       </Section>

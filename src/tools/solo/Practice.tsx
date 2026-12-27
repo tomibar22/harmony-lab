@@ -1,5 +1,6 @@
 /** Playing the chords oneself: a root, a voicing without it, and on to the next. */
 
+import { sentence } from "../../lang";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CellTone, PNote, PVoice, Passage } from "../../components/Passage";
 import { PlayButton, usePlayer } from "../../components/ui";
@@ -198,7 +199,7 @@ export function Practice({ bars, home, start, name, level, onLevel, onDone, onNe
               {showSymbol(place.sym)}
               <small dir="rtl">{`${i + 1} מתוך ${n}`}</small>
             </b>
-            <p className={word?.tone ?? ""}>{word?.text ?? (i ? "השורש בבס, והיד שמעליו זזה כמה שפחות." : "שורש למטה, ואז האקורד בלי השורש. בפסנתר משתמשים בדוושה.")}</p>
+            <p className={word?.tone ?? ""}>{(word && sentence(word.text)) ?? (i ? "השורש בבס, והיד שמעליו זזה כמה שפחות." : "שורש למטה, ואז האקורד בלי השורש. בפסנתר משתמשים בדוושה.")}</p>
           </div>
         ) : (
           <p className="pn-end" aria-live="polite">{helped ? "הגעתם לסוף, עם קצת עזרה." : slips ? "הגעתם לסוף. עכשיו שוב, בלי תיקונים." : "עבר נקי. הסולם הזה סומן בגלגל."}</p>

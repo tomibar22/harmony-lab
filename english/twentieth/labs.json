@@ -263,9 +263,14 @@
  "נשאר": "the note that stays is",
  "נשארים": "the notes that stay are",
  "משולש": "triad",
- "יש ${#1} גשרים אפשריים.": "There are ${#1} possible bridges.",
- "*${#1} אקורדים, כל צליל פעם אחת.* ${same}": "*${#1} chords, each note once.* ${same}",
  "הסולם": "The scale",
  "סולם": "Scale",
- "תיבה": "one bar"
+ "תיבה": "one bar",
+ "שני אקורדים": "Two chords",
+ "שלושה אקורדים": "Three chords",
+ "ארבעה אקורדים": "Four chords",
+ "שישה אקורדים": "Six chords",
+ "*${#1}, כל צליל פעם אחת.* ${same}": "*${#1}, each note once.* ${same}",
+ "יש שני גשרים אפשריים.": "There are two possible bridges.",
+ "יש ${common.length} גשרים אפשריים.": "There are ${common.length} possible bridges."
 }
