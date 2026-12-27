@@ -1,4 +1,5 @@
 import { SECTIONS, WORDS } from "virtual:words";
+import { EN } from "./lang";
 import { BOOKS, keyOfUnit, unitHref, unitOfKey } from "./books";
 import { TOOLS } from "./tools/registry";
 
@@ -28,7 +29,7 @@ export const GLOSSARY: Word[] = (() => {
     if (!old) by.set(id, { he: w.he, en: w.en, def: w.def, at: [at] });
     else if (!old.at.some((p) => p.key === w.key)) old.at.push(at);
   }
-  return [...by.values()].sort((a, b) => letterForm(a.he).localeCompare(letterForm(b.he), "he"));
+  return [...by.values()].sort((a, b) => letterForm(a.he).localeCompare(letterForm(b.he), EN ? "en" : "he"));
 })();
 
 export type Hit = { title: string; of: string; href: string };

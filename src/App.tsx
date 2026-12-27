@@ -6,6 +6,7 @@ import { FigText } from "./components/text";
 import { BookPage } from "./home/BookPage";
 import { After } from "./home/After";
 import { Home } from "./home/Home";
+import { EN, turnLang } from "./lang";
 import { logUnit, setLast } from "./progress";
 import { APP, Place, placeOf, titleOf } from "./route";
 import { WhereContext } from "./where";
@@ -230,6 +231,7 @@ export default function App() {
         {up && <a className="book-link" href={up.href}><BackIcon />{up.link}</a>}
         <span className="spacer" />
         <a className="icon-btn" href="#/words" aria-label="חיפוש ומילון" title="חיפוש ומילון"><SearchIcon /></a>
+        <button className="icon-btn lang" onClick={turnLang} lang={EN ? "he" : "en"} title={EN ? "\u05e2\u05d1\u05e8\u05d9\u05ea" : "English"} aria-label={EN ? "\u05e2\u05d1\u05e8\u05d9\u05ea" : "English"}>{EN ? "\u05e2\u05d1" : "EN"}</button>
         <button className="icon-btn" onClick={turn} title={theme === "dark" ? "מצב בהיר" : "מצב כהה"} aria-label={theme === "dark" ? "מעבר למצב בהיר" : "מעבר למצב כהה"}>
           {theme === "dark" ? <SunIcon /> : <MoonIcon />}
         </button>

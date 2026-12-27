@@ -13,7 +13,8 @@ const attr = (tag: string, name: string) => {
   return m ? (m[1] ?? m[2] ?? m[3]).replace(/\\"/g, '"') : null;
 };
 
-export function gather(src: string) {
+/** `change` is what the files go through first: in the English app, their translation. */
+export function gather(src: string, change: (code: string, file: string) => string = (code) => code) {
   const words: { he: string; en: string; def: string; key: string; sec: string | null }[] = [];
   const sections: { key: string; id: string; num: string; title: string }[] = [];
   const files: string[] = [];
@@ -23,7 +24,7 @@ export function gather(src: string) {
       files.push(file);
       const key = store + unit.slice(4);
       let sec: string | null = null;
-      for (const [tag, kind] of readFileSync(file, "utf8").matchAll(/<(Section|Term)\s(?:"[^"]*"|\{(?:"(?:[^"\\]|\\.)*"|`[^`]*`)\}|[^>"{])*>/g)) {
+      for (const [tag, kind] of change(readFileSync(file, "utf8"), file).matchAll(/<(Section|Term)\s(?:"[^"]*"|\{(?:"(?:[^"\\]|\\.)*"|`[^`]*`)\}|[^>"{])*>/g)) {
         if (kind === "Section") {
           const [id, num, title] = ["id", "num", "title"].map((n) => attr(tag, n));
           if (!id || !num || !title) continue;
@@ -38,13 +39,13 @@ export function gather(src: string) {
   return { words, sections, files };
 }
 
-export function wordsPlugin(src: string): Plugin {
+export function wordsPlugin(src: string, change?: (code: string, file: string) => string): Plugin {
   return {
     name: "words",
     resolveId: (id) => (id === ID ? `\0${ID}` : undefined),
     load(id) {
       if (id !== `\0${ID}`) return;
-      const { words, sections, files } = gather(src);
+      const { words, sections, files } = gather(src, change);
       files.forEach((f) => this.addWatchFile(f));
       return `export const WORDS = ${JSON.stringify(words)};\nexport const SECTIONS = ${JSON.stringify(sections)};`;
     },

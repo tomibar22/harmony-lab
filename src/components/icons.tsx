@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { EN } from "../lang";
 
 /** The drawn signs of the app: one line weight, the colour of the text beside them. */
 const Icon = ({ children, fill }: { children: ReactNode; fill?: boolean }) => (
@@ -18,9 +19,11 @@ export const PlayIcon = () => <Icon fill><path d="M7.5 4.9v14.2c0 .8.9 1.3 1.6.9
 export const LoopIcon = () => <Icon><path d="M17 3.6 20 6.6l-3 3M20 6.6H8.2A4.2 4.2 0 0 0 4 10.8v1.4M7 20.4l-3-3 3-3M4 17.4h11.8a4.2 4.2 0 0 0 4.2-4.2v-1.4" /></Icon>;
 export const StopIcon = () => <Icon fill><rect x="6" y="6" width="12" height="12" rx="1.6" /></Icon>;
 export const SearchIcon = () => <Icon><circle cx="10.8" cy="10.8" r="6.3" /><line x1="15.6" y1="15.6" x2="20.5" y2="20.5" /></Icon>;
+const LeftIcon = () => <Icon><path d="M20 12H4.6M10.6 5.8 4.4 12l6.2 6.2" /></Icon>;
+const RightIcon = () => <Icon><path d="M4 12h15.4M13.4 5.8l6.2 6.2-6.2 6.2" /></Icon>;
 /** onward, which in Hebrew is to the left */
-export const OnIcon = () => <Icon><path d="M20 12H4.6M10.6 5.8 4.4 12l6.2 6.2" /></Icon>;
-export const BackIcon = () => <Icon><path d="M4 12h15.4M13.4 5.8l6.2 6.2-6.2 6.2" /></Icon>;
+export const OnIcon = EN ? RightIcon : LeftIcon;
+export const BackIcon = EN ? LeftIcon : RightIcon;
 export const CheckIcon = () => <Icon><path d="m5 12.6 4.6 4.6L19.4 7" /></Icon>;
 export const CloseIcon = () => <Icon><path d="M6 6l12 12M18 6 6 18" /></Icon>;
 export const LinkIcon = () => <Icon><path d="M10 14a4 4 0 0 0 5.7 0l3.2-3.2a4 4 0 0 0-5.7-5.7l-1.4 1.4M14 10a4 4 0 0 0-5.7 0l-3.2 3.2a4 4 0 0 0 5.7 5.7l1.4-1.4" /></Icon>;

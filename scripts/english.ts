@@ -4,10 +4,11 @@
  *    node scripts/english.ts sheets <dir> <size> [folder…]   the same, cut into sheets of about that many letters
  *    node scripts/english.ts add <sheet> <answers>    lines of "number|English" go into the catalogs
  *    node scripts/english.ts say <folder> <lines>     lines of "Hebrew=>English" that this folder says in its own way
+ *    node scripts/english.ts tree                     writes the whole English app into .english, for npx tsc -p .english
  *    node scripts/english.ts tidy                     drops what the lessons no longer say
  *
  *  Names of notes and keys (דו♯, סי♭ מינור) are filled in without asking. */
-import { mkdirSync, readFileSync, writeFileSync } from "fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "fs";
 import path from "path";
 import { type Catalog, catalogOf, lookupIn, readCatalogs, sourceFiles, translate } from "../english.ts";
 
@@ -130,6 +131,16 @@ if (cmd === "missing" || cmd === "sheets") {
   for (const l of lines) c[l.slice(0, l.indexOf("=>")).replace(/⏎/g, "\n")] = l.slice(l.indexOf("=>") + 2).replace(/⏎/g, "\n");
   save(args[0], c);
   console.log(`${lines.length} said in ${args[0]}`);
+} else if (cmd === "tree") {
+  const of = lookupIn(readCatalogs(DIR));
+  const out = path.join(ROOT, ".english");
+  rmSync(out, { recursive: true, force: true });
+  for (const file of sourceFiles(SRC)) {
+    const to = path.join(out, "src", path.relative(SRC, file));
+    mkdirSync(path.dirname(to), { recursive: true });
+    writeFileSync(to, translate(readFileSync(file, "utf8"), file, of(catalogOf(SRC, file))));
+  }
+  writeFileSync(path.join(out, "tsconfig.json"), JSON.stringify({ extends: "../tsconfig.json", include: ["src"] }));
 } else if (cmd === "tidy") {
   const { catalogs, used } = gather();
   const all = new Set([...used.values()].flatMap((s) => [...s]));

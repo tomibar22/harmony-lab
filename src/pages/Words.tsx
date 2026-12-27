@@ -1,11 +1,12 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { SearchIcon } from "../components/icons";
 import { FigText } from "../components/text";
+import { EN } from "../lang";
 import { GLOSSARY, Hit, Word, letterForm, search } from "../search";
 
 const Entry = ({ w }: { w: Word }) => (
   <li className="word">
-    <b><FigText text={w.he} /></b> <span className="word-en" dir="ltr">{w.en}</span>
+    <b><FigText text={w.he} /></b>{!EN && <> <span className="word-en" dir="ltr">{w.en}</span></>}
     <p><FigText text={w.def} /></p>
     <span className="word-at">
       {w.at.map((p) => <a key={p.key} href={p.href}>{p.of}</a>)}
@@ -33,8 +34,8 @@ export function Words() {
   const letters = useMemo(() => {
     const by = new Map<string, Word[]>();
     GLOSSARY.forEach((w) => {
-      const c = letterForm(w.he)[0];
-      const l = /[א-ת]/.test(c) ? c : "A–Z";
+      const c = letterForm(w.he)[0].toUpperCase();
+      const l = (EN ? /[A-Z]/ : /[א-ת]/).test(c) ? c : EN ? "#" : "A–Z";
       by.set(l, [...(by.get(l) ?? []), w]);
     });
     return [...by];

@@ -1,13 +1,18 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
+import { doorPlugin, englishPlugin, toEnglish } from "./vite.english";
 import { filesPlugin } from "./vite.files";
 import { wordsPlugin } from "./vite.words";
 
-export default defineConfig({
-  plugins: [react(), wordsPlugin(path.resolve(__dirname, "src")), filesPlugin()],
-  root: path.resolve(__dirname),
-  server: {
-    port: 5176,
-  },
+export default defineConfig(({ mode }) => {
+  const english = mode === "english";
+  return {
+    plugins: [english ? englishPlugin(__dirname) : doorPlugin(), react(), wordsPlugin(path.resolve(__dirname, "src"), english ? toEnglish(__dirname) : undefined), filesPlugin()],
+    root: path.resolve(__dirname),
+    server: {
+      port: 5176,
+    },
+    ...(english && { build: { outDir: "dist/en", copyPublicDir: false } }),
+  };
 });

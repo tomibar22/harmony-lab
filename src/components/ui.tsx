@@ -1,6 +1,7 @@
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { SeqEvent, useSequencePlayer } from "../engine/audio";
 import { RATES, paceNow, setPace, usePace } from "../engine/pace";
+import { EN } from "../lang";
 import { LoopIcon, PlayIcon, StopIcon } from "./icons";
 import { FigText, bidi } from "./text";
 
@@ -160,8 +161,8 @@ export function Term({ he, en, def }: { he: string; en: string; def: string }) {
 
   return (
     <span className="term" tabIndex={0} onPointerEnter={() => placeRef.current()} onFocus={() => placeRef.current()}>
-      <span className="term-he">{he}</span>{" "}
-      <span className="term-en" dir="ltr">{en}</span>
+      <span className="term-he">{he}</span>
+      {he !== en && !EN && <> <span className="term-en" dir="ltr">{en}</span></>}
       <span className="tip" role="tooltip" ref={tip}><FigText text={def} /></span>
     </span>
   );

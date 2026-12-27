@@ -12,9 +12,9 @@ export type Catalog = Record<string, string>;
 export type Lookup = (key: string) => string | undefined;
 
 const HEB = /[\u0590-\u05FF]/;
-/** strings with no letter in them still point: in Hebrew onward is to the left */
+/** strings with no letter in them still point: in Hebrew onward is to the left. "→3", close to its note, stands in a line that always runs to the right, and so does everything in dir="ltr". */
 const POINTS = /[←→⇐⇒]/;
-const flip = (s: string) => s.replace(/[←→⇐⇒]/g, (c) => ({ "←": "→", "→": "←", "⇐": "⇒", "⇒": "⇐" })[c]!);
+const flip = (s: string) => s.replace(/[←→⇐⇒](?![^\s"'`<])/g, (c) => ({ "←": "→", "→": "←", "⇐": "⇒", "⇒": "⇐" })[c]!);
 
 const isHeb = (s: string) => HEB.test(s);
 const squeeze = (s: string) => s.replace(/\s+/g, " ").trim();
@@ -38,6 +38,11 @@ export function translate(code: string, file: string, look: Lookup, seen?: (m: M
   const src = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true, file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   const raw = (n: ts.Node) => code.slice(n.getStart(src), n.end);
   const heb = (n: ts.Node) => isHeb(stripComments(raw(n)));
+
+  const pointsRight = (n: ts.Node): boolean => {
+    for (let p = n.parent; p; p = p.parent) if (ts.isJsxElement(p) && /\sdir="ltr"/.test(raw(p.openingElement))) return true;
+    return false;
+  };
 
   const ask = (key: string, kind: Message["kind"], at: number) => {
     seen?.({ key, kind, at });
@@ -79,7 +84,7 @@ export function translate(code: string, file: string, look: Lookup, seen?: (m: M
       const open = ts.isJsxElement(c) ? c.openingElement : c;
       const tag = raw(open.tagName);
       const whole = squeeze(raw(c));
-      if (!heb(c) && whole.length > 48) return `<${part(render(c).slice(1, -2).replace(/^/, ts.isJsxElement(c) ? "\u0001" : ""))}/>`;
+      if (!heb(c) && whole.length > 48) return `<${part(ts.isJsxElement(c) ? `\u0001${render(c).slice(1, -1)}` : render(c).slice(1, -2))}/>`;
       const attrs = squeeze(raw(open.attributes));
       const a = !attrs ? "" : !heb(open.attributes) && attrs.length <= 24 ? ` ${attrs}` : ` ${part(render(open.attributes))}`;
       return ts.isJsxElement(c) ? `<${tag}${a}>${c.children.map(write).join("")}</${tag}>` : `<${tag}${a}/>`;
@@ -95,6 +100,8 @@ export function translate(code: string, file: string, look: Lookup, seen?: (m: M
         const { key, parts } = message(n.children);
         const en = ask(key, /[<{]/.test(key) ? "jsx" : "text", from);
         const body = en ?? key;
+        // a term that opens a sentence opens with a capital
+        for (const m of body.matchAll(/(?:^|[.!?:”]\s+)(?:<\w+>)*<Term #(\d+)/g)) if (en) parts[Number(m[1]) - 1] = parts[Number(m[1]) - 1].replace(/(\she="|^he=")([a-z])/, (_, a, c) => a + c.toUpperCase());
         // a whole element that was put aside comes back as it was
         const text = fill(body.replace(/<#(\d+)\/>/g, "\u0002#$1\u0002"), parts, key)
           .replace(/\u0002\u0001([^\u0002]*)\u0002/g, "<$1>")
@@ -111,12 +118,14 @@ export function translate(code: string, file: string, look: Lookup, seen?: (m: M
       return;
     }
     if (ts.isJsxText(n) && POINTS.test(n.text)) {
+      if (pointsRight(n)) return;
       edits.push({ from: n.pos, to: n.end, text: flip(n.text) });
       return;
     }
     if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) {
       const attr = ts.isStringLiteral(n) && ts.isJsxAttribute(n.parent);
-      if (isHeb(n.text)) {
+      // Hebrew that is written in escapes stays Hebrew: the name of the language itself
+      if (isHeb(raw(n))) {
         const en = ask(n.text, attr ? "attr" : "string", n.getStart(src));
         if (en !== undefined) edits.push({ from: n.getStart(src), to: n.end, text: attr ? (/["\\&{]/.test(en) ? `{${JSON.stringify(en)}}` : `"${en}"`) : JSON.stringify(en) });
       } else if (n.text === "rtl" && ts.isPropertyAssignment(n.parent) && n.parent.name.getText(src) === "direction") edits.push({ from: n.getStart(src), to: n.end, text: '"ltr"' });

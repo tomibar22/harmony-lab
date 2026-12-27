@@ -1,3 +1,4 @@
+import { EN } from "../lang";
 import { PlayIcon } from "./icons";
 import { useState } from "react";
 import { MAJOR_KEYS, MajorKey, SCALE_PATTERNS, buildScale, signatureLabel } from "../engine/theory";
@@ -93,7 +94,7 @@ export function CircleOfFifths() {
                 {eng}
               </text>
               <text x={x} y={y + 12.5} textAnchor="middle" fontSize={pair ? 7.5 : 8.5} fill="var(--ink-soft)">
-                {rtl(heb)}
+                {!EN && rtl(heb)}
               </text>
               <text x={xm} y={ym + 3.5} textAnchor="middle" fontSize={10} fill="var(--ink-soft)">
                 {rtl(pos.minorLabel)}
