@@ -117,7 +117,6 @@ button { font-family: var(--font-body); }
 .topbar .spacer { flex: 1; }
 .topbar .icon-btn { flex: none; }
 .topbar .book-link { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--ink-soft); font-size: 0.88rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
-@media (max-width: 480px) { .topbar { gap: 0.6rem; } .topbar .book-link { min-width: 0; } .topbar .book-link span { overflow: hidden; text-overflow: ellipsis; } }
 .topbar .book-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .icon-btn {
   background: none; border: 1px solid var(--line); color: var(--ink);
@@ -127,6 +126,7 @@ button { font-family: var(--font-body); }
 }
 .icon-btn.lang { font: 600 0.82rem var(--font-body); }
 .icon-btn:hover { border-color: var(--ink-soft); transform: translateY(-1px); }
+@media (max-width: 480px) { .topbar { gap: 0.4rem; padding-inline: 0.9rem; } .topbar .brand { font-size: 1.02rem; } .topbar .spacer { flex: 1 0 0; } .topbar .icon-btn { width: 2.05rem; height: 2.05rem; } .topbar .book-link { min-width: 0; gap: 0.2rem; font-size: 0.82rem; } .topbar .book-link span { overflow: hidden; text-overflow: ellipsis; } }
 
 /* ---------- lesson layout ---------- */
 .lesson-wrap { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 3rem; max-width: 1040px; margin: 0 auto; padding: 2.5rem 1.5rem 7rem; }

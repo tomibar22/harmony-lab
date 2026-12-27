@@ -8,7 +8,7 @@ export const capital = (text: string) => text.replace(OPENS, (_, star: string, c
 /** The name of a choice begins with a capital in English. */
 export const named = (text: string) => (EN ? capital(text) : text);
 /** So does a sentence, also one that is put together from parts. */
-export const sentence = (text: string) => (EN && /[.!?:]([\s*”]|$)/.test(text) ? capital(text) : text);
+export const sentence = (text: string) => (EN && /[.!?:]([\s*”]|$)/.test(text) ? capital(text).replace(/\b([Aa]) (?=octave|augmented|eleventh|1[18]th)/g, "$1n ") : text);
 
 /** Goes to the same place in the other language, and remembers the choice. */
 export function turnLang() {

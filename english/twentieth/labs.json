@@ -42,7 +42,7 @@
  "מקלדת לבחירת הקצוות": "A keyboard for choosing the edges",
  "אחד אחרי השני": "One after the other",
  "${notes.length} צלילים": "${notes.length} notes",
- ", במסגרת של ${span}": ", within a frame of a ${span}",
+ ", במסגרת של ${span}": ", from end to end: ${span}",
  "הקישו על קליד רחוק יותר כדי לפתוח את המסגרת.": "Tap a key farther away to open the frame.",
  "עמוד מכל צד, קווינטה למטה וקווינטה למעלה. הבית הכי יציב.": "A pillar on each side, a fifth below and a fifth above. The most stable home.",
  "הטוניקה עומדת בין שתי טרצות גדולות. בית צבעוני, עם פחות דחיפה.": "The tonic stands between two major thirds. A colorful home, with less of a push.",

@@ -155,6 +155,7 @@ if (cmd === "missing" || cmd === "sheets") {
   const all = new Set([...used.values()].flatMap((s) => [...s]));
   let n = 0;
   for (const [name, c] of Object.entries(catalogs)) {
+    if (name === "index") continue; // the words of index.html, which is not in src
     const kept = Object.fromEntries(Object.entries(c).filter(([k]) => all.has(k) || (n++, false)));
     save(name, kept);
   }

@@ -2,6 +2,7 @@ import { readFileSync } from "fs";
 import path from "path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
+import { englishPage } from "./vite.english";
 import { catalogOf, lookupIn, readCatalogs, sourceFiles, translate } from "./english";
 
 const SRC = path.join(__dirname, "src");
@@ -40,6 +41,11 @@ describe("the English app", () => {
   it("keeps no Hebrew", () => {
     // the name of the other language stays as it is
     expect(files.filter((f) => HEBREW.test(f.en) && HEBREW.test(bare(f.en, f.name).replace(/עב(רית)?/g, ""))).map((f) => f.name)).toEqual([]);
+  });
+  it("has a page of its own", () => {
+    const html = englishPage(readFileSync(path.join(__dirname, "index.html"), "utf8"), of("index"));
+    expect(html.split("\n").filter((l) => HEBREW.test(l))).toEqual([]);
+    expect(html).toContain("/en/\"");
   });
   it("tells apart what Hebrew tells apart", () => {
     const same = files.flatMap((f) => {

@@ -25,6 +25,17 @@ export const doorPlugin = (): Plugin => ({
   transformIndexHtml: (html) => html.replace("</head>", `  ${BOTH}\n    ${DOOR}\n  </head>`),
 });
 
+/** index.html in English */
+export const englishPage = (html: string, page: (he: string) => string | undefined) =>
+  html
+    .replace('lang="he" dir="rtl"', 'lang="en" dir="ltr"')
+    .replace("he_IL", "en_US")
+    .replace(`${SITE}/"`, `${SITE}/en/"`)
+    .replace("/share.png", "/share-en.png")
+    .replace("/manifest.webmanifest", "/manifest-en.webmanifest")
+    .replace("frank-hebrew", "frank-latin")
+    .replace(/(content="|<title>)([^"<]*[א-ת][^"<]*)/g, (_, a: string, he: string) => a + (page(he) ?? he));
+
 export function englishPlugin(root: string): Plugin {
   const change = toEnglish(root);
   const page = lookupIn(readCatalogs(path.join(root, "english")))("index");
@@ -43,15 +54,7 @@ export function englishPlugin(root: string): Plugin {
     },
     transformIndexHtml: {
       order: "pre",
-      handler: (html) =>
-        html
-          .replace('lang="he" dir="rtl"', 'lang="en" dir="ltr"')
-          .replace("he_IL", "en_US")
-          .replace(`${SITE}/"`, `${SITE}/en/"`)
-          .replace("/manifest.webmanifest", "/manifest-en.webmanifest")
-          .replace("frank-hebrew", "frank-latin")
-          .replace(/(content="|<title>)([^"<]*[א-ת][^"<]*)/g, (_, a: string, he: string) => a + (page(he) ?? he))
-          .replace("</head>", `  ${BOTH}\n  </head>`),
+      handler: (html) => englishPage(html, page).replace("</head>", `  ${BOTH}\n  </head>`),
     },
     // the files go to the assets of the whole site; what both languages have carries the same name
     closeBundle: {

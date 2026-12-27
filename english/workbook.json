@@ -1,6 +1,6 @@
 {
  "חמשה לבניית האקורד": "Staff for building the chord",
- "הפתרון — {solutionLabel}:": "The solution — {solutionLabel}:",
+ "הפתרון — {solutionLabel}:": "The solution, {solutionLabel}:",
  "האקורד הפתור": "The solved chord",
  "זהו את האקורד: מי היסוד, מה האיכות, ובאיזה מצב (היפוך) הוא כתוב. לחיצה על האקורד משמיעה אותו.{#1}": "Identify the chord: its root, its quality, and the position (inversion) it is written in. Click the chord to hear it.{#1}",
  "האקורד לזיהוי": "The chord to identify",
@@ -57,7 +57,7 @@
  "סיימתם את החזרה להיום ←": "You finished today's review →",
  "בדקו שוב. ": "Check again. ",
  "נסו שוב.": "Try again.",
- "עוד לא מדויק — {#1}{correct}": "Not quite yet — {#1}{correct}",
+ "עוד לא מדויק — {#1}{correct}": "Not quite yet. {#1}{correct}",
  "השהיה עולה": "retardation",
  "דילוג": "skip",
  "אנטיצ׳": "antic.",

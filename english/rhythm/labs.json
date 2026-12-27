@@ -20,7 +20,7 @@
  "דפוס אחד, ארבע רגליים": "One pattern, four feet",
  "הדפוס": "The pattern",
  "הרגל": "The foot",
- "*${foot.he}.* ${foot.say} הדפוס פוגש את הרגל *${meet} מתוך ${12 / foot.every}*.": "*${foot.he}.* ${foot.say} The pattern meets the foot *${meet} times out of ${12 / foot.every}*.",
+ "*${foot.he}.* ${foot.say} הדפוס פוגש את הרגל *${meet} מתוך ${12 / foot.every}*.": "*${foot.he}.* ${foot.say} The pattern meets the foot on *${meet} of ${12 / foot.every} beats*.",
  "*ישר.* השמינית השנייה בדיוק באמצע הפעמה.": "*Straight.* The second eighth is exactly in the middle of the beat.",
  "*בין לבין.* לשם נופלות רוב השמיניות של ג׳אז בטמפו בינוני, ולכל נגן המקום שלו.": "*In between.* This is where most jazz eighths fall at a medium tempo, and each player has a place of their own.",
  "*טריולה.* השמינית השנייה בשליש האחרון. שאפל.": "*Triplet.* The second eighth is in the last third. Shuffle.",
