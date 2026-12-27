@@ -13,7 +13,29 @@
 לצד הספרים יש כלי עבודה (`src/tools`): סדנת ההרמוניזציה ([תיעוד](docs/harmonizer.md)),
 סדנת הקונטרפונקט ([תיעוד](docs/counterpoint-tool.md)), סדנת המוטיב ([תיעוד](docs/motif.md)),
 הרמוניה ליד הפסנתר ([תיעוד](docs/piano.md)), מפת האזורים ([תיעוד](docs/regions.md)),
-לבד ליד הפסנתר ([תיעוד](docs/solo.md)) וסדנת הקו ([תיעוד](docs/line.md)).
+לבד ליד הפסנתר ([תיעוד](docs/solo.md)), סדנת הקו ([תיעוד](docs/line.md)),
+בס ותופים (`src/tools/band`, הצלילים ב־[`src/engine/band`](src/engine/band/README.md))
+ומבחן שמיעה מכל הספרים (`src/ear`).
+
+## מסביב לספרים
+
+| כתובת | מה יש שם | קוד |
+|---|---|---|
+| `#/paths` | שלושה מסלולים דרך הספרים | `src/paths.ts` |
+| `#/daily` | עשר דקות להיום: שמיעה, חזרה ולהקה | `src/daily.ts` |
+| `#/review` | תרגילים שהגיע זמנם לחזור | `src/review.ts` |
+| `#/words` | מילון וחיפוש, נאספים מהשיעורים עצמם בזמן הבנייה | `src/search.ts`, `vite.words.ts` |
+| `#/move` | העברת ההתקדמות למכשיר אחר בקישור | `src/carry.ts` |
+| `#/offline` | שמירת כל האתר לשימוש בלי רשת | `src/offline.ts`, `public/sw.js` |
+
+בסוף כל יחידה מופיעים קישורים ליחידות קרובות והמלצות האזנה (`src/more.ts`).
+אפשר להפנות לסעיף בשיעור עם `?s=<סעיף>`, ולתרגיל בחוברת עם `?x=<תרגיל>.<מספר>`.
+
+## טעינה ורשת
+
+- **הפסנתר** (`src/engine/piano.ts`): נגינה מחכה רק לקלידים שהיא צריכה. השאר מגיעים ברקע, ובדף הבית לא מגיעים עד שמנגנים או נכנסים לדף אחר.
+- **בלי רשת** (`public/sw.js`): הדף עצמו תמיד נלקח מהרשת, וקבצים שהשם שלהם משתנה עם התוכן נלקחים מהמכשיר. אחרי גרסה חדשה הקבצים הישנים נמחקים, ומי ששמר הכול מקבל את החדשים.
+- `vite.files.ts` כותב בכל בנייה את `files.json`, רשימת הקבצים והגודל שלהם.
 
 ## What the tool teaches
 Classical tonal harmony from the ground up — keys, scales, scale degrees,
@@ -42,6 +64,7 @@ leading tone.
 ## Tech approach
 - Vite + React 19 + TypeScript
 - VexFlow 5 for engraving, Tone.js for audio
+- Vitest: every example and exercise is checked for what it claims (`npx vitest run`)
 - No backend; deployed on Vercel
 
 ## Working process (one unit at a time)

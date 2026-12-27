@@ -9,4 +9,5 @@ export const PAGES: PageMeta[] = [
   { id: "review", title: "חזרה", component: lazy(() => import("./Review").then((m) => ({ default: m.Review }))) },
   { id: "words", title: "מילון וחיפוש", component: lazy(() => import("./Words").then((m) => ({ default: m.Words }))) },
   { id: "move", title: "למכשיר אחר", component: lazy(() => import("./Move").then((m) => ({ default: m.Move }))) },
+  { id: "offline", title: "בלי אינטרנט", component: lazy(() => import("./Offline").then((m) => ({ default: m.Offline }))) },
 ];

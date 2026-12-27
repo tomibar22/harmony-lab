@@ -4,7 +4,12 @@ import { anyProgress } from "../progress";
 /** Where the lessons, the music and the sound come from. */
 export const Sources = ({ book }: { book?: Book }) => (
   <footer className="sources">
-    {!book && anyProgress() && <p className="sources-move"><a href="#/move">להעביר את ההתקדמות למכשיר אחר</a></p>}
+    {!book && (
+      <p className="sources-move">
+        <a href="#/offline">לשמור לשימוש בלי אינטרנט</a>
+        {anyProgress() && <a href="#/move">להעביר את ההתקדמות למכשיר אחר</a>}
+      </p>
+    )}
     {book ? (
       <p>
         עיבוד פדגוגי מקורי בעברית של מושגי היסוד {book.subject}, בהשראת סדר ההוראה בספר <span dir="ltr">{book.source}</span>

@@ -25,10 +25,14 @@ let click: Tone.NoiseSynth | null = null;
 let clickFilter: Tone.Filter | null = null;
 let wood: Tone.Synth | null = null;
 
-/** The voice every example plays on: a grand piano with felt on its hammers (see engine/piano). */
-async function ensureAudio(): Promise<Voice> {
+/** the recorded keys that the voice already holds */
+let strung = new Set<string>();
+
+/** The voice every example plays on: a grand piano with felt on its hammers (see engine/piano).
+ *  Only the keys that these notes need have to be here. */
+async function ensureAudio(midis: number[]): Promise<Voice> {
   await Tone.start();
-  const keys = await loadPiano();
+  const keys = await loadPiano(midis);
   if (!room) room = pianoRoom();
   if (!voice) {
     voice = keys
@@ -40,6 +44,13 @@ async function ensureAudio(): Promise<Voice> {
           envelope: { attack: 0.01, decay: 0.28, sustain: 0.18, release: 1 },
         });
     voice.connect(room);
+    strung = new Set(Object.keys(keys ?? {}));
+  } else if (keys && voice instanceof Tone.Sampler) {
+    for (const [key, sound] of Object.entries(keys)) {
+      if (strung.has(key)) continue;
+      voice.add(Number(key) as Tone.Unit.MidiNote, sound);
+      strung.add(key);
+    }
   }
   return voice;
 }
@@ -93,8 +104,8 @@ function cancelScheduled() {
 }
 
 export async function playNote(midi: number | number[], durSec = 0.9, vel = 0.8) {
-  const s = await ensureAudio();
   const midis = Array.isArray(midi) ? midi : [midi];
+  const s = await ensureAudio(midis);
   const now = Tone.now();
   midis.forEach((m) =>
     s.triggerAttackRelease(Tone.Frequency(m, "midi").toFrequency(), durSec, now, vel / Math.sqrt(midis.length))
@@ -109,7 +120,7 @@ export async function pressNote(midi: number, vel = 0.8) {
   // before the first tap on the page the browser keeps silent; do not let notes pile up
   if (typeof navigator !== "undefined" && navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
   held.add(midi);
-  const s = await ensureAudio();
+  const s = await ensureAudio([midi]);
   const note = Tone.Frequency(midi, "midi").toFrequency();
   if (held.has(midi)) s.triggerAttack(note, Tone.now(), vel);
   else s.triggerAttackRelease(note, 0.3, Tone.now(), vel);
@@ -146,7 +157,7 @@ export function useSequencePlayer() {
       enterStage(stop);
       const mine = turn.current;
       setPlaying(true);
-      const s = await ensureAudio();
+      const s = await ensureAudio(events.flatMap((e) => (e.perc ? [] : e.midi)));
       const c = events.some((e) => e.perc === true) ? await ensureClick() : null;
       const w = events.some((e) => e.perc === "wood") ? await ensureWood() : null;
       if (mine !== turn.current) return;

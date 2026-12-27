@@ -16,7 +16,7 @@ export async function loadKit(): Promise<Kit> {
 }
 
 async function build(): Promise<Kit> {
-  const keys = await loadPiano();
+  const keys = await loadPiano(Object.values(NOTE));
   const room = pianoRoom();
   const piano = keys ? pianoVoice(keys) : new Tone.PolySynth(Tone.Synth, { volume: -9, oscillator: { type: "triangle" }, envelope: { attack: 0.005, decay: 0.2, sustain: 0.1, release: 0.4 } });
   piano.connect(room);
