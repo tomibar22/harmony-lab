@@ -1,0 +1,8 @@
+{
+ "/^(הפעם|והפעם|ועכשיו|גם כאן|ומה|ומעל|ואיך|ואיזה|ובמינור|ובמנגינה|וכאן|ושוב|עוד) ?/": "/^(This time|And|Now|Here too|Again|Once more|Another|One more)\\b/",
+ "שאלה ${at + 1} מתוך ${questions.length}": "Question ${at + 1} of ${questions.length}",
+ "{q.book.title}, יחידה {q.unit.num}: <FigText text={q.unit.title}/>": "{q.book.title}, unit {q.unit.num}: <FigText text={q.unit.title}/>",
+ "לסיכום ←": "See the summary →",
+ "הבאה ←": "Next →",
+ "לדלג": "Skip"
+}

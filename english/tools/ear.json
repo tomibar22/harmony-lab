@@ -1,0 +1,20 @@
+{
+ "כלי · שמיעה": "Tool · Ear",
+ "מבחן שמיעה": "Ear test",
+ "שאלות מכל הספרים, בסדר מעורב. מקשיבים ועונים, ורק אז רואים את התווים.": "Questions from all the books, in mixed order. Listen and answer, and only then see the notes.",
+ "מאיזה ספרים": "From which books",
+ "<#1/>{Math.round((s[0] / s[1]) * 100)}% מהפעם הראשונה": "<#1/>{Math.round((s[0] / s[1]) * 100)}% on the first try",
+ "כמה שאלות": "How many questions",
+ "${n} שאלות": "${n} questions",
+ "רק מיחידות שפתחתי": "Only from units I have opened",
+ "רגע…": "One moment…",
+ "להתחיל": "Start",
+ "עוד לא פתחתם יחידה בספרים האלה.": "You have not opened a unit in these books yet.",
+ "{#1} מתוך {stage.qs.length} מהפעם הראשונה": "{#1} of {stage.qs.length} on the first try",
+ "מה שלא הצליח נכנס ל<a href=\"#/review\">חזרה</a>, ויחזור מחר.": "What did not work goes into <a href=\"#/review\">review</a>, and will come back tomorrow.",
+ "נכון": "Correct",
+ "לא מהפעם הראשונה": "Not on the first try",
+ "{q.book.title}, יחידה {q.unit.num}": "{q.book.title}, unit {q.unit.num}",
+ "עוד סיבוב": "Another round",
+ "לבחור ספרים": "Choose books"
+}
