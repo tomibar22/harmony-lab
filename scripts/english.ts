@@ -10,7 +10,7 @@
  *  Names of notes and keys (דו♯, סי♭ מינור) are filled in without asking. */
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "fs";
 import path from "path";
-import { type Catalog, catalogOf, lookupIn, readCatalogs, sourceFiles, translate } from "../english.ts";
+import { type Catalog, catalogOf, lookupIn, readCatalogs, sourceFiles, termWord, translate } from "../english.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SRC = path.join(ROOT, "src");
@@ -27,7 +27,16 @@ export function names(key: string): string | null {
   return /[\u0590-\u05FF]/.test(out) || /[←→]/.test(out) ? null : out;
 }
 
-type Item = { name: string; file: string; key: string; kind: string };
+type Item = { name: string; file: string; key: string; kind: string; parts: string };
+
+/** what a translator needs to know of the parts: the English of a term, and words that hide in a piece of code */
+const noted = (parts: string[] = []) => {
+  const out = parts.map((p, i) => {
+    const en = p.match(/\sen="([^"]*)"/)?.[1];
+    return en ? `${i + 1}=${termWord(en)}` : `${i + 1}: ${p.replace(/\s+/g, " ").slice(0, 70)}`;
+  });
+  return out.length ? `   «${out.join(" ¦ ")}»` : "";
+};
 
 function gather(): { items: Item[]; catalogs: Record<string, Catalog>; used: Map<string, Set<string>> } {
   const catalogs = readCatalogs(DIR);
@@ -41,9 +50,9 @@ function gather(): { items: Item[]; catalogs: Record<string, Catalog>; used: Map
   for (const file of files) {
     const name = catalogOf(SRC, file);
     const look = of(name);
-    translate(readFileSync(file, "utf8"), file, look, ({ key, kind }) => {
+    translate(readFileSync(file, "utf8"), file, look, ({ key, kind, parts }) => {
       used.set(name, (used.get(name) ?? new Set()).add(key));
-      if (look(key) === undefined && !items.has(key)) items.set(key, { name, file: path.relative(SRC, file), key, kind });
+      if (look(key) === undefined && !items.has(key)) items.set(key, { name, file: path.relative(SRC, file), key, kind, parts: noted(parts) });
     });
   }
   return { items: [...items.values()], catalogs, used };
@@ -89,7 +98,7 @@ if (cmd === "missing" || cmd === "sheets") {
       let file = "";
       for (const m of sheet) {
         if (m.file !== file) lines.push(null), text.push(`== ${(file = m.file)}`);
-        lines.push(m), text.push(show(m.key));
+        lines.push(m), text.push(show(m.key) + m.parts);
       }
       writeFileSync(path.join(dir, `${id}.json`), JSON.stringify(lines));
       writeFileSync(path.join(dir, `${id}.txt`), text.join("\n") + "\n");

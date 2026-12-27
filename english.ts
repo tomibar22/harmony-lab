@@ -30,7 +30,7 @@ function jsxText(raw: string): string {
 
 type Edit = { from: number; to: number; text: string };
 
-export type Message = { key: string; kind: "text" | "jsx" | "string" | "attr" | "template" | "regex" | "name"; at: number };
+export type Message = { key: string; kind: "text" | "jsx" | "string" | "attr" | "template" | "regex" | "name"; at: number; parts?: string[] };
 
 /** Walks one file, asks for the English of every message, and writes the file anew. */
 export function translate(code: string, file: string, look: Lookup, seen?: (m: Message) => void): string {
@@ -44,8 +44,8 @@ export function translate(code: string, file: string, look: Lookup, seen?: (m: M
     return false;
   };
 
-  const ask = (key: string, kind: Message["kind"], at: number) => {
-    seen?.({ key, kind, at });
+  const ask = (key: string, kind: Message["kind"], at: number, parts?: string[]) => {
+    seen?.({ key, kind, at, parts });
     return look(key);
   };
 
@@ -98,10 +98,14 @@ export function translate(code: string, file: string, look: Lookup, seen?: (m: M
         if (ts.isJsxElement(n)) visit(n.openingElement, edits);
         const from = n.children[0].pos, to = n.children[n.children.length - 1].end;
         const { key, parts } = message(n.children);
-        const en = ask(key, /[<{]/.test(key) ? "jsx" : "text", from);
-        const body = en ?? key;
+        const en = ask(key, /[<{]/.test(key) ? "jsx" : "text", from, parts);
+        const body = (en ?? key).replace(/<Term #(\d+) he="([^"]*)"/g, (_, d, word) => {
+          // the English of a sentence may need the term in another form: <Term #1 he="passing tones"/>
+          parts[Number(d) - 1] = parts[Number(d) - 1].replace(/(^|\s)he="[^"]*"/, `$1he="${word}"`);
+          return `<Term #${d}`;
+        });
         // a term that opens a sentence opens with a capital
-        for (const m of body.matchAll(/(?:^|[.!?:”]\s+)(?:<\w+>)*<Term #(\d+)/g)) if (en) parts[Number(m[1]) - 1] = parts[Number(m[1]) - 1].replace(/(\she="|^he=")([a-z])/, (_, a, c) => a + c.toUpperCase());
+        for (const m of body.matchAll(/(?:^|[.!?]”?\s+)(?:<\w+>)*<Term #(\d+)/g)) if (en) parts[Number(m[1]) - 1] = parts[Number(m[1]) - 1].replace(/(^|\s)he="([a-z])/, (_, a, c) => `${a}he="${c.toUpperCase()}`);
         // a whole element that was put aside comes back as it was
         const text = fill(body.replace(/<#(\d+)\/>/g, "\u0002#$1\u0002"), parts, key)
           .replace(/\u0002\u0001([^\u0002]*)\u0002/g, "<$1>")
@@ -141,7 +145,7 @@ export function translate(code: string, file: string, look: Lookup, seen?: (m: M
         key += !heb(s.expression) && !POINTS.test(body) && body.length <= 40 ? `\${${body}}` : `\${#${parts.push(render(s.expression))}}`;
         key += quasi(s.literal);
       }
-      const en = isHeb(key) ? ask(key, "template", n.getStart(src)) : flip(key);
+      const en = isHeb(key) ? ask(key, "template", n.getStart(src), parts) : flip(key);
       edits.push({ from: n.getStart(src), to: n.end, text: `\`${fill(en ?? key, parts, key)}\`` });
       return;
     }
@@ -165,7 +169,7 @@ export function translate(code: string, file: string, look: Lookup, seen?: (m: M
   const term = (n: ts.JsxOpeningElement | ts.JsxSelfClosingElement, edits: Edit[]) => {
     const en = n.attributes.properties.find((p) => ts.isJsxAttribute(p) && raw(p.name) === "en") as ts.JsxAttribute | undefined;
     for (const p of n.attributes.properties) {
-      if (ts.isJsxAttribute(p) && raw(p.name) === "he" && p.initializer && en?.initializer) edits.push({ from: p.initializer.getStart(src), to: p.initializer.end, text: raw(en.initializer) });
+      if (ts.isJsxAttribute(p) && raw(p.name) === "he" && p.initializer && en?.initializer) edits.push({ from: p.initializer.getStart(src), to: p.initializer.end, text: `"${termWord(raw(en.initializer).slice(1, -1))}"` });
       else visit(p, edits);
     }
   };
@@ -174,6 +178,13 @@ export function translate(code: string, file: string, look: Lookup, seen?: (m: M
   visit(src, edits);
   return apply(code, edits, 0, code.length);
 }
+
+/** the word that a sentence uses, of all that stand in a term's English: "Passing tone (P)" is a passing tone */
+const NAMES = /^(Picardy|Phrygian|Roman|Fibonacci|SATB|Neapolitan|German|French|Italian)/;
+export const termWord = (en: string) => {
+  const w = en.replace(/\s*\([^)]*\)$/, "").split(/ \/ |, /)[0].replace("ighbour", "ighbor").replace("metre", "meter").replace("centre", "center").replace(/^Measure$/, "bar").replace(/^Anacrusis$/, "upbeat");
+  return NAMES.test(w) ? w : w[0].toLowerCase() + w.slice(1);
+};
 
 const stripComments = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`])\/\/[^\n]*/g, "$1");
 
