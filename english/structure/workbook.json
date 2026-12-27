@@ -1,0 +1,7 @@
+{
+ " ויש עוד סימון שלא שייך.": " And there is another mark that does not belong.",
+ "חסר סימון אחד.": "One mark is missing.",
+ "חסרים ${short.length} סימונים.": "${short.length} marks are missing.",
+ "וכך השלד יושב במוזיקה": "And this is how the skeleton sits in the music",
+ "חסר: {left.join(\", \")}.": "Still missing: {left.join(\", \")}."
+}
