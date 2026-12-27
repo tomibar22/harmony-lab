@@ -47,5 +47,10 @@
  "שני מרכזים בבת אחת: מרווח ביניהם, הפרדה והתכנסות.": "Two centers at once: the interval between them, separation and convergence.",
  "אטונליות וסדרה": "Atonality and the row",
  "שנים־עשר צלילים שווים, ארבע צורות של שורה, והרמוניה שנולדת ממנה.": "Twelve equal notes, four forms of a row, and the harmony born of it.",
- "איך עוברים ממרקם למרקם בלי תפר, ואיך הרמוניה בונה צורה.": "How to pass from texture to texture without a seam, and how harmony builds form."
+ "איך עוברים ממרקם למרקם בלי תפר, ואיך הרמוניה בונה צורה.": "How to pass from texture to texture without a seam, and how harmony builds form.",
+ "קטע מוזיקלי": "A musical passage",
+ "אחרי ": "After ",
+ "תיבה ${b + 1}: ${#1}": "Bar ${b + 1}: ${#1}",
+ "המרווחים שבתוך האקורד": "The intervals inside the chord",
+ "הקישו על קשת כדי לשמוע את המרווח שלה.": "Tap an arc to hear its interval."
 }

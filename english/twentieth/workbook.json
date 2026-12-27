@@ -1,0 +1,21 @@
+{
+ "מקום ${col + 1}": "Place ${col + 1}",
+ "האקורד שבניתם": "The chord you built",
+ "הקישו על הקלידים. הקשה נוספת מבטלת.": "Tap the keys. Another tap cancels.",
+ "מקלדת לבניית האקורד": "A keyboard for building the chord",
+ "עוד חסרים צלילים.": "Notes are still missing.",
+ "סימון האקורדים": "Marking the chords",
+ "מה קרה?": "What happened?",
+ "הכול כמתוכנן": "Everything as planned",
+ "זה הסוג הנכון, במקום אחר.": "This is the right kind, at another place.",
+ "המקום נכון, אבל קרה שם משהו אחר.": "The place is right, but something else happened there.",
+ "לא זה מה שקרה כאן.": "This is not what happened here.",
+ "עוד לא. האזינו שוב, אקורד אחרי אקורד.": "Not yet. Listen again, chord after chord.",
+ " כדאי לחפש ב${placeOf(item, answer.cols[0])}.": " Try looking in ${placeOf(item, answer.cols[0])}.",
+ " אולי אין כאן בכלל שגיאה.": " Perhaps there is no error here at all.",
+ "לא זה. האזינו שוב, לאט.": "Not this one. Listen again, slowly.",
+ "כך זה כתוב": "This is how it is written",
+ "נקודת מוצא": "A starting point",
+ "המאה העשרים": "Twentieth century",
+ "{home.label} · ספר עבודה · יחידה {data.unit}": "{home.label} · Workbook · Unit {data.unit}"
+}
