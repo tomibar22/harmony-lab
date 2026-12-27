@@ -7,7 +7,7 @@ import { Rich } from "../workbook/Rich";
 import { SpelledPitch, midiOf, nameHeOf } from "../workbook/pitch";
 import { TapKeys } from "../counterpoint/Choice";
 import { shownSymbols, symbolAt } from "./engine/changes";
-import { Music, readMusic, seqOf, vexSig } from "./engine/music";
+import { CLAVE, Clave, Music, readMusic, seqOf, vexSig } from "./engine/music";
 import { describe } from "./engine/describe";
 import { Pair, TENSION_HE, Tension, pairsOf, semiHe, tensionLevel } from "./engine/sonority";
 
@@ -33,6 +33,7 @@ export function MusicView({
   about,
   curve,
   extra,
+  strip,
   paced,
   label = "קטע מוזיקלי",
   play = "השמעה",
@@ -50,6 +51,8 @@ export function MusicView({
   about?: boolean;
   curve?: boolean;
   extra?: ReactNode;
+  /** what stands between the music and its buttons, in place of the clave alone */
+  strip?: ReactNode;
   /** the speed and the loop beside the play button */
   paced?: boolean;
   label?: string;
@@ -109,6 +112,7 @@ export function MusicView({
       ) : (
         view(null)
       )}
+      {strip ?? (music.clave && <ClaveStrip way={music.clave} />)}
       {curve && <Curve music={music} at={player.index} />}
       {about && (
         <p className="tc-about" aria-live="polite">
@@ -122,6 +126,22 @@ export function MusicView({
           {extra}
         </div>
       )}
+    </div>
+  );
+}
+
+/** Two bars of eighths, and what falls where: the clave, and any other line beside it. */
+export function ClaveStrip({ way, more = [] }: { way: Clave; more?: { name: string; at: number[] }[] }) {
+  const rows = [{ name: "קלאבה", at: CLAVE[way] }, ...more];
+  const place = (i: number) => `${i % 2 ? "אחרי " : ""}${Math.floor((i % 8) / 2) + 1}`;
+  return (
+    <div className="clave">
+      {rows.map((r) => (
+        <div key={r.name} role="img" aria-label={`${r.name}${r === rows[0] ? ` ${way}` : ""}. ${[0, 1].map((b) => `תיבה ${b + 1}: ${r.at.filter((x) => x >> 3 === b).map(place).join(", ")}`).join(". ")}`}>
+          <span aria-hidden>{r.name}{r === rows[0] && <> <bdi dir="ltr">{way}</bdi></>}</span>
+          <ol dir="ltr" aria-hidden>{Array.from({ length: 16 }, (_, i) => <li key={i} className={r.at.includes(i) ? "on" : ""} />)}</ol>
+        </div>
+      ))}
     </div>
   );
 }

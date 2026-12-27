@@ -24,9 +24,9 @@ const NEAR: Record<string, string> = {
   bb12: "jz07 02", bb13: "tc12", bb14: "cp01", bb15: "tc18", bb16: "tc10", bb17: "rh15", bb18: "tc20",
 
   jz01: "10 tool:solo tool:band", jz02: "tc07 23", jz03: "tc08", jz04: "tool:solo tool:band", jz05: "bb02 25", jz06: "tc02 01", jz07: "bb12 tool:line", jz08: "tc04 bb10", jz09: "tc11", jz10: "tc08 bb09",
-  jz11: "tool:line", jz12: "tool:line rh08 tool:band", jz13: "jz15", jz14: "27", jz15: "tc14 tool:harmonizer", jz16: "tool:solo", jz17: "rh07 rh08 tool:band", jz18: "tool:solo 15 tool:band", jz19: "tc05 tool:regions", jz20: "tool:solo tool:harmonizer tool:band",
+  jz11: "tool:line", jz12: "tool:line rh08 tool:band", jz13: "jz15", jz14: "27", jz15: "tc14 tool:harmonizer", jz16: "tool:solo", jz17: "rh07 rh08 tool:band", jz18: "tool:solo 15 tool:band", jz19: "tc05 tool:regions", jz20: "tool:solo tool:harmonizer tool:band", jz21: "jz04 jz15 tool:solo", jz22: "rh07 jz17 tool:band",
 
-  rh01: "03", rh02: "tc15", rh03: "tc15", rh04: "st10", rh05: "st10", rh07: "jz17", rh08: "jz17 jz12 tool:band", rh11: "tc15", rh13: "tc15", rh15: "tc15 bb17", rh16: "rh07", rh18: "jz12", rh20: "tc20",
+  rh01: "03", rh02: "tc15", rh03: "tc15", rh04: "st10", rh05: "st10", rh07: "jz17 jz22", rh08: "jz17 jz12 tool:band", rh11: "tc15", rh13: "tc15", rh15: "tc15 bb17", rh16: "rh07", rh18: "jz12", rh20: "tc20",
 
   "tool:band": "jz17 jz18 rh08", "tool:ear": "02 tc02 st03", "tool:harmonizer": "06 10 jz15", "tool:counterpoint": "cp02 cp10 cp19", "tool:motif": "18 bb05 st11", "tool:line": "jz07 jz11 jz12", "tool:piano": "07 20 21", "tool:regions": "21 28 jz19", "tool:solo": "jz04 jz16 jz18",
 };
@@ -130,6 +130,8 @@ const HEAR: Record<string, Recording[]> = {
   jz18: [r("Sonny Rollins Tenor Madness", "סוני רולינס, Tenor Madness", "בלוז בסי♭."), r("Miles Davis Oleo", "סוני רולינס, Oleo", "״ריתם״ בסי♭.")],
   jz19: [r("John Coltrane Giant Steps", "ג׳ון קולטריין, Giant Steps", "שלושה מרכזים: סי, סול ומי♭.")],
   jz20: [r("Thelonious Monk Round Midnight solo Thelonious Himself", "ת׳לוניוס מונק, ’Round Midnight, לבד", "פסנתר אחד. מתי יד שמאל היא בס, ומתי היא ליווי?")],
+  jz21: [r("Bill Evans Danny Boy solo piano", "ביל אוונס, Danny Boy, פסנתר לבד", "המנגינה למעלה ולא זזה. כל השאר נפתח ונסגר מתחתיה.")],
+  jz22: [r("Ruben Gonzalez Introducing", "רובן גונסאלס, Introducing", "חפשו קודם את הקלאבה, ואז שאלו מה עושות הידיים."), r("Eddie Palmieri Azucar pa ti", "אדי פלמיירי, Azúcar pa’ ti", "קטע ארוך, ומונטונו שלא נגמר.")],
 
   rh01: [r("Queen We Will Rock You", "קווין, We Will Rock You", "שתי שמיניות ורבע. מצאו את הפעמה ואת התיבה.")],
   rh02: [r("Stravinsky Rite of Spring Augurs of Spring", "סטרווינסקי, פולחן האביב, ״מבשרי האביב״", "שמיניות שוות, והדגשים במקומות שאי אפשר לנחש.")],

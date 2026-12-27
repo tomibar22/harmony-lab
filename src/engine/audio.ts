@@ -6,14 +6,15 @@ import { enterStage, leaveStage, onStage } from "./stage";
 /** A scheduled event: midi note(s) at `time` beats lasting `dur` beats.
  *  `idx` links the event to a rendered note for highlight sync (omit for accompaniment).
  *  `perc` plays the event as a non-pitched metronome click instead of a tone -
- *  for purely rhythmic material where pitch would only distract. */
+ *  for purely rhythmic material where pitch would only distract; "wood" is the soft block of wood
+ *  that keeps the clave. */
 export type SeqEvent = {
   midi: number | number[];
   time: number;
   dur: number;
   vel?: number;
   idx?: number;
-  perc?: boolean;
+  perc?: boolean | "wood";
 };
 
 type Voice = Tone.Sampler | Tone.PolySynth<Tone.Synth>;
@@ -22,6 +23,7 @@ let voice: Voice | null = null;
 let room: Tone.Gain | null = null;
 let click: Tone.NoiseSynth | null = null;
 let clickFilter: Tone.Filter | null = null;
+let wood: Tone.Synth | null = null;
 
 /** The voice every example plays on: a grand piano with felt on its hammers (see engine/piano). */
 async function ensureAudio(): Promise<Voice> {
@@ -57,6 +59,13 @@ async function ensureClick(): Promise<Tone.NoiseSynth> {
   return click;
 }
 
+/** The timeline of the rhythm book: a short sound of wood, high above the piano. */
+async function ensureWood(): Promise<Tone.Synth> {
+  await Tone.start();
+  if (!room) room = pianoRoom();
+  return (wood ??= new Tone.Synth({ volume: -9, oscillator: { type: "sine" }, envelope: { attack: 0.001, decay: 0.075, sustain: 0, release: 0.03 } }).connect(room));
+}
+
 /** Fade a voice down over a few ms and dispose just after, so a hard stop
  *  mid-waveform never clicks. Returns nothing; the caller nulls the slot. */
 function fadeDispose(node: { volume: Tone.Param<"decibels">; dispose: () => void } | null) {
@@ -77,8 +86,10 @@ function fadeDispose(node: { volume: Tone.Param<"decibels">; dispose: () => void
 function cancelScheduled() {
   fadeDispose(voice);
   fadeDispose(click);
+  fadeDispose(wood);
   voice = null;
   click = null;
+  wood = null;
 }
 
 export async function playNote(midi: number | number[], durSec = 0.9, vel = 0.8) {
@@ -136,7 +147,8 @@ export function useSequencePlayer() {
       const mine = turn.current;
       setPlaying(true);
       const s = await ensureAudio();
-      const c = events.some((e) => e.perc) ? await ensureClick() : null;
+      const c = events.some((e) => e.perc === true) ? await ensureClick() : null;
+      const w = events.some((e) => e.perc === "wood") ? await ensureWood() : null;
       if (mine !== turn.current) return;
       const spb = 60 / bpm;
       const round = (now: number) => {
@@ -146,7 +158,8 @@ export function useSequencePlayer() {
           const at = now + ev.time * spb;
           const dur = ev.dur * spb * 0.95;
           end = Math.max(end, ev.time * spb + ev.dur * spb);
-          if (ev.perc) {
+          if (ev.perc === "wood") w?.triggerAttackRelease(830, 0.05, at, ev.vel ?? 0.5);
+          else if (ev.perc) {
             // non-pitched tick; a fixed short duration reads cleaner than the note's length
             c?.triggerAttackRelease(0.03, at, ev.vel ?? 0.8);
           } else {

@@ -3,7 +3,7 @@ import { Callout, Section, Term } from "../../components/ui";
 import { RichDrill } from "../../counterpoint/drill";
 import { LeftLab } from "../labs/LeftLab";
 import { Examples, Lesson, Onward, Review } from "../lesson";
-import { ROOM, SHELLS, STRIDE, TENTHS } from "./examples";
+import { RAGS, ROOM, SHELLS, STRIDE, TENTHS } from "./examples";
 
 const WHICH: Question[] = [
   { prompt: "קו מהיר ביד ימין, טמפו גבוה. מה ביד שמאל?", options: ["shells", "סטרייד", "דצימות מתהלכות"], answer: "shells", explain: "שני צלילים, והיד לא נוסעת לשום מקום." },
@@ -39,8 +39,10 @@ export const Unit16 = () => (
       <p>
         <Term he="סטרייד" en="stride" def="יד שמאל מנגנת בס נמוך על הפעמות החזקות ואקורד גבוה יותר על החלשות." /> התפתח מהרגטיים, בהארלם של שנות העשרים. היד עושה שני תפקידים, ולכן היא זזה כל פעמה.
       </p>
+      <Examples title="לפני הסטרייד: ג׳ופלין" items={RAGS} />
+      <p>ברגטיים כל תו כתוב, והשש־עשריות שוות. נגני הסטרייד לקחו את יד שמאל הזאת, הרחיבו אותה, והתחילו לאלתר.</p>
       <Examples title="בס, אקורד, בס, אקורד" items={STRIDE} />
-      <p>להאזנה: סקוט ג׳ופלין לרגטיים, ג׳יימס פ. ג׳ונסון ופאטס וולר לסטרייד, טדי וילסון לדצימות, באד פאוול ל־shells.</p>
+      <p>להאזנה: ג׳יימס פ. ג׳ונסון ופאטס וולר לסטרייד, טדי וילסון לדצימות, באד פאוול ל־shells.</p>
     </Section>
 
     <Section id="lab" num="16.4" title="להחליף יד">

@@ -17,6 +17,12 @@ export const TENTHS: Example[] = [
   { label: "מתהלכות", ...SW, sig: -1, b: "q F2+A3 F#2+A3 G2+Bb3 G#2+B3 | A2+C4 Ab2+Cb4 G2+Bb3 C3+E4 | w F2+A3", changes: "F6 F#dim7 Gm7 G#dim7 | Am7 Abdim7 Gm7 C7 | F6", is: [...SHELL, { rule: "smooth", max: 8, voices: LOW }], note: "מוקטנים קטנים ממלאים את הדרך בין פה, סול ולה, והבס מטפס בחצאי טונים." },
 ];
 
+const RAG = { meter: [2, 4] as [number, number], bpm: 72 };
+export const RAGS: Example[] = [
+  { label: "The Entertainer", ...RAG, credit: "סקוט ג׳ופלין, The Entertainer (1902), תיבות 5–8", s: "s D4 D#4 | s E4 e C5 s E4 e C5 s E4 C5~ | q C5~ s C5 C5+E5+C6 D5+F5+D6 D#5+F#5+D#6 | s E5+G5+E6 C5+E5+C6 D5+F5+D6 E5+G5+E6~ E5+G5+E6 B4+D5+B5 e D5+F5+D6 | q. C5+E5+C6", b: "e - | e C3 E3+G3+C4 G2+G3 G3+Bb3+C4 | F2+F3 A3+C4 E2+E3 G3+C4 | G2 E3+G3+C4 G2 F3+G3+B3 | C3 E3+G3+C4 E3+G3+C4", is: [{ rule: "strikes", at: [[], [1, 1.5, 2, 2.5], [1, 1.5, 2, 2.5], [1, 1.5, 2, 2.5], [1, 1.5, 2]], voices: LOW }], note: "יד שמאל: בס, אקורד, בס, אקורד, בשמיניות. הבס עצמו מתהלך: דו, סול, פה, מי, סול. יד ימין מקבצת שלוש שש־עשריות בכל פעם, ולכן היא כמעט אף פעם לא פוגשת אותו." },
+  { label: "Maple Leaf Rag", ...RAG, sig: -4, credit: "סקוט ג׳ופלין, Maple Leaf Rag (1899), תיבות 1–2", excerpt: true, s: "s - Ab4 Eb4+Eb5 Ab4 C5 e Eb4+Eb5 s G4 | s Eb4+Eb5 G4 Bb4 Eb4+Eb5~ q Eb4+Eb5", b: "e Ab2+Ab3 Eb3+Ab3+C4 Eb3+Ab3+C4 A2+A3 | Bb2+Bb3 Eb3+G3+Db4 Eb3+G3+Db4 Eb2+Eb3", mark: [6], markIn: "b", note: "כאן הסדר אחר: בס, אקורד, אקורד, בס. והבס השני, *לה בקר*, הוא צליל שמחבר: הוא מטפס מלה♭ אל סי♭ בחצי טון." },
+];
+
 export const STRIDE: Example[] = [
   { label: "היד לבד", ...C, bpm: 100, b: "q C2 E3+G3+A3 G2 E3+G3+A3 | D2 F3+A3+C4 G2 F3+B3+D4 | h C2 G2", changes: "C6 | Dm7 G7 | C6", is: [{ rule: "inside", voices: LOW }], note: "בס, אקורד, בס, אקורד. הבסים הם שורש וקווינטה, והאקורדים נשארים באמצע המקלדת. רק הזרוע נוסעת." },
   { label: "עם מנגינה", ...SW, s: "e - E5 G5 E5~ q E5 e C5 E5~ | q E5 e D5 B4~ q B4 G4 | e - E5 G5 A5~ q A5 e G5 E5 | w C5", b: "q C2 E3+G3+A3 G2 E3+G3+A3 | D2 F3+A3+C4 G2 F3+B3+D4 | C2 E3+G3+A3 A2 E3+G3+C#4 | D2 F3+A3+C4 C2 E3+G3+A3", changes: "C6 | Dm7 G7 | C6 A7 | Dm7 C6", is: [{ rule: "inside", voices: LOW }], note: "יד שמאל צועדת ישר, ויד ימין נכנסת כל הזמן חצי פעמה לפני. מהמתח הזה נולדו הרגטיים והסטרייד." },

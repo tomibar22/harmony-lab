@@ -99,7 +99,7 @@ function Road({ day }: { day: number }) {
       </div>
       {band.state === "failed" && <p className="hz-note" role="status">הדגימות לא הגיעו. בדקו את החיבור, ונסו שוב.</p>}
       <p className="day-from">
-        <a href={linkOf({ name: road.name, text: chartText(bars), home }).replace("/solo?", "/band?")}>לשנות סגנון או סולם</a>
+        <a href={linkOf({ name: road.name, text: chartText(bars), home }).replace("/solo?", `/band?f=${feel}&`)}>לשנות סגנון או סולם</a>
         <a href={linkOf({ name: road.name, text: chartText(bars), home })}>לראות יד שמאל כתובה</a>
       </p>
     </>

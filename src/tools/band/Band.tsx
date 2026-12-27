@@ -39,6 +39,8 @@ function restore(mine: Mine[], sent: Omit<Mine, "id"> | null): Settings {
   } catch {
     /* nothing was kept */
   }
+  const feel = new URLSearchParams(window.location.hash.split("?")[1]).get("f");
+  if (feel && feelOf(feel)) s = { ...s, feel: feel as FeelId };
   if (!sent) return s;
   // a progression that is already on the list is taken from it, with its name
   const known = [...ROADS, ...mine].find((r) => r.home.mode === sent.home.mode && chartText(carryChart(readChart(r.text, r.home).bars, r.home, sent.home)) === sent.text);

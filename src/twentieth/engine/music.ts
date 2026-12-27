@@ -31,7 +31,12 @@ export type Music = Pick<LessonExample, "meter" | "s" | "a" | "t" | "b" | "rn" |
   click?: true;
   /** a bar of ticks before the music */
   count?: true;
+  /** a clave under the music, in eighths over two bars: which side comes first */
+  clave?: Clave;
 };
+export type Clave = "2-3" | "3-2";
+/** The five strokes of the son clave, counted in eighths from the first of two bars. */
+export const CLAVE: Record<Clave, number[]> = { "2-3": [2, 4, 8, 11, 14], "3-2": [0, 3, 6, 10, 12] };
 
 export type Read = {
   names: VoiceName[];
@@ -93,7 +98,7 @@ export function seqOf(m: Music, only?: number): SeqEvent[] {
   const strong = new Set(m.accents?.map((c) => r.onsets[c]));
   const push = (t: number) => (!m.accents ? 1 : strong.has(t) ? 1.3 : 0.7);
   const seq = passageSeq(voices, r.onsets).map((e): SeqEvent => (Array.isArray(e.midi) && !e.midi.length ? e : { ...e, vel: Math.min(1, (e.vel ?? 0.6) * scale * push(e.time) * (marks ? at(e.time) / 0.8 : 1)), ...(m.beat && { perc: true }) }));
-  return m.swing || m.click || m.count ? feel(seq, m, r) : seq;
+  return m.swing || m.click || m.count || m.clave ? feel(seq, m, r) : seq;
 }
 
 /** Where a moment of even eighths falls when it swings. Triplets are left as they are. */
@@ -107,12 +112,12 @@ export function swung(t: number): number {
 function feel(seq: SeqEvent[], m: Music, r: Read): SeqEvent[] {
   const bar = m.meter ? (m.meter[0] * 4) / m.meter[1] : 4;
   const total = Math.max(...r.voices.map((v) => v.notes.reduce((a, n) => a + n.dur, 0)));
-  return groove(seq, { bar, total, lead: r.bars && r.bars[0] < bar ? bar - r.bars[0] : 0, swing: m.swing, click: m.click, count: m.count });
+  return groove(seq, { bar, total, lead: r.bars && r.bars[0] < bar ? bar - r.bars[0] : 0, swing: m.swing, click: m.click, count: m.count, clave: m.clave });
 }
 
 /** Long and short eighths, the foot on two and four, and a bar counted in. All in quarters;
  *  `lead` is what an upbeat leaves out of its bar. */
-export function groove(seq: SeqEvent[], g: { bar: number; total: number; lead: number; swing?: boolean; click?: boolean; count?: boolean }): SeqEvent[] {
+export function groove(seq: SeqEvent[], g: { bar: number; total: number; lead: number; swing?: boolean; click?: boolean; count?: boolean; clave?: Clave }): SeqEvent[] {
   const { bar, total, lead } = g;
   // the beats are counted from the barline, not from the upbeat
   const at = (t: number) => (g.swing ? swung(t + lead) : t + lead);
@@ -124,6 +129,7 @@ export function groove(seq: SeqEvent[], g: { bar: number; total: number; lead: n
   });
   const tick = (time: number, vel: number): SeqEvent => ({ midi: 0, time, dur: 0.05, vel, perc: true });
   const foot = g.click ? Array.from({ length: Math.ceil(total + lead) }, (_, i) => i).filter((i) => (bar === 3 ? i % 3 > 0 : (i % bar) % 2 === 1) && i >= lead && i - lead < total).map((i) => tick(i - at(0), 0.34)) : [];
+  if (g.clave) for (let two = 0; two < total + lead; two += 8) for (const x of CLAVE[g.clave]) { const time = two + x / 2 - lead; if (time >= -1e-6 && time < total - 1e-6) foot.push({ ...tick(time, 0.5), perc: "wood" }); }
   if (!g.count) return [...out, ...foot];
   // a whole bar, and then the beats that the upbeat leaves out of its own
   const from = bar + at(0);

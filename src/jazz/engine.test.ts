@@ -2,15 +2,17 @@ import { describe, expect, it } from "vitest";
 import { cutSymbol } from "../components/engraveText";
 import { splitMusic } from "../components/musicText";
 import { changesOf, shownSymbols, strikesOf, symbolAt } from "../twentieth/engine/changes";
-import { Music, readMusic, seqOf, swung } from "../twentieth/engine/music";
+import { CLAVE, Music, readMusic, seqOf, swung } from "../twentieth/engine/music";
 import { checkMusic } from "../twentieth/engine/rules";
 import { SCALES, scalePcs } from "../twentieth/engine/scales";
 import { SORTS, SortId, memberOf, misfit, readSymbol, showSymbol, sortOf } from "../twentieth/engine/symbols";
 import { note } from "../workbook/notes";
-import { midiOf } from "../workbook/pitch";
+import { SpelledPitch, midiOf } from "../workbook/pitch";
 import { DIMS, FOUR_ROOTS, HALVES, MOVERS, PHRASES, SIX_KEYS, blockMusic, dimMusic, halfMusic, moveMusic, sixMusic, MINOR_BASSES, colourSymbol, guideMusic, minorVoicing, placeOf, planeMusic, rootlessMusic, subMusic, thirdsMusic, upperOver } from "./engine/build";
 import { CENTRES, FIVE, FORMS, GIANT, PATTERNS, ROADS, TUNE, centresOf, chartMusic, compMusic, giantChanges, hitsAt, leftMusic } from "./engine/forms";
+import { MONTUNO, SALSA, handsOf, montunoMusic } from "./engine/montuno";
 import { bassName, slashOf } from "./engine/slash";
+import { Open, spreadMusic } from "./engine/spread";
 import { KEYS, pile, toneOf, twoFiveOne } from "./engine/voicings";
 
 const midis = (t: string) => t.split(" ").map((x) => midiOf(note(x)));
@@ -303,5 +305,43 @@ describe("the labs, in every key", () => {
     });
     clean(FIVE[2].music, [{ rule: "fits" }], "upper", (c) => readMusic(FIVE[2].music).chords[c].length > 4);
     clean(FIVE[4].music, [{ rule: "fits" }], "new");
+  });
+  it("21: four voices, and which of them went down", () => {
+    const pcs = (c: SpelledPitch[]) => c.map((p) => midiOf(p) % 12).sort((a, b) => a - b).join();
+    for (let k = 0; k < 12; k++) for (const minor of [false, true]) {
+      const close = spreadMusic(k, minor, "close").chords;
+      for (const how of ["close", "drop2", "drop3", "drop24"] as Open[]) {
+        const { music, chords } = spreadMusic(k, minor, how);
+        const name = `${KEYS[k]} ${minor} ${how}`;
+        clean(music, [{ rule: "fits" }, { rule: "guide" }], name);
+        chords.forEach((c, i) => {
+          expect(pcs(c), name).toBe(pcs(close[i]));
+          expect(midiOf(c[4]), name).toBe(midiOf(close[i][4]));
+          const m = c.map(midiOf);
+          expect(new Set(m).size, name).toBe(5);
+          expect(m[1] - m[0], name).toBeGreaterThanOrEqual(7);
+          expect(m[0], name).toBeGreaterThanOrEqual(31);
+          expect(m[4], name).toBeLessThanOrEqual(79);
+        });
+      }
+    }
+  });
+  it("22: a figure that faces the clave, and a bass that comes early", () => {
+    const eighths = (at: number[]) => [0, 1].map((b) => at.filter((x) => x >> 3 === b).map((x) => 1 + (x % 8) / 2));
+    const turn = (at: number[]) => at.map((x) => (x + 8) % 16).sort((a, b) => a - b);
+    expect(turn(CLAVE["2-3"])).toEqual(CLAVE["3-2"]);
+    expect(turn(MONTUNO["2-3"])).toEqual(MONTUNO["3-2"]);
+    for (const road of SALSA) for (const way of ["2-3", "3-2"] as const) for (const left of ["double", "bass"] as const) {
+      const m = montunoMusic(road, way, left);
+      const bars = road.halves.length / 2;
+      expect(readMusic(m).bars).toEqual(Array(bars).fill(4));
+      clean(m, [{ rule: "strikes", at: eighths(MONTUNO[way]), voices: ["s"] }], `${road.he} ${way}`);
+      if (left === "bass") clean(m, [{ rule: "strikes", at: [[1, 2.5, 4], ...Array(bars - 1).fill([2.5, 4])], voices: ["b"] }], road.he);
+      // what the hands play is what is written over them, or what comes an eighth later
+      const r = readMusic(m);
+      const struck = handsOf(road, way).map((s) => r.onsets.findIndex((o) => Math.abs(o - s.at / 2) < 1e-6)).slice(0, -1);
+      clean(m, [{ rule: "fits", loose: true, voices: ["s"], cols: struck }], `${road.he} ${way} ${left}`);
+      handsOf(road, way).forEach((s, i, all) => { if (i && all[i - 1].outer === s.outer) expect(s.at % 16, `${way} ${s.at}`).toBe(way === "2-3" ? 0 : 8); });
+    }
   });
 });

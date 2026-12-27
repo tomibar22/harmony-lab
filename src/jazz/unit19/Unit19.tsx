@@ -3,7 +3,7 @@ import { Callout, Section, Term } from "../../components/ui";
 import { RichDrill } from "../../counterpoint/drill";
 import { GiantLab } from "../labs/GiantLab";
 import { Examples, Lesson, Onward, Review } from "../lesson";
-import { INSIDE, LAYERS, THREE } from "./examples";
+import { INSIDE, LAYERS, OLD, THREE } from "./examples";
 
 const CHANGE: Question[] = [
   { prompt: "איזה ii מוסיפים לפני B♭7?", options: ["Fm7", "Cm7", "E♭m7"], answer: "Fm7", explain: "קווינטה מעל סי♭." },
@@ -28,6 +28,8 @@ export const Unit19 = () => (
         <Term he="רה־הרמוניזציה" en="reharmonization" def="לכתוב אקורדים חדשים למנגינה קיימת." /> היא לא קסם. יש ארבעה כלים, ואת כולם אתם כבר מכירים: ii לפני V, דומיננטה לפני כל אקורד, תחליף טריטון, ואקורד מוקטן שמחבר.
       </p>
       <Examples title="ארבע תיבות, חמש הרמוניות" items={LAYERS} />
+      <p>ועל שיר אמיתי, בן יותר ממאה וחמישים שנה:</p>
+      <Examples title="אותה מנגינה, שתי תקופות" items={OLD} />
       <Callout label="מבחן אחד לכל שינוי">
         <p style={{ margin: 0 }}>נגנו רק מנגינה ובס. אם שני הקווים האלה מספרים סיפור, האקורדים שביניהם כבר יסתדרו.</p>
       </Callout>

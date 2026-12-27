@@ -18,6 +18,7 @@ export const JZ_PARTS: { num: number; title: string; desc: string }[] = [
   { num: 2, title: "חלק שני · אקורד וסולם", desc: "לכל אקורד סולם משלו: מה מנגנים מעליו, ואיך בונים ממנו." },
   { num: 3, title: "חלק שלישי · הדרך של בארי האריס", desc: "אותם מהלכים מכיוון אחר: פחות אקורדים, יותר תנועה." },
   { num: 4, title: "חלק רביעי · שתי ידיים וצורה", desc: "לנגן שיר שלם: יד שמאל, ליווי, בלוז והרמוניה חדשה." },
+  { num: 5, title: "חלק חמישי · אוויר וקלאבה", desc: "אקורדים שנפתחים לרוחב המקלדת, ושתי תיבות של סלסה." },
 ];
 
 export const JZ_UNITS: JzUnitMeta[] = [
@@ -160,5 +161,19 @@ export const JZ_UNITS: JzUnitMeta[] = [
     blurb: "מנגינה אחת בחמש דרכים, ואיך בוחרים ביניהן.",
     component: lazy(() => import("./unit20/Unit20").then((m) => ({ default: m.Unit20 }))),
     workbook: lazy(() => import("./unit20/Workbook20").then((m) => ({ default: m.Workbook20 }))),
+  },
+  {
+    id: "21", num: 21, part: 5, ready: true,
+    title: "פריסות פתוחות",
+    blurb: "אותם ארבעה קולות, אחד מהם אוקטבה למטה, ופתאום יש אוויר.",
+    component: lazy(() => import("./unit21/Unit21").then((m) => ({ default: m.Unit21 }))),
+    workbook: lazy(() => import("./unit21/Workbook21").then((m) => ({ default: m.Workbook21 }))),
+  },
+  {
+    id: "22", num: 22, part: 5, ready: true,
+    title: "מונטונו",
+    blurb: "קלאבה, בס שמקדים, ודמות של שתי תיבות לשתי ידיים.",
+    component: lazy(() => import("./unit22/Unit22").then((m) => ({ default: m.Unit22 }))),
+    workbook: lazy(() => import("./unit22/Workbook22").then((m) => ({ default: m.Workbook22 }))),
   },
 ];

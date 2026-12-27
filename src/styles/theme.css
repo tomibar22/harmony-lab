@@ -987,6 +987,7 @@ button.wb-gap:hover .wb-gap-bar { background: var(--gold-soft); color: var(--ink
 .tc-steps .wb-chip:disabled, .tc-acts .wb-chip:disabled { opacity: 0.35; }
 .tc-acts { margin-top: 0.9rem; direction: rtl; }
 .tc-acts + .cp-levels { margin-top: 0.9rem; }
+.tc-acts + .tc-music { margin-top: 1.4rem; }
 .tc-beats { display: flex; gap: 0.35rem; margin: 1.1rem 0; }
 .tc-beats button { flex: 1; max-width: 4rem; height: 3.6rem; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); cursor: pointer; transition: background 0.12s, transform 0.12s; }
 .tc-beats button.start { background: var(--gold-soft); border-color: var(--gold); }
@@ -1492,3 +1493,17 @@ button.rh-cell:hover { border-color: var(--ink-soft); }
   .ln-durs { flex-wrap: nowrap; gap: 0.35rem; }
   .ln-durs .pe-group { flex: 1 1 0; }
 }
+
+/* the clave and what is played over it, two bars of eighths */
+.clave { display: grid; gap: 0.3rem; margin: 0.4rem 0 0.9rem; }
+.clave > div { display: grid; grid-template-columns: 6.2rem minmax(0, 26rem); align-items: center; gap: 0.8rem; font-size: 0.85rem; color: var(--ink-soft); }
+.clave ol { display: grid; grid-template-columns: repeat(16, 1fr); gap: 0.15rem; margin: 0; padding: 0; list-style: none; }
+.clave li { height: 0.85rem; border-radius: 3px; background: color-mix(in srgb, var(--line) 55%, transparent); }
+.clave li:nth-child(4n + 1) { background: var(--line); }
+.clave li:nth-child(9) { margin-inline-start: 0.4rem; }
+.clave li.on { background: var(--gold); }
+.clave > div + div li.on { background: var(--ink-soft); }
+@media (max-width: 600px) { .clave > div { grid-template-columns: 5.2rem minmax(0, 1fr); gap: 0.5rem; } }
+
+/* a link inside a sentence */
+p a { color: var(--lead); text-underline-offset: 3px; }
