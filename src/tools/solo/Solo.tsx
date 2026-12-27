@@ -193,6 +193,7 @@ export function Solo() {
               <button className="wb-chip so-new" onClick={() => create(null)}>+ מהלך משלי</button>
               {own ? <button className={"wb-chip" + (open ? " sel" : "")} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "סיימתי לערוך" : "עריכה"}</button> : <button className="wb-chip" onClick={() => create(bars)}>לשנות את זה</button>}
               {bars.length > 0 && <button className="wb-chip" onClick={() => void share()}>העתקת קישור</button>}
+              {bars.length > 0 && <a className="wb-chip" href={linkOf({ name: base.name, text: chartText(bars), home }).replace("/solo?", "/band?")}>לנגן עם בס ותופים</a>}
             </div>
             {sent !== null && <p className="hz-note so-sent" role="status">{sent ? <input readOnly dir="ltr" aria-label="הקישור" value={sent} onFocus={(e) => e.target.select()} /> : "הקישור הועתק. מי שיפתח אותו יקבל את המהלך הזה."}</p>}
           </div>

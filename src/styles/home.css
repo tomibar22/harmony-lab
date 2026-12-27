@@ -314,3 +314,34 @@
 @media (max-width: 600px) { .ear-end li > span:last-child { grid-column: 2; } }
 .ear-intro { margin: 0 0 0.6rem; font-size: 0.92rem; color: var(--ink-soft); }
 .ear-end { scroll-margin-top: 6rem; }
+
+/* ---------- the band ---------- */
+.bd-chart { position: relative; margin: 1rem 0; }
+.bd-chart .so-chart { transition: opacity 0.12s; }
+.bd-chart.hush .so-chart { opacity: 0.28; }
+.bd-chart .so-sym:disabled { color: inherit; cursor: default; }
+.bd-chart .so-sym.now:disabled { color: #232b36; }
+.bd-chart .so-bar.out { opacity: 0.32; }
+.bd-hush { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font: 500 clamp(2rem, 6vw, 3rem) var(--font-display); color: var(--gold-ink); pointer-events: none; }
+.bd-beats { display: inline-flex; gap: 0.45rem; }
+.bd-beats i { width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 1.5px solid var(--line); }
+.bd-beats .on { background: var(--gold); border-color: var(--gold); }
+.bd-beats .count { background: var(--lead); border-color: var(--lead); }
+.bd-now { margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--line); min-height: 13.5rem; }
+.bd-key { display: flex; gap: 0.8rem; align-items: baseline; }
+.bd-key b { font: 500 1.3rem var(--font-display); }
+.bd-key span { font-size: 0.9rem; color: var(--ink-soft); }
+.bd-now p { margin: 0.3rem 0 0.8rem; }
+
+/* ---------- small doors, and the day ---------- */
+.doors { display: flex; flex-wrap: wrap; gap: 0.3rem 1.8rem; margin-top: 1.1rem; padding-inline: 0.3rem; }
+.doors a { padding: 0.35rem 0; color: var(--lead); font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--line); }
+.doors a:hover { border-color: var(--lead); }
+.day-card { margin-top: 1.2rem; padding: 1.3rem 1.5rem 1.5rem; border: 1px solid var(--card-line); border-radius: 14px; background: var(--card); }
+.day-card h2 { display: flex; align-items: center; gap: 0.7rem; margin: 0 0 0.8rem; font-size: 1.5rem; }
+.day-card .ear-tick { color: var(--stable); border-color: var(--stable); font: 0.85rem var(--font-body); }
+.day-from { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin: 1rem 0 0; font-size: 0.9rem; }
+.day-from a, .page-note a, .day-card p a, .ear-end p a { color: var(--lead); }
+.week { display: flex; gap: 0.35rem; margin-top: 1.2rem; }
+.week i { width: 1.5rem; height: 0.35rem; border-radius: 1rem; background: linear-gradient(to left, var(--gold) calc(var(--n) * 100%), var(--line) 0); }
+@media (max-width: 600px) { .day-card { padding: 1.1rem 1rem 1.2rem; } }

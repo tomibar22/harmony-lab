@@ -83,6 +83,15 @@ export const TOOLS: ToolMeta[] = [
     component: lazy(() => import("./solo/Solo").then((m) => ({ default: m.Solo }))),
   },
   {
+    id: "band",
+    title: "בס ותופים",
+    line: "קצביה שמלווה כל מהלך, עם תיבות של דממה.",
+    does: "play",
+    blurb: "בס, תופים ופסנתר מלווים בסווינג, בלדה, ואלס, בוסה וסלסה. בכל סולם, בכל מהירות, ועם תיבות שבהן נשארים לבד ושומרים על הזמן.",
+    ready: true,
+    component: lazy(() => import("./band/Band").then((m) => ({ default: m.Band }))),
+  },
+  {
     id: "ear",
     title: "מבחן שמיעה",
     line: "שאלות מכל הספרים, בסדר מעורב.",

@@ -23,14 +23,14 @@ async function readKeys(): Promise<Keys> {
       const res = await fetch(url);
       if (!res.ok) throw new Error(`${url}: ${res.status}`);
       const sound = await decoder.decodeAudioData(await res.arrayBuffer());
-      return [Number(path.match(/(\d+)\.mp3$/)![1]), fromOnset(sound)] as const;
+      return [Number(path.match(/(\d+)\.mp3$/)![1]), cutToOnset(sound)] as const;
     })
   );
   return Object.fromEntries(keys);
 }
 
 /** Browsers leave different amounts of silence before a decoded mp3: cut it, so notes start on time. */
-function fromOnset(sound: AudioBuffer): AudioBuffer {
+export function cutToOnset(sound: AudioBuffer): AudioBuffer {
   const sides = Array.from({ length: sound.numberOfChannels }, (_, c) => sound.getChannelData(c));
   let peak = 0;
   for (const side of sides) for (const v of side) peak = Math.max(peak, Math.abs(v));

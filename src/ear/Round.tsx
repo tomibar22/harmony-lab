@@ -20,9 +20,10 @@ export function Round({ questions, onDone }: { questions: Question[]; onDone: (r
     if (answered) return;
     setRight([...right, ok]);
     logEar(q.book.id, ok);
-    if (ok) logRight(q.key, q.ex, q.item);
-    else logMiss(q.key, q.ex, q.item);
+    if (!ok) logMiss(q.key, q.ex, q.item);
   };
+  /** the question is over: what was missed comes back from tomorrow on */
+  const over = () => logRight(q.key, q.ex, q.item);
   useMiss(box, () => first(false), at);
   useEffect(() => {
     top.current?.scrollIntoView({ block: "nearest", behavior: at ? "smooth" : "auto" });
@@ -39,7 +40,7 @@ export function Round({ questions, onDone }: { questions: Question[]; onDone: (r
       </div>
       <div ref={box} key={at} className="ear-item">
         <p className="ear-intro"><Rich text={q.intro} /></p>
-        <EarItem q={q} solved={false} markSolved={() => { first(true); setSolved(true); }} />
+        <EarItem q={q} solved={false} markSolved={() => { first(true); over(); setSolved(true); }} />
       </div>
       <div className="ear-next">
         {solved ? (
@@ -48,7 +49,7 @@ export function Round({ questions, onDone }: { questions: Question[]; onDone: (r
             <button className="play-btn" autoFocus onClick={() => go(right)}>{at + 1 === questions.length ? "לסיכום ←" : "הבאה ←"}</button>
           </>
         ) : (
-          <button className="wb-quiet" onClick={() => { first(false); go(answered ? right : [...right, false]); }}>לדלג</button>
+          <button className="wb-quiet" onClick={() => { first(false); over(); go(answered ? right : [...right, false]); }}>לדלג</button>
         )}
       </div>
     </div>

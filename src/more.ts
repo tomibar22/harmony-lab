@@ -23,12 +23,12 @@ const NEAR: Record<string, string> = {
   bb01: "28 tc17", bb02: "jz05", bb03: "22", bb04: "27 tc05", bb05: "tool:motif", bb06: "tool:motif", bb07: "tc12", bb08: "tc11", bb09: "tc04 jz10", bb10: "tc03 jz08", bb11: "tc08",
   bb12: "jz07 02", bb13: "tc12", bb14: "cp01", bb15: "tc18", bb16: "tc10", bb17: "rh15", bb18: "tc20",
 
-  jz01: "10 tool:solo", jz02: "tc07 23", jz03: "tc08", jz04: "tool:solo", jz05: "bb02 25", jz06: "tc02 01", jz07: "bb12 tool:line", jz08: "tc04 bb10", jz09: "tc11", jz10: "tc08 bb09",
-  jz11: "tool:line", jz12: "tool:line rh08", jz13: "jz15", jz14: "27", jz15: "tc14 tool:harmonizer", jz16: "tool:solo", jz17: "rh07 rh08", jz18: "tool:solo 15", jz19: "tc05 tool:regions", jz20: "tool:solo tool:harmonizer",
+  jz01: "10 tool:solo tool:band", jz02: "tc07 23", jz03: "tc08", jz04: "tool:solo tool:band", jz05: "bb02 25", jz06: "tc02 01", jz07: "bb12 tool:line", jz08: "tc04 bb10", jz09: "tc11", jz10: "tc08 bb09",
+  jz11: "tool:line", jz12: "tool:line rh08 tool:band", jz13: "jz15", jz14: "27", jz15: "tc14 tool:harmonizer", jz16: "tool:solo", jz17: "rh07 rh08 tool:band", jz18: "tool:solo 15 tool:band", jz19: "tc05 tool:regions", jz20: "tool:solo tool:harmonizer tool:band",
 
-  rh01: "03", rh02: "tc15", rh03: "tc15", rh04: "st10", rh05: "st10", rh07: "jz17", rh08: "jz17 jz12", rh11: "tc15", rh13: "tc15", rh15: "tc15 bb17", rh16: "rh07", rh18: "jz12", rh20: "tc20",
+  rh01: "03", rh02: "tc15", rh03: "tc15", rh04: "st10", rh05: "st10", rh07: "jz17", rh08: "jz17 jz12 tool:band", rh11: "tc15", rh13: "tc15", rh15: "tc15 bb17", rh16: "rh07", rh18: "jz12", rh20: "tc20",
 
-  "tool:harmonizer": "06 10 jz15", "tool:counterpoint": "cp02 cp10 cp19", "tool:motif": "18 bb05 st11", "tool:line": "jz07 jz11 jz12", "tool:piano": "07 20 21", "tool:regions": "21 28 jz19", "tool:solo": "jz04 jz16 jz18",
+  "tool:band": "jz17 jz18 rh08", "tool:ear": "02 tc02 st03", "tool:harmonizer": "06 10 jz15", "tool:counterpoint": "cp02 cp10 cp19", "tool:motif": "18 bb05 st11", "tool:line": "jz07 jz11 jz12", "tool:piano": "07 20 21", "tool:regions": "21 28 jz19", "tool:solo": "jz04 jz16 jz18",
 };
 
 const exists = (key: string) => (key.startsWith("tool:") ? TOOLS.some((t) => t.ready && `tool:${t.id}` === key) : !!unitOfKey(key)?.unit.ready);

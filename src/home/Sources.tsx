@@ -15,7 +15,8 @@ export const Sources = ({ book }: { book?: Book }) => (
     )}
     <p>
       הדוגמאות הן יצירות בנחלת הכלל, ששורטטו ונוגנו מחדש, או קטעים מקוריים. צליל הפסנתר הוא עיבוד של{" "}
-      <span dir="ltr"><a href="https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html">Salamander Grand Piano</a>, Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></span>.
+      <span dir="ltr"><a href="https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html">Salamander Grand Piano</a>, Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></span>. הבס והתופים:{" "}
+      <span dir="ltr">Fluid R3, Frank Wen, MIT</span>.
     </p>
   </footer>
 );

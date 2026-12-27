@@ -1,6 +1,7 @@
 import { BOOKS, SHELVES, bookOf, unitOfKey } from "../books";
 import { OnIcon } from "../components/icons";
 import { FigText } from "../components/text";
+import { dueNow } from "../review";
 import { PATHS } from "../paths";
 import { bookState, getLast, useProgressVersion } from "../progress";
 import { TOOLS, ToolMeta } from "../tools/registry";
@@ -61,6 +62,19 @@ function BookLink({ id }: { id: (typeof BOOKS)[number]["id"] }) {
   );
 }
 
+/** Small doors that stay open every day. */
+function Doors() {
+  const due = dueNow().length;
+  return (
+    <nav className="doors" aria-label="כל יום">
+      <a href="#/daily">עשר דקות להיום</a>
+      {due > 0 && <a href="#/review">{due === 1 ? "תרגיל אחד לחזרה" : `${due} תרגילים לחזרה`}</a>}
+      {getLast() && <a href="#/paths">שלושה מסלולים</a>}
+      <a href="#/words">חיפוש ומילון</a>
+    </nav>
+  );
+}
+
 const DOES: [ToolMeta["does"], string][] = [["write", "לכתוב"], ["play", "לנגן"], ["explore", "לחקור"]];
 
 export function Home() {
@@ -77,6 +91,7 @@ export function Home() {
 
       <div className="front-in">
         <Next />
+        <Doors />
 
         <section aria-labelledby="books">
           <h2 id="books">ספרים</h2>
