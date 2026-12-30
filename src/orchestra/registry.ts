@@ -105,14 +105,18 @@ export const OR_UNITS: OrUnitMeta[] = [
     workbook: lazy(() => import("./unit13/Workbook13").then((m) => ({ default: m.Workbook13 }))),
   },
   {
-    id: "14", num: 14, part: 3, ready: false,
+    id: "14", num: 14, part: 3, ready: true,
     title: "קרן וחצוצרה",
     blurb: "קרן ב־F, קרן סתומה, חצוצרה ב־B♭ וב־C, ועמעמות.",
+    component: lazy(() => import("./unit14/Unit14").then((m) => ({ default: m.Unit14 }))),
+    workbook: lazy(() => import("./unit14/Workbook14").then((m) => ({ default: m.Workbook14 }))),
   },
   {
-    id: "15", num: 15, part: 3, ready: false,
+    id: "15", num: 15, part: 3, ready: true,
     title: "טרומבון וטובה",
     blurb: "שבעה מצבים של מגלשה, גליסנדו, טרומבון בס וטובה.",
+    component: lazy(() => import("./unit15/Unit15").then((m) => ({ default: m.Unit15 }))),
+    workbook: lazy(() => import("./unit15/Workbook15").then((m) => ({ default: m.Workbook15 }))),
   },
   {
     id: "16", num: 16, part: 3, ready: false,

@@ -102,3 +102,11 @@
 .or-chip small { color: var(--ink-soft); font-size: 0.7rem; margin-inline-end: 0.15rem; }
 .or-chip.on small { color: var(--paper); }
 .or-chip.or-out { border-style: dashed; border-color: var(--accent); }
+
+/* the trombone's slide */
+.or-slide { display: grid; gap: 3px; overflow-x: auto; }
+.or-slide-row { display: grid; grid-template-columns: 1.6rem repeat(7, minmax(2.6rem, 1fr)); gap: 3px; align-items: center; }
+.or-slide-row.head b { text-align: center; font-size: 0.8rem; color: var(--ink-soft); }
+.or-slide-row small { color: var(--ink-soft); font-size: 0.75rem; text-align: center; }
+.or-slide-row button { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 0.3rem 0; font: inherit; font-size: 0.8rem; color: var(--ink); cursor: pointer; }
+.or-slide-row button.on { background: var(--accent); color: var(--paper); border-color: var(--accent); }

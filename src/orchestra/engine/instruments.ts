@@ -240,7 +240,7 @@ export const INSTRUMENTS: Instrument[] = [
   },
   {
     id: "tpt", he: "חצוצרה", en: "Trumpet", short: "Tpt.", family: "brass", writes: [1, 2], inKey: "B♭", clefs: ["treble"],
-    safe: [54, 82], edge: [52, 86],
+    safe: [52, 82], edge: [52, 86],
     registers: [
       { from: 52, to: 59, name: "הנמוך", says: "כהה ומעט חלש, קשה לשמוע מתחת לתזמורת." },
       { from: 60, to: 76, name: "האמצע", says: "מבריק, ברור וחזק." },
