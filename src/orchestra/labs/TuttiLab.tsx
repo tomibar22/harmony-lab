@@ -38,7 +38,7 @@ export function TuttiLab() {
         ))}
       </div>
       <p className="or-span" aria-live="polite">
-        <Rich text={`*${chosen.length}* כלים, ב־*${octaves}* ${octaves === 1 ? "אוקטבה אחת" : "אוקטבות"}, מ־${fams} ${fams === 1 ? "משפחה אחת" : "משפחות"}. משקל משוער: *${Math.round(weight + 10)}* (כינורות לבד: 10).`} />
+        <Rich text={`${chosen.length === 1 ? "כלי אחד" : `*${chosen.length}* כלים`}, ${octaves === 1 ? "באוקטבה אחת" : `ב־*${octaves}* אוקטבות`}, ${fams === 1 ? "ממשפחה אחת" : `מ־${fams} משפחות`}. משקל משוער: *${Math.round(weight + 10)}* (כינורות לבד: 10).`} />
       </p>
       <ScoreView key={on.join()} score={score} caption={ODE_HE} />
       <p className="cp-note"><Rich text="הוסיפו כלים אחד אחד, והקשיבו: איך הצבע משתנה, ומתי זה נעשה *מסה*. המספר מתחת לכלים הוא האוקטבה שבה הכלי מנגן, ביחס למנגינה המקורית." /></p>
