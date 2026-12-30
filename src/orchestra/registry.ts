@@ -147,14 +147,18 @@ export const OR_UNITS: OrUnitMeta[] = [
     workbook: lazy(() => import("./unit19/Workbook19").then((m) => ({ default: m.Workbook19 }))),
   },
   {
-    id: "20", num: 20, part: 5, ready: false,
+    id: "20", num: 20, part: 5, ready: true,
     title: "טוטי באוניסון ובאוקטבות",
     blurb: "כולם מנגנים את אותו קו: מי מוסיף מה, ואיך נשמע מסה.",
+    component: lazy(() => import("./unit20/Unit20").then((m) => ({ default: m.Unit20 }))),
+    workbook: lazy(() => import("./unit20/Workbook20").then((m) => ({ default: m.Workbook20 }))),
   },
   {
-    id: "21", num: 21, part: 5, ready: false,
+    id: "21", num: 21, part: 5, ready: true,
     title: "קדמה, אמצע ורקע",
     blurb: "שלוש שכבות, וצבע לכל שכבה: מנגינה, אקורד ובס בתזמורת מלאה.",
+    component: lazy(() => import("./unit21/Unit21").then((m) => ({ default: m.Unit21 }))),
+    workbook: lazy(() => import("./unit21/Workbook21").then((m) => ({ default: m.Workbook21 }))),
   },
   {
     id: "22", num: 22, part: 5, ready: false,
