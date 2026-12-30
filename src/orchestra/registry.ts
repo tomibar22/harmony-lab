@@ -161,18 +161,24 @@ export const OR_UNITS: OrUnitMeta[] = [
     workbook: lazy(() => import("./unit21/Workbook21").then((m) => ({ default: m.Workbook21 }))),
   },
   {
-    id: "22", num: 22, part: 5, ready: false,
+    id: "22", num: 22, part: 5, ready: true,
     title: "התזמורת מלווה",
     blurb: "סולן מעל תזמורת, זמר ומקהלה: מה מכסה ומה משאיר מקום.",
+    component: lazy(() => import("./unit22/Unit22").then((m) => ({ default: m.Unit22 }))),
+    workbook: lazy(() => import("./unit22/Workbook22").then((m) => ({ default: m.Workbook22 }))),
   },
   {
-    id: "23", num: 23, part: 5, ready: false,
+    id: "23", num: 23, part: 5, ready: true,
     title: "מפסנתר לתזמורת",
     blurb: "מה עושים עם פדל, ארפג׳ים, אוקטבות ובס אלברטי.",
+    component: lazy(() => import("./unit23/Unit23").then((m) => ({ default: m.Unit23 }))),
+    workbook: lazy(() => import("./unit23/Workbook23").then((m) => ({ default: m.Workbook23 }))),
   },
   {
-    id: "24", num: 24, part: 5, ready: false,
+    id: "24", num: 24, part: 5, ready: true,
     title: "פרטיטורה, תפקידים ותזמורת נשיפה",
     blurb: "סדר הפרטיטורה, פרטיטורה מקוצרת, תפקידים, ותזמורת כלי נשיפה.",
+    component: lazy(() => import("./unit24/Unit24").then((m) => ({ default: m.Unit24 }))),
+    workbook: lazy(() => import("./unit24/Workbook24").then((m) => ({ default: m.Workbook24 }))),
   },
 ];
