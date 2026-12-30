@@ -19,7 +19,7 @@ const isTriplet = (d: number) => [0.333333, 0.666667, 0.166667].includes(Math.ro
 const ART_TEXT: Record<string, string> = { pizz: "pizz.", arco: "arco", trem: "trem.", pont: "sul pont.", tasto: "sul tasto", sord: "con sord.", legno: "col legno", harm: "harm.", spicc: "spicc.", flz: "flz.", mute: "mute", stopped: "+", open: "open" };
 
 /** One staff of the score: a part, or one hand of a part on two staves. */
-type Staff = { part: number; clef: Clef; notes: ONote[]; pick: (p: SpelledPitch[]) => SpelledPitch[]; sig: number; first: boolean; grand?: "top" | "bottom" };
+type Staff = { part: number; clef: Clef; notes: ONote[]; pick: (p: SpelledPitch[]) => SpelledPitch[]; sig: number; first: boolean; grand?: "top" | "bottom"; /** a right hand, braced to the left one under it */ brace?: true; /** a left hand: its name is that of the right one */ quiet?: true };
 
 function staffsOf(parts: OPart[], sig: number, asWritten: boolean): Staff[] {
   const out: Staff[] = [];
@@ -28,7 +28,11 @@ function staffsOf(parts: OPart[], sig: number, asWritten: boolean): Staff[] {
     const octave = !!p.i.writes && p.i.writes[1] % 12 === 0;
     const shown = (q: SpelledPitch[]) => (asWritten || octave ? q.map((x) => written(p.i, x)) : q);
     const s = asWritten ? writtenSig(p.i, sig) : sig;
-    if (p.i.grand) {
+    if (p.hand) {
+      const all = p.notes.flatMap((n) => (n.p ? n.p.map(midiOf) : []));
+      const clef = clefFor({ ...p.i, clefs: p.hand === "r" ? ["treble", "bass"] : ["bass", "treble"] }, all);
+      out.push({ part: pi, clef, notes: p.notes, pick: shown, sig: s, first: true, ...(p.hand === "r" ? { brace: true as const } : { quiet: true as const }) });
+    } else if (p.i.grand) {
       out.push({ part: pi, clef: "treble", notes: p.notes, pick: (q) => shown(q).filter((x) => midiOf(x) >= 60), sig: s, first: true, grand: "top" });
       out.push({ part: pi, clef: "bass", notes: p.notes, pick: (q) => shown(q).filter((x) => midiOf(x) < 60), sig: s, first: false, grand: "bottom" });
     } else {
@@ -105,7 +109,7 @@ export function ScoreView({ score, caption, label = "השמיעו", only: fixedO
       const top = 10 + si * (staffs.length * STEP + GAP);
       const total = bars.reduce((a, b) => a + want[b], 0);
       const scale = (W - 8 - LEAD) / total;
-      layout.push(staffs.map((s, k) => ({ y: top + k * STEP + 28, h: 42, part: s.part, grand: s.grand })));
+      layout.push(staffs.map((s, k) => ({ y: top + k * STEP + 28, h: 42, part: s.part, grand: s.quiet ? "bottom" : s.brace ? "top" : s.grand })));
       let x = 2;
       const firstStaves: Stave[] = [];
       const slurs = new Map<number, StaveNote>();
@@ -188,7 +192,7 @@ export function ScoreView({ score, caption, label = "השמיעו", only: fixedO
       // a line binds the system, a bracket each family, a brace each instrument on two staves
       if (firstStaves.length > 1) new StaveConnector(firstStaves[0], firstStaves[firstStaves.length - 1]).setType("singleLeft").setContext(ctx).draw();
       staffs.forEach((s, k) => {
-        if (s.grand === "top") new StaveConnector(firstStaves[k], firstStaves[k + 1]).setType("brace").setContext(ctx).draw();
+        if ((s.grand === "top" || s.brace) && firstStaves[k + 1]) new StaveConnector(firstStaves[k], firstStaves[k + 1]).setType("brace").setContext(ctx).draw();
       });
       let from = 0;
       for (let k = 1; k <= staffs.length; k++) {
@@ -223,9 +227,9 @@ export function ScoreView({ score, caption, label = "השמיעו", only: fixedO
   }, [alone, rows]);
 
   const hits = useMemo(() => hitsOf(score, alone ? (p) => alone.has(p) : undefined), [score, alone]);
-  const toggle = (p: number) => {
+  const toggle = (p: number, with2?: number) => {
     player.stop();
-    setAlone((a) => (a && a.size === 1 && a.has(p) ? null : new Set([p])));
+    setAlone((a) => (a && a.has(p) ? null : new Set(with2 === undefined ? [p] : [p, with2])));
   };
 
   return (
@@ -233,7 +237,7 @@ export function ScoreView({ score, caption, label = "השמיעו", only: fixedO
       <div className="or-score-bar">
         <button className={`play-btn${player.playing ? " playing" : ""}`} onClick={() => (player.playing ? player.stop() : void player.play(hits, score.bpm ?? 80))}>
           {player.playing ? <StopIcon /> : <PlayIcon />}
-          {player.playing ? "עצרו" : alone ? (alone.size === 1 ? `רק ${parts[[...alone][0]].name ?? parts[[...alone][0]].i.he}` : label) : label}
+          {player.playing ? "עצרו" : alone ? `רק ${parts[[...alone][0]].name ?? parts[[...alone][0]].i.he}` : label}
         </button>
         {alone && <button className="play-opt" onClick={() => { player.stop(); setAlone(null); }}>כולם</button>}
         {transposes && (
@@ -250,7 +254,7 @@ export function ScoreView({ score, caption, label = "השמיעו", only: fixedO
               const p = parts[r.part];
               const name = p.name ?? (asWritten ? partName(p.i) : p.i.he);
               return (
-                <button key={`${si}-${r.part}`} className={"or-name" + (alone?.has(r.part) ? " on" : alone ? " off" : "")} style={{ top: r.y - 8, height: r.grand ? 82 + 20 : 20 }} onClick={() => toggle(r.part)} title="לשמוע לבד">
+                <button key={`${si}-${r.part}`} className={"or-name" + (alone?.has(r.part) ? " on" : alone ? " off" : "")} style={{ top: r.y - 8, height: r.grand ? 82 + 20 : 20 }} onClick={() => toggle(r.part, parts[r.part].hand === "r" ? r.part + 1 : undefined)} title="לשמוע לבד">
                   {name}
                 </button>
               );

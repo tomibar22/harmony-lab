@@ -21,6 +21,8 @@ export type Part = {
   solo?: boolean;
   /** how many play it: "a2" */
   players?: number;
+  /** one hand of a keyboard or a harp, on a staff of its own: the right one above, the left one under it */
+  hand?: "r" | "l";
 };
 
 export type OrchScore = {
