@@ -148,6 +148,8 @@ const TOOLS: Record<string, () => ReactNode> = {
   solo: () => <>{[0, 1, 2, 3].flatMap((i) => (i % 2 ? [dot(12 + i * 16, 9, i, "b"), dot(12 + i * 16, 16, i, "b"), dot(12 + i * 16, 23, i, "b")] : [dot(12 + i * 16, 40, i, "a", 3.8)]))}</>,
   // the ride above, the bass below
   band: () => <>{[8, 20, 28, 40, 52, 60].map((x, i) => <path key={x} className={`line b t${i % 4}`} d={`M${x} 10 l5 5 m0 -5 l-5 5`} />)}{[10.5, 26, 42, 58].map((x, i) => dot(x, [38, 33, 29, 34][i], i, "a", 3.6))}</>,
+  // one line, handed down the score from colour to colour
+  orchestrate: () => <>{[10, 20, 30, 40].map((y, i) => <path key={y} className={`line thin ${i % 2 ? "b" : "a"} t${i}`} d={`M8 ${y} L64 ${y}`} />)}{[[14, 10], [26, 20], [38, 30], [50, 40], [62, 30]].map(([x, y], i) => dot(x, y, i % 4, i % 2 ? "b" : "a", 3.4))}</>,
   ear: () => <>{[7, 14, 21].map((r, i) => <path key={r} className={`line a t${i}`} d={`M${30 + r * 0.7} ${24 - r * 0.72} A ${r} ${r} 0 0 1 ${30 + r * 0.7} ${24 + r * 0.72}`} />)}{dot(27, 24, 0, "b", 4)}</>,
   words: () => <text x="36" y="35" textAnchor="middle" className="pic-letters">א–ת</text>,
 };

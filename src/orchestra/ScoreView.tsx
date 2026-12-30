@@ -44,9 +44,9 @@ function staffsOf(parts: OPart[], sig: number, asWritten: boolean): Staff[] {
 }
 
 /** The bars of a part: notes by bar, from the meter (or one bar when there is none). */
-function barsOf(notes: ONote[], barLen: number): ONote[][] {
+function barsOf(notes: ONote[], barLen: number, lead = 0): ONote[][] {
   const bars: ONote[][] = [];
-  for (const n of notes) (bars[Math.floor(n.start / barLen + 1e-6)] ??= []).push(n);
+  for (const n of notes) (bars[lead ? (n.start < lead - 1e-6 ? 0 : 1 + Math.floor((n.start - lead) / barLen + 1e-6)) : Math.floor(n.start / barLen + 1e-6)] ??= []).push(n);
   return bars.map((b) => b ?? []);
 }
 
@@ -75,7 +75,10 @@ export function ScoreView({ score, caption, label = "השמיעו", only: fixedO
     el.innerHTML = "";
     els.current = [];
     const W = room - LABEL;
-    const byStaff = staffs.map((s) => barsOf(s.notes, barLen));
+    // an upbeat: what the first bar of the first part holds, when it is less than a bar
+    const first = parts[0]?.bars[0] ?? barLen;
+    const lead = first > 1e-6 && first < barLen - 1e-6 && (parts[0]?.bars.length ?? 0) > 1 ? first : 0;
+    const byStaff = staffs.map((s) => barsOf(s.notes, barLen, lead));
     const nBars = Math.max(...byStaff.map((b) => b.length));
     // how wide each bar wants to be: the busiest staff decides
     const want = Array.from({ length: nBars }, (_, b) => 26 + Math.max(...byStaff.map((bars) => (bars[b] ?? []).reduce((a, n) => a + (n.dur < 0.5 ? 17 : n.dur < 1 ? 21 : 26), 0))));
@@ -96,7 +99,7 @@ export function ScoreView({ score, caption, label = "השמיעו", only: fixedO
     }
     if (cur.length) systems.push(cur);
 
-    const STEP = 82;
+    const STEP = 90;
     const GAP = 46;
     const height = systems.length * (staffs.length * STEP + GAP) + 20;
     const renderer = new Renderer(el, Renderer.Backends.SVG);
@@ -133,7 +136,7 @@ export function ScoreView({ score, caption, label = "השמיעו", only: fixedO
         const extras: (() => void)[] = [];
         staffs.forEach((s, k) => {
           const ns = byStaff[k][b] ?? [];
-          const filled = ns.length ? ns : [{ p: null, start: b * barLen, dur: barLen, art: "arco", dyn: 4 } as ONote];
+          const filled = ns.length ? ns : [{ p: null, start: b * barLen, dur: b === 0 && lead ? lead : barLen, art: "arco", dyn: 4 } as ONote];
           const vexNotes = filled.map((n) => {
             const pitches = n.p ? s.pick(n.p) : [];
             const [d, dots] = n.p || ns.length ? durOf(n.dur) : ["w", 0];
@@ -254,7 +257,7 @@ export function ScoreView({ score, caption, label = "השמיעו", only: fixedO
               const p = parts[r.part];
               const name = p.name ?? (asWritten ? partName(p.i) : p.i.he);
               return (
-                <button key={`${si}-${r.part}`} className={"or-name" + (alone?.has(r.part) ? " on" : alone ? " off" : "")} style={{ top: r.y - 8, height: r.grand ? 82 + 20 : 20 }} onClick={() => toggle(r.part, parts[r.part].hand === "r" ? r.part + 1 : undefined)} title="לשמוע לבד">
+                <button key={`${si}-${r.part}`} className={"or-name" + (alone?.has(r.part) ? " on" : alone ? " off" : "")} style={{ top: r.y - 8, height: r.grand ? 90 + 20 : 20 }} onClick={() => toggle(r.part, parts[r.part].hand === "r" ? r.part + 1 : undefined)} title="לשמוע לבד">
                   {name}
                 </button>
               );

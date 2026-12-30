@@ -49,8 +49,11 @@ export function standsOut(line: { inst: string; midi: number; dyn: number; solo?
   // what masks most is what sounds near and below
   const near = rest.filter((n) => n.midi >= bottom - 19 && n.midi <= top + 7);
   if (!near.length) return 12;
-  const them = sum(near.map((n) => loudness(n.inst, n.midi, n.dyn, n) - (n.midi > top ? 6 : 0)));
+  // what sounds above a line hides it less, and what sounds well below it less still
+  const them = sum(near.map((n) => loudness(n.inst, n.midi, n.dyn, n) - (n.midi > top ? 6 : n.midi < bottom - 7 ? 4 : 0)));
+  // a line in several octaves is heard as one strong line
+  const octaves = new Set(line.map((n) => Math.floor(n.midi / 12))).size;
   const families = new Set(line.map((n) => inst(n.inst).family));
   const other = near.filter((n) => !families.has(inst(n.inst).family)).length / near.length;
-  return me - them + 3 * other + (top > Math.max(...near.map((n) => n.midi)) ? 3 : 0);
+  return me - them + 3 * other + (top > Math.max(...near.map((n) => n.midi)) ? 3 : 0) + 2 * (octaves - 1);
 }

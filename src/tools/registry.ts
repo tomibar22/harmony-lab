@@ -92,6 +92,15 @@ export const TOOLS: ToolMeta[] = [
     component: lazy(() => import("./band/Band").then((m) => ({ default: m.Band }))),
   },
   {
+    id: "orchestrate",
+    title: "סדנת התזמור",
+    line: "קטע אחד, וכל כלי שבתזמורת.",
+    does: "write",
+    blurb: "בוחרים קטע והרכב, ונותנים כל קול לכלים: באיזו אוקטבה, איך, וכמה חזק. הסדנה כותבת פרטיטורה, מנגנת אותה בצלילים של תזמורת, ואומרת מה מחוץ למנעד ואם המנגינה נשמעת. ויש אתגרים.",
+    ready: true,
+    component: lazy(() => import("./orchestrate/Orchestrate").then((m) => ({ default: m.Orchestrate }))),
+  },
+  {
     id: "ear",
     title: "מבחן שמיעה",
     line: "שאלות מכל הספרים, בסדר מעורב.",

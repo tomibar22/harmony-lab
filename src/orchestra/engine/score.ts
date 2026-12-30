@@ -23,6 +23,8 @@ export type Part = {
   players?: number;
   /** one hand of a keyboard or a harp, on a staff of its own: the right one above, the left one under it */
   hand?: "r" | "l";
+  /** the voice of the source it plays, when it was arranged from one */
+  from?: string;
 };
 
 export type OrchScore = {
@@ -146,7 +148,8 @@ export function clefFor(i: Instrument, pitches: number[]): Clef {
   if (!pitches.length) return i.clefs[0];
   const MID: Record<Clef, number> = { treble: 71, alto: 60, tenor: 57, bass: 50, percussion: 60 };
   const cost = (c: Clef) => pitches.reduce((a, m) => a + Math.max(0, Math.abs(m - MID[c]) - 9), 0);
-  return i.clefs.reduce((best, c) => (cost(c) < cost(best) - 2 ? c : best), i.clefs[0]);
+  // a player changes clef only when it saves a good deal of ledger lines
+  return i.clefs.reduce((best, c) => (cost(c) < cost(best) - 6 * pitches.length ? c : best), i.clefs[0]);
 }
 
 export type Hit = { /** semitones it slides by, over its length */ glide?: number; part: number; inst: string; midi: number[]; time: number; dur: number; dyn: number; dynTo?: number; art: Art; stacc?: boolean; accent?: boolean; legato?: boolean; solo?: boolean; players?: number; start: number };

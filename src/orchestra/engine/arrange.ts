@@ -37,7 +37,7 @@ export function arrange(piece: Piece, recipe: Recipe): OrchScore {
     const many = (count.get(take.inst) ?? 0) > 1 && !take.solo;
     const name = take.name ?? (many ? `${inst(take.inst).he} ${ROMAN[n - 1] ?? n}` : undefined);
     const s = [opening(take), moveOctave(piece[voice]!, take.oct ?? 0)].filter(Boolean).join(" ");
-    return { inst: take.inst, s, ...(name && { name }), ...(take.solo && { solo: true }), ...(take.players && { players: take.players }) };
+    return { inst: take.inst, s, from: voice, ...(name && { name }), ...(take.solo && { solo: true }), ...(take.players && { players: take.players }) };
   });
   return { parts, meter: piece.meter, sig: piece.sig, bpm: piece.bpm };
 }

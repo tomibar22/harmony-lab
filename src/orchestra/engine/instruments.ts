@@ -233,8 +233,8 @@ export const INSTRUMENTS: Instrument[] = [
     safe: [41, 74], edge: [34, 77],
     registers: [
       { from: 34, to: 47, name: "הנמוך", says: "כהה וקשה לשליטה. צריך הרבה אוויר." },
-      { from: 48, to: 67, name: "האמצע", says: "עגול, אצילי וחם. מגשר בין כלי העץ לכלי המתכת." },
-      { from: 68, to: 77, name: "הגבוה", says: "גבורי, זוהר ומסוכן. כל צליל כאן הוא הישג." },
+      { from: 48, to: 71, name: "האמצע", says: "עגול, אצילי וחם. מגשר בין כלי העץ לכלי המתכת." },
+      { from: 72, to: 77, name: "הגבוה", says: "גבורי, זוהר ומסוכן. כל צליל כאן הוא הישג." },
     ],
     sound: { arco: "hn" }, power: 1, range: 30, arts: ["stopped", "mute", "open", "flz"],
   },
