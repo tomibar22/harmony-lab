@@ -135,7 +135,9 @@ export function ScoreView({ score, caption, label = "השמיעו", only: fixedO
         const voices: Voice[] = [];
         const extras: (() => void)[] = [];
         staffs.forEach((s, k) => {
-          const ns = byStaff[k][b] ?? [];
+          // a hand with nothing to play in a bar gets one rest for the whole bar
+          const raw = byStaff[k][b] ?? [];
+          const ns = raw.some((n) => n.p && s.pick(n.p).length) ? raw : [];
           const filled = ns.length ? ns : [{ p: null, start: b * barLen, dur: b === 0 && lead ? lead : barLen, art: "arco", dyn: 4 } as ONote];
           const vexNotes = filled.map((n) => {
             const pitches = n.p ? s.pick(n.p) : [];

@@ -126,19 +126,25 @@ export const OR_UNITS: OrUnitMeta[] = [
     workbook: lazy(() => import("./unit16/Workbook16").then((m) => ({ default: m.Workbook16 }))),
   },
   {
-    id: "17", num: 17, part: 4, ready: false,
+    id: "17", num: 17, part: 4, ready: true,
     title: "טימפני וכלי מקושים",
     blurb: "טימפני מכוונים, קסילופון, מרימבה, ויברפון, גלוקנשפיל ופעמונים.",
+    component: lazy(() => import("./unit17/Unit17").then((m) => ({ default: m.Unit17 }))),
+    workbook: lazy(() => import("./unit17/Workbook17").then((m) => ({ default: m.Workbook17 }))),
   },
   {
-    id: "18", num: 18, part: 4, ready: false,
+    id: "18", num: 18, part: 4, ready: true,
     title: "כלי הקשה בלי גובה",
     blurb: "מתכת, עץ ועור, מקלות, וכתיבה על קו אחד.",
+    component: lazy(() => import("./unit18/Unit18").then((m) => ({ default: m.Unit18 }))),
+    workbook: lazy(() => import("./unit18/Workbook18").then((m) => ({ default: m.Workbook18 }))),
   },
   {
-    id: "19", num: 19, part: 4, ready: false,
+    id: "19", num: 19, part: 4, ready: true,
     title: "כלי מקלדת, וכלי הקשה בתזמורת",
     blurb: "פסנתר, צ׳לסטה, צ׳מבלו ועוגב. ומתי כלי הקשה עוזרים.",
+    component: lazy(() => import("./unit19/Unit19").then((m) => ({ default: m.Unit19 }))),
+    workbook: lazy(() => import("./unit19/Workbook19").then((m) => ({ default: m.Workbook19 }))),
   },
   {
     id: "20", num: 20, part: 5, ready: false,

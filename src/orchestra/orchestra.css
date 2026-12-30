@@ -110,3 +110,21 @@
 .or-slide-row small { color: var(--ink-soft); font-size: 0.75rem; text-align: center; }
 .or-slide-row button { border: 1px solid var(--line); background: var(--card); border-radius: 6px; padding: 0.3rem 0; font: inherit; font-size: 0.8rem; color: var(--ink); cursor: pointer; }
 .or-slide-row button.on { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+
+/* the timpani */
+.or-timps { display: flex; justify-content: center; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin: 0.6rem 0; }
+.or-timp { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
+.or-drum { border-radius: 50%; border: 3px solid color-mix(in srgb, var(--sand) 70%, var(--ink)); background: radial-gradient(circle at 40% 35%, var(--card), color-mix(in srgb, var(--haze) 60%, var(--card))); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; font: inherit; color: var(--ink); transition: transform 0.12s var(--ease); }
+.or-drum:active { transform: scale(0.96); }
+.or-drum b { font-size: 1rem; }
+.or-drum small, .or-timp-range { font-size: 0.7rem; color: var(--ink-soft); }
+.or-pedal-row { display: flex; gap: 0.3rem; }
+.or-pedal-row button { width: 1.8rem; height: 1.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); cursor: pointer; font: inherit; }
+
+/* a grid of strokes */
+.or-beat { display: grid; gap: 3px; overflow-x: auto; }
+.or-beat-row { display: grid; grid-template-columns: 6.5rem repeat(16, minmax(1.2rem, 1fr)); gap: 3px; align-items: center; direction: ltr; }
+.or-beat-row span { font-size: 0.8rem; color: var(--ink-soft); text-align: right; padding-right: 0.4rem; direction: rtl; }
+.or-beat-row button { height: 1.5rem; border: 1px solid var(--line); border-radius: 4px; background: var(--card); cursor: pointer; padding: 0; }
+.or-beat-row button.beat { border-color: color-mix(in srgb, var(--ink) 30%, var(--line)); }
+.or-beat-row button.on { background: var(--accent); border-color: var(--accent); }
