@@ -20,8 +20,8 @@ export const OR01: OrWorkbook = {
       instructions: "הקשיבו בלי לראות. כל קטע מנוגן על ידי משפחה אחת.",
       items: [
         { kind: "hear", prompt: "מי מנגן?", score: brass, options: FAMILY, answer: 2, why: "הצליל חגיגי וקצת מלכותי, וההתחלה של כל צליל ברורה." },
-        { kind: "hear", prompt: "ועכשיו?", score: strings, options: FAMILY, answer: 0, why: "גוף אחד, רציף ומעט רוטט. אין הבדל בצבע בין הקולות." },
-        { kind: "hear", prompt: "ומי כאן?", score: winds, options: FAMILY, answer: 1, why: "כל קול בצבע אחר: החליל רך, האבוב חד, הבסון מעט מאנפף." },
+        { kind: "hear", prompt: "איזו משפחה מנגנת כאן?", score: strings, options: FAMILY, answer: 0, why: "גוף אחד, רציף ומעט רוטט. אין הבדל בצבע בין הקולות." },
+        { kind: "hear", prompt: "איזו משפחה מנגנת בקטע הזה?", score: winds, options: FAMILY, answer: 1, why: "כל קול בצבע אחר: החליל רך, האבוב חד, הבסון מעט מאנפף." },
       ],
     },
     {
@@ -30,9 +30,9 @@ export const OR01: OrWorkbook = {
       instructions: "אותה מנגינה, כלי אחד בכל פעם.",
       items: [
         { kind: "hear", prompt: "איזה כלי מנגן?", score: solo("fl"), options: ["חליל", "אבוב", "חצוצרה"], answer: 0, why: "צליל רך ואוורירי, בלי עוקץ." },
-        { kind: "hear", prompt: "ואיזה כאן?", score: solo("ob"), options: ["חליל", "אבוב", "כינור"], answer: 1, why: "צליל מרוכז ומעט מאנפף, כמו קול דרך האף." },
-        { kind: "hear", prompt: "ומי מנגן עכשיו?", score: solo("vc", -1), options: ["צ׳לו", "בסון", "טרומבון"], answer: 0, why: "קשת על מיתר, באזור של קול בריטון." },
-        { kind: "hear", prompt: "ולסיום?", score: solo("hn", -1), options: ["קרן", "חצוצרה", "קלרינט"], answer: 0, why: "עגול ורך, ובכל זאת כלי מתכת." },
+        { kind: "hear", prompt: "איזה כלי מנגן את המנגינה?", score: solo("ob"), options: ["חליל", "אבוב", "כינור"], answer: 1, why: "צליל מרוכז ומעט מאנפף, כמו קול דרך האף." },
+        { kind: "hear", prompt: "מי מנגן את המנגינה הזאת?", score: solo("vc", -1), options: ["צ׳לו", "בסון", "טרומבון"], answer: 0, why: "קשת על מיתר, באזור של קול בריטון." },
+        { kind: "hear", prompt: "איזה כלי מנגן כאן?", score: solo("hn", -1), options: ["קרן", "חצוצרה", "קלרינט"], answer: 0, why: "עגול ורך, ובכל זאת כלי מתכת." },
       ],
     },
     {

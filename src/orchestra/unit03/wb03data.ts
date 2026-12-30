@@ -14,9 +14,9 @@ export const OR03: OrWorkbook = {
       instructions: "הקשיבו בלי לראות. אחרי תשובה נכונה תופיע הפרטיטורה.",
       items: [
         { kind: "hear", prompt: "איזו קשת?", score: OFF[2], options: WAYS, answer: 2, why: "צלילים קצרים שנעלמים: אצבע במקום קשת." },
-        { kind: "hear", prompt: "ואיזו כאן?", score: ON[0], options: WAYS, answer: 0, why: "קו אחד רציף, בלי שום תפר בין הצלילים." },
-        { kind: "hear", prompt: "ומה עכשיו?", score: OFF[1], options: WAYS, answer: 3, why: "הצליל רועד, והוא מתחזק." },
-        { kind: "hear", prompt: "ואיזו?", score: ON[2], options: WAYS, answer: 1, why: "הקשת נשארת על המיתר, אבל עוצרת אחרי כל צליל." },
+        { kind: "hear", prompt: "באיזו קשת מנוגן הקטע?", score: ON[0], options: WAYS, answer: 0, why: "קו אחד רציף, בלי שום תפר בין הצלילים." },
+        { kind: "hear", prompt: "איך מנגנים את הקטע הזה?", score: OFF[1], options: WAYS, answer: 3, why: "הצליל רועד, והוא מתחזק." },
+        { kind: "hear", prompt: "איך הקשת מנגנת כאן?", score: ON[2], options: WAYS, answer: 1, why: "הקשת נשארת על המיתר, אבל עוצרת אחרי כל צליל." },
       ],
     },
     {
@@ -25,8 +25,8 @@ export const OR03: OrWorkbook = {
       instructions: "אותו אקורד. הקשיבו לצבע.",
       items: [
         { kind: "hear", prompt: "איפה הקשת נוגעת?", score: COLOUR[1], options: ["קרוב לגשר", "מעל הצוואר", "במקום הרגיל"], answer: 0, why: "צליל דק וזכוכיתי, עם הרבה עליונים." },
-        { kind: "hear", prompt: "ועכשיו?", score: COLOUR[2], options: ["קרוב לגשר", "מעל הצוואר", "במקום הרגיל"], answer: 1, why: "רך ואוורירי, כמעט בלי עוקץ." },
-        { kind: "hear", prompt: "ומה שונה כאן?", score: COLOUR[3], options: ["סורדינה", "פיציקטו", "ספיקטו"], answer: 0, why: "הצליל מכוסה ורחוק, כאילו מאחורי וילון." },
+        { kind: "hear", prompt: "איפה הקשת נוגעת במיתר?", score: COLOUR[2], options: ["קרוב לגשר", "מעל הצוואר", "במקום הרגיל"], answer: 1, why: "רך ואוורירי, כמעט בלי עוקץ." },
+        { kind: "hear", prompt: "מה משנה את צבע כלי הקשת כאן?", score: COLOUR[3], options: ["סורדינה", "פיציקטו", "ספיקטו"], answer: 0, why: "הצליל מכוסה ורחוק, כאילו מאחורי וילון." },
       ],
     },
     {

@@ -21,7 +21,7 @@ export const OR05: OrWorkbook = {
       instructions: "הקשיבו בלי לראות.",
       items: [
         { kind: "hear", prompt: "כינור או ויולה?", score: ALTO[1], options: ["ויולה", "כינור"], answer: 0, why: "אותם צלילים, וצבע מכוסה ומאנפף יותר." },
-        { kind: "hear", prompt: "ועכשיו?", score: ALTO[0], options: ["כינור", "ויולה"], answer: 0, why: "הצליל בהיר יותר, אף שהוא באזור הנמוך של הכלי." },
+        { kind: "hear", prompt: "איזה כלי קשת מנגן את המנגינה?", score: ALTO[0], options: ["כינור", "ויולה"], answer: 0, why: "הצליל בהיר יותר, אף שהוא באזור הנמוך של הכלי." },
         { kind: "hear", prompt: "על איזה מיתר של הכינור?", score: VIOLIN_HIGHS[2], options: ["מי", "סול", "לה"], answer: 0, why: "מבריק ודק, הרבה מעל כל השאר." },
       ],
     },

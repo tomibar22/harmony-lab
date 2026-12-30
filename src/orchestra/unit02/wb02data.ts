@@ -1,4 +1,7 @@
 import { OrWorkbook, stopsItem } from "../workbook/tasks";
+import { DIVISI, SLIDES, TUNING } from "./examples";
+
+const FOUR = ["כינור", "ויולה", "צ׳לו", "קונטרבס"];
 
 export const OR02: OrWorkbook = {
   unit: 2,
@@ -59,6 +62,17 @@ export const OR02: OrWorkbook = {
         { kind: "quiz", prompt: "אקורד ארוך ושקט של ארבעה צלילים בכינורות הראשונים. מה עדיף?", options: ["div. לארבעה קולות", "ארבעה צלילים בכל כינור", "לוותר על שניים מהצלילים"], answer: 0, why: "כל נגן מנגן צליל אחד, ולכן אפשר לנגן בשקט ובשליטה." },
         { kind: "quiz", prompt: "תזמורת קאמרית עם ארבעה כינורות ראשונים בלבד. אקורד חזק וקצר. מה עדיף?", options: ["צלילים כפולים ומשולשים", "div. לשלושה", "רק צליל אחד"], answer: 0, why: "בחלוקה לשלושה, כל צליל יישאר עם נגן או שניים, ויישמע דל." },
         { kind: "quiz", prompt: "מה כותבים כדי שכולם יחזרו לנגן את אותו קו?", options: ["unis.", "div.", "arco"], answer: 0, why: "unisono: כולם יחד." },
+      ],
+    },
+    {
+      id: "hear",
+      title: "באוזן",
+      instructions: "הקשיבו בלי לראות.",
+      items: [
+        { kind: "hear", prompt: "של איזה כלי המיתרים הפתוחים האלה?", score: TUNING[2], options: FOUR, answer: 2, why: "C2, G2, D3, A3: הצ׳לו, אוקטבה מתחת לוויולה." },
+        { kind: "hear", prompt: "של איזה כלי ארבעת המיתרים הפתוחים שנשמעים כאן?", score: TUNING[3], options: FOUR, answer: 3, why: "נמוך מאוד, ובקוורטות: הקונטרבס." },
+        { kind: "hear", prompt: "האקורד מנוגן בצלילים כפולים, או בחלוקה?", score: DIVISI[1], options: ["בחלוקה", "בצלילים כפולים"], answer: 0, why: "הצליל רך ושקט יותר: בכל צליל יש חצי מהנגנים." },
+        { kind: "hear", prompt: "מה עושה הצ׳לו בין הצלילים?", score: SLIDES[0], options: ["גליסנדו", "פיציקטו", "טרמולו"], answer: 0, why: "האצבע מחליקה, וכל הגבהים שבדרך נשמעים." },
       ],
     },
     {

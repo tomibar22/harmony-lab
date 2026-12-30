@@ -4,6 +4,7 @@ import { PieceEar } from "../counterpoint/workbook/pieceTasks";
 import { describe as bartok } from "../bartok/engine/describe";
 import { describe as jazz } from "../jazz/engine/describe";
 import { WhichTask } from "../rhythm/workbook/taskViews";
+import { HearTask } from "../orchestra/workbook/views";
 import { asChoice } from "../structure/workbook/tasks";
 import { Tell } from "../twentieth/View";
 import { EarTask as MusicEar } from "../twentieth/workbook/taskViews";
@@ -23,6 +24,7 @@ export function EarItem({ q, solved, markSolved }: { q: Question; solved: boolea
   if (it.kind === "fig-ear") return <FigEar item={it} {...on} />;
   if (it.kind === "line-ear") return <LineEar item={it} {...on} />;
   if (it.kind === "which") return <WhichTask item={it} {...on} />;
+  if (it.kind === "hear") return <HearTask item={it} {...on} />;
   if (it.kind === "skel") return <MusicEar item={skel as Of<typeof MusicEar>} {...on} />;
   if (q.book.id === "harmony") return <HarmonyEar item={it as Of<typeof HarmonyEar>} {...on} />;
   if (q.book.id === "counterpoint") return <PieceEar item={it as Of<typeof PieceEar>} {...on} />;

@@ -34,7 +34,7 @@ export const OR04: OrWorkbook = {
       items: [
         { kind: "hear", prompt: "צלילים לחוצים, או צלילים עיליים?", score: HARMS[1], options: ["צלילים עיליים", "צלילים לחוצים"], answer: 0, why: "שקוף וטהור, בלי עובי." },
         { kind: "hear", prompt: "איזה רעד?", score: SHAKES[1], options: ["טרמולו של אצבעות", "טרמולו של קשת", "טריל"], answer: 0, why: "שני צלילים רחוקים זה מזה, מתחלפים." },
-        { kind: "hear", prompt: "ואיזה רעד כאן?", score: SHAKES[2], options: ["טריל", "טרמולו של קשת", "טרמולו של אצבעות"], answer: 0, why: "שני צלילים צמודים, מהר מאוד." },
+        { kind: "hear", prompt: "איזה סוג של רעד נשמע?", score: SHAKES[2], options: ["טריל", "טרמולו של קשת", "טרמולו של אצבעות"], answer: 0, why: "שני צלילים צמודים, מהר מאוד." },
       ],
     },
     {

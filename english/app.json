@@ -276,5 +276,10 @@
  "(^| )[והבלמשכ]{0,2}${#1}": "(^| )${#1}",
  "בהרמוניה": "of harmony",
  "השפה של ברטוק": "Bartók's language",
- "מקצב": "Rhythm"
+ "מקצב": "Rhythm",
+ "תזמור": "Orchestration",
+ "ספר התזמור": "Orchestration book",
+ "כל כלי לבד, כל משפחה כמקהלה, ואז התזמורת כולה.": "Every instrument alone, every family as a choir, and then the whole orchestra.",
+ " (Samuel Adler, מהד׳ 3)": " (Samuel Adler, 3rd ed.)",
+ "בתזמור": "of orchestration"
 }

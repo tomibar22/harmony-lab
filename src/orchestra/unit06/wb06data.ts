@@ -41,7 +41,7 @@ export const OR06: OrWorkbook = {
       instructions: "הקשיבו בלי לראות.",
       items: [
         { kind: "hear", prompt: "יש קונטרבס או אין?", score: FLOOR[0], options: ["אין", "יש"], answer: 0, why: "הבס דק, ואין לו את המשקל של האוקטבה התחתונה." },
-        { kind: "hear", prompt: "ועכשיו?", score: FLOOR[1], options: ["יש", "אין"], answer: 0, why: "הבס עמוק ורחב, והאקורד יושב על קרקע." },
+        { kind: "hear", prompt: "האם יש קונטרבס בקטע הזה?", score: FLOOR[1], options: ["יש", "אין"], answer: 0, why: "הבס עמוק ורחב, והאקורד יושב על קרקע." },
         { kind: "hear", prompt: "איך מנגן הבס?", score: FLOOR[2], options: ["פיציקטו", "בקשת", "טרמולו"], answer: 0, why: "צלילים קצרים שמסמנים פעמות." },
       ],
     },

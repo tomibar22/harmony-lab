@@ -33,8 +33,8 @@ export const OR07: OrWorkbook = {
       instructions: "הקשיבו בלי לראות.",
       items: [
         { kind: "hear", prompt: "איזה כלי?", score: PLUCKED[1], options: ["גיטרה", "נבל", "מנדולינה"], answer: 0, why: "אינטימי ורך, עם התחלה של אצבע על מיתר ניילון." },
-        { kind: "hear", prompt: "ואיזה כאן?", score: PLUCKED[2], options: ["מנדולינה", "גיטרה", "נבל"], answer: 0, why: "קצר ומתכתי." },
-        { kind: "hear", prompt: "ועכשיו?", score: PLUCKED[0], options: ["נבל", "גיטרה", "מנדולינה"], answer: 0, why: "עגול ומצלצל." },
+        { kind: "hear", prompt: "איזה כלי פורט מנגן?", score: PLUCKED[2], options: ["מנדולינה", "גיטרה", "נבל"], answer: 0, why: "קצר ומתכתי." },
+        { kind: "hear", prompt: "איזה כלי פורט נשמע כאן?", score: PLUCKED[0], options: ["נבל", "גיטרה", "מנדולינה"], answer: 0, why: "עגול ומצלצל." },
       ],
     },
     {

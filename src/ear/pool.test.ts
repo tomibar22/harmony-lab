@@ -17,10 +17,12 @@ describe("questions for the ear", () => {
   }, 30000);
   it("take turns, do not repeat, and are the same for the same day", async () => {
     const books = BOOKS.map((b) => b.id);
-    const a = await draw(14, { books, rand: dice(20260512) });
-    const b = await draw(14, { books, rand: dice(20260512) });
+    // two from every book
+    const n = 2 * books.length;
+    const a = await draw(n, { books, rand: dice(20260512) });
+    const b = await draw(n, { books, rand: dice(20260512) });
     expect(a.map((q) => q.href)).toEqual(b.map((q) => q.href));
-    expect(new Set(a.map((q) => q.href)).size).toBe(14);
+    expect(new Set(a.map((q) => q.href)).size).toBe(n);
     expect(books.map((id) => a.filter((q) => q.book.id === id).length)).toEqual(books.map(() => 2));
     expect(await draw(5, { books: ["jazz"], only: () => false })).toEqual([]);
     const one = await draw(5, { books: ["jazz", "bartok"], only: (k) => k === "jz04" });

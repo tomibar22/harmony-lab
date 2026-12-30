@@ -5,7 +5,7 @@ import type { Plugin } from "vite";
 /** The words and the headings of all the lessons, read from the lessons themselves: a new unit enters
  *  the glossary and the search without a line written anywhere else. */
 
-const DIRS: Record<string, string> = { units: "", counterpoint: "cp", structure: "st", twentieth: "tc", bartok: "bb", jazz: "jz", rhythm: "rh" };
+const DIRS: Record<string, string> = { units: "", counterpoint: "cp", structure: "st", twentieth: "tc", bartok: "bb", jazz: "jz", rhythm: "rh", orchestra: "or" };
 const ID = "virtual:words";
 
 const attr = (tag: string, name: string) => {

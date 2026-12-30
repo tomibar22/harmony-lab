@@ -72,7 +72,7 @@ export function scoreOf(src: Source, recipe: Recipe, dyn: string): OrchScore {
   return arrange(src.piece, r);
 }
 
-export type Remark = { level: "bad" | "warn" | "ok"; says: string };
+export type Remark = { level: "bad" | "warn" | "ok"; says: string; /** what it is about, for whoever reads the remarks */ about?: "range" | "melody" };
 
 /** What a listener and a player would say about the result. */
 export function remarks(src: Source, recipe: Recipe, dyn: string): Remark[] {
@@ -86,8 +86,8 @@ export function remarks(src: Source, recipe: Recipe, dyn: string): Remark[] {
     const out_ = ms.filter((m) => reach(p.i, m) === "out").length;
     const edge = ms.filter((m) => reach(p.i, m) === "edge").length;
     const name = p.name ?? p.i.he;
-    if (out_) out.push({ level: "bad", says: `${name}: ${out_} צלילים מחוץ למנעד. נסו אוקטבה אחרת.` });
-    else if (edge) out.push({ level: "warn", says: `${name}: ${edge} צלילים בקצה, רק לנגן מעולה.` });
+    if (out_) out.push({ level: "bad", about: "range", says: `${name}: ${out_} צלילים מחוץ למנעד. נסו אוקטבה אחרת.` });
+    else if (edge) out.push({ level: "warn", about: "range", says: `${name}: ${edge} צלילים בקצה, רק לנגן מעולה.` });
   }
   // the voices that have nobody
   for (const v of VOICES) if (src.piece[v] && !(recipe[v] ?? []).length && v !== "s") out.push({ level: "warn", says: `${VOICE_HE[v]}: אין כלי, וההרמוניה חסרה.` });
@@ -104,9 +104,9 @@ export function remarks(src: Source, recipe: Recipe, dyn: string): Remark[] {
   });
   const heard = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
   if ((recipe.s ?? []).length) {
-    if (heard < -2) out.push({ level: "bad", says: "המנגינה נבלעת: מה שסביבה חזק ממנה באותו אזור. הוסיפו לה כלי, העבירו אותה לאזור אחר, או הנמיכו את הליווי." });
-    else if (heard < 3) out.push({ level: "warn", says: "המנגינה נשמעת, אבל בקושי. כלי שונה בצבע או אוקטבה נוספת יעזרו." });
-    else out.push({ level: "ok", says: "המנגינה נשמעת היטב מעל כל השאר." });
+    if (heard < -2) out.push({ level: "bad", about: "melody", says: "המנגינה נבלעת: מה שסביבה חזק ממנה באותו אזור. הוסיפו לה כלי, העבירו אותה לאזור אחר, או הנמיכו את הליווי." });
+    else if (heard < 3) out.push({ level: "warn", about: "melody", says: "המנגינה נשמעת, אבל בקושי. כלי שונה בצבע או אוקטבה נוספת יעזרו." });
+    else out.push({ level: "ok", about: "melody", says: "המנגינה נשמעת היטב מעל כל השאר." });
   }
   // a weak register under something loud
   for (const p of parts) {
@@ -119,7 +119,7 @@ export function remarks(src: Source, recipe: Recipe, dyn: string): Remark[] {
 
 /** How well the melody is heard, from -10 (lost) to 10 (clear), for the meter. */
 export function melodyMeter(src: Source, recipe: Recipe, dyn: string): number | null {
-  const r = remarks(src, recipe, dyn).find((x) => /המנגינה (נשמעת היטב|נשמעת, אבל|נבלעת)/.test(x.says));
+  const r = remarks(src, recipe, dyn).find((x) => x.about === "melody");
   return r ? (r.level === "ok" ? 8 : r.level === "warn" ? 2 : -6) : null;
 }
 
@@ -128,11 +128,11 @@ export type Challenge = { id: string; he: string; source: string; ensemble: stri
 const bad = (src: Source, r: Recipe, dyn: string) => remarks(src, r, dyn).filter((x) => x.level === "bad");
 export const CHALLENGES: Challenge[] = [
   { id: "loud-no-brass", he: "שהמנגינה תישמע היטב בטוטי בפורטה, בלי אף כלי מתכת במנגינה.", source: "ode", ensemble: "full",
-    check: (r, dyn, src) => (dynIndex(dyn) < 5 ? "הדינמיקה צריכה להיות פורטה לפחות." : (r.s ?? []).some((x) => inst(x.inst).family === "brass") ? "יש כלי מתכת במנגינה." : VOICES.filter((v) => (r[v] ?? []).length).length < 4 ? "צריך את כל ארבעת הקולות." : remarks(src, r, dyn).some((x) => x.level === "ok" && /המנגינה נשמעת היטב/.test(x.says)) ? null : "המנגינה עוד לא נשמעת היטב.") },
+    check: (r, dyn, src) => (dynIndex(dyn) < 5 ? "הדינמיקה צריכה להיות פורטה לפחות." : (r.s ?? []).some((x) => inst(x.inst).family === "brass") ? "יש כלי מתכת במנגינה." : VOICES.filter((v) => (r[v] ?? []).length).length < 4 ? "צריך את כל ארבעת הקולות." : remarks(src, r, dyn).some((x) => x.level === "ok" && x.about === "melody") ? null : "המנגינה עוד לא נשמעת היטב.") },
   { id: "winds-only", he: "חמישיית כלי נשיפה: כל קול בכלי אחר, ואף צליל מחוץ למנעד הבטוח.", source: "grace", ensemble: "winds",
-    check: (r, dyn, src) => (VOICES.some((v) => (r[v] ?? []).length !== 1) ? "כל קול צריך כלי אחד בדיוק." : remarks(src, r, dyn).some((x) => x.level !== "ok" && /מחוץ למנעד|בקצה/.test(x.says)) ? "יש צלילים מחוץ למנעד, או בקצה שלו." : null) },
+    check: (r, dyn, src) => (VOICES.some((v) => (r[v] ?? []).length !== 1) ? "כל קול צריך כלי אחד בדיוק." : remarks(src, r, dyn).some((x) => x.about === "range") ? "יש צלילים מחוץ למנעד, או בקצה שלו." : null) },
   { id: "soft-strings", he: "פיאנו, כלי קשת בסורדינה מלווים, ואבוב שר את המנגינה.", source: "ode", ensemble: "chamber",
     check: (r, dyn, src) => (dynIndex(dyn) > 3 ? "הדינמיקה צריכה להיות פיאנו או מצו־פיאנו." : !(r.s ?? []).some((x) => x.inst === "ob") ? "האבוב לא במנגינה." : (["a", "t", "b"] as VoiceId[]).some((v) => !(r[v] ?? []).some((x) => inst(x.inst).family === "strings" && x.art === "sord")) ? "כל קולות הליווי צריכים כלי קשת עם סורדינה." : bad(src, r, dyn).length ? bad(src, r, dyn)[0].says : null) },
   { id: "brass-safe", he: "כורל של כלי מתכת ל״Amazing Grace״, בלי אף צליל בקצה המנעד.", source: "grace", ensemble: "brass",
-    check: (r, dyn, src) => (!VOICES.every((v) => (r[v] ?? []).length && (r[v] ?? []).every((x) => inst(x.inst).family === "brass")) ? "כל קול צריך כלי מתכת, ורק כלי מתכת." : remarks(src, r, dyn).some((x) => x.level !== "ok" && /מחוץ למנעד|בקצה/.test(x.says)) ? "יש צלילים בקצה המנעד או מחוצה לו. נסו אוקטבה אחרת." : null) },
+    check: (r, dyn, src) => (!VOICES.every((v) => (r[v] ?? []).length && (r[v] ?? []).every((x) => inst(x.inst).family === "brass")) ? "כל קול צריך כלי מתכת, ורק כלי מתכת." : remarks(src, r, dyn).some((x) => x.about === "range") ? "יש צלילים בקצה המנעד או מחוצה לו. נסו אוקטבה אחרת." : null) },
 ];

@@ -8,8 +8,9 @@ import type { EarItem as PieceEarItem } from "../counterpoint/workbook/pieceLogi
 import type { EarItem as MusicEar } from "../twentieth/workbook/tasks";
 import type { WhichItem } from "../rhythm/workbook/tasks";
 import type { SkelItem } from "../structure/workbook/tasks";
+import type { HearItem } from "../orchestra/workbook/tasks";
 
-export type Heard = HarmonyEar | DuoEarItem | FigEarItem | LineEarItem | PieceEarItem | MusicEar | WhichItem | SkelItem;
+export type Heard = HarmonyEar | DuoEarItem | FigEarItem | LineEarItem | PieceEarItem | MusicEar | WhichItem | SkelItem | HearItem;
 export type Question = { book: Book; unit: Unit; key: string; ex: string; /** what the exercise says before its questions */ intro: string; item: number; data: Heard; /** opens the same exercise in its workbook */ href: string };
 
 type Data = { unit: number; exercises: { id: string; instructions: string; items: { kind: string; prompt?: string }[] }[] };
@@ -17,7 +18,7 @@ const FILES = import.meta.glob<Record<string, unknown>>("../*/unit*/wb*data.ts")
 const DIR: Record<BookId, string> = { harmony: "units", counterpoint: "counterpoint", structure: "structure", twentieth: "twentieth", bartok: "bartok", jazz: "jazz", rhythm: "rhythm", orchestra: "orchestra" };
 const fileOf = (b: Book, u: Unit) => `../${DIR[b.id]}/unit${u.id}/wb${u.id}data.ts`;
 
-const EAR = new Set(["ear", "duo-ear", "fig-ear", "line-ear", "which", "skel"]);
+const EAR = new Set(["ear", "duo-ear", "fig-ear", "line-ear", "which", "skel", "hear"]);
 const byEar = (x: { kind: string; shown?: true; seen?: true }) => EAR.has(x.kind) && !x.shown && !x.seen;
 /** a question that leans on the one before it says nothing alone */
 const LEANS = /^(הפעם|והפעם|ועכשיו|גם כאן|ומה|ומעל|ואיך|ואיזה|ובמינור|ובמנגינה|וכאן|ושוב|עוד) ?/;
