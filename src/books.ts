@@ -6,6 +6,7 @@ import { BB_PARTS, BB_UNITS } from "./bartok/registry";
 import { JZ_PARTS, JZ_UNITS } from "./jazz/registry";
 import { RH_PARTS, RH_UNITS } from "./rhythm/registry";
 import { ST_PARTS, ST_UNITS } from "./structure/registry";
+import { OR_PARTS, OR_UNITS } from "./orchestra/registry";
 
 export type Unit = {
   id: string;
@@ -17,7 +18,7 @@ export type Unit = {
   component?: ComponentType;
   workbook?: ComponentType;
 };
-export type BookId = "harmony" | "counterpoint" | "structure" | "twentieth" | "bartok" | "jazz" | "rhythm";
+export type BookId = "harmony" | "counterpoint" | "structure" | "twentieth" | "bartok" | "jazz" | "rhythm" | "orchestra";
 export type Book = {
   id: BookId;
   href: string;
@@ -88,10 +89,17 @@ export const BOOKS: Book[] = [
     parts: RH_PARTS, units: RH_UNITS,
     source: "A Rhythmic Vocabulary", edition: " (Dworsky, Sansby), וגם ב־Hearing Rhythm and Meter (Matthew Santa) וב־Polyrhythms (Peter Magadini)", subject: "של מקצב ומשקל",
   },
+  {
+    id: "orchestra", href: "#/orchestra", unitHref: "#/orchestra/", store: "or",
+    title: "תזמור", link: "ספר התזמור",
+    line: "כל כלי לבד, כל משפחה כמקהלה, ואז התזמורת כולה.",
+    parts: OR_PARTS, units: OR_UNITS,
+    source: "The Study of Orchestration", edition: " (Samuel Adler, מהד׳ 3)", subject: "בתזמור",
+  },
 ];
 
 export const SHELVES: { title: string; books: BookId[] }[] = [
-  { title: "קלאסי", books: ["harmony", "counterpoint", "structure"] },
+  { title: "קלאסי", books: ["harmony", "counterpoint", "structure", "orchestra"] },
   { title: "המאה ה־20", books: ["twentieth", "bartok"] },
   { title: "ג׳אז וקצב", books: ["jazz", "rhythm"] },
 ];

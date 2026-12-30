@@ -96,7 +96,15 @@ const Rhythm = () => (
     )}
   </>
 );
-const COVERS: Record<BookId, () => ReactNode> = { harmony: Harmony, counterpoint: Counterpoint, structure: Structure, twentieth: Twentieth, bartok: Bartok, jazz: Jazz, rhythm: Rhythm };
+/** a score page: staves of different lengths, bracketed by family */
+const Orchestra = () => (
+  <>
+    {[22, 34, 46, 64, 76, 94, 104].map((y, k) => <line key={y} x1={k > 4 ? 22 : 22} x2={[96, 88, 100, 96, 80, 100, 92][k]} y1={y} y2={y} strokeWidth={k === 2 || k === 4 ? 1 : 1.2} className={k === 3 ? "thin" : ""} />)}
+    <path d="M14 18 L11 18 L11 50 L14 50 M14 60 L11 60 L11 80 L14 80 M14 90 L11 90 L11 108 L14 108" fill="none" strokeWidth="1.6" />
+    {[[40, 22], [58, 34], [76, 46], [46, 64], [70, 76], [34, 94], [64, 104]].map(([x, y], k) => <circle key={k} className="fill" cx={x} cy={y} r={k % 3 ? 3.6 : 4.4} />)}
+  </>
+);
+const COVERS: Record<BookId, () => ReactNode> = { harmony: Harmony, counterpoint: Counterpoint, structure: Structure, twentieth: Twentieth, bartok: Bartok, jazz: Jazz, rhythm: Rhythm, orchestra: Orchestra };
 
 export function Cover({ id }: { id: BookId }) {
   const Picture = COVERS[id];

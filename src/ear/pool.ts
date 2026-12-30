@@ -14,7 +14,7 @@ export type Question = { book: Book; unit: Unit; key: string; ex: string; /** wh
 
 type Data = { unit: number; exercises: { id: string; instructions: string; items: { kind: string; prompt?: string }[] }[] };
 const FILES = import.meta.glob<Record<string, unknown>>("../*/unit*/wb*data.ts");
-const DIR: Record<BookId, string> = { harmony: "units", counterpoint: "counterpoint", structure: "structure", twentieth: "twentieth", bartok: "bartok", jazz: "jazz", rhythm: "rhythm" };
+const DIR: Record<BookId, string> = { harmony: "units", counterpoint: "counterpoint", structure: "structure", twentieth: "twentieth", bartok: "bartok", jazz: "jazz", rhythm: "rhythm", orchestra: "orchestra" };
 const fileOf = (b: Book, u: Unit) => `../${DIR[b.id]}/unit${u.id}/wb${u.id}data.ts`;
 
 const EAR = new Set(["ear", "duo-ear", "fig-ear", "line-ear", "which", "skel"]);

@@ -1,0 +1,138 @@
+import { ComponentType, lazy } from "react";
+
+/** The eighth book of the hub: orchestration. It has its own units and addresses (#/orchestra/01),
+ *  so nothing here touches the other books. */
+export type OrUnitMeta = { id: string; num: number; part: number; title: string; blurb: string; ready: boolean; component?: ComponentType; workbook?: ComponentType };
+
+export const OR_PARTS: { num: number; title: string; desc: string }[] = [
+  { num: 1, title: "חלק ראשון · התזמורת וכלי הקשת", desc: "הכלים שמחזיקים את התזמורת: איך הם עובדים, ואיך כותבים להם יחד." },
+  { num: 2, title: "חלק שני · כלי נשיפה מעץ", desc: "צבעים שונים לגמרי זה מזה, ואיך מחברים אותם לאקורד." },
+  { num: 3, title: "חלק שלישי · כלי נשיפה ממתכת", desc: "סדרת העליונים, שסתומים ומגלשה, והכוח של המשפחה כולה." },
+  { num: 4, title: "חלק רביעי · כלי הקשה וכלי מקלדת", desc: "מה שמכים, מנערים ולוחצים, ומתי זה עוזר למוזיקה." },
+  { num: 5, title: "חלק חמישי · תזמור", desc: "התזמורת כולה: טוטי, שכבות, ליווי, ומעבר מפסנתר לתזמורת." },
+];
+
+export const OR_UNITS: OrUnitMeta[] = [
+  {
+    id: "01", num: 1, part: 1, ready: true,
+    title: "התזמורת, אתמול והיום",
+    blurb: "ארבע משפחות, מפת ישיבה, סדר הפרטיטורה, ואיך התזמורת גדלה.",
+    component: lazy(() => import("./unit01/Unit01").then((m) => ({ default: m.Unit01 }))),
+    workbook: lazy(() => import("./unit01/Workbook01").then((m) => ({ default: m.Workbook01 }))),
+  },
+  {
+    id: "02", num: 2, part: 1, ready: false,
+    title: "מיתרים, אצבעות וצלילים כפולים",
+    blurb: "ארבעה מיתרים בקווינטות, מצבים, צלילים כפולים, חלוקה, ויברטו וגליסנדו.",
+  },
+  {
+    id: "03", num: 3, part: 1, ready: false,
+    title: "הקשת",
+    blurb: "לגטו, דטשה, מרטלה, ספיקטו, טרמולו, ופיציקטו בלי קשת.",
+  },
+  {
+    id: "04", num: 4, part: 1, ready: false,
+    title: "צלילים עיליים ואפקטים",
+    blurb: "נגיעה קלה במיתר, צלילים עיליים טבעיים ומלאכותיים, סורדינה וסקורדטורה.",
+  },
+  {
+    id: "05", num: 5, part: 1, ready: false,
+    title: "כינור וויולה",
+    blurb: "האזורים של כל מיתר, מפתח אלט, ומה כל אחד מהם יודע לעשות.",
+  },
+  {
+    id: "06", num: 6, part: 1, ready: false,
+    title: "צ׳לו וקונטרבס",
+    blurb: "מפתח טנור, הבס שכתוב אוקטבה גבוה, ומי מחזיק את התזמורת.",
+  },
+  {
+    id: "07", num: 7, part: 1, ready: false,
+    title: "נבל, גיטרה ומנדולינה",
+    blurb: "שבע דוושות, גליסנדו, צלילים עיליים, ואיך כותבים לכלי שפורטים עליו.",
+  },
+  {
+    id: "08", num: 8, part: 1, ready: false,
+    title: "כתיבה לכלי קשת",
+    blurb: "קדמה, אמצע ורקע, פיזור של אקורד, ומפסנתר לכלי קשת.",
+  },
+  {
+    id: "09", num: 9, part: 2, ready: false,
+    title: "איך עובד כלי עץ",
+    blurb: "צינור פתוח וסגור, משפחות, העתקה, נשימה ולשון.",
+  },
+  {
+    id: "10", num: 10, part: 2, ready: false,
+    title: "חלילים ואבובים",
+    blurb: "חליל, פיקולו וחליל אלט; אבוב וקרן אנגלית.",
+  },
+  {
+    id: "11", num: 11, part: 2, ready: false,
+    title: "קלרינטים, סקסופונים ובסונים",
+    blurb: "ארבעת האזורים של הקלרינט, בס קלרינט, סקסופון, בסון וקונטרבסון.",
+  },
+  {
+    id: "12", num: 12, part: 2, ready: false,
+    title: "כתיבה לכלי עץ",
+    blurb: "זה מעל זה, שזור, עטוף וחופף: ארבע דרכים לשבץ אקורד.",
+  },
+  {
+    id: "13", num: 13, part: 3, ready: false,
+    title: "סדרת העליונים ושסתומים",
+    blurb: "למה לכלי מתכת יש רק צלילים מסוימים, ואיך השסתומים פתרו את זה.",
+  },
+  {
+    id: "14", num: 14, part: 3, ready: false,
+    title: "קרן וחצוצרה",
+    blurb: "קרן ב־F, קרן סתומה, חצוצרה ב־B♭ וב־C, ועמעמות.",
+  },
+  {
+    id: "15", num: 15, part: 3, ready: false,
+    title: "טרומבון וטובה",
+    blurb: "שבעה מצבים של מגלשה, גליסנדו, טרומבון בס וטובה.",
+  },
+  {
+    id: "16", num: 16, part: 3, ready: false,
+    title: "כתיבה לכלי מתכת",
+    blurb: "כורל, מנגינה, קונטרפונקט ושיא.",
+  },
+  {
+    id: "17", num: 17, part: 4, ready: false,
+    title: "טימפני וכלי מקושים",
+    blurb: "טימפני מכוונים, קסילופון, מרימבה, ויברפון, גלוקנשפיל ופעמונים.",
+  },
+  {
+    id: "18", num: 18, part: 4, ready: false,
+    title: "כלי הקשה בלי גובה",
+    blurb: "מתכת, עץ ועור, מקלות, וכתיבה על קו אחד.",
+  },
+  {
+    id: "19", num: 19, part: 4, ready: false,
+    title: "כלי מקלדת, וכלי הקשה בתזמורת",
+    blurb: "פסנתר, צ׳לסטה, צ׳מבלו ועוגב. ומתי כלי הקשה עוזרים.",
+  },
+  {
+    id: "20", num: 20, part: 5, ready: false,
+    title: "טוטי באוניסון ובאוקטבות",
+    blurb: "כולם מנגנים את אותו קו: מי מוסיף מה, ואיך נשמע מסה.",
+  },
+  {
+    id: "21", num: 21, part: 5, ready: false,
+    title: "קדמה, אמצע ורקע",
+    blurb: "שלוש שכבות, וצבע לכל שכבה: מנגינה, אקורד ובס בתזמורת מלאה.",
+  },
+  {
+    id: "22", num: 22, part: 5, ready: false,
+    title: "התזמורת מלווה",
+    blurb: "סולן מעל תזמורת, זמר ומקהלה: מה מכסה ומה משאיר מקום.",
+  },
+  {
+    id: "23", num: 23, part: 5, ready: false,
+    title: "מפסנתר לתזמורת",
+    blurb: "מה עושים עם פדל, ארפג׳ים, אוקטבות ובס אלברטי.",
+  },
+  {
+    id: "24", num: 24, part: 5, ready: false,
+    title: "פרטיטורה, תפקידים ותזמורת נשיפה",
+    blurb: "סדר הפרטיטורה, פרטיטורה מקוצרת, תפקידים, ותזמורת כלי נשיפה.",
+  },
+];

@@ -1,0 +1,72 @@
+/* The orchestration book: scores, instrument cards, the stage. Colours come from the theme. */
+
+.or-score { margin: 0.4rem 0; }
+.or-score-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
+.or-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-inline-start: auto; }
+.or-toggle button { border: 0; background: none; padding: 0.3rem 0.8rem; font: inherit; font-size: 0.85rem; color: var(--ink-soft); cursor: pointer; }
+.or-toggle button.on { background: var(--ink); color: var(--paper); }
+.or-score-body { position: relative; display: flex; overflow-x: auto; }
+.or-names { position: relative; flex: none; }
+.or-name { position: absolute; inset-inline: 0; display: flex; align-items: center; justify-content: flex-end; padding: 0 0.4rem 0 0; border: 0; background: none; font: inherit; font-size: 0.78rem; line-height: 1.1; color: var(--ink-soft); cursor: pointer; text-align: end; direction: rtl; }
+.or-name:hover, .or-name.on { color: var(--accent); font-weight: 700; }
+.or-name.off { opacity: 0.45; }
+.or-staves { flex: 1; min-width: 0; }
+.or-staves svg { display: block; }
+.or-caption { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+
+.or-legend { display: inline-flex; gap: 0.7rem; align-items: center; font-size: 0.8rem; color: var(--ink-soft); }
+.or-legend i { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 3px; margin-inline-end: 0.25rem; vertical-align: -0.1rem; background: var(--haze); }
+.or-legend i.edge { background: repeating-linear-gradient(45deg, var(--haze), var(--haze) 2px, var(--card) 2px, var(--card) 4px); }
+.or-card { overflow-x: auto; }
+.or-keys { display: block; width: 100%; min-width: 260px; height: auto; }
+.or-key { fill: var(--card); stroke: var(--line); cursor: pointer; transition: fill 0.2s; }
+.or-key.r0 { fill: color-mix(in srgb, var(--sky) 34%, var(--card)); }
+.or-key.r1 { fill: color-mix(in srgb, var(--haze) 70%, var(--card)); }
+.or-key.r2 { fill: color-mix(in srgb, var(--sand) 34%, var(--card)); }
+.or-key.r3 { fill: color-mix(in srgb, var(--horizon) 34%, var(--card)); }
+.or-key.r4 { fill: color-mix(in srgb, var(--pale) 60%, var(--card)); }
+.or-key.edge { fill-opacity: 0.35; stroke-dasharray: 2 2; }
+.or-key.on { stroke: var(--accent); stroke-width: 1.6; }
+.or-key:hover { fill: var(--accent-soft); }
+.or-key-c { font-size: 7px; fill: var(--ink-soft); text-anchor: middle; pointer-events: none; }
+.or-band { cursor: pointer; }
+.or-band.r0 { fill: var(--sky); } .or-band.r1 { fill: var(--haze); } .or-band.r2 { fill: var(--sand); } .or-band.r3 { fill: var(--horizon); } .or-band.r4 { fill: var(--pale); }
+.or-band.on { stroke: var(--accent); stroke-width: 1.4; }
+.or-span { margin: 0.6rem 0 0; font-size: 0.9rem; }
+.or-regs { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.5rem; margin-top: 0.8rem; }
+.or-reg { text-align: start; border: 1px solid var(--line); border-inline-start: 5px solid var(--haze); border-radius: 10px; background: var(--card); padding: 0.55rem 0.7rem; font: inherit; color: var(--ink); cursor: pointer; transition: border-color 0.2s, transform 0.2s var(--ease); }
+.or-reg:hover { transform: translateY(-1px); }
+.or-reg.r0 { border-inline-start-color: var(--sky); } .or-reg.r1 { border-inline-start-color: var(--haze); } .or-reg.r2 { border-inline-start-color: var(--sand); } .or-reg.r3 { border-inline-start-color: var(--horizon); } .or-reg.r4 { border-inline-start-color: var(--pale); }
+.or-reg.on { border-color: var(--accent); }
+.or-reg span[dir] { font-size: 0.8rem; color: var(--ink-soft); margin-inline-start: 0.3rem; }
+.or-reg-says { display: block; font-size: 0.86rem; color: var(--ink-soft); margin-top: 0.25rem; line-height: 1.5; }
+.or-arts { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+
+.or-listen { margin: 0.5rem 0 1rem; padding-inline-start: 1.2rem; line-height: 1.8; }
+.or-listen b { font-weight: 600; }
+
+.or-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0; }
+.or-chip { border: 1px solid var(--line); border-radius: 999px; background: var(--card); padding: 0.3rem 0.75rem; font: inherit; font-size: 0.92rem; color: var(--ink); cursor: pointer; min-width: 3rem; }
+.or-chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.or-chip.ok { background: var(--stable-soft); border-color: var(--stable); }
+.or-chip.bad { background: var(--accent-soft); border-color: var(--accent); }
+.or-chip.miss { border-color: var(--accent); border-style: dashed; }
+.or-chip:disabled { cursor: default; }
+.or-assign { display: grid; gap: 0.3rem; }
+.or-assign-row { display: grid; grid-template-columns: 7rem 1fr; align-items: center; gap: 0.5rem; }
+.or-remarks { margin: 0; padding-inline-start: 1.1rem; }
+.or-remarks .ok { color: var(--stable); }
+.or-remarks .bad { color: var(--accent); }
+
+/* the stage */
+.or-stage { display: block; width: 100%; max-width: 560px; margin: 0 auto; height: auto; }
+.or-seat { cursor: pointer; transition: transform 0.2s var(--ease); }
+.or-seat path, .or-seat rect, .or-seat ellipse { stroke: var(--card); stroke-width: 1.5; }
+.or-seat.strings path { fill: color-mix(in srgb, var(--sky) 70%, var(--card)); }
+.or-seat.winds path { fill: color-mix(in srgb, var(--haze) 90%, var(--card)); }
+.or-seat.brass path { fill: color-mix(in srgb, var(--sand) 70%, var(--card)); }
+.or-seat.perc path, .or-seat.plucked path { fill: color-mix(in srgb, var(--horizon) 60%, var(--card)); }
+.or-seat:hover path, .or-seat.on path { fill: var(--accent); }
+.or-seat text { font-size: 10px; fill: var(--ink); text-anchor: middle; pointer-events: none; }
+.or-seat.on text { fill: var(--paper); }
+.or-stage-says { text-align: center; min-height: 3rem; margin: 0.5rem 0 0; }
