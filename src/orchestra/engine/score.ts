@@ -4,7 +4,7 @@
  *  A line: "q C5 D5 | h E5+G5 -". A value holds until the next one ("q.", "3e" for an eighth of a triplet).
  *  After a note: "~" ties it to the next, "'" is staccato, "!" an accent. "(" before a note opens a slur, ")" after
  *  one closes it. A dynamic ("p", "mf", "ff") stands alone and holds; "<" and ">" between two dynamics swell or
- *  fade. A way of playing in brackets holds until the next: "[pizz]", "[arco]", "[trem]", "[sord]", "[harm]"…
+ *  fade. "C4/" slides to the note after it. A way of playing in brackets holds until the next: "[pizz]", "[arco]", "[trem]", "[sord]", "[harm]"…
  *  A chord on one stem is "C4+E4+G4"; a rest is "-". */
 
 import { SpelledPitch, diaOf, midiOf, pitchFromDia } from "../../workbook/pitch";
@@ -37,6 +37,8 @@ export type ONote = {
   start: number;
   dur: number;
   tie?: boolean;
+  /** slides to the next note */
+  gliss?: boolean;
   stacc?: boolean;
   accent?: boolean;
   slurFrom?: boolean;
@@ -56,7 +58,7 @@ export type OPart = Part & { i: Instrument; notes: ONote[]; bars: number[] };
 
 const UNIT: Record<string, number> = { w: 4, h: 2, q: 1, e: 0.5, s: 0.25, t: 0.125 };
 const ARTS = new Set<string>(["arco", "pizz", "trem", "pont", "tasto", "sord", "legno", "harm", "spicc", "flz", "mute", "stopped", "open"]);
-const NOTE = /^(\(?)([A-G](?:##?|bb?)?-?\d(?:\+[A-G](?:##?|bb?)?-?\d)*|-)(['!]*)(~?)(\)?)(['!]*)$/;
+const NOTE = /^(\(?)([A-G](?:##?|bb?)?-?\d(?:\+[A-G](?:##?|bb?)?-?\d)*|-)(['!]*)(~?)(\/?)(\)?)(['!]*)$/;
 
 export function readPart(part: Part): OPart {
   const i = inst(part.inst);
@@ -85,14 +87,14 @@ export function readPart(part: Part): OPart {
     }
     const m = NOTE.exec(w);
     if (!m) throw new Error(`unreadable note: "${w}" in ${part.inst}`);
-    const [, open, name, signs1, tie, close, signs2] = m;
+    const [, open, name, signs1, tie, slide, close, signs2] = m;
     const signs = signs1 + signs2;
     const from = !!open;
     if (from) slur = true;
     notes.push({
       p: name === "-" ? null : name.split("+").map(note),
       start: t, dur, art, dyn,
-      ...(tie && { tie: true }), ...(signs.includes("'") && { stacc: true }), ...(signs.includes("!") && { accent: true }),
+      ...(tie && { tie: true }), ...(slide && { gliss: true }), ...(signs.includes("'") && { stacc: true }), ...(signs.includes("!") && { accent: true }),
       ...(from && { slurFrom: true }), ...(close && { slurTo: true }), ...(slur && !close && { legato: true }),
       ...(mark && { mark }), ...(hair && { hair }), ...(artMark && { artMark }),
     });
@@ -145,7 +147,7 @@ export function clefFor(i: Instrument, pitches: number[]): Clef {
   return i.clefs.reduce((best, c) => (cost(c) < cost(best) - 2 ? c : best), i.clefs[0]);
 }
 
-export type Hit = { part: number; inst: string; midi: number[]; time: number; dur: number; dyn: number; dynTo?: number; art: Art; stacc?: boolean; accent?: boolean; legato?: boolean; solo?: boolean; players?: number; start: number };
+export type Hit = { /** semitones it slides by, over its length */ glide?: number; part: number; inst: string; midi: number[]; time: number; dur: number; dyn: number; dynTo?: number; art: Art; stacc?: boolean; accent?: boolean; legato?: boolean; solo?: boolean; players?: number; start: number };
 
 /** What sounds: one hit per note, ties joined, in beats. `only` mutes every other part. */
 export function hitsOf(s: OrchScore, only?: (part: number) => boolean): Hit[] {
@@ -161,7 +163,8 @@ export function hitsOf(s: OrchScore, only?: (part: number) => boolean): Hit[] {
       // a swell runs to the next dynamic that is written
       let dynTo: number | undefined;
       if (n.hair) dynTo = p.notes.slice(k + 1).find((x) => x.mark)?.dyn ?? Math.max(0, Math.min(7, n.dyn + (n.hair === "<" ? 2 : -2)));
-      out.push({ part: pi, inst: p.inst, midi: n.p.map(midiOf), time: n.start, dur, dyn: n.dyn, ...(dynTo !== undefined && { dynTo }), art: n.art, stacc: n.stacc, accent: n.accent, legato: n.legato, solo: p.solo, players: p.players, start: n.start });
+      const to = n.gliss ? p.notes.slice(k + 1).find((x) => x.p)?.p : undefined;
+      out.push({ ...(to && { glide: midiOf(to[0]) - midiOf(n.p[0]) }), part: pi, inst: p.inst, midi: n.p.map(midiOf), time: n.start, dur, dyn: n.dyn, ...(dynTo !== undefined && { dynTo }), art: n.art, stacc: n.stacc, accent: n.accent, legato: n.legato, solo: p.solo, players: p.players, start: n.start });
     }
   });
   return out.sort((a, b) => a.time - b.time);

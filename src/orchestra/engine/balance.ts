@@ -27,7 +27,7 @@ export function loudness(i: Instrument | string, midi: number, dyn: number, x: {
   const r = it.registers.findIndex((g) => midi >= g.from && midi <= g.to);
   const tilt = TILT[it.id]?.[r < 0 ? (midi < it.safe[0] ? 0 : it.registers.length - 1) : r] ?? 0;
   const solo = x.solo && it.family === "strings" ? SOLO_STRING : 0;
-  const players = x.players && x.players > 1 ? 10 * Math.log10(x.players) * 0.6 : 0;
+  const players = x.players && x.players !== 1 ? 10 * Math.log10(x.players) * 0.6 : 0;
   return it.power + tilt + ((dyn - MF) * it.range) / 7 + solo + players;
 }
 

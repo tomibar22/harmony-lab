@@ -21,9 +21,11 @@ export const OR_UNITS: OrUnitMeta[] = [
     workbook: lazy(() => import("./unit01/Workbook01").then((m) => ({ default: m.Workbook01 }))),
   },
   {
-    id: "02", num: 2, part: 1, ready: false,
+    id: "02", num: 2, part: 1, ready: true,
     title: "מיתרים, אצבעות וצלילים כפולים",
     blurb: "ארבעה מיתרים בקווינטות, מצבים, צלילים כפולים, חלוקה, ויברטו וגליסנדו.",
+    component: lazy(() => import("./unit02/Unit02").then((m) => ({ default: m.Unit02 }))),
+    workbook: lazy(() => import("./unit02/Workbook02").then((m) => ({ default: m.Workbook02 }))),
   },
   {
     id: "03", num: 3, part: 1, ready: false,

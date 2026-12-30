@@ -1,7 +1,8 @@
 /** The exercises of the orchestration book as data, and how their answers are found. No UI here.
  *  Questions and notebooks come from the tasks of the third book; what is here is for instruments. */
 
-import type { TcItem } from "../../twentieth/workbook/tasks";
+import type { QuizItem, TcItem } from "../../twentieth/workbook/tasks";
+import { stopsOf } from "../engine/strings";
 import { midiOf } from "../../workbook/pitch";
 import { note, noteText } from "../../workbook/notes";
 import { inst, reach } from "../engine/instruments";
@@ -108,4 +109,13 @@ export function checkAssign(it: AssignItem, picks: (string | null)[]): AssignRem
       }
     }
   });
+}
+
+/* ---------------- notes together on strings ---------------- */
+const STOP_HE = ["נוח", "אפשרי, עם מתיחה", "אי אפשר"];
+/** Can these notes sound together on this instrument? The answer comes from the hand, not from the data. */
+export function stopsItem(id: string, notes: string, why?: string): QuizItem {
+  const v = stopsOf(id, notes.split(/\s+/).map((t) => midiOf(note(t))));
+  const shown = notes.split(/\s+/).map((t) => t.replace("#", "♯").replace(/^([A-G])b/, "$1♭")).join(" + ");
+  return { kind: "quiz", prompt: `${inst(id).he}: *${shown}* יחד?`, options: STOP_HE, answer: v.ok === "easy" ? 0 : v.ok === "hard" ? 1 : 2, why: why ?? v.says };
 }

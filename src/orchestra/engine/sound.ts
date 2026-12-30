@@ -152,6 +152,12 @@ function sound(h: Hit, at: number, dur: number, midi: number) {
     b.buffer = buf;
     b.playbackRate.value = typeof key === "string" ? 1 : 2 ** ((midi - key) / 12);
     if (!rings) { b.loop = true; b.loopStart = LOOP[0]; b.loopEnd = LOOP[1]; }
+    // a slide: the pitch moves all through the note, a little slowly at first
+    if (h.glide) {
+      const r = b.playbackRate.value;
+      b.playbackRate.setValueAtTime(r, at + len * 0.15);
+      b.playbackRate.exponentialRampToValueAtTime(r * 2 ** (h.glide / 12), at + len * 0.95);
+    }
     src = b;
   }
 

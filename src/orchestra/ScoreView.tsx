@@ -1,6 +1,6 @@
 import "./orchestra.css";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Annotation, Articulation, Barline, Beam, Curve, Dot, Formatter, Fraction, Renderer, Stave, StaveConnector, StaveNote, StaveTie, Tremolo, Tuplet, Voice } from "../components/vex";
+import { Annotation, Articulation, Barline, Beam, Curve, Dot, Formatter, Fraction, Renderer, Stave, StaveConnector, StaveLine, StaveNote, StaveTie, Tremolo, Tuplet, Voice } from "../components/vex";
 import { addAccidentals, cssVar, elementOf, useRoom, useThemeVersion } from "../components/engraveBase";
 import { PlayIcon, StopIcon } from "../components/icons";
 import { keyOf, midiOf, vexKeyOf } from "../workbook/pitch";
@@ -164,6 +164,7 @@ export function ScoreView({ score, caption, label = "השמיעו", only: fixedO
             vexNotes.forEach((v, vi) => {
               const next = vexNotes[vi + 1];
               if (v.n.tie && next && !v.rest && !next.rest) new StaveTie({ firstNote: v.sn, lastNote: next.sn, firstIndexes: v.pitches.map((_, i) => i), lastIndexes: v.pitches.map((_, i) => i) }).setContext(ctx).draw();
+              if (v.n.gliss && next && !v.rest && !next.rest) new StaveLine({ firstNote: v.sn, lastNote: next.sn, firstIndexes: [0], lastIndexes: [0] }).setText("gliss.").setContext(ctx).draw();
               if (v.n.slurFrom && !v.rest) {
                 const end = vexNotes.slice(vi + 1).find((w) => w.n.slurTo);
                 if (end) new Curve(v.sn, end.sn, { thickness: 2 }).setContext(ctx).draw();
