@@ -91,9 +91,11 @@ export const OR_UNITS: OrUnitMeta[] = [
     workbook: lazy(() => import("./unit11/Workbook11").then((m) => ({ default: m.Workbook11 }))),
   },
   {
-    id: "12", num: 12, part: 2, ready: false,
+    id: "12", num: 12, part: 2, ready: true,
     title: "כתיבה לכלי עץ",
     blurb: "זה מעל זה, שזור, עטוף וחופף: ארבע דרכים לשבץ אקורד.",
+    component: lazy(() => import("./unit12/Unit12").then((m) => ({ default: m.Unit12 }))),
+    workbook: lazy(() => import("./unit12/Workbook12").then((m) => ({ default: m.Workbook12 }))),
   },
   {
     id: "13", num: 13, part: 3, ready: false,
