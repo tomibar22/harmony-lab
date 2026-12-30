@@ -70,19 +70,25 @@ export const OR_UNITS: OrUnitMeta[] = [
     workbook: lazy(() => import("./unit08/Workbook08").then((m) => ({ default: m.Workbook08 }))),
   },
   {
-    id: "09", num: 9, part: 2, ready: false,
+    id: "09", num: 9, part: 2, ready: true,
     title: "איך עובד כלי עץ",
     blurb: "צינור פתוח וסגור, משפחות, העתקה, נשימה ולשון.",
+    component: lazy(() => import("./unit09/Unit09").then((m) => ({ default: m.Unit09 }))),
+    workbook: lazy(() => import("./unit09/Workbook09").then((m) => ({ default: m.Workbook09 }))),
   },
   {
-    id: "10", num: 10, part: 2, ready: false,
+    id: "10", num: 10, part: 2, ready: true,
     title: "חלילים ואבובים",
     blurb: "חליל, פיקולו וחליל אלט; אבוב וקרן אנגלית.",
+    component: lazy(() => import("./unit10/Unit10").then((m) => ({ default: m.Unit10 }))),
+    workbook: lazy(() => import("./unit10/Workbook10").then((m) => ({ default: m.Workbook10 }))),
   },
   {
-    id: "11", num: 11, part: 2, ready: false,
+    id: "11", num: 11, part: 2, ready: true,
     title: "קלרינטים, סקסופונים ובסונים",
     blurb: "ארבעת האזורים של הקלרינט, בס קלרינט, סקסופון, בסון וקונטרבסון.",
+    component: lazy(() => import("./unit11/Unit11").then((m) => ({ default: m.Unit11 }))),
+    workbook: lazy(() => import("./unit11/Workbook11").then((m) => ({ default: m.Workbook11 }))),
   },
   {
     id: "12", num: 12, part: 2, ready: false,
