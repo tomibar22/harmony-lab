@@ -30,7 +30,7 @@ export function InstrumentCard({ id, solo = false, arts }: { id: string; solo?: 
   const [reg, setReg] = useState<number | null>(null);
   const lo = i.edge[0], hi = i.edge[1];
   const keys = useMemo(() => Array.from({ length: hi - lo + 1 }, (_, k) => lo + k).filter((m) => !BLACK.has(m % 12)), [lo, hi]);
-  const W = Math.max(keys.length * 11, 220);
+  const W = keys.length * 14;
   const kw = W / keys.length;
   const regOf = (m: number) => i.registers.findIndex((r) => m >= r.from && m <= r.to);
   const xOf = (m: number) => keys.findIndex((k) => k >= m) * kw;
@@ -39,7 +39,7 @@ export function InstrumentCard({ id, solo = false, arts }: { id: string; solo?: 
   return (
     <Widget title={partName(i)} legend={<span className="or-legend"><i className="safe" />בטוח <i className="edge" />רק לנגנים מקצועיים</span>}>
       <div className="or-card" dir="ltr">
-        <svg className="or-keys" viewBox={`0 0 ${W} 74`} role="img" aria-label={`המנעד של ${i.he}: ${midiName(lo)} עד ${midiName(hi)}`}>
+        <svg className="or-keys" width={W} viewBox={`0 0 ${W} 74`} role="img" aria-label={`המנעד של ${i.he}: ${midiName(lo)} עד ${midiName(hi)}`}>
           {keys.map((m, k) => {
             const r = regOf(m);
             const safe = m >= i.safe[0] && m <= i.safe[1];

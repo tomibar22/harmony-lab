@@ -18,7 +18,7 @@
 .or-legend i { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 3px; margin-inline-end: 0.25rem; vertical-align: -0.1rem; background: var(--haze); }
 .or-legend i.edge { background: repeating-linear-gradient(45deg, var(--haze), var(--haze) 2px, var(--card) 2px, var(--card) 4px); }
 .or-card { overflow-x: auto; }
-.or-keys { display: block; width: 100%; min-width: 260px; height: auto; }
+.or-keys { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 .or-key { fill: var(--card); stroke: var(--line); cursor: pointer; transition: fill 0.2s; }
 .or-key.r0 { fill: color-mix(in srgb, var(--sky) 34%, var(--card)); }
 .or-key.r1 { fill: color-mix(in srgb, var(--haze) 70%, var(--card)); }
@@ -85,3 +85,11 @@
 .or-mk.on { background: var(--accent); color: var(--paper); border-color: var(--accent); }
 .or-node { cursor: pointer; }
 .or-rule { border: 0; border-top: 1px solid var(--line); margin: 1rem 0; }
+
+/* the harp's pedals */
+.or-pedals { display: flex; justify-content: center; gap: 2.2rem; margin: 0.6rem 0; }
+.or-foot { display: flex; gap: 0.5rem; }
+.or-pedal { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.or-pedal button { width: 2rem; height: 1.6rem; border: 1px solid var(--line); background: var(--card); color: var(--ink-soft); font: inherit; cursor: pointer; border-radius: 6px; }
+.or-pedal button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.or-pedal b { font-size: 0.85rem; margin-top: 0.15rem; }
