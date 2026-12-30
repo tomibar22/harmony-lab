@@ -108,6 +108,7 @@ export function ScoreView({ score, caption, label = "השמיעו", only: fixedO
       layout.push(staffs.map((s, k) => ({ y: top + k * STEP + 28, h: 42, part: s.part, grand: s.grand })));
       let x = 2;
       const firstStaves: Stave[] = [];
+      const slurs = new Map<number, StaveNote>();
       bars.forEach((b, bi) => {
         const w = want[b] * scale + (bi === 0 ? LEAD : 0);
         const staves = staffs.map((s, k) => {
@@ -165,9 +166,11 @@ export function ScoreView({ score, caption, label = "השמיעו", only: fixedO
               const next = vexNotes[vi + 1];
               if (v.n.tie && next && !v.rest && !next.rest) new StaveTie({ firstNote: v.sn, lastNote: next.sn, firstIndexes: v.pitches.map((_, i) => i), lastIndexes: v.pitches.map((_, i) => i) }).setContext(ctx).draw();
               if (v.n.gliss && next && !v.rest && !next.rest) new StaveLine({ firstNote: v.sn, lastNote: next.sn, firstIndexes: [0], lastIndexes: [0] }).setText("gliss.").setContext(ctx).draw();
-              if (v.n.slurFrom && !v.rest) {
-                const end = vexNotes.slice(vi + 1).find((w) => w.n.slurTo);
-                if (end) new Curve(v.sn, end.sn, { thickness: 2 }).setContext(ctx).draw();
+              // a slur may cross bar lines, but not the end of a system
+              if (v.n.slurFrom && !v.rest) slurs.set(k, v.sn);
+              if (v.n.slurTo && !v.rest && slurs.has(k)) {
+                new Curve(slurs.get(k)!, v.sn, { thickness: 2 }).setContext(ctx).draw();
+                slurs.delete(k);
               }
               const g = elementOf(v.sn);
               if (g && !v.rest) els.current.push({ el: g, at: v.n.start, part: s.part });

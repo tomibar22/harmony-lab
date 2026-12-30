@@ -83,3 +83,5 @@
 .or-mk { flex: 1 0 1.25rem; min-width: 1.25rem; height: 3.2rem; border: 1px solid var(--line); border-radius: 0 0 4px 4px; background: var(--card); font: inherit; font-size: 0.55rem; color: var(--ink-soft); padding: 0; display: flex; align-items: flex-end; justify-content: center; cursor: pointer; }
 .or-mk.black { background: color-mix(in srgb, var(--ink) 78%, var(--card)); height: 2.4rem; color: var(--paper); }
 .or-mk.on { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.or-node { cursor: pointer; }
+.or-rule { border: 0; border-top: 1px solid var(--line); margin: 1rem 0; }
